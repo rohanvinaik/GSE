@@ -27,7 +27,7 @@ import numpy as np
 
 from .cells import _POPCOUNT, BANKS, BIT_NAMES, NEG, POS, SILENT, ZERO
 from .inheritance import SYNONYMY, Settlement, state_names
-from .lineage import SYNONYM_HOP
+from .lineage import PREMISE_HOP, SYNONYM_HOP
 
 CONTENT = POS | NEG
 _WIDTH = len(BANKS)
@@ -115,12 +115,14 @@ def audit_against_nsm(settlement: Settlement, explications, expressible=None) ->
     names = [f.name for f in g.families]
 
     def family_name(code: int) -> str:
+        if code == PREMISE_HOP:
+            return "premise"
         return SYNONYMY.name if code == SYNONYM_HOP else names[code]
 
     def link_of(i: int) -> tuple[str, str, str]:
         origin = g.keys[int(org["origin"][i])]
         if org["entry"][i] < 0:
-            return (SYNONYMY.name, origin, origin)
+            return (family_name(int(org["family"][i])), origin, origin)
         return (family_name(int(org["first_family"][i])), origin, g.keys[int(org["first"][i])])
 
     def origins_of(row: int, col: int) -> list[tuple[int, dict]]:

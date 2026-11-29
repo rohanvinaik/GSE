@@ -446,25 +446,29 @@ def emissions(node_masks: np.ndarray, proposals: np.ndarray) -> np.ndarray:
     return np.where(_POPCOUNT[node_masks] == 1, node_masks, proposals & node_masks)
 
 
-def proposals(graph: Graph, node_masks: np.ndarray) -> np.ndarray:
-    """The OR, over every incoming edge, of the states carried to each node, to a fixed point."""
-    p = np.zeros_like(node_masks)
+def proposals(graph: Graph, node_masks: np.ndarray, seeds: np.ndarray | None = None) -> np.ndarray:
+    """The OR, over every incoming edge, of the states carried to each node, to a fixed point. `seeds` (nodes x
+    banks) are states proposed at a node itself, by an interpolated-only premise; they count as reaching it."""
+    p = np.zeros_like(node_masks) if seeds is None else seeds.copy()
     if graph.src.size == 0:
         return p
     carries = graph.carries
     while True:
         given = emissions(node_masks, p)[graph.src] & carries
         incoming = np.bitwise_or.reduceat(given, graph.edge_starts, axis=0)
+        if seeds is not None:
+            incoming |= seeds[graph.targets]
         if (incoming == p[graph.targets]).all():
             return p
         p[graph.targets] = incoming
 
 
-def carry(state: State, graph: Graph, known: State | None = None, held=None, held_equal=None) -> Carry:
+def carry(state: State, graph: Graph, known: State | None = None, held=None, held_equal=None, seeds=None) -> Carry:
     """Run one inheritance pass on `state` in place and return what changed.
 
     `known` is the known layer the defaults are checked against (the state itself when omitted). `held` and
-    `held_equal` (nodes x banks) are cells where defaults, or synonym equality, are suspended.
+    `held_equal` (nodes x banks) are cells where defaults, or synonym equality, are suspended. `seeds` (nodes x banks)
+    are states an interpolated-only premise proposes at a node, decided like any default reaching it.
     """
     known = state if known is None else known
     shape = (len(graph.keys), _WIDTH)
@@ -473,7 +477,7 @@ def carry(state: State, graph: Graph, known: State | None = None, held=None, hel
     current = graph.node_masks(state.masks)
     known_nodes = graph.node_masks(known.masks)
     known_broken = graph.node_any(known.masks == 0)
-    p = proposals(graph, current)
+    p = proposals(graph, current, seeds)
     owned = np.zeros(shape[0], dtype=bool)
     owned[graph.owned] = True
     reaching = owned[:, None] & (p != 0) & ~known_broken
@@ -516,6 +520,30 @@ def carry(state: State, graph: Graph, known: State | None = None, held=None, hel
 # ------------------------------------------------------------------------------------------- the joint round
 
 
+@dataclass(frozen=True)
+class InterpolatedPremises:
+    """Premises that act only in the interpolated layer (a bounded teacher's answers at hubs, `teaching.py`): cell
+    (rows[i], cols[i]) is proposed `states[i]`, rooted at `roots[i]`, under the warrant family `family`. They are
+    proposed at the readings' nodes as defaults, so inheritance carries them by the existing carry rules and a
+    conflict suspends them like any default; the known layer never sees them."""
+
+    rows: np.ndarray
+    cols: np.ndarray
+    states: np.ndarray
+    roots: tuple[str, ...]
+    family: str = "teacher"
+
+    def seeds(self, graph: Graph, n_readings: int) -> np.ndarray:
+        node_of_row = np.full(n_readings, -1, dtype=np.int64)
+        node_of_row[graph.rows] = graph.node_of
+        nodes = node_of_row[np.asarray(self.rows, dtype=np.int64)]
+        if (nodes < 0).any():
+            raise ValueError("PREMISE_OUTSIDE_THE_GRAPH")
+        out = np.zeros((len(graph.keys), _WIDTH), dtype=np.uint8)
+        np.bitwise_or.at(out, (nodes, np.asarray(self.cols, dtype=np.int64)), np.asarray(self.states, dtype=np.uint8))
+        return out
+
+
 @dataclass
 class Settlement:
     """The joint round's result: the known layer, the interpolated layer, and every suspension with its reason."""
@@ -539,6 +567,8 @@ class Settlement:
     landed: np.ndarray  # nodes x banks: a default landed on the node in the final round
     lineage: Lineage  # where every carried value came from
     receipt: dict
+    seeds: np.ndarray | None = None  # nodes x banks: states interpolated-only premises proposed at each node
+    premise_roots: dict = field(default_factory=dict)  # (node, bank) -> the roots of the premises proposed there
 
     @property
     def interpolated(self) -> np.ndarray:
@@ -547,8 +577,14 @@ class Settlement:
 
     def origins(self) -> dict[str, np.ndarray]:
         """Arrays parallel to the inherited reading cells, one entry per origin (`lineage.origins`)."""
+        seeded = None if self.seeds is None else self.seeds != 0
         return lineage_origins(
-            self.graph, self.lineage, self.inherited & self.interpolated, self.landed, len(self.state.readings)
+            self.graph,
+            self.lineage,
+            self.inherited & self.interpolated,
+            self.landed,
+            len(self.state.readings),
+            seeded,
         )
 
     def suspensions(self) -> list[dict]:
@@ -712,6 +748,7 @@ def settle(
     classes=None,
     known_classes=None,
     record=None,
+    interpolated_premises: InterpolatedPremises | None = None,
 ) -> Settlement:
     """The joint round, leaving `state` untouched.
 
@@ -737,6 +774,10 @@ def settle(
     A proposed link never acts in the known layer. Readings of one class whose known states have nothing in common on
     a bank are not equalized there (`Settlement.identity_conflicts`).
 
+    `interpolated_premises` (`InterpolatedPremises`) act only in the interpolated layer: each is proposed at its
+    reading's node as a default, carried by the existing carry rules (content and 0, never SILENT), suspended on any
+    conflict, and recorded as the origin of what it reaches (`Settlement.origins`, family `lineage.TEACHER_HOP`).
+
     `record`, a `closure.Derivations`, receives every removal the known layer's closure makes; the known layer's steps
     come back in order (`Settlement.known_steps`): ("close", first, end) spans of `record`, ("identity", rows, cols,
     old, new) and ("force", rows, cols, obligation, facts).
@@ -747,6 +788,17 @@ def settle(
     known = state.copy()
     known_scopes = {name: mask.copy() for name, mask in (scopes or {}).items()}
     classes, known_classes = _check_classes(graph, len(state.readings), classes, known_classes)
+    seeds, premise_roots = None, {}
+    if interpolated_premises is not None:
+        seeds = interpolated_premises.seeds(graph, len(state.readings))
+        node_of_row = np.full(len(state.readings), -1, dtype=np.int64)
+        node_of_row[graph.rows] = graph.node_of
+        for r, c, root in zip(
+            np.asarray(interpolated_premises.rows).tolist(),
+            np.asarray(interpolated_premises.cols).tolist(),
+            interpolated_premises.roots,
+        ):
+            premise_roots.setdefault((int(node_of_row[r]), int(c)), []).append(root)
     interpolated_classes = classes if classes is not None else known_classes
     identity = _identity_labels(graph, len(state.readings), known_classes)
     known_receipt, known_forcing, known_steps, identity_conflicts = _close_known(
@@ -771,7 +823,7 @@ def settle(
         inherited = np.zeros(current.masks.shape, dtype=bool)
         forced, last, passes = [], None, 0
         while True:
-            step = carry(current, graph, known=known, held=held, held_equal=held_equal)
+            step = carry(current, graph, known=known, held=held, held_equal=held_equal, seeds=seeds)
             passes += 1
             landed |= step.landed
             equalized |= step.equalized
@@ -844,7 +896,11 @@ def settle(
         held_equal=held_equal,
         proposals=step.proposals,
         landed=landed,
-        lineage=trace(graph, final_nodes, emissions(final_nodes, step.proposals), landed),
+        lineage=trace(
+            graph, final_nodes, emissions(final_nodes, step.proposals), landed, None if seeds is None else seeds != 0
+        ),
+        seeds=seeds,
+        premise_roots=premise_roots,
         known_conflicts=known_forcing.described(batch, known) if known_forcing is not None else [],
         identity_conflicts=[
             {"reading": state.readings[int(r)], "bank": BANKS[int(c)]}
