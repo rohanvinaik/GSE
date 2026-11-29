@@ -193,8 +193,10 @@ def test_persisted_senses_become_the_rows_the_runtime_reads(tmp_path):
             "known": {},
             "interpolated": {},
             "conflicts": {},
-            "splits": {},
+            "splits": {f"sense:bank:noun:{3 - n}": {"unequal": ["GOOD"], "interfering": ["GOOD"]}},
             "against_core": [],
+            "prime": False,
+            "roots": {"GOOD": ["source:a"]},
         }
         for n, members, evidenced in ((1, ["f:1", "f:3"], ["f:1"]), (2, ["f:2"], ["f:2"]))
     ]
@@ -205,9 +207,12 @@ def test_persisted_senses_become_the_rows_the_runtime_reads(tmp_path):
             "pos": "noun",
             "senses": [],
             "exceptions": [],
-            "search": "exact",
             "residuals": [
-                {"reading": "f:4", "candidates": ["sense:bank:noun:1", "sense:bank:noun:2"], "reason": "NO_EVIDENCE"}
+                {
+                    "reading": "f:4",
+                    "candidates": ["sense:bank:noun:1", "sense:bank:noun:2"],
+                    "reason": "NO_EVIDENCE_SEVERAL_SENSES",
+                }
             ],
         }
     )
@@ -217,6 +222,8 @@ def test_persisted_senses_become_the_rows_the_runtime_reads(tmp_path):
     assert (first["members"], first["absorbed"]) == (["f:1"], ["f:3"])
     assert first["assignments"] == {"GOOD": 1} and "BIG" not in first["open"]
     assert next(r for r in rows if r["sense"] == 1)["open"] == {"FEEL": [0, 1]}
+    assert first["provenance"]["prime"] is False and first["provenance"]["roots"] == {"GOOD": ["source:a"]}
+    assert first["provenance"]["splits"] == {"sense:bank:noun:2": {"unequal": ["GOOD"], "interfering": ["GOOD"]}}
     entries = [store.FixtureEntry(f"f:{i}", "bank", "noun", "g") for i in (1, 2, 3, 4)]
     path = store.fixture(tmp_path / "a.db", entries, senses=rows)
     conn = sqlite3.connect(path)

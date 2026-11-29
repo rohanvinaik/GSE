@@ -34,10 +34,10 @@
    "symbol": 43,
    "verb": 20091
   },
-  "senses": 100794,
+  "senses": 101958,
   "senses_by_pos": {
-   "adj": 18842,
-   "adv": 4003,
+   "adj": 18849,
+   "adv": 4005,
    "article": 9,
    "auxiliary": 31,
    "character": 25,
@@ -50,7 +50,7 @@
    "infix": 1,
    "intj": 497,
    "name": 7389,
-   "noun": 49044,
+   "noun": 49066,
    "nsm_construction": 8,
    "nsm_lexical_unit": 21,
    "num": 74,
@@ -65,60 +65,107 @@
    "punct": 1,
    "suffix": 1,
    "symbol": 43,
-   "verb": 20100
+   "verb": 21233
   },
-  "exceptions": 18,
-  "words_with_homonyms": 9,
-  "homonym_splits_by_bank": {
+  "exceptions": 4,
+  "words_with_several_senses": 902,
+  "prime_senses": 118,
+  "evidence_free_senses": 96263,
+  "splits_by_unequal_bank": {
+   "ABOVE": 112,
+   "ALIVE": 154,
+   "BE": 112,
+   "BECAUSE": 112,
+   "BEFORE": 112,
+   "BIG": 112,
+   "CAN": 112,
+   "CAUSE": 1766,
+   "CERTAINTY": 112,
+   "DO": 1756,
+   "EXIST": 838,
+   "FAR": 112,
+   "FEEL": 230,
+   "GOOD": 112,
+   "HAPPEN": 112,
+   "HAVE": 896,
+   "HEAR": 112,
+   "HERE": 112,
+   "IF": 112,
+   "INFER": 112,
+   "INTENSITY": 112,
+   "KNOW": 112,
+   "LIKE": 112,
+   "LONG_TIME": 112,
+   "MAYBE": 112,
+   "MOMENT": 112,
+   "MOVE": 1570,
+   "MUST": 112,
+   "NOT": 112,
+   "ONE": 112,
+   "OUTSIDE": 112,
+   "QUANTITY": 112,
+   "SAME": 112,
+   "SAY": 112,
+   "SEE": 112,
+   "SIDE": 112,
+   "START": 286,
+   "THEN": 112,
+   "THINK": 112,
+   "TOUCH": 682,
+   "TOWARD": 112,
+   "TRUE": 112,
+   "TWO": 112,
+   "WANT": 122,
+   "WHEN": 112,
+   "WHERE": 112,
+   "WITH": 112,
+   "WORDS": 112
+  },
+  "splits_by_interfering_bank": {
    "ALIVE": 8,
-   "CAUSE": 36,
-   "DO": 16,
-   "EXIST": 20,
-   "HAVE": 8,
-   "MOVE": 18,
-   "START": 8,
+   "CAUSE": 60,
+   "DO": 40,
+   "EXIST": 32,
+   "HAVE": 24,
+   "MOVE": 34,
+   "START": 16,
    "TOUCH": 8
   },
-  "residual_definitions": 169,
+  "residual_definitions": 10309,
   "residuals_by_reason": {
-   "FITS_SEVERAL_HOMONYMS": 12,
-   "NO_EVIDENCE_AND_NO_CORE": 157
+   "NO_EVIDENCE_SEVERAL_SENSES": 10309
   },
-  "readings_in_a_sense": 401427,
+  "readings_in_a_sense": 391287,
   "readings": 401596,
-  "search": {
-   "exact": 27,
-   "trivial": 100758
-  },
   "senses_with_conflicts": {
    "known": 0,
-   "interpolated": 88
+   "interpolated": 73
   },
   "known": {
-   "+1": 10114,
-   "-1": 156,
-   "0": 312100,
+   "+1": 11269,
+   "-1": 168,
+   "0": 321108,
    "SILENT": 5567,
-   "residual": 5317535,
+   "residual": 5371760,
    "conflict": 0,
-   "cells": 5645472,
-   "bits": 9013037.22725579
+   "cells": 5709872,
+   "bits": 9105657.281995794
   },
   "interpolated": {
-   "+1": 90508,
-   "-1": 4457,
-   "0": 334893,
-   "SILENT": 5764,
-   "residual": 5209709,
-   "conflict": 141,
-   "cells": 5645472,
-   "bits": 8839138.39517073
+   "+1": 91492,
+   "-1": 4417,
+   "0": 343945,
+   "SILENT": 6138,
+   "residual": 5263785,
+   "conflict": 95,
+   "cells": 5709872,
+   "bits": 8931506.104035657
   },
-  "seconds": 394.3
+  "seconds": 332.2
  },
  "persisted": {
-  "path": "data/lexicon_builder/rebuild/senses.npz",
-  "records": "data/lexicon_builder/rebuild/senses.jsonl",
-  "senses": 100812
+  "path": "/Users/rohanvinaik/Projects/GSE/data/lexicon_builder/rebuild/senses.npz",
+  "records": "/Users/rohanvinaik/Projects/GSE/data/lexicon_builder/rebuild/senses.jsonl",
+  "senses": 101962
  }
 }

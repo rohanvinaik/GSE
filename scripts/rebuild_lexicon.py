@@ -63,11 +63,14 @@ from GSE.curation.lexicon_builder import (  # noqa: E402
     inheritance,
     inventory,
     laws,
+    measure,
     nsm,
     projection,
     restrictions,
 )
 from GSE.curation.lexicon_builder import obligations as ob  # noqa: E402
+from GSE.curation.lexicon_builder import orthogonality as orth  # noqa: E402
+from GSE.curation.lexicon_builder import senses as sense_collapse  # noqa: E402
 from GSE.curation.lexicon_builder.cells import BANKS, BIT_NAMES, START, State  # noqa: E402
 from GSE.curation.lexicon_builder.closure import Derivations  # noqa: E402
 
@@ -76,7 +79,20 @@ STATE_OUT = ROOT / "data/lexicon_builder/rebuild/round-final.npz"
 RECEIPT = ROOT / "docs/verification/2026-11-27-rebuild-round.json"
 MAX_ROUNDS = 64  # a guard only: every admission removes states, so the loop ends well before
 
-UNTOUCHED, STATED, PROFILE_DERIVATION, LAW, LENS, NSM, FORCED, ADMITTED, INHERITED, CONSEQUENCE, IDENTITY = range(11)
+(
+    UNTOUCHED,
+    STATED,
+    PROFILE_DERIVATION,
+    LAW,
+    LENS,
+    NSM,
+    FORCED,
+    ADMITTED,
+    INHERITED,
+    CONSEQUENCE,
+    IDENTITY,
+    ORTHOGONAL,
+) = range(12)
 CLASSES = (
     "untouched",
     "stated",
@@ -89,6 +105,7 @@ CLASSES = (
     "inherited",
     "inherited_consequence",
     "stated_identity",
+    "orthogonal",
 )
 _PREFIX_CLASS = {
     "stated": STATED,
@@ -99,6 +116,7 @@ _PREFIX_CLASS = {
     "coherence": ADMITTED,
     "inherit": INHERITED,
     "identity": IDENTITY,
+    "orthogonal": ORTHOGONAL,
 }
 _STATE_BITS = tuple(BIT_NAMES)
 
@@ -418,9 +436,11 @@ def _last(rows, cols, codes, shape) -> tuple[np.ndarray, np.ndarray, np.ndarray]
     return rows[pick], cols[pick], codes[pick]
 
 
-def provenance(inputs: Inputs, settled, record: Derivations) -> Provenance:
+def provenance(inputs: Inputs, settled, record: Derivations, interpolated_before=None) -> Provenance:
     """Each cell's last narrowing in each layer: the premises, then the known layer's steps in `settle`'s order (its
-    closure removals from `record`, stated identities, forcings), then the interpolated layer's defaults."""
+    closure removals from `record`, stated identities, forcings), then what `record` received after `settle` (the
+    orthogonal zeros and their consequences), then the interpolated layer's defaults, and last the interpolated
+    layer's own orthogonal zeros (the cells that changed there since `interpolated_before`)."""
     table = inputs.table
     shape = settled.known.masks.shape
     removed = record.arrays()
@@ -441,6 +461,10 @@ def provenance(inputs: Inputs, settled, record: Derivations) -> Provenance:
             if rows.size:
                 codes = np.array([table(f"forced:{inputs.batch.rule_ids[i]}") for i in by.tolist()], dtype=np.int32)
                 chunks.append((rows, cols, codes))
+    ends = [step[2] for step in settled.known_steps if step[0] == "close"]
+    after = max(ends) if ends else 0
+    if record.count() > after:
+        chunks.append((removed["rows"][after:], removed["cols"][after:], codes_of_rule[removed["rules"][after:]]))
     known_rule = inputs.premise_rule.copy()
     if chunks:
         rows, cols, codes = (np.concatenate([np.asarray(x, dtype=np.int64) for x in part]) for part in zip(*chunks))
@@ -458,6 +482,8 @@ def provenance(inputs: Inputs, settled, record: Derivations) -> Provenance:
     )
     rows, cols, codes = _last(o["rows"], o["cols"], codes, shape)
     interpolated_rule[rows, cols] = codes
+    if interpolated_before is not None:
+        interpolated_rule[(settled.state.masks != interpolated_before) & moved] = table(orth.RULE_ID)
     return Provenance(known_rule, interpolated_rule, record)
 
 
@@ -491,7 +517,7 @@ def obligation_status(state: State, batch: ob.Batch, classes=None) -> dict:
     }
 
 
-def measure(state: State, classes: np.ndarray, batch: ob.Batch, identity_classes=None) -> dict:
+def measure_layer(state: State, classes: np.ndarray, batch: ob.Batch, identity_classes=None) -> dict:
     """One layer: H, the census, decided cells by warrant, every cell by warrant, cells by bank, obligations."""
     counts = state.counts()
     decided = counts == 1
@@ -526,6 +552,8 @@ class Settled:
     seconds: float
     classes: np.ndarray | None = None
     known_classes: np.ndarray | None = None
+    silence_warrants: np.ndarray | None = None
+    orthogonal: dict | None = None
 
 
 def known_classes_of(graph: inheritance.Graph, n: int) -> np.ndarray | None:
@@ -546,8 +574,18 @@ def settle_round(inputs: Inputs, admitted=(), admitted_scopes=None, graph=None, 
     settlement = inheritance.settle(
         inputs.premises, graph, relations, scopes, inputs.batch, classes=classes, known_classes=known, record=record
     )
-    prov = provenance(inputs, settlement, record)
-    return Settled(settlement, prov, relations, scopes, round(time.perf_counter() - started, 2), classes, known)
+    # Rohan, 2026-11-25 17:56: a cell whose content every constraint eliminates is 0, unless silence is warranted.
+    warrants = orth.silence_warrants(len(inputs.ids), relations, settlement.known_scopes, inputs.batch)
+    before = settlement.state.masks.copy()
+    orthogonal = orth.apply_settlement(settlement, relations, warrants, record=record)
+    prov = provenance(inputs, settlement, record, before)
+    seconds = round(time.perf_counter() - started, 2)
+    summary = {
+        "known": orth.summary(orthogonal["known"], inputs.readings),
+        "interpolated": orth.summary(orthogonal["interpolated"], inputs.readings),
+        "interpolated_suspended": int(orthogonal["interpolated_suspended"][0].size),
+    }
+    return Settled(settlement, prov, relations, scopes, seconds, classes, known, warrants, summary)
 
 
 def discover_round(inputs: Inputs, settled: Settled) -> tuple[list, dict, dict]:
@@ -567,6 +605,7 @@ def discover_round(inputs: Inputs, settled: Settled) -> tuple[list, dict, dict]:
         classes=settled.classes,
         known_classes=settled.known_classes,
     )
+    orth.apply(general.known, settled.relations, general.known_scopes, settled.silence_warrants)
     # An obligation located in the known layer is a stated observation of its source family (the lead's ruling,
     # coherence.Settlement.located). One sweep over a copy of the fixed point reports the located groups and changes
     # nothing; known classes only, since a proposed identity is not known.
@@ -646,8 +685,10 @@ def _memory_mb() -> float:
 def layer_receipts(inputs: Inputs, settled: Settled) -> dict:
     """Both layers measured, each with the identity classes `settle` gave it."""
     s, p = settled.settlement, settled.provenance
-    known = measure(s.known, warrant_classes(p.known_rule, inputs.table), inputs.batch, settled.known_classes)
-    interpolated = measure(s.state, warrant_classes(p.interpolated_rule, inputs.table), inputs.batch, settled.classes)
+    known = measure_layer(s.known, warrant_classes(p.known_rule, inputs.table), inputs.batch, settled.known_classes)
+    interpolated = measure_layer(
+        s.state, warrant_classes(p.interpolated_rule, inputs.table), inputs.batch, settled.classes
+    )
     known["required_checks"] = _checks(s.known, s.known_scopes, inputs.checks)
     interpolated["required_checks"] = _checks(s.state, s.scopes, inputs.checks)
     known["obligation_conflicts"] = len(s.known_conflicts)
@@ -688,9 +729,10 @@ def resolve_between_rounds(inputs: Inputs, settled: Settled, pending: list) -> t
     return resolved, receipt
 
 
-def run(inputs: Inputs, max_rounds: int = MAX_ROUNDS) -> tuple[list[dict], Settled]:
+def run(inputs: Inputs, max_rounds: int = MAX_ROUNDS, counts=None) -> tuple[list[dict], Settled]:
     """Settle, discover and admit, resolve identities between rounds, and again, until a round admits no rule and
-    adds no link."""
+    adds no link. Each round is measured by `measure.receipt` (`counts`: SUBTLEX counts, read once)."""
+    counts = measure.subtlex_counts() if counts is None else counts
     admitted, admitted_scopes, rounds = [], {}, []
     added, pending, joins = [], list(inputs.identity_obligations), []
     graph, classes = inputs.graph, inputs.classes
@@ -699,6 +741,10 @@ def run(inputs: Inputs, max_rounds: int = MAX_ROUNDS) -> tuple[list[dict], Settl
         settled = settle_round(inputs, admitted, admitted_scopes, graph, classes)
         receipt = {"round": number, "settle_seconds": settled.seconds, "links_in_force": len(added)}
         receipt |= layer_receipts(inputs, settled)
+        receipt["orthogonal"] = settled.orthogonal
+        receipt["measure"] = measure.receipt(
+            settled.settlement, inputs.readings, settled.relations, premises=inputs.premises, counts=counts
+        )
         new, scopes, receipt["discovery"] = discover_round(inputs, settled)
         resolved, receipt["identities"] = resolve_between_rounds(inputs, settled, pending)
         receipt["admitted_relations_in_force"] = len(admitted)
@@ -723,15 +769,50 @@ def run(inputs: Inputs, max_rounds: int = MAX_ROUNDS) -> tuple[list[dict], Settl
 # --- Persist and report -----------------------------------------------------------------------------------------
 
 
+def guard_facts(inputs: Inputs, settled: Settled) -> dict[str, np.ndarray]:
+    """The known layer's guard facts the laws select on (located facts included), and the topic facts."""
+    s = settled.settlement
+    wanted = sorted({r.scope for r in laws.compile_laws()} | {c.scope for c in inputs.checks})
+    wanted += sorted(name for name in s.known_scopes if name.startswith("wiktionary_topic=") and name not in wanted)
+    return {name: s.known_scopes[name] for name in wanted}
+
+
+def sense_layer_scopes(collapsed, settled: Settled) -> dict[str, dict[str, np.ndarray]]:
+    """Each layer's scopes over the senses, for every coupled relation of the round: the laws' guard scopes the
+    senses closed under, and the others (admitted rules' typed scopes) lifted from the readings."""
+    s = settled.settlement
+    out = {}
+    for layer, scopes in (("known", s.known_scopes), ("interpolated", s.scopes)):
+        missing = {r.scope for r in settled.relations if len(r.banks) >= 2 and r.scope not in collapsed.scopes}
+        lifted = sense_collapse.lift(collapsed, {name: scopes[name] for name in missing if name in scopes})
+        out[layer] = collapsed.scopes | lifted
+    return out
+
+
+def sense_round(inputs: Inputs, settled: Settled) -> sense_collapse.Round:
+    """The final state as the senses read it: what `persist` writes, in memory."""
+    s, p = settled.settlement, settled.provenance
+    return sense_collapse.Round(
+        readings=inputs.readings,
+        known=s.known.masks,
+        interpolated=s.state.masks,
+        known_class=warrant_classes(p.known_rule, inputs.table),
+        known_rule=p.known_rule,
+        rule_ids=tuple(inputs.table.ids),
+        class_names=CLASSES,
+        facts=guard_facts(inputs, settled),
+    )
+
+
 def persist(path: Path, inputs: Inputs, settled: Settled) -> dict:
     """The final state and its provenance: both layers' masks, the reading ids, each cell's warrant class and rule
     (codes into `rule_ids`, -1 for a cell never narrowed), and the known layer's guard facts (`fact_names` x readings,
     the scopes the laws select on, located facts included), which the senses read."""
     s, p = settled.settlement, settled.provenance
     path.parent.mkdir(parents=True, exist_ok=True)
-    wanted = sorted({r.scope for r in laws.compile_laws()} | {c.scope for c in inputs.checks})
-    wanted += sorted(name for name in s.known_scopes if name.startswith("wiktionary_topic=") and name not in wanted)
-    facts = np.stack([s.known_scopes[name] for name in wanted]) if wanted else np.zeros((0, len(inputs.ids)), bool)
+    known_facts = guard_facts(inputs, settled)
+    wanted = list(known_facts)
+    facts = np.stack([known_facts[n] for n in wanted]) if wanted else np.zeros((0, len(inputs.ids)), bool)
     np.savez_compressed(
         path,
         fact_names=np.array(wanted, dtype=object),
@@ -804,10 +885,32 @@ def main(argv=None) -> dict:
     parser.add_argument("--cohort", type=Path, default=COHORT)
     parser.add_argument("--state", type=Path, default=STATE_OUT)
     parser.add_argument("--receipt", type=Path, default=RECEIPT)
+    parser.add_argument("--senses", type=Path, default=ROOT / sense_collapse.OUT)
+    parser.add_argument("--sense-records", type=Path, default=ROOT / sense_collapse.RECORDS)
+    parser.add_argument("--senses-receipt", type=Path, default=ROOT / sense_collapse.RECEIPT)
     args = parser.parse_args(argv)
     started = time.perf_counter()
     inputs, load_seconds = load(args.cohort)
-    rounds, final = run(inputs)
+    counts = measure.subtlex_counts()
+    rounds, final = run(inputs, counts=counts)
+    senses_started = time.perf_counter()
+    collapsed = sense_collapse.collapse(sense_round(inputs, final))
+    sense_measure = measure.receipt(
+        final.settlement,
+        inputs.readings,
+        final.relations,
+        counts=counts,
+        senses=collapsed.columns(inputs.readings),
+        sense_scopes=sense_layer_scopes(collapsed, final),
+    )
+    senses_out = {
+        "format": "GSE.rebuild-senses/1",
+        "census": collapsed.receipt,
+        "measure": {layer: sense_measure["layers"][layer]["senses"] for layer in ("known", "interpolated")},
+        "persisted": sense_collapse.persist(collapsed, inputs.readings, args.senses, args.sense_records),
+        "seconds": round(time.perf_counter() - senses_started, 2),
+    }
+    args.senses_receipt.write_text(json.dumps(senses_out, indent=1, default=int) + "\n")
     out = {
         "format": "GSE.rebuild-round/1",
         "code": provenance_of_code(),

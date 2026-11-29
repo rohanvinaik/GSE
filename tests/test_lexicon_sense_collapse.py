@@ -31,12 +31,17 @@ class World:
         self.readings, self.known, self.interp, self.cls, self.rule = [], [], [], [], []
         self.rule_ids = [POS_LAW, "stated:t", "stated:prime_profile:T"]
 
-    def add(self, lemma, pos, known=None, inherited=None, pos_law=None, prime=False):
+    def add(self, lemma, pos, known=None, inherited=None, pos_law=None, prime=False, root=None):
         row = len(self.readings)
+        code = 2 if prime else 1
+        if root is not None:
+            if root not in self.rule_ids:
+                self.rule_ids.append(root)
+            code = self.rule_ids.index(root)
         self.readings.append(Reading(f"t:{lemma}:{pos}:{row:03d}", lemma, pos, ""))
         k, c, r = START.copy(), np.zeros(len(START), np.uint8), np.full(len(START), -1, np.int32)
         for bank, state in (known or {}).items():
-            k[BANK_INDEX[bank]], c[BANK_INDEX[bank]], r[BANK_INDEX[bank]] = state, 1, 2 if prime else 1
+            k[BANK_INDEX[bank]], c[BANK_INDEX[bank]], r[BANK_INDEX[bank]] = state, 1, code
         for bank, state in (pos_law or {}).items():
             k[BANK_INDEX[bank]], c[BANK_INDEX[bank]], r[BANK_INDEX[bank]] = state, 3, 0
         i = k.copy()
@@ -201,3 +206,32 @@ def test_the_senses_persist_for_the_artifact_writer(tmp_path):
     lines = [json.loads(x) for x in (tmp_path / "senses.jsonl").read_text().splitlines()]
     assert {x["type"] for x in lines} == {"sense", "word"}
     assert next(x for x in lines if x["type"] == "word")["senses"] == ["sense:bank:noun:1", "sense:bank:noun:2"]
+
+
+def test_the_encoding_is_the_shared_decided_values_and_the_part_of_speech_law_is_no_difference():
+    w = World()
+    a = w.add("hop", "verb", {"MOVE": POS}, pos_law={"SOMEONE": ZERO})
+    b = w.add("hop", "verb", {"MOVE": POS, "GOOD": POS | NEG})  # GOOD narrowed, not decided: no difference
+    result = w.collapse()
+    (sense_id,) = _word(result, "hop", "verb").senses
+    sense = _sense(result, sense_id)
+    assert set(sense.evidenced) == {a, b}  # the part-of-speech law's zero is not a load-bearing difference
+    assert sense.known[BANK_INDEX["MOVE"]] == POS
+    assert sense.known[BANK_INDEX["GOOD"]] == START[BANK_INDEX["GOOD"]]  # not shared: open, not intersected
+
+
+def test_stability_counts_single_member_cores_and_independent_roots():
+    w = World()
+    w.add("see", "verb", {"MOVE": POS}, root="lens:ESCORT")
+    w.add("see", "verb"), w.add("see", "verb")
+    w.add("run", "verb", {"MOVE": POS}, root="lens:A"), w.add("run", "verb", {"MOVE": POS}, root="lens:B")
+    w.add("dash", "verb", {"MOVE": POS}, root="lens:A"), w.add("dash", "verb", {"MOVE": POS}, root="identity:stated")
+    result = w.collapse()
+    measured = result.receipt["stability"]
+    assert measured["single"]["senses"] == 1 and measured["single"]["absorbed_members"] == 2
+    (example,) = measured["single"]["examples"]
+    assert example["word"] == "see/verb" and example["values"] == {"MOVE": "+1"}
+    assert measured["multi"]["by_independence"] == {"all": 1, "none": 1}  # run: two rules; dash: one, and a copy
+    assert measured["multi"]["independent_by_bank"] == {"MOVE": 1} and measured["multi"]["dependent_by_bank"] == {
+        "MOVE": 1
+    }

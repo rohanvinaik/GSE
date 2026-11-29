@@ -1,0 +1,6303 @@
+{
+ "format": "GSE.rebuild-misfiling-review/2",
+ "measure_only": true,
+ "measured_on": {
+  "head": "1baae13961eb618142de799ea94eeb820f77874b",
+  "working_tree_changes": [
+   " M .claude/rules/lg_focus.md",
+   " M .claude/rules/lg_session.md",
+   " M GSE/curation/lexicon_builder/bank_laws.json",
+   " M GSE/curation/lexicon_builder/inheritance.py",
+   " M GSE/curation/lexicon_builder/lineage.py",
+   " M GSE/curation/lexicon_builder/measure.py",
+   " M GSE/curation/lexicon_builder/nsm_audit.py",
+   " M GSE/curation/lexicon_builder/projection.py",
+   " M GSE/curation/lexicon_builder/senses.py",
+   " M GSE/curation/lexicon_builder/store.py",
+   " M docs/verification/2026-11-27-rebuild-round.json",
+   " M docs/verification/2026-11-27-rebuild-senses.json",
+   " M scripts/rebuild_lexicon.py",
+   " M tests/test_lexicon_rebuild_round.py",
+   " M tests/test_lexicon_sense_collapse.py",
+   " M tests/test_lexicon_store.py",
+   "?? GSE/curation/lexicon_builder/teaching.py",
+   "?? tests/test_lexicon_teaching.py",
+   "?? tests/test_lexicon_usas_verb_contracts.py"
+  ],
+  "how": "scripts/rebuild_lexicon load(COHORT) and run(); Settlement.origins() lineage; the lineage is not persisted, so the round is rerun on the working tree",
+  "script": "/tmp/gse_misfile/measure2.py (scratch, not in the repository)",
+  "examples": "the first three readings by reading id resting on the first hop"
+ },
+ "rerun_matches_persisted_round": {
+  "readings": true,
+  "known_masks": false,
+  "interpolated_masks": false,
+  "interpolated_cells_differing": 2512,
+  "known_cells_differing": 41
+ },
+ "origins": [
+  {
+   "origin": "part.n.01",
+   "bank": "PART",
+   "origin_lemma_names": [
+    "part",
+    "portion",
+    "component_part",
+    "component",
+    "constituent"
+   ],
+   "origin_cell": [
+    {
+     "reading": "wordnet:component:part.n.01",
+     "known": [
+      "+1"
+     ],
+     "published": [
+      "+1"
+     ],
+     "known_rule": "identity:stated",
+     "interpolated_rule": "identity:stated"
+    },
+    {
+     "reading": "wordnet:components:part.n.01",
+     "known": [
+      "+1"
+     ],
+     "published": [
+      "+1"
+     ],
+     "known_rule": "identity:stated",
+     "interpolated_rule": "identity:stated"
+    },
+    {
+     "reading": "wordnet:constituent:part.n.01",
+     "known": [
+      "+1"
+     ],
+     "published": [
+      "+1"
+     ],
+     "known_rule": "identity:stated",
+     "interpolated_rule": "identity:stated"
+    },
+    {
+     "reading": "wordnet:constituents:part.n.01",
+     "known": [
+      "+1"
+     ],
+     "published": [
+      "+1"
+     ],
+     "known_rule": "identity:stated",
+     "interpolated_rule": "identity:stated"
+    },
+    {
+     "reading": "wordnet:part:part.n.01",
+     "known": [
+      "+1"
+     ],
+     "published": [
+      "+1"
+     ],
+     "known_rule": "stated:prime_profile:PART",
+     "interpolated_rule": "stated:prime_profile:PART"
+    },
+    {
+     "reading": "wordnet:parts:part.n.01",
+     "known": [
+      "+1"
+     ],
+     "published": [
+      "+1"
+     ],
+     "known_rule": "identity:stated",
+     "interpolated_rule": "identity:stated"
+    },
+    {
+     "reading": "wordnet:portion:part.n.01",
+     "known": [
+      "+1"
+     ],
+     "published": [
+      "+1"
+     ],
+     "known_rule": "identity:stated",
+     "interpolated_rule": "identity:stated"
+    },
+    {
+     "reading": "wordnet:portions:part.n.01",
+     "known": [
+      "+1"
+     ],
+     "published": [
+      "+1"
+     ],
+     "known_rule": "identity:stated",
+     "interpolated_rule": "identity:stated"
+    }
+   ],
+   "cells": 5383,
+   "values": {
+    "+1": 5383
+   },
+   "first_hops": 10,
+   "top_first_hops": [
+    {
+     "first": "substance.n.01",
+     "family": "hypernym",
+     "lemma_names": [
+      "substance"
+     ],
+     "cells": 5045,
+     "examples": [
+      {
+       "reading": "wiktionary:en-AB-en-noun-IzWekFHL:c4bb596545e2851bed0b0209bc50582189293d4d912473e77cb8ba513ac9bae2",
+       "lemma": "ab",
+       "gloss": "A blood type of the ABO system that has both blood antigens and may receive all blood types, and donate to AB."
+      },
+      {
+       "reading": "wiktionary:en-AB-en-noun-QV5NEQV4:9b0fe64a26965ce4d7693fe4185af75193e205c0890e69892c5e3fc40b3652f3",
+       "lemma": "ab",
+       "gloss": "A blood type of the ABO system that has both blood antigens and may receive all blood types, and donate to AB.\nA person with this blood type."
+      },
+      {
+       "reading": "wiktionary:en-ACE-en-noun-EHeM1aRz:fdbda6e3c291cd5ab2fb012e7ea25169b0a1dc2d3a0ae8f8dfe5e1265628418c",
+       "lemma": "ace",
+       "gloss": "Initialism of angiotensin converting enzyme."
+      }
+     ]
+    },
+    {
+     "first": "language_unit.n.01",
+     "family": "hypernym",
+     "lemma_names": [
+      "language_unit",
+      "linguistic_unit"
+     ],
+     "cells": 285,
+     "examples": [
+      {
+       "reading": "wiktionary:en-Aga-en-noun-J7Ywv6ym:f6951637f146b73679a10065a7f22ebd656679cadcd516ccd78c1c01c185fb5f",
+       "lemma": "aga",
+       "gloss": "Alternative letter-case form of AGA (an AGA cooker)."
+      },
+      {
+       "reading": "wiktionary:en-FAs-en-noun-If0rtZC1:13de436721672afe7ba715f5b0dba493d2bd303b848ab865ce430c1d405fd8eb",
+       "lemma": "fas",
+       "gloss": "plural of FA"
+      },
+      {
+       "reading": "wiktionary:en-Father-en-noun-Tzht~kLe:07866937cdb7ed28897b067d16522992d5dffe5918b34f7f0097a40734e4d7ed",
+       "lemma": "father",
+       "gloss": "A title given to priests."
+      }
+     ]
+    },
+    {
+     "first": "remainder.n.01",
+     "family": "hypernym",
+     "lemma_names": [
+      "remainder",
+      "balance",
+      "residual",
+      "residue",
+      "residuum",
+      "rest"
+     ],
+     "cells": 20,
+     "examples": [
+      {
+       "reading": "wiktionary:en-leftover-en-noun-hHX5ScLi:59558c8f0c7a98ea27f9b3961b714aecacb195727ebd0c8461058160021bb226",
+       "lemma": "leftover",
+       "gloss": "Something left behind; an excess or remainder."
+      },
+      {
+       "reading": "wiktionary:en-leftovers-en-noun--x4tXb6-:aa8ebd41ed7adf4a432a943e1498d2445982e319f486f08314c327082505500b",
+       "lemma": "leftovers",
+       "gloss": "plural of leftover"
+      },
+      {
+       "reading": "wiktionary:en-residual-en-noun-coDSALhE:85dcefc8f738a7980493b8533e47ad9ca266ce24d649b587ed28456ac775654f",
+       "lemma": "residual",
+       "gloss": "A remainder left over at the end of some process."
+      }
+     ]
+    },
+    {
+     "first": "item.n.01",
+     "family": "hypernym",
+     "lemma_names": [
+      "item",
+      "point"
+     ],
+     "cells": 12,
+     "examples": [
+      {
+       "reading": "wordnet:factoid:factoid.n.02",
+       "lemma": "factoid",
+       "gloss": "a brief (usually one sentence and usually trivial) news item"
+      },
+      {
+       "reading": "wordnet:incidental:incidental.n.02",
+       "lemma": "incidental",
+       "gloss": "an item that is incidental"
+      },
+      {
+       "reading": "wordnet:item:item.n.01",
+       "lemma": "item",
+       "gloss": "a distinct part that can be specified separately in a group of things that could be enumerated on a list"
+      }
+     ]
+    },
+    {
+     "first": "detail.n.02",
+     "family": "hypernym",
+     "lemma_names": [
+      "detail",
+      "particular",
+      "item"
+     ],
+     "cells": 10,
+     "examples": [
+      {
+       "reading": "wiktionary:en-detail-en-noun-h23EIHW8:c370c9181ed999c87f7dc37e7492d05289a47f096f16914a3d1e2c1e018c72f2",
+       "lemma": "detail",
+       "gloss": "A selected portion of a painting."
+      },
+      {
+       "reading": "wiktionary:en-particular-en-noun-0Z6RimsY:a2edb9bd363320d6ddbdc30b7068783c0657b9972e5ba6b6aa010d797bd38a88",
+       "lemma": "particular",
+       "gloss": "A small individual part of something larger; a detail, a point."
+      },
+      {
+       "reading": "wordnet:detail:detail.n.02",
+       "lemma": "detail",
+       "gloss": "a small part that can be considered separately from the whole"
+      }
+     ]
+    },
+    {
+     "first": "basis.n.03",
+     "family": "hypernym",
+     "lemma_names": [
+      "basis",
+      "base"
+     ],
+     "cells": 3,
+     "examples": [
+      {
+       "reading": "wordnet:base:basis.n.03",
+       "lemma": "base",
+       "gloss": "the most important or necessary part of something"
+      },
+      {
+       "reading": "wordnet:bases:basis.n.03",
+       "lemma": "bases",
+       "gloss": "the most important or necessary part of something"
+      },
+      {
+       "reading": "wordnet:basis:basis.n.03",
+       "lemma": "basis",
+       "gloss": "the most important or necessary part of something"
+      }
+     ]
+    },
+    {
+     "first": "unit.n.02",
+     "family": "hypernym",
+     "lemma_names": [
+      "unit"
+     ],
+     "cells": 3,
+     "examples": [
+      {
+       "reading": "wiktionary:en-unit-en-noun-3-slOTmd:b131db8199108082a5d1ce6b3e5acadaabcd0fd490283b52b576adcec11d47cf",
+       "lemma": "unit",
+       "gloss": "A basic, self-contained component or module that performs a specific function inside a computer system."
+      },
+      {
+       "reading": "wordnet:unit:unit.n.02",
+       "lemma": "unit",
+       "gloss": "an individual or group or structure or other entity regarded as a structural or functional constituent of a whole"
+      },
+      {
+       "reading": "wordnet:units:unit.n.02",
+       "lemma": "units",
+       "gloss": "an individual or group or structure or other entity regarded as a structural or functional constituent of a whole"
+      }
+     ]
+    },
+    {
+     "first": "member.n.02",
+     "family": "hypernym",
+     "lemma_names": [
+      "member"
+     ],
+     "cells": 2,
+     "examples": [
+      {
+       "reading": "wordnet:member:member.n.02",
+       "lemma": "member",
+       "gloss": "anything that belongs to a set or class"
+      },
+      {
+       "reading": "wordnet:members:member.n.02",
+       "lemma": "members",
+       "gloss": "anything that belongs to a set or class"
+      }
+     ]
+    },
+    {
+     "first": "subpart.n.01",
+     "family": "hypernym",
+     "lemma_names": [
+      "subpart"
+     ],
+     "cells": 2,
+     "examples": [
+      {
+       "reading": "wiktionary:en-subpart-en-noun-fL7UkTU4:e13400b9db7f6f22dbf9b79f02756d3cbeba4601d7b12eb45a6f6daffda7d1f4",
+       "lemma": "subpart",
+       "gloss": "Part of a part."
+      },
+      {
+       "reading": "wordnet:subpart:subpart.n.01",
+       "lemma": "subpart",
+       "gloss": "a part of a part"
+      }
+     ]
+    },
+    {
+     "first": "butt.n.02",
+     "family": "hypernym",
+     "lemma_names": [
+      "butt"
+     ],
+     "cells": 1,
+     "examples": [
+      {
+       "reading": "wordnet:butt:butt.n.02",
+       "lemma": "butt",
+       "gloss": "the part of a plant from which the roots spring or the part of a stalk or trunk nearest the roots"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "origin": "people.n.01",
+   "bank": "PEOPLE",
+   "origin_lemma_names": [
+    "people"
+   ],
+   "origin_cell": [
+    {
+     "reading": "wordnet:people:people.n.01",
+     "known": [
+      "+1"
+     ],
+     "published": [
+      "+1"
+     ],
+     "known_rule": "stated:prime_profile:PEOPLE",
+     "interpolated_rule": "stated:prime_profile:PEOPLE"
+    },
+    {
+     "reading": "wordnet:peoples:people.n.01",
+     "known": [
+      "+1"
+     ],
+     "published": [
+      "+1"
+     ],
+     "known_rule": "identity:stated",
+     "interpolated_rule": "identity:stated"
+    }
+   ],
+   "cells": 218,
+   "values": {
+    "+1": 218
+   },
+   "first_hops": 42,
+   "top_first_hops": [
+    {
+     "first": "class.n.03",
+     "family": "hypernym",
+     "lemma_names": [
+      "class",
+      "stratum",
+      "social_class",
+      "socio-economic_class"
+     ],
+     "cells": 97,
+     "examples": [
+      {
+       "reading": "wiktionary:en-Academe-en-noun-zwHv6pPQ:f6018133a67ea229d7536f5fbe88748d160e20468a88afa82ffbaeb467bf02a6",
+       "lemma": "academe",
+       "gloss": "Alternative spelling of academe."
+      },
+      {
+       "reading": "wiktionary:en-booboisie-en-noun-sIAA7osI:6f7a4e5aae24b42868dcf9a2c510c3ebcef631a28ddad087378ebcb24d1c2ee3",
+       "lemma": "booboisie",
+       "gloss": "A social class made up of ignorant and uncultured people."
+      },
+      {
+       "reading": "wiktionary:en-brotherhood-en-noun-562xqktU:e6cfdc7cf925b5eee42c89ff18f130dc0b101cea0b694a1211b593e4c4f684ee",
+       "lemma": "brotherhood",
+       "gloss": "An association of people for any purpose, such as a society of monks; a fraternity."
+      }
+     ]
+    },
+    {
+     "first": "nation.n.02",
+     "family": "hypernym",
+     "lemma_names": [
+      "nation",
+      "land",
+      "country"
+     ],
+     "cells": 18,
+     "examples": [
+      {
+       "reading": "wiktionary:en-British-en-noun-o4Db7tyn:a1250d4d0a99d2b550536ec0c4c6a600ea05b5b97cfd4b781b48d30ccac9e982",
+       "lemma": "british",
+       "gloss": "Synonym of Welsh: the Welsh people."
+      },
+      {
+       "reading": "wiktionary:en-English-en-noun-en:people_of_England:529f44fa393f5f25a6b901c77e178e5ef3ad4439667b29a4bedf54971aee670b",
+       "lemma": "english",
+       "gloss": "The people of England, e.g., Englishmen and Englishwomen."
+      },
+      {
+       "reading": "wiktionary:en-English-en-noun-en:people_who_are_not_Amish:9265b9ff227f51ab14457714eec551da15fd03908c38e0b1b93d29fa96e20ebc",
+       "lemma": "english",
+       "gloss": "The non-Amish, people outside the Amish faith and community."
+      }
+     ]
+    },
+    {
+     "first": "coevals.n.01",
+     "family": "hypernym",
+     "lemma_names": [
+      "coevals",
+      "contemporaries",
+      "generation"
+     ],
+     "cells": 13,
+     "examples": [
+      {
+       "reading": "wordnet:beatniks:beat_generation.n.01",
+       "lemma": "beatniks",
+       "gloss": "a United States youth subculture of the 1950s; rejected possessions or regular work or traditional dress; for communal living and psychedelic drugs and anarchis"
+      },
+      {
+       "reading": "wordnet:beats:beat_generation.n.01",
+       "lemma": "beats",
+       "gloss": "a United States youth subculture of the 1950s; rejected possessions or regular work or traditional dress; for communal living and psychedelic drugs and anarchis"
+      },
+      {
+       "reading": "wordnet:bikers:rockers.n.01",
+       "lemma": "bikers",
+       "gloss": "originally a British youth subculture that evolved out of the teddy boys in the 1960s; wore black leather jackets and jeans and boots; had greased hair and rode"
+      }
+     ]
+    },
+    {
+     "first": "folk.n.01",
+     "family": "hypernym",
+     "lemma_names": [
+      "folk",
+      "folks",
+      "common_people"
+     ],
+     "cells": 11,
+     "examples": [
+      {
+       "reading": "wiktionary:en-folk-en-noun-wZ9XBXDQ:494ca6443926385b47c68033982bda855e8e25849cdfbff83fa744a0708fb32e",
+       "lemma": "folk",
+       "gloss": "People, persons."
+      },
+      {
+       "reading": "wiktionary:en-riffraff-en-noun-i8kSUhxs:91408859710b626be3721fc4610fff88eb0c156dca400da1660c8655007bc1d6",
+       "lemma": "riffraff",
+       "gloss": "The rabble; crowds; people of a low, disreputable or undesirable class or position."
+      },
+      {
+       "reading": "wordnet:countryfolk:country_people.n.02",
+       "lemma": "countryfolk",
+       "gloss": "people raised in or living in a rural environment; rustics"
+      }
+     ]
+    },
+    {
+     "first": "poor_people.n.01",
+     "family": "hypernym",
+     "lemma_names": [
+      "poor_people",
+      "poor"
+     ],
+     "cells": 7,
+     "examples": [
+      {
+       "reading": "wiktionary:en-beggar-en-noun-XeQ9G-ga:63e3c785d348cfe524dc89639721bb4bbfb1abb13a7a167b8468dacb814c10da",
+       "lemma": "beggar",
+       "gloss": "A person suffering from extreme poverty."
+      },
+      {
+       "reading": "wiktionary:en-indigent-en-noun-~5L8MER7:a9ee6daa5bafb60b70df34580c6369c4678cea6a743ea828803ae55567cf5f89",
+       "lemma": "indigent",
+       "gloss": "A person in need, or in poverty."
+      },
+      {
+       "reading": "wiktionary:en-poor-en-noun-Uev85HYU:ccdc2ade0b5f23d14b6e3acb6c214508194f2f9623fe6d2b7731057b64293b18",
+       "lemma": "poor",
+       "gloss": "The poor people of a society or the world collectively, the poor class of a society."
+      }
+     ]
+    },
+    {
+     "first": "populace.n.01",
+     "family": "hypernym",
+     "lemma_names": [
+      "populace",
+      "public",
+      "world"
+     ],
+     "cells": 7,
+     "examples": [
+      {
+       "reading": "wiktionary:en-populace-en-noun-qX~QZANK:7d83d7975886daa8f2c7c1501251742e6eb5a89cbb8e459071b2db33992353f6",
+       "lemma": "populace",
+       "gloss": "The common people of a nation."
+      },
+      {
+       "reading": "wordnet:admass:admass.n.01",
+       "lemma": "admass",
+       "gloss": "the segment of the public that is easily influenced by mass media (chiefly British)"
+      },
+      {
+       "reading": "wordnet:populace:populace.n.01",
+       "lemma": "populace",
+       "gloss": "people in general considered as a whole"
+      }
+     ]
+    },
+    {
+     "first": "clientele.n.01",
+     "family": "hypernym",
+     "lemma_names": [
+      "clientele",
+      "patronage",
+      "business"
+     ],
+     "cells": 6,
+     "examples": [
+      {
+       "reading": "wiktionary:en-business-en-noun-KmlNVwf3:02710225fb12d716d95c216f2f4815dd1b9193de20d4c2235d24bb5a61d4aad4",
+       "lemma": "business",
+       "gloss": "One's dealings; patronage."
+      },
+      {
+       "reading": "wiktionary:en-clientele-en-noun-UBsroqpi:e87b1c6054c31b9600485d2767a0222ae395f1395f3087077f608d9e7baf87ca",
+       "lemma": "clientele",
+       "gloss": "The body or class of people who frequent an establishment or purchase a service, especially when considered as forming a more-or-less homogeneous group of clien"
+      },
+      {
+       "reading": "wordnet:business:clientele.n.01",
+       "lemma": "business",
+       "gloss": "customers collectively"
+      }
+     ]
+    },
+    {
+     "first": "age_group.n.01",
+     "family": "hypernym",
+     "lemma_names": [
+      "age_group",
+      "age_bracket",
+      "cohort"
+     ],
+     "cells": 5,
+     "examples": [
+      {
+       "reading": "wordnet:aged:aged.n.01",
+       "lemma": "aged",
+       "gloss": "people who are old collectively"
+      },
+      {
+       "reading": "wordnet:cohort:age_group.n.01",
+       "lemma": "cohort",
+       "gloss": "a group of people having approximately the same age"
+      },
+      {
+       "reading": "wordnet:elderly:aged.n.01",
+       "lemma": "elderly",
+       "gloss": "people who are old collectively"
+      }
+     ]
+    },
+    {
+     "first": "rich_people.n.01",
+     "family": "hypernym",
+     "lemma_names": [
+      "rich_people",
+      "rich"
+     ],
+     "cells": 4,
+     "examples": [
+      {
+       "reading": "wiktionary:en-rich-en-noun-uJy1RMVj:a283a77e84466fed4aed743ab8bf04caf619f9c6b9d66ba16db5f6a29ccc81c9",
+       "lemma": "rich",
+       "gloss": "The rich people of a society or the world collectively, the rich class of a society."
+      },
+      {
+       "reading": "wiktionary:en-riches-en-noun-fzljONwj:2e951d9096ed2cbbc4ffe761d6b2e78d7ae6f816a520768fcb8973c9350024b6",
+       "lemma": "riches",
+       "gloss": "Rich people."
+      },
+      {
+       "reading": "wordnet:rich:rich_people.n.01",
+       "lemma": "rich",
+       "gloss": "people who have possessions and wealth (considered as a group)"
+      }
+     ]
+    },
+    {
+     "first": "disabled.n.01",
+     "family": "hypernym",
+     "lemma_names": [
+      "disabled",
+      "handicapped"
+     ],
+     "cells": 3,
+     "examples": [
+      {
+       "reading": "wiktionary:en-handicapped-en-noun-wlyyxAG2:099bf851c9ae3ebf70b3358db53e6e9c600a0ac4820fefdc3ab8f6067137e175",
+       "lemma": "handicapped",
+       "gloss": "A disabled person."
+      },
+      {
+       "reading": "wordnet:disabled:disabled.n.01",
+       "lemma": "disabled",
+       "gloss": "people collectively who are crippled or otherwise physically handicapped"
+      },
+      {
+       "reading": "wordnet:handicapped:disabled.n.01",
+       "lemma": "handicapped",
+       "gloss": "people collectively who are crippled or otherwise physically handicapped"
+      }
+     ]
+    },
+    {
+     "first": "episcopacy.n.01",
+     "family": "hypernym",
+     "lemma_names": [
+      "episcopacy",
+      "episcopate"
+     ],
+     "cells": 3,
+     "examples": [
+      {
+       "reading": "wiktionary:en-episcopacy-en-noun-XP5EBTgu:4d7dd78685f52108848e674687d151dd63872e3bc432297cf51422ee1d7ae802",
+       "lemma": "episcopacy",
+       "gloss": "Bishops collectively: Synonym of episcopate."
+      },
+      {
+       "reading": "wordnet:episcopacy:episcopacy.n.01",
+       "lemma": "episcopacy",
+       "gloss": "the collective body of bishops"
+      },
+      {
+       "reading": "wordnet:episcopate:episcopacy.n.01",
+       "lemma": "episcopate",
+       "gloss": "the collective body of bishops"
+      }
+     ]
+    },
+    {
+     "first": "initiate.n.03",
+     "family": "hypernym",
+     "lemma_names": [
+      "initiate",
+      "enlightened"
+     ],
+     "cells": 3,
+     "examples": [
+      {
+       "reading": "wordnet:enlightened:initiate.n.03",
+       "lemma": "enlightened",
+       "gloss": "people who have been introduced to the mysteries of some field or activity"
+      },
+      {
+       "reading": "wordnet:initiate:initiate.n.03",
+       "lemma": "initiate",
+       "gloss": "people who have been introduced to the mysteries of some field or activity"
+      },
+      {
+       "reading": "wordnet:initiates:initiate.n.03",
+       "lemma": "initiates",
+       "gloss": "people who have been introduced to the mysteries of some field or activity"
+      }
+     ]
+    },
+    {
+     "first": "population.n.01",
+     "family": "hypernym",
+     "lemma_names": [
+      "population"
+     ],
+     "cells": 3,
+     "examples": [
+      {
+       "reading": "wiktionary:en-population-en-noun-80R5rJot:e61c6b7c94f4a96aa7373ea19e5f6f0a86db05f4185c44a919030a78727c9d75",
+       "lemma": "population",
+       "gloss": "The people living within a political or geographical boundary."
+      },
+      {
+       "reading": "wordnet:population:population.n.01",
+       "lemma": "population",
+       "gloss": "the people who inhabit a territory or state"
+      },
+      {
+       "reading": "wordnet:populations:population.n.01",
+       "lemma": "populations",
+       "gloss": "the people who inhabit a territory or state"
+      }
+     ]
+    },
+    {
+     "first": "dead.n.01",
+     "family": "hypernym",
+     "lemma_names": [
+      "dead"
+     ],
+     "cells": 2,
+     "examples": [
+      {
+       "reading": "wordnet:dead:dead.n.01",
+       "lemma": "dead",
+       "gloss": "people who are no longer living"
+      },
+      {
+       "reading": "wordnet:slain:slain.n.01",
+       "lemma": "slain",
+       "gloss": "people who have been slain (as in battle)"
+      }
+     ]
+    },
+    {
+     "first": "defeated.n.01",
+     "family": "hypernym",
+     "lemma_names": [
+      "defeated",
+      "discomfited"
+     ],
+     "cells": 2,
+     "examples": [
+      {
+       "reading": "wordnet:defeated:defeated.n.01",
+       "lemma": "defeated",
+       "gloss": "people who are defeated"
+      },
+      {
+       "reading": "wordnet:discomfited:defeated.n.01",
+       "lemma": "discomfited",
+       "gloss": "people who are defeated"
+      }
+     ]
+    },
+    {
+     "first": "doomed.n.01",
+     "family": "hypernym",
+     "lemma_names": [
+      "doomed",
+      "lost"
+     ],
+     "cells": 2,
+     "examples": [
+      {
+       "reading": "wordnet:doomed:doomed.n.01",
+       "lemma": "doomed",
+       "gloss": "people who are destined to die soon"
+      },
+      {
+       "reading": "wordnet:lost:doomed.n.01",
+       "lemma": "lost",
+       "gloss": "people who are destined to die soon"
+      }
+     ]
+    },
+    {
+     "first": "enemy.n.03",
+     "family": "hypernym",
+     "lemma_names": [
+      "enemy"
+     ],
+     "cells": 2,
+     "examples": [
+      {
+       "reading": "wordnet:enemies:enemy.n.03",
+       "lemma": "enemies",
+       "gloss": "any hostile group of people"
+      },
+      {
+       "reading": "wordnet:enemy:enemy.n.03",
+       "lemma": "enemy",
+       "gloss": "any hostile group of people"
+      }
+     ]
+    },
+    {
+     "first": "nationality.n.01",
+     "family": "hypernym",
+     "lemma_names": [
+      "nationality"
+     ],
+     "cells": 2,
+     "examples": [
+      {
+       "reading": "wiktionary:en-nationality-en-noun-xRLCcsZG:6e8188676a2303423f9dfc0d3e1973376ed40607ad6ee9500a5c43005f13af55",
+       "lemma": "nationality",
+       "gloss": "A people sharing a common origin, culture and/or language, and possibly constituting a nation-state."
+      },
+      {
+       "reading": "wordnet:nationality:nationality.n.01",
+       "lemma": "nationality",
+       "gloss": "people having common origins or traditions and often comprising a nation"
+      }
+     ]
+    },
+    {
+     "first": "pocket.n.07",
+     "family": "hypernym",
+     "lemma_names": [
+      "pocket"
+     ],
+     "cells": 2,
+     "examples": [
+      {
+       "reading": "wordnet:pocket:pocket.n.07",
+       "lemma": "pocket",
+       "gloss": "a small isolated group of people"
+      },
+      {
+       "reading": "wordnet:pockets:pocket.n.07",
+       "lemma": "pockets",
+       "gloss": "a small isolated group of people"
+      }
+     ]
+    },
+    {
+     "first": "timid.n.01",
+     "family": "hypernym",
+     "lemma_names": [
+      "timid",
+      "cautious"
+     ],
+     "cells": 2,
+     "examples": [
+      {
+       "reading": "wordnet:cautious:timid.n.01",
+       "lemma": "cautious",
+       "gloss": "people who are fearful and cautious"
+      },
+      {
+       "reading": "wordnet:timid:timid.n.01",
+       "lemma": "timid",
+       "gloss": "people who are fearful and cautious"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "origin": "kind.n.01",
+   "bank": "KIND",
+   "origin_lemma_names": [
+    "kind",
+    "sort",
+    "form",
+    "variety"
+   ],
+   "origin_cell": [
+    {
+     "reading": "wordnet:form:kind.n.01",
+     "known": [
+      "+1"
+     ],
+     "published": [
+      "+1"
+     ],
+     "known_rule": "identity:stated",
+     "interpolated_rule": "identity:stated"
+    },
+    {
+     "reading": "wordnet:forms:kind.n.01",
+     "known": [
+      "+1"
+     ],
+     "published": [
+      "+1"
+     ],
+     "known_rule": "identity:stated",
+     "interpolated_rule": "identity:stated"
+    },
+    {
+     "reading": "wordnet:kind:kind.n.01",
+     "known": [
+      "+1"
+     ],
+     "published": [
+      "+1"
+     ],
+     "known_rule": "stated:prime_profile:KIND",
+     "interpolated_rule": "stated:prime_profile:KIND"
+    },
+    {
+     "reading": "wordnet:kinds:kind.n.01",
+     "known": [
+      "+1"
+     ],
+     "published": [
+      "+1"
+     ],
+     "known_rule": "identity:stated",
+     "interpolated_rule": "identity:stated"
+    },
+    {
+     "reading": "wordnet:sort:kind.n.01",
+     "known": [
+      "+1"
+     ],
+     "published": [
+      "+1"
+     ],
+     "known_rule": "identity:stated",
+     "interpolated_rule": "identity:stated"
+    },
+    {
+     "reading": "wordnet:sorts:kind.n.01",
+     "known": [
+      "+1"
+     ],
+     "published": [
+      "+1"
+     ],
+     "known_rule": "identity:stated",
+     "interpolated_rule": "identity:stated"
+    },
+    {
+     "reading": "wordnet:varieties:kind.n.01",
+     "known": [
+      "+1"
+     ],
+     "published": [
+      "+1"
+     ],
+     "known_rule": "identity:stated",
+     "interpolated_rule": "identity:stated"
+    },
+    {
+     "reading": "wordnet:variety:kind.n.01",
+     "known": [
+      "+1"
+     ],
+     "published": [
+      "+1"
+     ],
+     "known_rule": "identity:stated",
+     "interpolated_rule": "identity:stated"
+    }
+   ],
+   "cells": 68,
+   "values": {
+    "+1": 68
+   },
+   "first_hops": 19,
+   "top_first_hops": [
+    {
+     "first": "type.n.01",
+     "family": "hypernym",
+     "lemma_names": [
+      "type"
+     ],
+     "cells": 20,
+     "examples": [
+      {
+       "reading": "wiktionary:en-nature-en-noun-9utai3nS:9b3d19c63c40fd14aa3f949e6630ad1c7df801c5808d087e1bfe2c74d904c260",
+       "lemma": "nature",
+       "gloss": "A requirement or powerful impulse of the body's physical form, especially\nSexual desire."
+      },
+      {
+       "reading": "wiktionary:en-nature-en-noun-BqdFZE8m:eebc8a25715b947a190c23c83b83d4c0070689210b625c559953f8055709b34a",
+       "lemma": "nature",
+       "gloss": "A product of the body's physical form, especially semen and vaginal fluids, menstrual fluid, and (obsolete) feces."
+      },
+      {
+       "reading": "wiktionary:en-nature-en-noun-FBdpXFJD:96a129c987aece49a15328f065488bb2f3d7520725885e645ed027865cecf51f",
+       "lemma": "nature",
+       "gloss": "A part of the body's physical form, especially (obsolete) the female genitalia."
+      }
+     ]
+    },
+    {
+     "first": "species.n.02",
+     "family": "hypernym",
+     "lemma_names": [
+      "species"
+     ],
+     "cells": 6,
+     "examples": [
+      {
+       "reading": "wiktionary:en-species-en-noun-6k8M8e74:e5881b9997273c4f4dd1dd95a71a2593a4c449ad4e746aa9aa13c95f9f35aa1f",
+       "lemma": "species",
+       "gloss": "A type or kind. (Compare race.)\nA group of sexually reproducing organisms of which any two individuals of the appropriate sexes or mating types can produce fert"
+      },
+      {
+       "reading": "wiktionary:en-species-en-noun-RHTMBmr7:21062476f2b4c614ab4589c44b101b12b9023bfbfa13f601d6fdd81c94aca0be",
+       "lemma": "species",
+       "gloss": "A type or kind. (Compare race.)"
+      },
+      {
+       "reading": "wiktionary:en-species-en-noun-Y0gWSs-S:ae49ef03574ef93a4f584b39a1c6551f40516dfcb91fc0d468fac189089e8739",
+       "lemma": "species",
+       "gloss": "A type or kind. (Compare race.)\nA particular type of atom, molecule, ion or other particle."
+      }
+     ]
+    },
+    {
+     "first": "brand.n.02",
+     "family": "hypernym",
+     "lemma_names": [
+      "brand",
+      "make"
+     ],
+     "cells": 5,
+     "examples": [
+      {
+       "reading": "wiktionary:en-brand-en-noun-mBWEgNfb:dc21a783d86a3e68d148838400ff5247a9b3c16891fedd6eb039d0c608e8ed7b",
+       "lemma": "brand",
+       "gloss": "Any specific type or variety of something; a distinct style or manner."
+      },
+      {
+       "reading": "wiktionary:en-make-en-noun-en:brand__marque__manufacturer:c64879842325e0547b2a95fc7ca0b8c83d8c7619a3e83c6c77400772b0df431f",
+       "lemma": "make",
+       "gloss": "Brand; marque; manufacturer; maker."
+      },
+      {
+       "reading": "wordnet:brand:brand.n.02",
+       "lemma": "brand",
+       "gloss": "a recognizable kind"
+      }
+     ]
+    },
+    {
+     "first": "flavor.n.03",
+     "family": "hypernym",
+     "lemma_names": [
+      "flavor",
+      "flavour"
+     ],
+     "cells": 5,
+     "examples": [
+      {
+       "reading": "wiktionary:en-flavor-en-noun-en:variety_of_taste:5c7764a0b883b1a309e7907f2b1abac8b3eec6217b9ed6f81af9306fefe699f2",
+       "lemma": "flavor",
+       "gloss": "A variety (of taste) attributed to an object (food, candy, chewing gum, medicine, etc)."
+      },
+      {
+       "reading": "wordnet:charm:charm.n.04",
+       "lemma": "charm",
+       "gloss": "(physics) one of the six flavors of quark"
+      },
+      {
+       "reading": "wordnet:flavor:flavor.n.03",
+       "lemma": "flavor",
+       "gloss": "(physics) the six kinds of quarks"
+      }
+     ]
+    },
+    {
+     "first": "art_form.n.01",
+     "family": "hypernym",
+     "lemma_names": [
+      "art_form"
+     ],
+     "cells": 4,
+     "examples": [
+      {
+       "reading": "wordnet:gothic:gothic.n.03",
+       "lemma": "gothic",
+       "gloss": "a style of architecture developed in northern France that spread throughout Europe between the 12th and 16th centuries; characterized by slender vertical piers "
+      },
+      {
+       "reading": "wordnet:moorish:moorish.n.01",
+       "lemma": "moorish",
+       "gloss": "a style of architecture common in Spain from the 13th to 16th centuries; characterized by horseshoe-shaped arches"
+      },
+      {
+       "reading": "wordnet:perpendicular:perpendicular.n.02",
+       "lemma": "perpendicular",
+       "gloss": "a Gothic style in 14th and 15th century England; characterized by vertical lines and a four-centered (Tudor) arch and fan vaulting"
+      }
+     ]
+    },
+    {
+     "first": "color.n.07",
+     "family": "hypernym",
+     "lemma_names": [
+      "color",
+      "colour"
+     ],
+     "cells": 4,
+     "examples": [
+      {
+       "reading": "wordnet:color:color.n.07",
+       "lemma": "color",
+       "gloss": "(physics) the characteristic of quarks that determines their role in the strong interaction"
+      },
+      {
+       "reading": "wordnet:colors:color.n.07",
+       "lemma": "colors",
+       "gloss": "(physics) the characteristic of quarks that determines their role in the strong interaction"
+      },
+      {
+       "reading": "wordnet:colour:color.n.07",
+       "lemma": "colour",
+       "gloss": "(physics) the characteristic of quarks that determines their role in the strong interaction"
+      }
+     ]
+    },
+    {
+     "first": "like.n.02",
+     "family": "hypernym",
+     "lemma_names": [
+      "like",
+      "ilk"
+     ],
+     "cells": 4,
+     "examples": [
+      {
+       "reading": "wiktionary:en-ilk-en-noun-tWPZuQgz:6aa1d42d6a36d92c0d12bcc5b47aa049d5e15fbaf2d8a4eeeffd355131e3198a",
+       "lemma": "ilk",
+       "gloss": "A type, race or category; a group of entities that have common characteristics such that they may be grouped together."
+      },
+      {
+       "reading": "wordnet:ilk:like.n.02",
+       "lemma": "ilk",
+       "gloss": "a kind of person"
+      },
+      {
+       "reading": "wordnet:like:like.n.02",
+       "lemma": "like",
+       "gloss": "a kind of person"
+      }
+     ]
+    },
+    {
+     "first": "description.n.03",
+     "family": "hypernym",
+     "lemma_names": [
+      "description"
+     ],
+     "cells": 2,
+     "examples": [
+      {
+       "reading": "wordnet:description:description.n.03",
+       "lemma": "description",
+       "gloss": "sort or variety"
+      },
+      {
+       "reading": "wordnet:descriptions:description.n.03",
+       "lemma": "descriptions",
+       "gloss": "sort or variety"
+      }
+     ]
+    },
+    {
+     "first": "genre.n.01",
+     "family": "hypernym",
+     "lemma_names": [
+      "genre"
+     ],
+     "cells": 2,
+     "examples": [
+      {
+       "reading": "wiktionary:en-genre-en-noun-4B4FrZUM:06da51c1ec4f56c63a53678daab37061a08f56f53c04bde31bd7ff50ae1eec7f",
+       "lemma": "genre",
+       "gloss": "A kind; a stylistic category or sort, especially of literature or other artworks."
+      },
+      {
+       "reading": "wordnet:genre:genre.n.01",
+       "lemma": "genre",
+       "gloss": "a kind of literary or artistic work"
+      }
+     ]
+    },
+    {
+     "first": "genus.n.01",
+     "family": "hypernym",
+     "lemma_names": [
+      "genus"
+     ],
+     "cells": 2,
+     "examples": [
+      {
+       "reading": "wiktionary:en-genus-en-noun-en:biotaxonomic_rank_above_species:e8e464d1d410b14ab90df32f12ddd679adbd681093c36e298e107d620c6a628e",
+       "lemma": "genus",
+       "gloss": "A category in the classification of organisms, ranking below family (Lat. familia) and above species."
+      },
+      {
+       "reading": "wordnet:genus:genus.n.01",
+       "lemma": "genus",
+       "gloss": "a general kind of something"
+      }
+     ]
+    },
+    {
+     "first": "like.n.01",
+     "family": "hypernym",
+     "lemma_names": [
+      "like",
+      "the_like",
+      "the_likes_of"
+     ],
+     "cells": 2,
+     "examples": [
+      {
+       "reading": "wordnet:like:like.n.01",
+       "lemma": "like",
+       "gloss": "a similar kind; ,"
+      },
+      {
+       "reading": "wordnet:likes:like.n.01",
+       "lemma": "likes",
+       "gloss": "a similar kind; ,"
+      }
+     ]
+    },
+    {
+     "first": "manner.n.03",
+     "family": "hypernym",
+     "lemma_names": [
+      "manner"
+     ],
+     "cells": 2,
+     "examples": [
+      {
+       "reading": "wordnet:manner:manner.n.03",
+       "lemma": "manner",
+       "gloss": "a kind"
+      },
+      {
+       "reading": "wordnet:manners:manner.n.03",
+       "lemma": "manners",
+       "gloss": "a kind"
+      }
+     ]
+    },
+    {
+     "first": "model.n.02",
+     "family": "hypernym",
+     "lemma_names": [
+      "model"
+     ],
+     "cells": 2,
+     "examples": [
+      {
+       "reading": "wordnet:model:model.n.02",
+       "lemma": "model",
+       "gloss": "a type of product"
+      },
+      {
+       "reading": "wordnet:models:model.n.02",
+       "lemma": "models",
+       "gloss": "a type of product"
+      }
+     ]
+    },
+    {
+     "first": "stripe.n.04",
+     "family": "hypernym",
+     "lemma_names": [
+      "stripe"
+     ],
+     "cells": 2,
+     "examples": [
+      {
+       "reading": "wordnet:stripe:stripe.n.04",
+       "lemma": "stripe",
+       "gloss": "a kind or category"
+      },
+      {
+       "reading": "wordnet:stripes:stripe.n.04",
+       "lemma": "stripes",
+       "gloss": "a kind or category"
+      }
+     ]
+    },
+    {
+     "first": "style.n.03",
+     "family": "hypernym",
+     "lemma_names": [
+      "style"
+     ],
+     "cells": 2,
+     "examples": [
+      {
+       "reading": "wordnet:style:style.n.03",
+       "lemma": "style",
+       "gloss": "a particular kind (as to appearance)"
+      },
+      {
+       "reading": "wordnet:styles:style.n.03",
+       "lemma": "styles",
+       "gloss": "a particular kind (as to appearance)"
+      }
+     ]
+    },
+    {
+     "first": "antitype.n.02",
+     "family": "hypernym",
+     "lemma_names": [
+      "antitype"
+     ],
+     "cells": 1,
+     "examples": [
+      {
+       "reading": "wordnet:antitype:antitype.n.02",
+       "lemma": "antitype",
+       "gloss": "an opposite or contrasting type"
+      }
+     ]
+    },
+    {
+     "first": "wiktionary:en-kind-en-noun-tWPZuQgz:31ebfb11498c322460267fc03f7b1f48523ac4bc1c4de5578389a426d4d29b18",
+     "family": "aligned",
+     "lemma_names": [],
+     "cells": 1,
+     "examples": [
+      {
+       "reading": "wiktionary:en-kind-en-noun-tWPZuQgz:31ebfb11498c322460267fc03f7b1f48523ac4bc1c4de5578389a426d4d29b18",
+       "lemma": "kind",
+       "gloss": "A type, race or category; a group of entities that have common characteristics such that they may be grouped together."
+      }
+     ]
+    },
+    {
+     "first": "wiktionary:en-kinds-en-noun--UQh0Kpx:1bbf553ca4e96bd30f47a43efe54b93a9ff35f79bf85ee5a18f38dd5a8a3ce64",
+     "family": "aligned",
+     "lemma_names": [],
+     "cells": 1,
+     "examples": [
+      {
+       "reading": "wiktionary:en-kinds-en-noun--UQh0Kpx:1bbf553ca4e96bd30f47a43efe54b93a9ff35f79bf85ee5a18f38dd5a8a3ce64",
+       "lemma": "kinds",
+       "gloss": "plural of kind"
+      }
+     ]
+    },
+    {
+     "first": "wiktionary:en-sort-en-noun-VKy91e~H:d852923a1b603e27bee5b8b59e50f4f3f0742358aa95831c727788b42cfb5005",
+     "family": "aligned",
+     "lemma_names": [],
+     "cells": 1,
+     "examples": [
+      {
+       "reading": "wiktionary:en-sort-en-noun-VKy91e~H:d852923a1b603e27bee5b8b59e50f4f3f0742358aa95831c727788b42cfb5005",
+       "lemma": "sort",
+       "gloss": "Manner, way; form of being or acting."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "origin": "body.n.01",
+   "bank": "BODY",
+   "origin_lemma_names": [
+    "body",
+    "organic_structure",
+    "physical_structure"
+   ],
+   "origin_cell": [
+    {
+     "reading": "wordnet:bodies:body.n.01",
+     "known": [
+      "+1"
+     ],
+     "published": [
+      "+1"
+     ],
+     "known_rule": "identity:stated",
+     "interpolated_rule": "identity:stated"
+    },
+    {
+     "reading": "wordnet:body:body.n.01",
+     "known": [
+      "+1"
+     ],
+     "published": [
+      "+1"
+     ],
+     "known_rule": "stated:prime_profile:BODY",
+     "interpolated_rule": "stated:prime_profile:BODY"
+    }
+   ],
+   "cells": 28,
+   "values": {
+    "+1": 28
+   },
+   "first_hops": 2,
+   "top_first_hops": [
+    {
+     "first": "human_body.n.01",
+     "family": "hypernym",
+     "lemma_names": [
+      "human_body",
+      "physical_body",
+      "material_body",
+      "soma",
+      "build",
+      "figure",
+      "physique",
+      "anatomy",
+      "shape",
+      "bod",
+      "chassis",
+      "frame",
+      "form",
+      "flesh"
+     ],
+     "cells": 26,
+     "examples": [
+      {
+       "reading": "wiktionary:en-anatomy-en-noun-7NBMakzo:3277354103161d45ab8d84d47104f5329417d9dec9f0fe6d8d4cff6e1b24c75f",
+       "lemma": "anatomy",
+       "gloss": "The study of the parts of any organized body, to discover their situation, structure, and economy."
+      },
+      {
+       "reading": "wiktionary:en-bod-en-noun-v0e5dK1Z:a56e5a52a90e2c989f8ca7c80bff431b218870a3ddbfac2840a8ffac5cf74383",
+       "lemma": "bod",
+       "gloss": "The body."
+      },
+      {
+       "reading": "wiktionary:en-flesh-en-noun-en:Q13119823:511e670ed655d0df973c67fb741432e60e6cddf01c6da6216c97355cdcb815ea",
+       "lemma": "flesh",
+       "gloss": "The soft tissue of the body, especially muscle and fat."
+      }
+     ]
+    },
+    {
+     "first": "live_body.n.01",
+     "family": "hypernym",
+     "lemma_names": [
+      "live_body"
+     ],
+     "cells": 2,
+     "examples": [
+      {
+       "reading": "wordnet:system:system.n.08",
+       "lemma": "system",
+       "gloss": "the living body considered as made up of interdependent components forming a unified whole"
+      },
+      {
+       "reading": "wordnet:systems:system.n.08",
+       "lemma": "systems",
+       "gloss": "the living body considered as made up of interdependent components forming a unified whole"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "origin": "word.n.01",
+   "bank": "WORDS",
+   "origin_lemma_names": [
+    "word"
+   ],
+   "origin_cell": [
+    {
+     "reading": "wordnet:word:word.n.01",
+     "known": [
+      "+1"
+     ],
+     "published": [
+      "+1"
+     ],
+     "known_rule": "stated:prime_profile:WORDS",
+     "interpolated_rule": "stated:prime_profile:WORDS"
+    },
+    {
+     "reading": "wordnet:words:word.n.01",
+     "known": [
+      "+1"
+     ],
+     "published": [
+      "+1"
+     ],
+     "known_rule": "identity:stated",
+     "interpolated_rule": "identity:stated"
+    }
+   ],
+   "cells": 214,
+   "values": {
+    "+1": 214
+   },
+   "first_hops": 48,
+   "top_first_hops": [
+    {
+     "first": "content_word.n.01",
+     "family": "hypernym",
+     "lemma_names": [
+      "content_word",
+      "open-class_word"
+     ],
+     "cells": 34,
+     "examples": [
+      {
+       "reading": "wiktionary:en-adnoun-en-noun-ZUH~qHoF:6eedc5d6c603334518e40864dfe7d1498be806258d3b107b58cf1bdaad7c7e2f",
+       "lemma": "adnoun",
+       "gloss": "An adjective used as a noun (sensu stricto); an absolute adjective (nominalized adjective)."
+      },
+      {
+       "reading": "wiktionary:en-adverb-en-noun-en:Q380057:825ae767d125fe6436fdec1233f60cf1169568debc19ef54f0f1d608797d6a51",
+       "lemma": "adverb",
+       "gloss": "A word that modifies a verb, adjective, other adverbs, or various other types of words, phrases, or clauses."
+      },
+      {
+       "reading": "wiktionary:en-adverbial-en-noun-en:adverbial_phrase:ef26264cdabdf8b44bfeffbf055ebd642401db4eba590c446ceb54d3256929b0",
+       "lemma": "adverbial",
+       "gloss": "An adverbial word or phrase."
+      }
+     ]
+    },
+    {
+     "first": "form.n.01",
+     "family": "hypernym",
+     "lemma_names": [
+      "form",
+      "word_form",
+      "signifier",
+      "descriptor"
+     ],
+     "cells": 31,
+     "examples": [
+      {
+       "reading": "wiktionary:en-apocope-en-noun-p-LG2WUE:88d4203d07c9b6d34cc8474a4a0db4fc05cf03469d23cb3386387e85079687b7",
+       "lemma": "apocope",
+       "gloss": "The loss or omission of a sound or syllable from the end of a word."
+      },
+      {
+       "reading": "wiktionary:en-etymon-en-noun-en:original_or_earlier_form_in_language:ae9e3360da16eb9680f277a0e2f50ddd1d8b2848d5e3ed73e93e995e2aed7f83",
+       "lemma": "etymon",
+       "gloss": "The original or earlier form of an inherited or borrowed word, affix, or morpheme either from an earlier period in a language's development, from an ancestral l"
+      },
+      {
+       "reading": "wiktionary:en-radical-en-noun-bnsUbGpm:25072615eab8d7a77fb2881b3894e374f99b88e3f51c89b5bb72532ff86bed2c",
+       "lemma": "radical",
+       "gloss": "A root (of a number or quantity)."
+      }
+     ]
+    },
+    {
+     "first": "function_word.n.01",
+     "family": "hypernym",
+     "lemma_names": [
+      "function_word",
+      "closed-class_word"
+     ],
+     "cells": 24,
+     "examples": [
+      {
+       "reading": "wiktionary:en-article-en-noun-98sfLqme:80e2b3cde170a5573590741a47270dcf736a036635cb967c16bf8309c8302c53",
+       "lemma": "article",
+       "gloss": "A part or segment of something joined to other parts, or, in combination, forming a structured set."
+      },
+      {
+       "reading": "wiktionary:en-conjunction-en-noun-en:grammar:f1440fd596349e78745b5edbf02d260ef5375625ec534a806fed7cf1b0142da0",
+       "lemma": "conjunction",
+       "gloss": "A word used to join other words, phrases, or clauses together into sentences. (The specific conjunction used shows how the two joined parts are related semantic"
+      },
+      {
+       "reading": "wiktionary:en-conjunctive-en-noun-EKWJ7kHZ1:892d4a756f7a78f3e8db88b254ef7da0c9db4d95fdf44fbea5cdf487248e3619",
+       "lemma": "conjunctive",
+       "gloss": "A conjunction."
+      }
+     ]
+    },
+    {
+     "first": "terminology.n.01",
+     "family": "hypernym",
+     "lemma_names": [
+      "terminology",
+      "nomenclature",
+      "language"
+     ],
+     "cells": 9,
+     "examples": [
+      {
+       "reading": "wiktionary:en-terminology-en-noun-O7DdVAHw:5e7f9a56be2ab795f2c3c8279a936f5b37cbb6bc3489fff380bf10fca879f342",
+       "lemma": "terminology",
+       "gloss": "The set of terms actually used in any business, art, science, or the like; nomenclature; technical terms."
+      },
+      {
+       "reading": "wiktionary:en-toponymy-en-noun-LzV0Tz50:bd28a2404cebe8c2fe3648b8f1fa8d483027ffbb427b57034132f4b28b87c69b",
+       "lemma": "toponymy",
+       "gloss": "The nomenclature of anatomical regions."
+      },
+      {
+       "reading": "wordnet:html:hypertext_markup_language.n.01",
+       "lemma": "html",
+       "gloss": "a set of tags and rules (conforming to SGML) for using them in developing hypertext documents"
+      }
+     ]
+    },
+    {
+     "first": "neologism.n.01",
+     "family": "hypernym",
+     "lemma_names": [
+      "neologism",
+      "neology",
+      "coinage"
+     ],
+     "cells": 8,
+     "examples": [
+      {
+       "reading": "wiktionary:en-blend-en-noun-en:word:135edaebfd89e09f3fbb83225241fd0ca695c1b3f8c88e521f721ee393205342",
+       "lemma": "blend",
+       "gloss": "A word formed by combining two other words; a portmanteau word."
+      },
+      {
+       "reading": "wiktionary:en-portmanteau-en-noun-xzSOD0cP:352c3a701327a45f3a35ab2f16e6c5cfe36a47eff0f8b915be8fea907197a866",
+       "lemma": "portmanteau",
+       "gloss": "A word formed by putting two words together and thereby their meaning."
+      },
+      {
+       "reading": "wordnet:blend:blend.n.02",
+       "lemma": "blend",
+       "gloss": "a new word formed by joining two others and combining their meanings"
+      }
+     ]
+    },
+    {
+     "first": "loanword.n.01",
+     "family": "hypernym",
+     "lemma_names": [
+      "loanword",
+      "loan"
+     ],
+     "cells": 7,
+     "examples": [
+      {
+       "reading": "wiktionary:en-Gallicism-en-noun-bnOdzrMn:108ba5cbfe0a8c27ebb4ab1ffe44cc7bac0c19fbb532c2d9e2f772194d4dcff0",
+       "lemma": "gallicism",
+       "gloss": "A loanword borrowed from French."
+      },
+      {
+       "reading": "wiktionary:en-gallicism-en-noun-98CAtnyU:c08fc2ba8290181a4e3e2d694ffb5b7b18b4da394d334dfdb79723c151cd72e6",
+       "lemma": "gallicism",
+       "gloss": "Alternative letter-case form of Gallicism."
+      },
+      {
+       "reading": "wiktionary:en-loanword-en-noun-K0mBX1OL:b81f41ed3d0ee91c364a60aa23652b1cfcbd7242f9ced44bc192f7f14502fe64",
+       "lemma": "loanword",
+       "gloss": "A word directly taken into one language from another one."
+      }
+     ]
+    },
+    {
+     "first": "polysyllable.n.01",
+     "family": "hypernym",
+     "lemma_names": [
+      "polysyllable",
+      "polysyllabic_word"
+     ],
+     "cells": 7,
+     "examples": [
+      {
+       "reading": "wiktionary:en-jawbreaker-en-noun-CoHHDZw9:19d49dc960340d9e490c4da269e07be02eb18336f8cd1fc8d1214dffa1aa6a3e",
+       "lemma": "jawbreaker",
+       "gloss": "A long, hard-to-pronounce word."
+      },
+      {
+       "reading": "wiktionary:en-polysyllable-en-noun-6f-EgyjH:0836b7dadda8e4fdd76d8490d994916f1368dd2021b629ef813faa6d0002dca0",
+       "lemma": "polysyllable",
+       "gloss": "A word with more than two syllables. Sometimes used in a more restricted sense."
+      },
+      {
+       "reading": "wiktionary:en-sesquipedalian-en-noun-LtdorrMM:4a564b8ad28504fe08a0d46a7ade2aa0304821aa6c8dbf8c2f09d2b2533e254d",
+       "lemma": "sesquipedalian",
+       "gloss": "A person who uses long words."
+      }
+     ]
+    },
+    {
+     "first": "anagram.n.01",
+     "family": "hypernym",
+     "lemma_names": [
+      "anagram"
+     ],
+     "cells": 6,
+     "examples": [
+      {
+       "reading": "wiktionary:en-anagram-en-noun-Xmv1ipsl:24f3eff07d7b38921471b52965fb25dc1b222f980c2c6a1d812f9ac5290d52d0",
+       "lemma": "anagram",
+       "gloss": "A word or phrase that is created by rearranging the letters of another word or phrase."
+      },
+      {
+       "reading": "wiktionary:en-anagrams-en-noun-jpbS7YKh:6b20d622997294d4775dfee3dab57c9988a1e1f7ff3df381989beedcef4e7ea8",
+       "lemma": "anagrams",
+       "gloss": "plural of anagram"
+      },
+      {
+       "reading": "wiktionary:en-antigram-en-noun-ouyjbzph:838c2326fa288fe40f12aaf6d18c4253ca27cec3c582ecb827816688965c0945",
+       "lemma": "antigram",
+       "gloss": "Either of a pair of anagrams with opposite meanings."
+      }
+     ]
+    },
+    {
+     "first": "term.n.01",
+     "family": "hypernym",
+     "lemma_names": [
+      "term"
+     ],
+     "cells": 6,
+     "examples": [
+      {
+       "reading": "wiktionary:en-term-en-noun-en:academic_calendar_division:f6a79d02d28d3c46a85ee45f77ecea6b91d942f6b0f0ff93af4cbac8aba3bd1a",
+       "lemma": "term",
+       "gloss": "Part of a year, especially one of the divisions of an academic year."
+      },
+      {
+       "reading": "wiktionary:en-term-en-noun-en:name_for_a_concept:2e07cfe5f1e669c165467278753570008cc202f8475ada46c2d5f6231ff92d6f",
+       "lemma": "term",
+       "gloss": "A word or phrase (e.g., noun phrase, verb phrase, open compound), especially one from a specialised area of knowledge; a name for a concept."
+      },
+      {
+       "reading": "wiktionary:en-term-en-noun-en:relations__interpersonally:3a5ec6e6b89948dcd84ffa3371f09e399d42b268c006db002083867985198d42",
+       "lemma": "term",
+       "gloss": "Relations among people."
+      }
+     ]
+    },
+    {
+     "first": "antonym.n.01",
+     "family": "hypernym",
+     "lemma_names": [
+      "antonym",
+      "opposite_word",
+      "opposite"
+     ],
+     "cells": 5,
+     "examples": [
+      {
+       "reading": "wiktionary:en-antonym-en-noun-en:Q1317791:737d340279d06bc7900ac12f167ea37a03785825e2c4bfacb90b996a9821a2a3",
+       "lemma": "antonym",
+       "gloss": "A word which has the opposite meaning of another word.\nA word that describes one end of a scale, while its opposite describes the other end, such as large versu"
+      },
+      {
+       "reading": "wiktionary:en-antonym-en-noun-en:Q131779:6510900be0d468f4249ea8cd182223f474e0778dea7e0a953a55222e5192f7b9",
+       "lemma": "antonym",
+       "gloss": "A word which has the opposite meaning of another word."
+      },
+      {
+       "reading": "wiktionary:en-opposite-en-noun-OnA5HBim:0a5adcc2262d09c605c40322b2ed9ad0235503df6539ed34ee9c160a988d13d5",
+       "lemma": "opposite",
+       "gloss": "Something or someone opposite to something or someone else.\nAn antonym."
+      }
+     ]
+    },
+    {
+     "first": "homonym.n.01",
+     "family": "hypernym",
+     "lemma_names": [
+      "homonym"
+     ],
+     "cells": 5,
+     "examples": [
+      {
+       "reading": "wiktionary:en-homonym-en-noun-en:word_with_same_spelling_or_same_sound_or_both1:50ce40867248db6d7a20baeb43365bb54e732775e8e409815e7e62ea8f1be218",
+       "lemma": "homonym",
+       "gloss": "A word that sounds or is spelled the same as another word (but not necessarily both).\nA name for a taxon that is identical in spelling to another name that belo"
+      },
+      {
+       "reading": "wiktionary:en-homonym-en-noun-en:word_with_same_spelling_or_same_sound_or_both:1a5b34e5d965fa254210bd1e4568751c79582c8fc14b7d6a8e18d4b366f9191f",
+       "lemma": "homonym",
+       "gloss": "A word that sounds or is spelled the same as another word (but not necessarily both).\nA word that both sounds and is spelled the same as another word."
+      },
+      {
+       "reading": "wordnet:homograph:homograph.n.01",
+       "lemma": "homograph",
+       "gloss": "two words are homographs if they are spelled the same way but differ in meaning (e.g. fair)"
+      }
+     ]
+    },
+    {
+     "first": "written_word.n.01",
+     "family": "hypernym",
+     "lemma_names": [
+      "written_word"
+     ],
+     "cells": 5,
+     "examples": [
+      {
+       "reading": "wiktionary:en-tetragrammaton-en-noun-T9MGugIj:e510d551737f1eb258b5220207b2b4375f60fd39d9c99e88bb0b88395ebae963",
+       "lemma": "tetragrammaton",
+       "gloss": "Alternative letter-case form of Tetragrammaton."
+      },
+      {
+       "reading": "wordnet:bigram:bigram.n.01",
+       "lemma": "bigram",
+       "gloss": "a word that is written with two letters in an alphabetic writing system"
+      },
+      {
+       "reading": "wordnet:tetragram:tetragram.n.01",
+       "lemma": "tetragram",
+       "gloss": "a word that is written with four letters in an alphabetic writing system"
+      }
+     ]
+    },
+    {
+     "first": "disyllable.n.01",
+     "family": "hypernym",
+     "lemma_names": [
+      "disyllable",
+      "dissyllable"
+     ],
+     "cells": 4,
+     "examples": [
+      {
+       "reading": "wiktionary:en-dissyllable-en-noun-pJctOQw-:ffbc5c25fb7c13c6b6474150e42dde6a570aa75f01fae2bfb4ceb231e905f059",
+       "lemma": "dissyllable",
+       "gloss": "Alternative form of disyllable."
+      },
+      {
+       "reading": "wiktionary:en-disyllable-en-noun-bH5lpV-~:38464745c04b3d0f603ebb92ebe8f96206ca1cc19e9e2440ec5a0395bec16b98",
+       "lemma": "disyllable",
+       "gloss": "A word comprising two syllables."
+      },
+      {
+       "reading": "wordnet:dissyllable:disyllable.n.01",
+       "lemma": "dissyllable",
+       "gloss": "a word having two syllables"
+      }
+     ]
+    },
+    {
+     "first": "guide_word.n.01",
+     "family": "hypernym",
+     "lemma_names": [
+      "guide_word",
+      "guideword",
+      "catchword"
+     ],
+     "cells": 4,
+     "examples": [
+      {
+       "reading": "wiktionary:en-catchword-en-noun-en:Q899632:95f898da0732c7855b8a9d4879ec98aaefe0de48361c668143ebb935dc5d0367",
+       "lemma": "catchword",
+       "gloss": "A word at the end of a book page that repeats the first word from the following page. (Such words served as aids to the bookbinder (to check rapidly for correct"
+      },
+      {
+       "reading": "wiktionary:en-guideword-en-noun-en:Q899632:27468d91b801691dd98d7f05711a2cb48511dd9c1f062c7d99dacdb9479f5de3",
+       "lemma": "guideword",
+       "gloss": "A word under the right-hand side of the last line on a book page that repeats the first word from the following page."
+      },
+      {
+       "reading": "wordnet:catchword:guide_word.n.01",
+       "lemma": "catchword",
+       "gloss": "a word printed at the top of the page of a dictionary or other reference book to indicate the first or last item on that page"
+      }
+     ]
+    },
+    {
+     "first": "hypernym.n.01",
+     "family": "hypernym",
+     "lemma_names": [
+      "hypernym",
+      "superordinate",
+      "superordinate_word"
+     ],
+     "cells": 4,
+     "examples": [
+      {
+       "reading": "wiktionary:en-hypernym-en-noun-en:Q609507:aa9e3ab30aecafc4179bac1b9ca56cb437ebac50d6fa6f91357093c7a2547e58",
+       "lemma": "hypernym",
+       "gloss": "A superordinate word or phrase; a term whose referents form a set which includes as a subset the referents of a subordinate term\u2014as, for example, insect (being "
+      },
+      {
+       "reading": "wiktionary:en-superordinate-en-noun-b6Yc0gV2:b9db26ffcf577c2fb8dbfbbe6feac594bf3242188246089a76f86c2696138f13",
+       "lemma": "superordinate",
+       "gloss": "That which is superordinate.\nSynonym of hypernym."
+      },
+      {
+       "reading": "wordnet:hypernym:hypernym.n.01",
+       "lemma": "hypernym",
+       "gloss": "a word that is more generic than a given word"
+      }
+     ]
+    },
+    {
+     "first": "hyponym.n.01",
+     "family": "hypernym",
+     "lemma_names": [
+      "hyponym",
+      "subordinate",
+      "subordinate_word"
+     ],
+     "cells": 4,
+     "examples": [
+      {
+       "reading": "wiktionary:en-hyponym-en-noun-en:Q680042:b910e3e23126050d6380eb30a0ee887b799c1ffd6aa9a47bfc76009379764f47",
+       "lemma": "hyponym",
+       "gloss": "A more specific term; a subordinate grouping word or phrase; a term designating a subclass of another more general class described by the given word."
+      },
+      {
+       "reading": "wiktionary:en-subordinate-en-noun-pe9pdFbE:8ca3c1f55158f5680dc144dcab15cb66c7c619938aea42bf56327d7cfd68e26f",
+       "lemma": "subordinate",
+       "gloss": "A hyponym."
+      },
+      {
+       "reading": "wordnet:hyponym:hyponym.n.01",
+       "lemma": "hyponym",
+       "gloss": "a word that is more specific than a given word"
+      }
+     ]
+    },
+    {
+     "first": "loanblend.n.01",
+     "family": "hypernym",
+     "lemma_names": [
+      "loanblend",
+      "loan-blend",
+      "hybrid"
+     ],
+     "cells": 4,
+     "examples": [
+      {
+       "reading": "wiktionary:en-hybrid-en-noun-en:Q1377255:b35c2970b040444a1319b92390a597507b22f6318d3bbb2bc4c69854414a2dbd",
+       "lemma": "hybrid",
+       "gloss": "Something of mixed origin or composition; often, a tool or technology that combines the benefits of formerly separate tools or technologies.\nA word that is inte"
+      },
+      {
+       "reading": "wordnet:hybrid:loanblend.n.01",
+       "lemma": "hybrid",
+       "gloss": "a word that is composed of parts from different languages (e.g., `monolingual' has a Greek prefix and a Latin root)"
+      },
+      {
+       "reading": "wordnet:hybrids:loanblend.n.01",
+       "lemma": "hybrids",
+       "gloss": "a word that is composed of parts from different languages (e.g., `monolingual' has a Greek prefix and a Latin root)"
+      }
+     ]
+    },
+    {
+     "first": "classifier.n.02",
+     "family": "hypernym",
+     "lemma_names": [
+      "classifier"
+     ],
+     "cells": 3,
+     "examples": [
+      {
+       "reading": "wiktionary:en-classifier-en-noun-eHrCu7MU:11fd3fd1f8aea31a7ad992b7323d668011e59e59be69170a7678f0d16b36c255",
+       "lemma": "classifier",
+       "gloss": "A word or morpheme used in some languages (such as CJKV languages and sign languages), in certain contexts (such as counting), to indicate the semantic class to"
+      },
+      {
+       "reading": "wordnet:classifier:classifier.n.02",
+       "lemma": "classifier",
+       "gloss": "a word or morpheme used in some languages in certain contexts (such as counting) to indicate the semantic class to which the counted item belongs"
+      },
+      {
+       "reading": "wordnet:classifiers:classifier.n.02",
+       "lemma": "classifiers",
+       "gloss": "a word or morpheme used in some languages in certain contexts (such as counting) to indicate the semantic class to which the counted item belongs"
+      }
+     ]
+    },
+    {
+     "first": "derivative.n.04",
+     "family": "hypernym",
+     "lemma_names": [
+      "derivative"
+     ],
+     "cells": 3,
+     "examples": [
+      {
+       "reading": "wiktionary:en-derivative-en-noun-9mlcV6Qh:795a63e1ea22520b561c508ec7ac6724524707cdbc1dbdb41401ea449ed64da9",
+       "lemma": "derivative",
+       "gloss": "A word formed by derivation, such as stylish from style."
+      },
+      {
+       "reading": "wordnet:derivative:derivative.n.04",
+       "lemma": "derivative",
+       "gloss": "(linguistics) a word that is derived from another word"
+      },
+      {
+       "reading": "wordnet:derivatives:derivative.n.04",
+       "lemma": "derivatives",
+       "gloss": "(linguistics) a word that is derived from another word"
+      }
+     ]
+    },
+    {
+     "first": "charade.n.02",
+     "family": "hypernym",
+     "lemma_names": [
+      "charade"
+     ],
+     "cells": 2,
+     "examples": [
+      {
+       "reading": "wordnet:charade:charade.n.02",
+       "lemma": "charade",
+       "gloss": "a word acted out in an episode of the game of charades"
+      },
+      {
+       "reading": "wordnet:charades:charade.n.02",
+       "lemma": "charades",
+       "gloss": "a word acted out in an episode of the game of charades"
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "hub_origins": {
+  "SOMETHING": [
+   {
+    "origin": "part.n.01",
+    "bank": "SOMETHING",
+    "origin_lemma_names": [
+     "part",
+     "portion",
+     "component_part",
+     "component",
+     "constituent"
+    ],
+    "origin_cell": [
+     {
+      "reading": "wordnet:component:part.n.01",
+      "known": [
+       "0"
+      ],
+      "published": [
+       "0"
+      ],
+      "known_rule": "identity:stated",
+      "interpolated_rule": "identity:stated"
+     },
+     {
+      "reading": "wordnet:components:part.n.01",
+      "known": [
+       "0"
+      ],
+      "published": [
+       "0"
+      ],
+      "known_rule": "identity:stated",
+      "interpolated_rule": "identity:stated"
+     },
+     {
+      "reading": "wordnet:constituent:part.n.01",
+      "known": [
+       "0"
+      ],
+      "published": [
+       "0"
+      ],
+      "known_rule": "identity:stated",
+      "interpolated_rule": "identity:stated"
+     },
+     {
+      "reading": "wordnet:constituents:part.n.01",
+      "known": [
+       "0"
+      ],
+      "published": [
+       "0"
+      ],
+      "known_rule": "identity:stated",
+      "interpolated_rule": "identity:stated"
+     },
+     {
+      "reading": "wordnet:part:part.n.01",
+      "known": [
+       "0"
+      ],
+      "published": [
+       "0"
+      ],
+      "known_rule": "derived:law:SUBSTANTIVE_HEAD_IS_ONE_HOT",
+      "interpolated_rule": "derived:law:SUBSTANTIVE_HEAD_IS_ONE_HOT"
+     },
+     {
+      "reading": "wordnet:parts:part.n.01",
+      "known": [
+       "0"
+      ],
+      "published": [
+       "0"
+      ],
+      "known_rule": "identity:stated",
+      "interpolated_rule": "identity:stated"
+     },
+     {
+      "reading": "wordnet:portion:part.n.01",
+      "known": [
+       "0"
+      ],
+      "published": [
+       "0"
+      ],
+      "known_rule": "identity:stated",
+      "interpolated_rule": "identity:stated"
+     },
+     {
+      "reading": "wordnet:portions:part.n.01",
+      "known": [
+       "0"
+      ],
+      "published": [
+       "0"
+      ],
+      "known_rule": "identity:stated",
+      "interpolated_rule": "identity:stated"
+     }
+    ],
+    "cells": 5344,
+    "values": {
+     "0": 5344
+    },
+    "first_hops": 10,
+    "top_first_hops": [
+     {
+      "first": "substance.n.01",
+      "family": "hypernym",
+      "lemma_names": [
+       "substance"
+      ],
+      "cells": 5006,
+      "examples": [
+       {
+        "reading": "wiktionary:en-AB-en-noun-IzWekFHL:c4bb596545e2851bed0b0209bc50582189293d4d912473e77cb8ba513ac9bae2",
+        "lemma": "ab",
+        "gloss": "A blood type of the ABO system that has both blood antigens and may receive all blood types, and donate to AB."
+       },
+       {
+        "reading": "wiktionary:en-AB-en-noun-QV5NEQV4:9b0fe64a26965ce4d7693fe4185af75193e205c0890e69892c5e3fc40b3652f3",
+        "lemma": "ab",
+        "gloss": "A blood type of the ABO system that has both blood antigens and may receive all blood types, and donate to AB.\nA person with this blood type."
+       },
+       {
+        "reading": "wiktionary:en-ACE-en-noun-EHeM1aRz:fdbda6e3c291cd5ab2fb012e7ea25169b0a1dc2d3a0ae8f8dfe5e1265628418c",
+        "lemma": "ace",
+        "gloss": "Initialism of angiotensin converting enzyme."
+       }
+      ]
+     },
+     {
+      "first": "language_unit.n.01",
+      "family": "hypernym",
+      "lemma_names": [
+       "language_unit",
+       "linguistic_unit"
+      ],
+      "cells": 285,
+      "examples": [
+       {
+        "reading": "wiktionary:en-Aga-en-noun-J7Ywv6ym:f6951637f146b73679a10065a7f22ebd656679cadcd516ccd78c1c01c185fb5f",
+        "lemma": "aga",
+        "gloss": "Alternative letter-case form of AGA (an AGA cooker)."
+       },
+       {
+        "reading": "wiktionary:en-FAs-en-noun-If0rtZC1:13de436721672afe7ba715f5b0dba493d2bd303b848ab865ce430c1d405fd8eb",
+        "lemma": "fas",
+        "gloss": "plural of FA"
+       },
+       {
+        "reading": "wiktionary:en-Father-en-noun-Tzht~kLe:07866937cdb7ed28897b067d16522992d5dffe5918b34f7f0097a40734e4d7ed",
+        "lemma": "father",
+        "gloss": "A title given to priests."
+       }
+      ]
+     },
+     {
+      "first": "remainder.n.01",
+      "family": "hypernym",
+      "lemma_names": [
+       "remainder",
+       "balance",
+       "residual",
+       "residue",
+       "residuum",
+       "rest"
+      ],
+      "cells": 20,
+      "examples": [
+       {
+        "reading": "wiktionary:en-leftover-en-noun-hHX5ScLi:59558c8f0c7a98ea27f9b3961b714aecacb195727ebd0c8461058160021bb226",
+        "lemma": "leftover",
+        "gloss": "Something left behind; an excess or remainder."
+       },
+       {
+        "reading": "wiktionary:en-leftovers-en-noun--x4tXb6-:aa8ebd41ed7adf4a432a943e1498d2445982e319f486f08314c327082505500b",
+        "lemma": "leftovers",
+        "gloss": "plural of leftover"
+       },
+       {
+        "reading": "wiktionary:en-residual-en-noun-coDSALhE:85dcefc8f738a7980493b8533e47ad9ca266ce24d649b587ed28456ac775654f",
+        "lemma": "residual",
+        "gloss": "A remainder left over at the end of some process."
+       }
+      ]
+     },
+     {
+      "first": "item.n.01",
+      "family": "hypernym",
+      "lemma_names": [
+       "item",
+       "point"
+      ],
+      "cells": 12,
+      "examples": [
+       {
+        "reading": "wordnet:factoid:factoid.n.02",
+        "lemma": "factoid",
+        "gloss": "a brief (usually one sentence and usually trivial) news item"
+       },
+       {
+        "reading": "wordnet:incidental:incidental.n.02",
+        "lemma": "incidental",
+        "gloss": "an item that is incidental"
+       },
+       {
+        "reading": "wordnet:item:item.n.01",
+        "lemma": "item",
+        "gloss": "a distinct part that can be specified separately in a group of things that could be enumerated on a list"
+       }
+      ]
+     },
+     {
+      "first": "detail.n.02",
+      "family": "hypernym",
+      "lemma_names": [
+       "detail",
+       "particular",
+       "item"
+      ],
+      "cells": 10,
+      "examples": [
+       {
+        "reading": "wiktionary:en-detail-en-noun-h23EIHW8:c370c9181ed999c87f7dc37e7492d05289a47f096f16914a3d1e2c1e018c72f2",
+        "lemma": "detail",
+        "gloss": "A selected portion of a painting."
+       },
+       {
+        "reading": "wiktionary:en-particular-en-noun-0Z6RimsY:a2edb9bd363320d6ddbdc30b7068783c0657b9972e5ba6b6aa010d797bd38a88",
+        "lemma": "particular",
+        "gloss": "A small individual part of something larger; a detail, a point."
+       },
+       {
+        "reading": "wordnet:detail:detail.n.02",
+        "lemma": "detail",
+        "gloss": "a small part that can be considered separately from the whole"
+       }
+      ]
+     },
+     {
+      "first": "basis.n.03",
+      "family": "hypernym",
+      "lemma_names": [
+       "basis",
+       "base"
+      ],
+      "cells": 3,
+      "examples": [
+       {
+        "reading": "wordnet:base:basis.n.03",
+        "lemma": "base",
+        "gloss": "the most important or necessary part of something"
+       },
+       {
+        "reading": "wordnet:bases:basis.n.03",
+        "lemma": "bases",
+        "gloss": "the most important or necessary part of something"
+       },
+       {
+        "reading": "wordnet:basis:basis.n.03",
+        "lemma": "basis",
+        "gloss": "the most important or necessary part of something"
+       }
+      ]
+     },
+     {
+      "first": "unit.n.02",
+      "family": "hypernym",
+      "lemma_names": [
+       "unit"
+      ],
+      "cells": 3,
+      "examples": [
+       {
+        "reading": "wiktionary:en-unit-en-noun-3-slOTmd:b131db8199108082a5d1ce6b3e5acadaabcd0fd490283b52b576adcec11d47cf",
+        "lemma": "unit",
+        "gloss": "A basic, self-contained component or module that performs a specific function inside a computer system."
+       },
+       {
+        "reading": "wordnet:unit:unit.n.02",
+        "lemma": "unit",
+        "gloss": "an individual or group or structure or other entity regarded as a structural or functional constituent of a whole"
+       },
+       {
+        "reading": "wordnet:units:unit.n.02",
+        "lemma": "units",
+        "gloss": "an individual or group or structure or other entity regarded as a structural or functional constituent of a whole"
+       }
+      ]
+     },
+     {
+      "first": "member.n.02",
+      "family": "hypernym",
+      "lemma_names": [
+       "member"
+      ],
+      "cells": 2,
+      "examples": [
+       {
+        "reading": "wordnet:member:member.n.02",
+        "lemma": "member",
+        "gloss": "anything that belongs to a set or class"
+       },
+       {
+        "reading": "wordnet:members:member.n.02",
+        "lemma": "members",
+        "gloss": "anything that belongs to a set or class"
+       }
+      ]
+     },
+     {
+      "first": "subpart.n.01",
+      "family": "hypernym",
+      "lemma_names": [
+       "subpart"
+      ],
+      "cells": 2,
+      "examples": [
+       {
+        "reading": "wiktionary:en-subpart-en-noun-fL7UkTU4:e13400b9db7f6f22dbf9b79f02756d3cbeba4601d7b12eb45a6f6daffda7d1f4",
+        "lemma": "subpart",
+        "gloss": "Part of a part."
+       },
+       {
+        "reading": "wordnet:subpart:subpart.n.01",
+        "lemma": "subpart",
+        "gloss": "a part of a part"
+       }
+      ]
+     },
+     {
+      "first": "butt.n.02",
+      "family": "hypernym",
+      "lemma_names": [
+       "butt"
+      ],
+      "cells": 1,
+      "examples": [
+       {
+        "reading": "wordnet:butt:butt.n.02",
+        "lemma": "butt",
+        "gloss": "the part of a plant from which the roots spring or the part of a stalk or trunk nearest the roots"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "origin": "bird.n.01",
+    "bank": "SOMETHING",
+    "origin_lemma_names": [
+     "bird"
+    ],
+    "origin_cell": [
+     {
+      "reading": "wordnet:bird:bird.n.01",
+      "known": [
+       "+1"
+      ],
+      "published": [
+       "+1"
+      ],
+      "known_rule": "nsm:G18:224-273",
+      "interpolated_rule": "nsm:G18:224-273"
+     },
+     {
+      "reading": "wordnet:birds:bird.n.01",
+      "known": [
+       "+1"
+      ],
+      "published": [
+       "+1"
+      ],
+      "known_rule": "identity:stated",
+      "interpolated_rule": "identity:stated"
+     }
+    ],
+    "cells": 915,
+    "values": {
+     "+1": 915
+    },
+    "first_hops": 21,
+    "top_first_hops": [
+     {
+      "first": "aquatic_bird.n.01",
+      "family": "hypernym",
+      "lemma_names": [
+       "aquatic_bird"
+      ],
+      "cells": 292,
+      "examples": [
+       {
+        "reading": "wiktionary:en-Crake-en-noun-luFUelN-:5ddc79dd48b35a5d0dad68e056cceceb7d3925bb784cd9f74e80d207b8c43f83",
+        "lemma": "crake",
+        "gloss": "Alternative letter-case form of crake."
+       },
+       {
+        "reading": "wiktionary:en-adjutant-en-noun-WawqWlHh:56d6cbf3c90b7028147815751c6fb6f936f1d1e15e6223070240c9d0e62626c1",
+        "lemma": "adjutant",
+        "gloss": "Either the greater or the lesser adjutant, stork species of the genus Leptoptilos, family Ciconiidae, native to India and Southeast Asia."
+       },
+       {
+        "reading": "wiktionary:en-albatross-en-noun-EMl14wZ9:28b8aebf648d8a02d3426f84399e4920d6cc22e8cbe7458d8859ad10affc68d7",
+        "lemma": "albatross",
+        "gloss": "Any of various large seabirds of the family Diomedeidae ranging widely in the Southern Ocean and the North Pacific and having a hooked beak and long narrow wing"
+       }
+      ]
+     },
+     {
+      "first": "passerine.n.01",
+      "family": "hypernym",
+      "lemma_names": [
+       "passerine",
+       "passeriform_bird"
+      ],
+      "cells": 264,
+      "examples": [
+       {
+        "reading": "wiktionary:en-babbler-en-noun-8xaGv3Rj:134eec015b2c9ff82afc7dff56f0f56c465fe5ed4a27f0f9f784c18a92582c88",
+        "lemma": "babbler",
+        "gloss": "Any of several passerine birds, of the families Leiothrichidae, Timaliidae and Paradoxornithidae (found in Asia and Africa), and Pomatostomidae (found in Austra"
+       },
+       {
+        "reading": "wiktionary:en-baya-en-noun-iknA68xA:c58b82274f28b19500f2bf9600211624c7e488cb73272192f9c412c61539c3ef",
+        "lemma": "baya",
+        "gloss": "Ploceus philippinus, a weaverbird of southern Asia."
+       },
+       {
+        "reading": "wiktionary:en-blackpoll-en-noun-AOb39fUY:eb6d870cec78eb3fda2beb3e7dc6bd43a6142324cbee7aa3c9631ea52dd3fc41",
+        "lemma": "blackpoll",
+        "gloss": "A North American warbler, Setophaga striata, the male of which has a black patch on its head"
+       }
+      ]
+     },
+     {
+      "first": "gallinaceous_bird.n.01",
+      "family": "hypernym",
+      "lemma_names": [
+       "gallinaceous_bird",
+       "gallinacean"
+      ],
+      "cells": 129,
+      "examples": [
+       {
+        "reading": "wiktionary:en-argus-en-noun-jR4N8GWB:e38b174747476552dbc18f8c0b986c8a483dfbf6f6992b8c18001593a204d986",
+        "lemma": "argus",
+        "gloss": "Either of two species of pheasant of Southeast Asia having large ocellated tails."
+       },
+       {
+        "reading": "wiktionary:en-blackcock-en-noun-GzaJvHvK:e86c7679043e7ca61c59540c8712fb69407900e5b39e5ec9cdfe0ac248ce288b",
+        "lemma": "blackcock",
+        "gloss": "The male black grouse (Lyrurus tetrix)."
+       },
+       {
+        "reading": "wiktionary:en-bobwhite-en-noun-gP8FgP-h:0bebb519c27d398cc737f1a06d842c548e8afb3652c526d50266820a789aed39",
+        "lemma": "bobwhite",
+        "gloss": "Any one of four species of quail in the genus Colinus, of the bird family Odontophoridae, limited to the Americas."
+       }
+      ]
+     },
+     {
+      "first": "bird_of_prey.n.01",
+      "family": "hypernym",
+      "lemma_names": [
+       "bird_of_prey",
+       "raptor",
+       "raptorial_bird"
+      ],
+      "cells": 73,
+      "examples": [
+       {
+        "reading": "wiktionary:en-buzzard-en-noun-h5uBI5jW:6f17fe962666be401215c8da52714cba4e61a02c372935d1c79662effa0074fc",
+        "lemma": "buzzard",
+        "gloss": "Any scavenging bird, such as the American black vulture (Coragyps atratus) or the turkey vulture (Cathartes aura)."
+       },
+       {
+        "reading": "wiktionary:en-caracara-en-noun-jL6qQhyY:d2b17cfc3eaeda8c8dbd0c72349efcd8c5912a94b7f825f9e0132237dd39698b",
+        "lemma": "caracara",
+        "gloss": "Any of several South American and Central American birds of prey in the subfamily Caracarinae."
+       },
+       {
+        "reading": "wiktionary:en-carancha-en-noun-CfxOsbON:4fead28e44866fa9fb6f1aaa2c18bfbb497db47be55b5684c30dbd5da0b24b08",
+        "lemma": "carancha",
+        "gloss": "Synonym of caracara."
+       }
+      ]
+     },
+     {
+      "first": "parrot.n.01",
+      "family": "hypernym",
+      "lemma_names": [
+       "parrot"
+      ],
+      "cells": 41,
+      "examples": [
+       {
+        "reading": "wiktionary:en-Amazon-en-noun-R3EVVUvd:d92ddae2afda579cc7f81185ab3ac91a8cac519eb35a00a811aec7a8e740e3db",
+        "lemma": "amazon",
+        "gloss": "Any of the large parrots from the genus Amazona."
+       },
+       {
+        "reading": "wiktionary:en-budgereegah-en-noun-kWHSP9he:66ca4ab7104c7ff9d00cdf6d9d8871c90c7ba69040f96da9d30097ed5fdf3239",
+        "lemma": "budgereegah",
+        "gloss": "Archaic form of budgerigar."
+       },
+       {
+        "reading": "wiktionary:en-budgerigar-en-noun-V-mBTB3S:4d6433da37fd9576d1b8a933a1a716c4caf8a2504e8ccb9179f225fe213003a9",
+        "lemma": "budgerigar",
+        "gloss": "A species of small green parakeet, Melopsittacus undulatus, native to inland Australia; a common cagebird throughout the world and bred in many colour varieties"
+       }
+      ]
+     },
+     {
+      "first": "piciform_bird.n.01",
+      "family": "hypernym",
+      "lemma_names": [
+       "piciform_bird"
+      ],
+      "cells": 21,
+      "examples": [
+       {
+        "reading": "wiktionary:en-flicker-en-noun-en:class_of_woodpeckers;_member_thereof;_instance_thereof:fa0b2eb9ab29220aa3f2c19d741cc79de866d7edf1007006e7c59b057998e5c7",
+        "lemma": "flicker",
+        "gloss": "Any of certain small woodpeckers, especially of the genus Colaptes."
+       },
+       {
+        "reading": "wiktionary:en-jacamar-en-noun-oPr8ufZv:2e02f12e049f4ecb6dedc2de6cfd0c098c1aea87b8e06272b793fc2f9d1b712b",
+        "lemma": "jacamar",
+        "gloss": "Any of various insectivorous tropical birds, of the family Galbulidae, having iridescent plumage and a long, sharp bill."
+       },
+       {
+        "reading": "wiktionary:en-pecker-en-noun-ejGnrpHP:f0c7e234499e7c746e89e2aebcee6fe2775146ca367fdf36149d6d101b72060e",
+        "lemma": "pecker",
+        "gloss": "Short for peckerwood (\"whitey; white trash\")"
+       }
+      ]
+     },
+     {
+      "first": "caprimulgiform_bird.n.01",
+      "family": "hypernym",
+      "lemma_names": [
+       "caprimulgiform_bird"
+      ],
+      "cells": 19,
+      "examples": [
+       {
+        "reading": "wiktionary:en-caprimulgid-en-noun-oqSS2Vbz:25cac9471ee1ab26dadf0d9a20add7be6897eece00f00a7a33f857b920e5ab51",
+        "lemma": "caprimulgid",
+        "gloss": "Any of the Caprimulgidae, or nightjar family."
+       },
+       {
+        "reading": "wiktionary:en-frogmouth-en-noun-NQSAtk-c:a1d70880ead211b0278c446c336134e2502957a38ed8c588aa53b5d712fa0bde",
+        "lemma": "frogmouth",
+        "gloss": "Any of several nocturnal, insectivorous birds, of the family Podargidae in the order Podargiformes, native to Australia and southern Asia"
+       },
+       {
+        "reading": "wiktionary:en-goatsucker-en-noun-7V4tluEN:eb32003495dfafe1bcaf19eafdc8613b4e2aa8ba9be360da756939faedb6a506",
+        "lemma": "goatsucker",
+        "gloss": "Any bird in the nightjar family Caprimulgidae."
+       }
+      ]
+     },
+     {
+      "first": "ratite.n.01",
+      "family": "hypernym",
+      "lemma_names": [
+       "ratite",
+       "ratite_bird",
+       "flightless_bird"
+      ],
+      "cells": 19,
+      "examples": [
+       {
+        "reading": "wiktionary:en-apteryx-en-noun-BungHIJP:23051a9afbdc911ae92138ad2b1d8de83979e25e1b7b9992d7f4636575d4a3e2",
+        "lemma": "apteryx",
+        "gloss": "Kiwi bird."
+       },
+       {
+        "reading": "wiktionary:en-cassowary-en-noun-a3zuYwne:38582be7b2ce025d0a3b8782448adb3ba6c710b60853cb469475087e98a3bba1",
+        "lemma": "cassowary",
+        "gloss": "Any of the large, flightless, cursorial birds of the genus Casuarius, family Casuariidae, native to Australia and New Guinea, having a characteristic bony casqu"
+       },
+       {
+        "reading": "wiktionary:en-emu-en-noun-oYIdP9jm:799c970fdcf4728f5bb60a1a27ca800e5ce863d4732a3dbc47371081eadc88c6",
+        "lemma": "emu",
+        "gloss": "A large flightless bird native to Australia, Dromaius novaehollandiae."
+       }
+      ]
+     },
+     {
+      "first": "coraciiform_bird.n.01",
+      "family": "hypernym",
+      "lemma_names": [
+       "coraciiform_bird"
+      ],
+      "cells": 17,
+      "examples": [
+       {
+        "reading": "wiktionary:en-hoopoe-en-noun-en:Q25247:9d45d58cf1bf0cab6cc4734904fcfa318c289dd72ca01ad460877714ea83e71b",
+        "lemma": "hoopoe",
+        "gloss": "Any Old World bird of genus Upupa, especially Upupa epops (Eurasian hoopoe), known for its distinctive plumage, fanlike crest, and slender bill."
+       },
+       {
+        "reading": "wiktionary:en-hoopoo-en-noun-Le0xdtLK:e2db61b990835a8ce89514fc5f1ae44e4451f7a0e185e04933e680ff6730f8f4",
+        "lemma": "hoopoo",
+        "gloss": "Archaic form of hoopoe."
+       },
+       {
+        "reading": "wiktionary:en-hornbill-en-noun-lJQO-4Xk:735ff8361a84b8ae7c4904555a5dbd5d44be30df442a755c6e9570f36f6d7f92",
+        "lemma": "hornbill",
+        "gloss": "Any of various birds of the family Bucerotidae, with bills resembling a cow's horns. Many species have a casque above the bill, and many imprison their young in"
+       }
+      ]
+     },
+     {
+      "first": "cuculiform_bird.n.01",
+      "family": "hypernym",
+      "lemma_names": [
+       "cuculiform_bird"
+      ],
+      "cells": 15,
+      "examples": [
+       {
+        "reading": "wiktionary:en-ani-en-noun-d09UZBFX:8effd2242c1a8f91ec8bff4f2970f266b5ac3a2882eaa03b88c1679a3db5c32b",
+        "lemma": "ani",
+        "gloss": "Any bird of the genus Crotophaga in the cuckoo family."
+       },
+       {
+        "reading": "wiktionary:en-coucal-en-noun-r0uB2Z6p:d16c941ca2af1579e60ebf4b68e8603331ac9bda92ac6481f1f26970c4ff7537",
+        "lemma": "coucal",
+        "gloss": "Any bird of the genus Centropus in the cuckoo family Cuculidae."
+       },
+       {
+        "reading": "wiktionary:en-cuckoo-en-noun-l4wyw1i7:89ae0fa80b7f50e3c4b580f2966d2d14de4c478de1c721b81517741ea95b4c68",
+        "lemma": "cuckoo",
+        "gloss": "Any of various birds, of the family Cuculidae within the order Cuculiformes, famous for laying its eggs in the nests of other species; but especially a common c"
+       }
+      ]
+     },
+     {
+      "first": "apodiform_bird.n.01",
+      "family": "hypernym",
+      "lemma_names": [
+       "apodiform_bird"
+      ],
+      "cells": 7,
+      "examples": [
+       {
+        "reading": "wiktionary:en-hummingbird-en-noun-en:Q43624:7c9b14acf87cf3e2802334664e27a836adaf637634931dffd7a8dcfb107ff84e",
+        "lemma": "hummingbird",
+        "gloss": "Any of various small American birds in the family Trochilidae that have the ability to hover."
+       },
+       {
+        "reading": "wiktionary:en-swiftlet-en-noun-~FXNcFIF:96c05481c704aa5c44c9980029cbdbcbb04eb12865cbe569e0d3141a1cb1e1f3",
+        "lemma": "swiftlet",
+        "gloss": "Any of the various tropical and subtropical birds of the four genera Aerodramus, Hydrochous, Schoutedenapus, and Collocalia in the swift family, many of which c"
+       },
+       {
+        "reading": "wiktionary:en-thornbill-en-noun-Rq5mQboe:17fd973fbfa8ab4fefbf5cdd353a437f8ddc41a3d2d5def8ba806696795c7611",
+        "lemma": "thornbill",
+        "gloss": "Any of the hummingbirds of the genera Chalcostigma and Ramphomicron, native to the Americas."
+       }
+      ]
+     },
+     {
+      "first": "archaeopteryx.n.01",
+      "family": "hypernym",
+      "lemma_names": [
+       "archaeopteryx",
+       "archeopteryx",
+       "Archaeopteryx_lithographica"
+      ],
+      "cells": 4,
+      "examples": [
+       {
+        "reading": "wiktionary:en-archaeopteryx-en-noun-ssvbNtzx:27128b6213e30747421533f27bdc884fd37b6377dcbef738a5a6d229a7b1ae20",
+        "lemma": "archaeopteryx",
+        "gloss": "Alternative spelling of archeopteryx."
+       },
+       {
+        "reading": "wiktionary:en-archeopteryx-en-noun-u4Z7u~uM:a439c649c84a715659cbcde16407d2caa6c85d688501dc6ab399d3ae1f2b04c8",
+        "lemma": "archeopteryx",
+        "gloss": "A specimen of the species Archaeopteryx lithographica, being the earliest and most primitive known bird, representing a transition in the evolution of dinosaurs"
+       },
+       {
+        "reading": "wordnet:archaeopteryx:archaeopteryx.n.01",
+        "lemma": "archaeopteryx",
+        "gloss": "extinct primitive toothed bird of the Jurassic period having a long feathered tail and hollow bones; usually considered the most primitive of all birds"
+       }
+      ]
+     },
+     {
+      "first": "trogon.n.01",
+      "family": "hypernym",
+      "lemma_names": [
+       "trogon"
+      ],
+      "cells": 3,
+      "examples": [
+       {
+        "reading": "wiktionary:en-quetzal-en-noun-GKa9HhMY:ab7c0f4917c4618dfdf422080a9e1406bd0f9d0459c3c0d558bc7fadf30fd81d",
+        "lemma": "quetzal",
+        "gloss": "Any trogon of the genus Pharomacrus, especially a resplendent quetzal (Pharomacrus mocinno), which has very long tail feathers and is found in Guatemala and Cos"
+       },
+       {
+        "reading": "wordnet:quetzal:quetzal.n.02",
+        "lemma": "quetzal",
+        "gloss": "large trogon of Central America and South America having golden-green and scarlet plumage"
+       },
+       {
+        "reading": "wordnet:trogon:trogon.n.01",
+        "lemma": "trogon",
+        "gloss": "forest bird of warm regions of the New World having brilliant lustrous plumage and long tails"
+       }
+      ]
+     },
+     {
+      "first": "cock.n.05",
+      "family": "hypernym",
+      "lemma_names": [
+       "cock"
+      ],
+      "cells": 2,
+      "examples": [
+       {
+        "reading": "wordnet:cock:cock.n.05",
+        "lemma": "cock",
+        "gloss": "adult male bird"
+       },
+       {
+        "reading": "wordnet:gamecock:gamecock.n.01",
+        "lemma": "gamecock",
+        "gloss": "a cock bred and trained for fighting"
+       }
+      ]
+     },
+     {
+      "first": "dickeybird.n.01",
+      "family": "hypernym",
+      "lemma_names": [
+       "dickeybird",
+       "dickey-bird",
+       "dickybird",
+       "dicky-bird"
+      ],
+      "cells": 2,
+      "examples": [
+       {
+        "reading": "wiktionary:en-dickybird-en-noun--byc5Jbl:c8d83c7a86c18bf731d01d9773700800318a0dc94e81f38156dedcf56ea6e8e5",
+        "lemma": "dickybird",
+        "gloss": "Alternative form of dicky-bird."
+       },
+       {
+        "reading": "wordnet:dickybird:dickeybird.n.01",
+        "lemma": "dickybird",
+        "gloss": "small bird; adults talking to children sometimes use these words to refer to small birds"
+       }
+      ]
+     },
+     {
+      "first": "twitterer.n.01",
+      "family": "hypernym",
+      "lemma_names": [
+       "twitterer"
+      ],
+      "cells": 2,
+      "examples": [
+       {
+        "reading": "wiktionary:en-twitterer-en-noun-kgXNG1uJ:e4fc437459b0e0c33dfe4af5b7f03a63267b30bcffde3a05bfc520d903ffdcfe",
+        "lemma": "twitterer",
+        "gloss": "Alternative letter-case form of Twitterer."
+       },
+       {
+        "reading": "wordnet:twitterer:twitterer.n.01",
+        "lemma": "twitterer",
+        "gloss": "a bird that twitters"
+       }
+      ]
+     },
+     {
+      "first": "carinate.n.01",
+      "family": "hypernym",
+      "lemma_names": [
+       "carinate",
+       "carinate_bird",
+       "flying_bird"
+      ],
+      "cells": 1,
+      "examples": [
+       {
+        "reading": "wordnet:carinate:carinate.n.01",
+        "lemma": "carinate",
+        "gloss": "birds having keeled breastbones for attachment of flight muscles"
+       }
+      ]
+     },
+     {
+      "first": "hen.n.02",
+      "family": "hypernym",
+      "lemma_names": [
+       "hen"
+      ],
+      "cells": 1,
+      "examples": [
+       {
+        "reading": "wordnet:hen:hen.n.02",
+        "lemma": "hen",
+        "gloss": "adult female bird"
+       }
+      ]
+     },
+     {
+      "first": "nester.n.02",
+      "family": "hypernym",
+      "lemma_names": [
+       "nester"
+      ],
+      "cells": 1,
+      "examples": [
+       {
+        "reading": "wordnet:nester:nester.n.02",
+        "lemma": "nester",
+        "gloss": "a bird that has built (or is building) a nest"
+       }
+      ]
+     },
+     {
+      "first": "wiktionary:en-bird-en-noun-en:Q5113:edcf8c280ea030e61e2111f174e1fa65dd02631c4a58c79bd0c67549fa7624d8",
+      "family": "aligned",
+      "lemma_names": [],
+      "cells": 1,
+      "examples": [
+       {
+        "reading": "wiktionary:en-bird-en-noun-en:Q5113:edcf8c280ea030e61e2111f174e1fa65dd02631c4a58c79bd0c67549fa7624d8",
+        "lemma": "bird",
+        "gloss": "An animal of the clade (traditionally class) Aves in the phylum Chordata, characterized by being warm-blooded, having feathers and wings usually capable of flig"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "origin": "fish.n.01",
+    "bank": "SOMETHING",
+    "origin_lemma_names": [
+     "fish"
+    ],
+    "origin_cell": [
+     {
+      "reading": "wordnet:fish:fish.n.01",
+      "known": [
+       "+1"
+      ],
+      "published": [
+       "+1"
+      ],
+      "known_rule": "nsm:G18:289-328",
+      "interpolated_rule": "nsm:G18:289-328"
+     },
+     {
+      "reading": "wordnet:fishes:fish.n.01",
+      "known": [
+       "+1"
+      ],
+      "published": [
+       "+1"
+      ],
+      "known_rule": "identity:stated",
+      "interpolated_rule": "identity:stated"
+     }
+    ],
+    "cells": 662,
+    "values": {
+     "+1": 662
+    },
+    "first_hops": 12,
+    "top_first_hops": [
+     {
+      "first": "bony_fish.n.01",
+      "family": "hypernym",
+      "lemma_names": [
+       "bony_fish"
+      ],
+      "cells": 540,
+      "examples": [
+       {
+        "reading": "wiktionary:en-Goldfish-en-noun-ouMdGjWE:d3a185d8d31e22586e0476e34022813a91144f3814f56825e9770cc779f253ee",
+        "lemma": "goldfish",
+        "gloss": "A small orange saltine-like cracker shaped in the form of a fish."
+       },
+       {
+        "reading": "wiktionary:en-Mademoiselle-en-noun-FHI~IbtN:953da236a354c7a26179f2570a9553ecc9d7bcc9bebfec03e164f95fe5561406",
+        "lemma": "mademoiselle",
+        "gloss": "Alternative letter-case form of mademoiselle."
+       },
+       {
+        "reading": "wiktionary:en-Molly-en-noun-tQqruMrA:2800fb7c0d780daec832a24d7dec7cd34c483c6b2619d7f1cb700a1826990f60",
+        "lemma": "molly",
+        "gloss": "Alternative letter-case form of molly: the crystalline or powdered form of MDMA."
+       }
+      ]
+     },
+     {
+      "first": "cartilaginous_fish.n.01",
+      "family": "hypernym",
+      "lemma_names": [
+       "cartilaginous_fish",
+       "chondrichthian"
+      ],
+      "cells": 66,
+      "examples": [
+       {
+        "reading": "wiktionary:en-bonnethead-en-noun-yoip4x8n:c7ca249066ae7d9592fef69f07690d0fde48a439e9b2401036078b46e7e31159",
+        "lemma": "bonnethead",
+        "gloss": "A form of hammerhead shark (Sphyrna tiburo)"
+       },
+       {
+        "reading": "wiktionary:en-chondrichthian-en-noun-V-OezaqA:54f2edba826f4fcfda34d6cf7e4de59ab7a95ab353bbf24d8c5de9a19e5241e3",
+        "lemma": "chondrichthian",
+        "gloss": "Any fish of the class Chondrichthyes"
+       },
+       {
+        "reading": "wiktionary:en-crampfish-en-noun-BtMxrpkT:01ec6e18ca448a855420589f5d718d458cf8e33fdbaf3d08ac27b416d945a6bb",
+        "lemma": "crampfish",
+        "gloss": "A type of electric ray\nA common torpedo (Torpedo torpedo)"
+       }
+      ]
+     },
+     {
+      "first": "food_fish.n.01",
+      "family": "hypernym",
+      "lemma_names": [
+       "food_fish"
+      ],
+      "cells": 42,
+      "examples": [
+       {
+        "reading": "wiktionary:en-allice-en-noun-eEz23V3J:138306f9f7e620baf9952d603aa8ac349d0327e58705fa6f8cfbac8be24320a2",
+        "lemma": "allice",
+        "gloss": "A fish, the allis shad (Alosa alosa)."
+       },
+       {
+        "reading": "wiktionary:en-chum-en-noun-qsIvPdIh:d4c9608676c1f39b78a3539eab25b365fc326a887dc85b3564b89719bfb52980",
+        "lemma": "chum",
+        "gloss": "Synonym of chum salmon."
+       },
+       {
+        "reading": "wiktionary:en-groundfish-en-noun-M3fOGdD8:df8a3a539ee4ad1f12c9587bfab92ab5d7c95bad800e0a39986d472b8dda3679",
+        "lemma": "groundfish",
+        "gloss": "Any of many fish that swim near the seafloor: a demersal fish."
+       }
+      ]
+     },
+     {
+      "first": "young_fish.n.01",
+      "family": "hypernym",
+      "lemma_names": [
+       "young_fish"
+      ],
+      "cells": 5,
+      "examples": [
+       {
+        "reading": "wordnet:brit:brit.n.02",
+        "lemma": "brit",
+        "gloss": "the young of a herring or sprat or similar fish"
+       },
+       {
+        "reading": "wordnet:brits:brit.n.02",
+        "lemma": "brits",
+        "gloss": "the young of a herring or sprat or similar fish"
+       },
+       {
+        "reading": "wordnet:parr:parr.n.02",
+        "lemma": "parr",
+        "gloss": "a young salmon up to 2 years old"
+       }
+      ]
+     },
+     {
+      "first": "fingerling.n.01",
+      "family": "hypernym",
+      "lemma_names": [
+       "fingerling"
+      ],
+      "cells": 2,
+      "examples": [
+       {
+        "reading": "wiktionary:en-fingerling-en-noun-en:fish:f501b021e3a522f8c41cf48b9bd98b31719dba224d3adfa9b497d7052ea52ffe",
+        "lemma": "fingerling",
+        "gloss": "A juvenile fish that has developed scales and working fins."
+       },
+       {
+        "reading": "wordnet:fingerling:fingerling.n.01",
+        "lemma": "fingerling",
+        "gloss": "a young or small fish"
+       }
+      ]
+     },
+     {
+      "first": "bottom-feeder.n.02",
+      "family": "hypernym",
+      "lemma_names": [
+       "bottom-feeder",
+       "bottom-dweller"
+      ],
+      "cells": 1,
+      "examples": [
+       {
+        "reading": "wordnet:mullet:mullet.n.03",
+        "lemma": "mullet",
+        "gloss": "bottom dwelling marine warm water fishes with two barbels on the chin"
+       }
+      ]
+     },
+     {
+      "first": "mouthbreeder.n.01",
+      "family": "hypernym",
+      "lemma_names": [
+       "mouthbreeder"
+      ],
+      "cells": 1,
+      "examples": [
+       {
+        "reading": "wordnet:mouthbreeder:mouthbreeder.n.01",
+        "lemma": "mouthbreeder",
+        "gloss": "any of various fishes that carry their eggs and their young in their mouths"
+       }
+      ]
+     },
+     {
+      "first": "spawner.n.01",
+      "family": "hypernym",
+      "lemma_names": [
+       "spawner"
+      ],
+      "cells": 1,
+      "examples": [
+       {
+        "reading": "wordnet:spawner:spawner.n.01",
+        "lemma": "spawner",
+        "gloss": "a female fish at spawning time"
+       }
+      ]
+     },
+     {
+      "first": "wiktionary:en-fish-en-noun-Lu5Qg1Yw:3bb0e82d9398470fcd6a31b6253aad8cb7f0fadd2857d98a8c7307f775cb5dc1",
+      "family": "aligned",
+      "lemma_names": [],
+      "cells": 1,
+      "examples": [
+       {
+        "reading": "wiktionary:en-fish-en-noun-Lu5Qg1Yw:3bb0e82d9398470fcd6a31b6253aad8cb7f0fadd2857d98a8c7307f775cb5dc1",
+        "lemma": "fish",
+        "gloss": "Any animal (or any vertebrate) that lives exclusively in water.\nNow used in combination: (e.g., starfish, cuttlefish, jellyfish, etc)."
+       }
+      ]
+     },
+     {
+      "first": "wiktionary:en-fish-en-noun-R2jWecL7:cdcb75ceb483650736bd4d3a2d0849e5a2440c3ee702beea565b3e6efb021c5a",
+      "family": "aligned",
+      "lemma_names": [],
+      "cells": 1,
+      "examples": [
+       {
+        "reading": "wiktionary:en-fish-en-noun-R2jWecL7:cdcb75ceb483650736bd4d3a2d0849e5a2440c3ee702beea565b3e6efb021c5a",
+        "lemma": "fish",
+        "gloss": "An aquatic or semiaquatic animal suitable for consumption during fasting on Fridays during Lent."
+       }
+      ]
+     },
+     {
+      "first": "wiktionary:en-fish-en-noun-en:Q152:3c692eb9bde93e4d7c75a313ce280d31a65941128c2d1fd699e395062d9d0219",
+      "family": "aligned",
+      "lemma_names": [],
+      "cells": 1,
+      "examples": [
+       {
+        "reading": "wiktionary:en-fish-en-noun-en:Q152:3c692eb9bde93e4d7c75a313ce280d31a65941128c2d1fd699e395062d9d0219",
+        "lemma": "fish",
+        "gloss": "A typically cold-blooded vertebrate animal that lives in water, moving with the help of fins and breathing with gills; any vertebrate that is not a tetrapod."
+       }
+      ]
+     },
+     {
+      "first": "wiktionary:en-fish-en-noun-iiqlo9Gb:333ce540e5078b79e35662d6ef9133025cb5eb376b742363ec086b993b691899",
+      "family": "aligned",
+      "lemma_names": [],
+      "cells": 1,
+      "examples": [
+       {
+        "reading": "wiktionary:en-fish-en-noun-iiqlo9Gb:333ce540e5078b79e35662d6ef9133025cb5eb376b742363ec086b993b691899",
+        "lemma": "fish",
+        "gloss": "Any animal (or any vertebrate) that lives exclusively in water."
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "origin": "people.n.01",
+    "bank": "SOMETHING",
+    "origin_lemma_names": [
+     "people"
+    ],
+    "origin_cell": [
+     {
+      "reading": "wordnet:people:people.n.01",
+      "known": [
+       "0"
+      ],
+      "published": [
+       "0"
+      ],
+      "known_rule": "derived:law:SUBSTANTIVE_HEAD_IS_ONE_HOT",
+      "interpolated_rule": "derived:law:SUBSTANTIVE_HEAD_IS_ONE_HOT"
+     },
+     {
+      "reading": "wordnet:peoples:people.n.01",
+      "known": [
+       "0"
+      ],
+      "published": [
+       "0"
+      ],
+      "known_rule": "identity:stated",
+      "interpolated_rule": "identity:stated"
+     }
+    ],
+    "cells": 215,
+    "values": {
+     "0": 215
+    },
+    "first_hops": 42,
+    "top_first_hops": [
+     {
+      "first": "class.n.03",
+      "family": "hypernym",
+      "lemma_names": [
+       "class",
+       "stratum",
+       "social_class",
+       "socio-economic_class"
+      ],
+      "cells": 96,
+      "examples": [
+       {
+        "reading": "wiktionary:en-Academe-en-noun-zwHv6pPQ:f6018133a67ea229d7536f5fbe88748d160e20468a88afa82ffbaeb467bf02a6",
+        "lemma": "academe",
+        "gloss": "Alternative spelling of academe."
+       },
+       {
+        "reading": "wiktionary:en-booboisie-en-noun-sIAA7osI:6f7a4e5aae24b42868dcf9a2c510c3ebcef631a28ddad087378ebcb24d1c2ee3",
+        "lemma": "booboisie",
+        "gloss": "A social class made up of ignorant and uncultured people."
+       },
+       {
+        "reading": "wiktionary:en-brotherhood-en-noun-562xqktU:e6cfdc7cf925b5eee42c89ff18f130dc0b101cea0b694a1211b593e4c4f684ee",
+        "lemma": "brotherhood",
+        "gloss": "An association of people for any purpose, such as a society of monks; a fraternity."
+       }
+      ]
+     },
+     {
+      "first": "nation.n.02",
+      "family": "hypernym",
+      "lemma_names": [
+       "nation",
+       "land",
+       "country"
+      ],
+      "cells": 18,
+      "examples": [
+       {
+        "reading": "wiktionary:en-British-en-noun-o4Db7tyn:a1250d4d0a99d2b550536ec0c4c6a600ea05b5b97cfd4b781b48d30ccac9e982",
+        "lemma": "british",
+        "gloss": "Synonym of Welsh: the Welsh people."
+       },
+       {
+        "reading": "wiktionary:en-English-en-noun-en:people_of_England:529f44fa393f5f25a6b901c77e178e5ef3ad4439667b29a4bedf54971aee670b",
+        "lemma": "english",
+        "gloss": "The people of England, e.g., Englishmen and Englishwomen."
+       },
+       {
+        "reading": "wiktionary:en-English-en-noun-en:people_who_are_not_Amish:9265b9ff227f51ab14457714eec551da15fd03908c38e0b1b93d29fa96e20ebc",
+        "lemma": "english",
+        "gloss": "The non-Amish, people outside the Amish faith and community."
+       }
+      ]
+     },
+     {
+      "first": "coevals.n.01",
+      "family": "hypernym",
+      "lemma_names": [
+       "coevals",
+       "contemporaries",
+       "generation"
+      ],
+      "cells": 13,
+      "examples": [
+       {
+        "reading": "wordnet:beatniks:beat_generation.n.01",
+        "lemma": "beatniks",
+        "gloss": "a United States youth subculture of the 1950s; rejected possessions or regular work or traditional dress; for communal living and psychedelic drugs and anarchis"
+       },
+       {
+        "reading": "wordnet:beats:beat_generation.n.01",
+        "lemma": "beats",
+        "gloss": "a United States youth subculture of the 1950s; rejected possessions or regular work or traditional dress; for communal living and psychedelic drugs and anarchis"
+       },
+       {
+        "reading": "wordnet:bikers:rockers.n.01",
+        "lemma": "bikers",
+        "gloss": "originally a British youth subculture that evolved out of the teddy boys in the 1960s; wore black leather jackets and jeans and boots; had greased hair and rode"
+       }
+      ]
+     },
+     {
+      "first": "folk.n.01",
+      "family": "hypernym",
+      "lemma_names": [
+       "folk",
+       "folks",
+       "common_people"
+      ],
+      "cells": 11,
+      "examples": [
+       {
+        "reading": "wiktionary:en-folk-en-noun-wZ9XBXDQ:494ca6443926385b47c68033982bda855e8e25849cdfbff83fa744a0708fb32e",
+        "lemma": "folk",
+        "gloss": "People, persons."
+       },
+       {
+        "reading": "wiktionary:en-riffraff-en-noun-i8kSUhxs:91408859710b626be3721fc4610fff88eb0c156dca400da1660c8655007bc1d6",
+        "lemma": "riffraff",
+        "gloss": "The rabble; crowds; people of a low, disreputable or undesirable class or position."
+       },
+       {
+        "reading": "wordnet:countryfolk:country_people.n.02",
+        "lemma": "countryfolk",
+        "gloss": "people raised in or living in a rural environment; rustics"
+       }
+      ]
+     },
+     {
+      "first": "populace.n.01",
+      "family": "hypernym",
+      "lemma_names": [
+       "populace",
+       "public",
+       "world"
+      ],
+      "cells": 7,
+      "examples": [
+       {
+        "reading": "wiktionary:en-populace-en-noun-qX~QZANK:7d83d7975886daa8f2c7c1501251742e6eb5a89cbb8e459071b2db33992353f6",
+        "lemma": "populace",
+        "gloss": "The common people of a nation."
+       },
+       {
+        "reading": "wordnet:admass:admass.n.01",
+        "lemma": "admass",
+        "gloss": "the segment of the public that is easily influenced by mass media (chiefly British)"
+       },
+       {
+        "reading": "wordnet:populace:populace.n.01",
+        "lemma": "populace",
+        "gloss": "people in general considered as a whole"
+       }
+      ]
+     },
+     {
+      "first": "clientele.n.01",
+      "family": "hypernym",
+      "lemma_names": [
+       "clientele",
+       "patronage",
+       "business"
+      ],
+      "cells": 6,
+      "examples": [
+       {
+        "reading": "wiktionary:en-business-en-noun-KmlNVwf3:02710225fb12d716d95c216f2f4815dd1b9193de20d4c2235d24bb5a61d4aad4",
+        "lemma": "business",
+        "gloss": "One's dealings; patronage."
+       },
+       {
+        "reading": "wiktionary:en-clientele-en-noun-UBsroqpi:e87b1c6054c31b9600485d2767a0222ae395f1395f3087077f608d9e7baf87ca",
+        "lemma": "clientele",
+        "gloss": "The body or class of people who frequent an establishment or purchase a service, especially when considered as forming a more-or-less homogeneous group of clien"
+       },
+       {
+        "reading": "wordnet:business:clientele.n.01",
+        "lemma": "business",
+        "gloss": "customers collectively"
+       }
+      ]
+     },
+     {
+      "first": "age_group.n.01",
+      "family": "hypernym",
+      "lemma_names": [
+       "age_group",
+       "age_bracket",
+       "cohort"
+      ],
+      "cells": 5,
+      "examples": [
+       {
+        "reading": "wordnet:aged:aged.n.01",
+        "lemma": "aged",
+        "gloss": "people who are old collectively"
+       },
+       {
+        "reading": "wordnet:cohort:age_group.n.01",
+        "lemma": "cohort",
+        "gloss": "a group of people having approximately the same age"
+       },
+       {
+        "reading": "wordnet:elderly:aged.n.01",
+        "lemma": "elderly",
+        "gloss": "people who are old collectively"
+       }
+      ]
+     },
+     {
+      "first": "poor_people.n.01",
+      "family": "hypernym",
+      "lemma_names": [
+       "poor_people",
+       "poor"
+      ],
+      "cells": 5,
+      "examples": [
+       {
+        "reading": "wiktionary:en-poor-en-noun-Uev85HYU:ccdc2ade0b5f23d14b6e3acb6c214508194f2f9623fe6d2b7731057b64293b18",
+        "lemma": "poor",
+        "gloss": "The poor people of a society or the world collectively, the poor class of a society."
+       },
+       {
+        "reading": "wiktionary:en-poor-en-noun-en:poor_person:da30b04944a55bbec4db01266b39924e2498e1cef0914c489e6abf0edfb9b43d",
+        "lemma": "poor",
+        "gloss": "A poor person."
+       },
+       {
+        "reading": "wordnet:homeless:homeless.n.02",
+        "lemma": "homeless",
+        "gloss": "poor people who unfortunately do not have a home to live in"
+       }
+      ]
+     },
+     {
+      "first": "rich_people.n.01",
+      "family": "hypernym",
+      "lemma_names": [
+       "rich_people",
+       "rich"
+      ],
+      "cells": 4,
+      "examples": [
+       {
+        "reading": "wiktionary:en-rich-en-noun-uJy1RMVj:a283a77e84466fed4aed743ab8bf04caf619f9c6b9d66ba16db5f6a29ccc81c9",
+        "lemma": "rich",
+        "gloss": "The rich people of a society or the world collectively, the rich class of a society."
+       },
+       {
+        "reading": "wiktionary:en-riches-en-noun-fzljONwj:2e951d9096ed2cbbc4ffe761d6b2e78d7ae6f816a520768fcb8973c9350024b6",
+        "lemma": "riches",
+        "gloss": "Rich people."
+       },
+       {
+        "reading": "wordnet:rich:rich_people.n.01",
+        "lemma": "rich",
+        "gloss": "people who have possessions and wealth (considered as a group)"
+       }
+      ]
+     },
+     {
+      "first": "disabled.n.01",
+      "family": "hypernym",
+      "lemma_names": [
+       "disabled",
+       "handicapped"
+      ],
+      "cells": 3,
+      "examples": [
+       {
+        "reading": "wiktionary:en-handicapped-en-noun-wlyyxAG2:099bf851c9ae3ebf70b3358db53e6e9c600a0ac4820fefdc3ab8f6067137e175",
+        "lemma": "handicapped",
+        "gloss": "A disabled person."
+       },
+       {
+        "reading": "wordnet:disabled:disabled.n.01",
+        "lemma": "disabled",
+        "gloss": "people collectively who are crippled or otherwise physically handicapped"
+       },
+       {
+        "reading": "wordnet:handicapped:disabled.n.01",
+        "lemma": "handicapped",
+        "gloss": "people collectively who are crippled or otherwise physically handicapped"
+       }
+      ]
+     },
+     {
+      "first": "episcopacy.n.01",
+      "family": "hypernym",
+      "lemma_names": [
+       "episcopacy",
+       "episcopate"
+      ],
+      "cells": 3,
+      "examples": [
+       {
+        "reading": "wiktionary:en-episcopacy-en-noun-XP5EBTgu:4d7dd78685f52108848e674687d151dd63872e3bc432297cf51422ee1d7ae802",
+        "lemma": "episcopacy",
+        "gloss": "Bishops collectively: Synonym of episcopate."
+       },
+       {
+        "reading": "wordnet:episcopacy:episcopacy.n.01",
+        "lemma": "episcopacy",
+        "gloss": "the collective body of bishops"
+       },
+       {
+        "reading": "wordnet:episcopate:episcopacy.n.01",
+        "lemma": "episcopate",
+        "gloss": "the collective body of bishops"
+       }
+      ]
+     },
+     {
+      "first": "initiate.n.03",
+      "family": "hypernym",
+      "lemma_names": [
+       "initiate",
+       "enlightened"
+      ],
+      "cells": 3,
+      "examples": [
+       {
+        "reading": "wordnet:enlightened:initiate.n.03",
+        "lemma": "enlightened",
+        "gloss": "people who have been introduced to the mysteries of some field or activity"
+       },
+       {
+        "reading": "wordnet:initiate:initiate.n.03",
+        "lemma": "initiate",
+        "gloss": "people who have been introduced to the mysteries of some field or activity"
+       },
+       {
+        "reading": "wordnet:initiates:initiate.n.03",
+        "lemma": "initiates",
+        "gloss": "people who have been introduced to the mysteries of some field or activity"
+       }
+      ]
+     },
+     {
+      "first": "population.n.01",
+      "family": "hypernym",
+      "lemma_names": [
+       "population"
+      ],
+      "cells": 3,
+      "examples": [
+       {
+        "reading": "wiktionary:en-population-en-noun-80R5rJot:e61c6b7c94f4a96aa7373ea19e5f6f0a86db05f4185c44a919030a78727c9d75",
+        "lemma": "population",
+        "gloss": "The people living within a political or geographical boundary."
+       },
+       {
+        "reading": "wordnet:population:population.n.01",
+        "lemma": "population",
+        "gloss": "the people who inhabit a territory or state"
+       },
+       {
+        "reading": "wordnet:populations:population.n.01",
+        "lemma": "populations",
+        "gloss": "the people who inhabit a territory or state"
+       }
+      ]
+     },
+     {
+      "first": "dead.n.01",
+      "family": "hypernym",
+      "lemma_names": [
+       "dead"
+      ],
+      "cells": 2,
+      "examples": [
+       {
+        "reading": "wordnet:dead:dead.n.01",
+        "lemma": "dead",
+        "gloss": "people who are no longer living"
+       },
+       {
+        "reading": "wordnet:slain:slain.n.01",
+        "lemma": "slain",
+        "gloss": "people who have been slain (as in battle)"
+       }
+      ]
+     },
+     {
+      "first": "defeated.n.01",
+      "family": "hypernym",
+      "lemma_names": [
+       "defeated",
+       "discomfited"
+      ],
+      "cells": 2,
+      "examples": [
+       {
+        "reading": "wordnet:defeated:defeated.n.01",
+        "lemma": "defeated",
+        "gloss": "people who are defeated"
+       },
+       {
+        "reading": "wordnet:discomfited:defeated.n.01",
+        "lemma": "discomfited",
+        "gloss": "people who are defeated"
+       }
+      ]
+     },
+     {
+      "first": "doomed.n.01",
+      "family": "hypernym",
+      "lemma_names": [
+       "doomed",
+       "lost"
+      ],
+      "cells": 2,
+      "examples": [
+       {
+        "reading": "wordnet:doomed:doomed.n.01",
+        "lemma": "doomed",
+        "gloss": "people who are destined to die soon"
+       },
+       {
+        "reading": "wordnet:lost:doomed.n.01",
+        "lemma": "lost",
+        "gloss": "people who are destined to die soon"
+       }
+      ]
+     },
+     {
+      "first": "enemy.n.03",
+      "family": "hypernym",
+      "lemma_names": [
+       "enemy"
+      ],
+      "cells": 2,
+      "examples": [
+       {
+        "reading": "wordnet:enemies:enemy.n.03",
+        "lemma": "enemies",
+        "gloss": "any hostile group of people"
+       },
+       {
+        "reading": "wordnet:enemy:enemy.n.03",
+        "lemma": "enemy",
+        "gloss": "any hostile group of people"
+       }
+      ]
+     },
+     {
+      "first": "nationality.n.01",
+      "family": "hypernym",
+      "lemma_names": [
+       "nationality"
+      ],
+      "cells": 2,
+      "examples": [
+       {
+        "reading": "wiktionary:en-nationality-en-noun-xRLCcsZG:6e8188676a2303423f9dfc0d3e1973376ed40607ad6ee9500a5c43005f13af55",
+        "lemma": "nationality",
+        "gloss": "A people sharing a common origin, culture and/or language, and possibly constituting a nation-state."
+       },
+       {
+        "reading": "wordnet:nationality:nationality.n.01",
+        "lemma": "nationality",
+        "gloss": "people having common origins or traditions and often comprising a nation"
+       }
+      ]
+     },
+     {
+      "first": "pocket.n.07",
+      "family": "hypernym",
+      "lemma_names": [
+       "pocket"
+      ],
+      "cells": 2,
+      "examples": [
+       {
+        "reading": "wordnet:pocket:pocket.n.07",
+        "lemma": "pocket",
+        "gloss": "a small isolated group of people"
+       },
+       {
+        "reading": "wordnet:pockets:pocket.n.07",
+        "lemma": "pockets",
+        "gloss": "a small isolated group of people"
+       }
+      ]
+     },
+     {
+      "first": "timid.n.01",
+      "family": "hypernym",
+      "lemma_names": [
+       "timid",
+       "cautious"
+      ],
+      "cells": 2,
+      "examples": [
+       {
+        "reading": "wordnet:cautious:timid.n.01",
+        "lemma": "cautious",
+        "gloss": "people who are fearful and cautious"
+       },
+       {
+        "reading": "wordnet:timid:timid.n.01",
+        "lemma": "timid",
+        "gloss": "people who are fearful and cautious"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "origin": "dog.n.01",
+    "bank": "SOMETHING",
+    "origin_lemma_names": [
+     "dog",
+     "domestic_dog",
+     "Canis_familiaris"
+    ],
+    "origin_cell": [
+     {
+      "reading": "wordnet:dog:dog.n.01",
+      "known": [
+       "+1"
+      ],
+      "published": [
+       "+1"
+      ],
+      "known_rule": "nsm:G18:537-625",
+      "interpolated_rule": "nsm:G18:537-625"
+     },
+     {
+      "reading": "wordnet:dogs:dog.n.01",
+      "known": [
+       "+1"
+      ],
+      "published": [
+       "+1"
+      ],
+      "known_rule": "identity:stated",
+      "interpolated_rule": "identity:stated"
+     }
+    ],
+    "cells": 178,
+    "values": {
+     "+1": 178
+    },
+    "first_hops": 16,
+    "top_first_hops": [
+     {
+      "first": "hunting_dog.n.01",
+      "family": "hypernym",
+      "lemma_names": [
+       "hunting_dog"
+      ],
+      "cells": 68,
+      "examples": [
+       {
+        "reading": "wiktionary:en-Afghan-en-noun-xO95SP5g:d163f189985e0c99425f5f638a3e87cdfdc00661d1fbf39cb29170a350de3924",
+        "lemma": "afghan",
+        "gloss": "Synonym of Afghan Hound."
+       },
+       {
+        "reading": "wiktionary:en-Dachshund-en-noun-XC-yoVpm:e4bafb11519f6ee21bda7e086faec1492e9c603d725469c2c80e6e9ddb416576",
+        "lemma": "dachshund",
+        "gloss": "Alternative letter-case form of dachshund."
+       },
+       {
+        "reading": "wiktionary:en-Redbone-en-noun-DVc2O9tB:51962c3d84892606bd2638398cf558a5405782f73a980e0df6f1f751c108356a",
+        "lemma": "redbone",
+        "gloss": "A member of any of several specific North American ethnic groups called Redbones"
+       }
+      ]
+     },
+     {
+      "first": "working_dog.n.01",
+      "family": "hypernym",
+      "lemma_names": [
+       "working_dog"
+      ],
+      "cells": 44,
+      "examples": [
+       {
+        "reading": "wiktionary:en-Alsatian-en-noun-MSuTqzaS:1203dcb6ae8dbe8f7514ca2546d0ff748da4e0159a88f087207307620dc9d0bb",
+        "lemma": "alsatian",
+        "gloss": "A German shepherd dog."
+       },
+       {
+        "reading": "wiktionary:en-Briard-en-noun-5N7uzNyw:606b8bbd3348cf39343077038ecbac1fcf16806476b0accde01f271a8bcd71aa",
+        "lemma": "briard",
+        "gloss": "A sturdy, rough-coated French dog of an ancient breed from the Brie region of north-central France, traditionally used to herd and guard sheep."
+       },
+       {
+        "reading": "wiktionary:en-Kuvasz-en-noun-e~6465tj:d47894006f6676da513aac768fb86b707af0a1a153378bb247cee7504236ca97",
+        "lemma": "kuvasz",
+        "gloss": "A large, usually white breed of dog with its ancient origins in Hungary."
+       }
+      ]
+     },
+     {
+      "first": "spitz.n.01",
+      "family": "hypernym",
+      "lemma_names": [
+       "spitz"
+      ],
+      "cells": 14,
+      "examples": [
+       {
+        "reading": "wiktionary:en-Chow-en-noun-VxI41QeG:9934f066a3a2ee1da864d5383355d742c3b6ef143db42e5d318a66dc4300a9ab",
+        "lemma": "chow",
+        "gloss": "A Chow Chow (Chinese breed of dog)."
+       },
+       {
+        "reading": "wiktionary:en-Keeshond-en-noun-HrXb1qwN:fe006cd01e47e2417d32eff823306e7cecaf649701a439ade2a343ed31cca8b1",
+        "lemma": "keeshond",
+        "gloss": "A spitz bred in the Netherlands and Germany, characterized by a fluffy coat of silver and black fur."
+       },
+       {
+        "reading": "wiktionary:en-Pomeranian-en-noun-7tCCWc7I:914ea3b34f1082b25b973b42346b039f6adecf3312122437e411d5571b715254",
+        "lemma": "pomeranian",
+        "gloss": "A breed of small, fluffy, energetic toy dogs in the canine family of spitzes."
+       }
+      ]
+     },
+     {
+      "first": "toy_dog.n.01",
+      "family": "hypernym",
+      "lemma_names": [
+       "toy_dog",
+       "toy"
+      ],
+      "cells": 11,
+      "examples": [
+       {
+        "reading": "wiktionary:en-Chihuahua-en-noun-en:Q653:a744c04f03b53a7d7f4aa94cc9df32183b1d31e901b44be5f8f9a8ba9023bdfb",
+        "lemma": "chihuahua",
+        "gloss": "The smallest breed of dog in the world, originating in Mexico and having large erect ears."
+       },
+       {
+        "reading": "wiktionary:en-Papillon-en-noun-x7t9VRk~:ac0c17837c472cf428fe11ad60b27f0d94f04f67ed6b6fe8b19988fa72dc2bb8",
+        "lemma": "papillon",
+        "gloss": "Alternative letter-case form of papillon."
+       },
+       {
+        "reading": "wiktionary:en-Peke-en-noun-pk5dBTgo:4cccbd1079495e1d25540492cc840eaf7f3f9743bb70d73dea7c6f974078a2f9",
+        "lemma": "peke",
+        "gloss": "A Pekingese dog."
+       }
+      ]
+     },
+     {
+      "first": "cur.n.01",
+      "family": "hypernym",
+      "lemma_names": [
+       "cur",
+       "mongrel",
+       "mutt"
+      ],
+      "cells": 10,
+      "examples": [
+       {
+        "reading": "wiktionary:en-cur-en-noun-nLBAaJp7:34fd086e14b2e9247c4d5e320d6e5083f4c81a584a2536b0788f571891bb5b55",
+        "lemma": "cur",
+        "gloss": "A contemptible or inferior dog."
+       },
+       {
+        "reading": "wiktionary:en-feist-en-noun-lF3DUOuK:16ff07b16713a503dc1f830e0f53eeace52dcf5e08fad375c3d742d7f9c58ee5",
+        "lemma": "feist",
+        "gloss": "A small, snappy, belligerent mixed-breed dog; a feist dog."
+       },
+       {
+        "reading": "wiktionary:en-fice-en-noun-5Mpmx6W-:b83ae969bb53120969cd4a237ad10c83c2fd0b44e701323e56699df8f62823ef",
+        "lemma": "fice",
+        "gloss": "Alternative form of feist (\u201ca feist dog\u201d)."
+       }
+      ]
+     },
+     {
+      "first": "pug.n.01",
+      "family": "hypernym",
+      "lemma_names": [
+       "pug",
+       "pug-dog"
+      ],
+      "cells": 8,
+      "examples": [
+       {
+        "reading": "wiktionary:en-pug-en-noun-BB5WcXjG:ec8876e2938db23f717d467cc0c30209dd4169120e4621ac18b682066cd28dc0",
+        "lemma": "pug",
+        "gloss": "Senses relating to someone or something small.\nAlso used as a proper name: any of various animals, such as a ferret, hare, squirrel, or young salmon.\nSynonym of"
+       },
+       {
+        "reading": "wiktionary:en-pug-en-noun-c3cOxh9d:0637f5f2037b5aa03e406bea1678bce8c9b3b0c40d944db1ec56f55848be8986",
+        "lemma": "pug",
+        "gloss": "Senses relating to someone or something small.\nAlso used as a proper name: any of various animals, such as a ferret, hare, squirrel, or young salmon.\nA fox."
+       },
+       {
+        "reading": "wiktionary:en-pug-en-noun-dVlpu6FE:6bd593b81273e794c9979331e58989e2d6e957df339ab50b586fca8a1719f13b",
+        "lemma": "pug",
+        "gloss": "Senses relating to someone or something small.\nAlso used as a proper name: any of various animals, such as a ferret, hare, squirrel, or young salmon."
+       }
+      ]
+     },
+     {
+      "first": "pooch.n.01",
+      "family": "hypernym",
+      "lemma_names": [
+       "pooch",
+       "doggie",
+       "doggy",
+       "barker",
+       "bow-wow"
+      ],
+      "cells": 7,
+      "examples": [
+       {
+        "reading": "wiktionary:en-doggie-en-noun-G3rRB2-g:c5c596aef6fadf9e030202433f4cb2c4b8c11d4c6d85848aa20078891bf856d8",
+        "lemma": "doggie",
+        "gloss": "Alternative spelling of doggy."
+       },
+       {
+        "reading": "wiktionary:en-doggy-en-noun-ZwTxvGjk:aa0e0cf027514eae98aa466dfacca208b6e066cafd6b51ec7da81b8765eae379",
+        "lemma": "doggy",
+        "gloss": "A dog, especially a small one."
+       },
+       {
+        "reading": "wiktionary:en-pooch-en-noun-MwKDpf~v:28540a0f6c21880cb169641d5d45076553528ff1f91a72129d7f14decebd6bee",
+        "lemma": "pooch",
+        "gloss": "A dog."
+       }
+      ]
+     },
+     {
+      "first": "corgi.n.01",
+      "family": "hypernym",
+      "lemma_names": [
+       "corgi",
+       "Welsh_corgi"
+      ],
+      "cells": 3,
+      "examples": [
+       {
+        "reading": "wiktionary:en-corgi-en-noun-Nz6GHOhP:5b3a187a1cd99b956e0527133ae2e799010a19ab92049d8c88b3e31bef241b03",
+        "lemma": "corgi",
+        "gloss": "Ellipsis of Welsh corgi (\u201ca type of herding dog originating from Wales, having a small body, short legs, and fox-like features such as large ears; two separate "
+       },
+       {
+        "reading": "wordnet:cardigan:cardigan.n.02",
+        "lemma": "cardigan",
+        "gloss": "slightly bowlegged variety of corgi having rounded ears and a long tail"
+       },
+       {
+        "reading": "wordnet:corgi:corgi.n.01",
+        "lemma": "corgi",
+        "gloss": "either of two Welsh breeds of long-bodied short-legged dogs with erect ears and a fox-like head"
+       }
+      ]
+     },
+     {
+      "first": "puppy.n.01",
+      "family": "hypernym",
+      "lemma_names": [
+       "puppy"
+      ],
+      "cells": 3,
+      "examples": [
+       {
+        "reading": "wiktionary:en-puppy-en-noun-en:Q39266:72032ecf8abcc2f95d88bf61bc0980e616942a370b21d85aa536073103ccf750",
+        "lemma": "puppy",
+        "gloss": "A young dog, especially before sexual maturity (12\u201318 months)."
+       },
+       {
+        "reading": "wordnet:puppies:puppy.n.01",
+        "lemma": "puppies",
+        "gloss": "a young dog"
+       },
+       {
+        "reading": "wordnet:puppy:puppy.n.01",
+        "lemma": "puppy",
+        "gloss": "a young dog"
+       }
+      ]
+     },
+     {
+      "first": "basenji.n.01",
+      "family": "hypernym",
+      "lemma_names": [
+       "basenji"
+      ],
+      "cells": 2,
+      "examples": [
+       {
+        "reading": "wiktionary:en-basenji-en-noun-a9PHct8-:f0e3e82a3fa832bdc697140fd2cfcb3fa479fcbf5c22dfbdbf5051c32bb35303",
+        "lemma": "basenji",
+        "gloss": "Alternative letter-case form of Basenji."
+       },
+       {
+        "reading": "wordnet:basenji:basenji.n.01",
+        "lemma": "basenji",
+        "gloss": "small smooth-haired breed of African origin having a tightly curled tail and the inability to bark"
+       }
+      ]
+     },
+     {
+      "first": "griffon.n.02",
+      "family": "hypernym",
+      "lemma_names": [
+       "griffon",
+       "Brussels_griffon",
+       "Belgian_griffon"
+      ],
+      "cells": 2,
+      "examples": [
+       {
+        "reading": "wiktionary:en-griffon-en-noun-wo3XQizM:6dbd1a7f7755ca9d5f501fbdaf235b6155357097001b4a15182f6c25bcdb792b",
+        "lemma": "griffon",
+        "gloss": "A breed of dog usually called the Brussels griffon, reminiscent of the legendary creature."
+       },
+       {
+        "reading": "wordnet:griffon:griffon.n.02",
+        "lemma": "griffon",
+        "gloss": "breed of various very small compact wiry-coated dogs of Belgian origin having a short bearded muzzle"
+       }
+      ]
+     },
+     {
+      "first": "poodle.n.01",
+      "family": "hypernym",
+      "lemma_names": [
+       "poodle",
+       "poodle_dog"
+      ],
+      "cells": 2,
+      "examples": [
+       {
+        "reading": "wiktionary:en-poodle-en-noun-en:Q38904:79d52641dcd988fcf6bf565cf3513c85808fae2bfa93bdbd46fbbd05e8f83855",
+        "lemma": "poodle",
+        "gloss": "A breed of dog originating in Europe as hunting dogs, and having heavy, curly coat in a solid color; their shoulder height indicates their classification as sta"
+       },
+       {
+        "reading": "wordnet:poodle:poodle.n.01",
+        "lemma": "poodle",
+        "gloss": "an intelligent dog with a heavy curly solid-colored coat that is usually clipped; an old breed sometimes trained as sporting dogs or as performing dogs"
+       }
+      ]
+     },
+     {
+      "first": "lapdog.n.01",
+      "family": "hypernym",
+      "lemma_names": [
+       "lapdog"
+      ],
+      "cells": 1,
+      "examples": [
+       {
+        "reading": "wordnet:lapdog:lapdog.n.01",
+        "lemma": "lapdog",
+        "gloss": "a dog small and tame enough to be held in the lap"
+       }
+      ]
+     },
+     {
+      "first": "wiktionary:en-dog-en-noun-MT-HlB5g:cc27c3718d88b389a22833a2b292a04fa730b3a492d71d2ef07f7a7fa0b5675f",
+      "family": "aligned",
+      "lemma_names": [],
+      "cells": 1,
+      "examples": [
+       {
+        "reading": "wiktionary:en-dog-en-noun-MT-HlB5g:cc27c3718d88b389a22833a2b292a04fa730b3a492d71d2ef07f7a7fa0b5675f",
+        "lemma": "dog",
+        "gloss": "A mammal of the family Canidae:\nA male dog, wolf, or fox, as opposed to a bitch or vixen."
+       }
+      ]
+     },
+     {
+      "first": "wiktionary:en-dog-en-noun-en:Q144:4a4351e50310a8b520e09107b2383f094d637aef05c30d53f868ad993c77b91c",
+      "family": "aligned",
+      "lemma_names": [],
+      "cells": 1,
+      "examples": [
+       {
+        "reading": "wiktionary:en-dog-en-noun-en:Q144:4a4351e50310a8b520e09107b2383f094d637aef05c30d53f868ad993c77b91c",
+        "lemma": "dog",
+        "gloss": "A mammal of the family Canidae:\nThe species Canis familiaris (sometimes designated Canis lupus familiaris), domesticated for thousands of years and of highly va"
+       }
+      ]
+     },
+     {
+      "first": "wiktionary:en-dog-en-noun-en:Q25324:ddb8cece40fcbbbb32633e221308122caa3c2e8e7058efd617fad80b3928812f",
+      "family": "aligned",
+      "lemma_names": [],
+      "cells": 1,
+      "examples": [
+       {
+        "reading": "wiktionary:en-dog-en-noun-en:Q25324:ddb8cece40fcbbbb32633e221308122caa3c2e8e7058efd617fad80b3928812f",
+        "lemma": "dog",
+        "gloss": "A mammal of the family Canidae:\nAny member of the family Canidae, including domestic dogs, wolves, coyotes, jackals, and their relatives (extant and extinct)."
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "origin": "kind.n.01",
+    "bank": "SOMETHING",
+    "origin_lemma_names": [
+     "kind",
+     "sort",
+     "form",
+     "variety"
+    ],
+    "origin_cell": [
+     {
+      "reading": "wordnet:form:kind.n.01",
+      "known": [
+       "0"
+      ],
+      "published": [
+       "0"
+      ],
+      "known_rule": "identity:stated",
+      "interpolated_rule": "identity:stated"
+     },
+     {
+      "reading": "wordnet:forms:kind.n.01",
+      "known": [
+       "0"
+      ],
+      "published": [
+       "0"
+      ],
+      "known_rule": "identity:stated",
+      "interpolated_rule": "identity:stated"
+     },
+     {
+      "reading": "wordnet:kind:kind.n.01",
+      "known": [
+       "0"
+      ],
+      "published": [
+       "0"
+      ],
+      "known_rule": "derived:law:SUBSTANTIVE_HEAD_IS_ONE_HOT",
+      "interpolated_rule": "derived:law:SUBSTANTIVE_HEAD_IS_ONE_HOT"
+     },
+     {
+      "reading": "wordnet:kinds:kind.n.01",
+      "known": [
+       "0"
+      ],
+      "published": [
+       "0"
+      ],
+      "known_rule": "identity:stated",
+      "interpolated_rule": "identity:stated"
+     },
+     {
+      "reading": "wordnet:sort:kind.n.01",
+      "known": [
+       "0"
+      ],
+      "published": [
+       "0"
+      ],
+      "known_rule": "identity:stated",
+      "interpolated_rule": "identity:stated"
+     },
+     {
+      "reading": "wordnet:sorts:kind.n.01",
+      "known": [
+       "0"
+      ],
+      "published": [
+       "0"
+      ],
+      "known_rule": "identity:stated",
+      "interpolated_rule": "identity:stated"
+     },
+     {
+      "reading": "wordnet:varieties:kind.n.01",
+      "known": [
+       "0"
+      ],
+      "published": [
+       "0"
+      ],
+      "known_rule": "identity:stated",
+      "interpolated_rule": "identity:stated"
+     },
+     {
+      "reading": "wordnet:variety:kind.n.01",
+      "known": [
+       "0"
+      ],
+      "published": [
+       "0"
+      ],
+      "known_rule": "identity:stated",
+      "interpolated_rule": "identity:stated"
+     }
+    ],
+    "cells": 68,
+    "values": {
+     "0": 68
+    },
+    "first_hops": 19,
+    "top_first_hops": [
+     {
+      "first": "type.n.01",
+      "family": "hypernym",
+      "lemma_names": [
+       "type"
+      ],
+      "cells": 20,
+      "examples": [
+       {
+        "reading": "wiktionary:en-nature-en-noun-9utai3nS:9b3d19c63c40fd14aa3f949e6630ad1c7df801c5808d087e1bfe2c74d904c260",
+        "lemma": "nature",
+        "gloss": "A requirement or powerful impulse of the body's physical form, especially\nSexual desire."
+       },
+       {
+        "reading": "wiktionary:en-nature-en-noun-BqdFZE8m:eebc8a25715b947a190c23c83b83d4c0070689210b625c559953f8055709b34a",
+        "lemma": "nature",
+        "gloss": "A product of the body's physical form, especially semen and vaginal fluids, menstrual fluid, and (obsolete) feces."
+       },
+       {
+        "reading": "wiktionary:en-nature-en-noun-FBdpXFJD:96a129c987aece49a15328f065488bb2f3d7520725885e645ed027865cecf51f",
+        "lemma": "nature",
+        "gloss": "A part of the body's physical form, especially (obsolete) the female genitalia."
+       }
+      ]
+     },
+     {
+      "first": "species.n.02",
+      "family": "hypernym",
+      "lemma_names": [
+       "species"
+      ],
+      "cells": 6,
+      "examples": [
+       {
+        "reading": "wiktionary:en-species-en-noun-6k8M8e74:e5881b9997273c4f4dd1dd95a71a2593a4c449ad4e746aa9aa13c95f9f35aa1f",
+        "lemma": "species",
+        "gloss": "A type or kind. (Compare race.)\nA group of sexually reproducing organisms of which any two individuals of the appropriate sexes or mating types can produce fert"
+       },
+       {
+        "reading": "wiktionary:en-species-en-noun-RHTMBmr7:21062476f2b4c614ab4589c44b101b12b9023bfbfa13f601d6fdd81c94aca0be",
+        "lemma": "species",
+        "gloss": "A type or kind. (Compare race.)"
+       },
+       {
+        "reading": "wiktionary:en-species-en-noun-Y0gWSs-S:ae49ef03574ef93a4f584b39a1c6551f40516dfcb91fc0d468fac189089e8739",
+        "lemma": "species",
+        "gloss": "A type or kind. (Compare race.)\nA particular type of atom, molecule, ion or other particle."
+       }
+      ]
+     },
+     {
+      "first": "brand.n.02",
+      "family": "hypernym",
+      "lemma_names": [
+       "brand",
+       "make"
+      ],
+      "cells": 5,
+      "examples": [
+       {
+        "reading": "wiktionary:en-brand-en-noun-mBWEgNfb:dc21a783d86a3e68d148838400ff5247a9b3c16891fedd6eb039d0c608e8ed7b",
+        "lemma": "brand",
+        "gloss": "Any specific type or variety of something; a distinct style or manner."
+       },
+       {
+        "reading": "wiktionary:en-make-en-noun-en:brand__marque__manufacturer:c64879842325e0547b2a95fc7ca0b8c83d8c7619a3e83c6c77400772b0df431f",
+        "lemma": "make",
+        "gloss": "Brand; marque; manufacturer; maker."
+       },
+       {
+        "reading": "wordnet:brand:brand.n.02",
+        "lemma": "brand",
+        "gloss": "a recognizable kind"
+       }
+      ]
+     },
+     {
+      "first": "flavor.n.03",
+      "family": "hypernym",
+      "lemma_names": [
+       "flavor",
+       "flavour"
+      ],
+      "cells": 5,
+      "examples": [
+       {
+        "reading": "wiktionary:en-flavor-en-noun-en:variety_of_taste:5c7764a0b883b1a309e7907f2b1abac8b3eec6217b9ed6f81af9306fefe699f2",
+        "lemma": "flavor",
+        "gloss": "A variety (of taste) attributed to an object (food, candy, chewing gum, medicine, etc)."
+       },
+       {
+        "reading": "wordnet:charm:charm.n.04",
+        "lemma": "charm",
+        "gloss": "(physics) one of the six flavors of quark"
+       },
+       {
+        "reading": "wordnet:flavor:flavor.n.03",
+        "lemma": "flavor",
+        "gloss": "(physics) the six kinds of quarks"
+       }
+      ]
+     },
+     {
+      "first": "art_form.n.01",
+      "family": "hypernym",
+      "lemma_names": [
+       "art_form"
+      ],
+      "cells": 4,
+      "examples": [
+       {
+        "reading": "wordnet:gothic:gothic.n.03",
+        "lemma": "gothic",
+        "gloss": "a style of architecture developed in northern France that spread throughout Europe between the 12th and 16th centuries; characterized by slender vertical piers "
+       },
+       {
+        "reading": "wordnet:moorish:moorish.n.01",
+        "lemma": "moorish",
+        "gloss": "a style of architecture common in Spain from the 13th to 16th centuries; characterized by horseshoe-shaped arches"
+       },
+       {
+        "reading": "wordnet:perpendicular:perpendicular.n.02",
+        "lemma": "perpendicular",
+        "gloss": "a Gothic style in 14th and 15th century England; characterized by vertical lines and a four-centered (Tudor) arch and fan vaulting"
+       }
+      ]
+     },
+     {
+      "first": "color.n.07",
+      "family": "hypernym",
+      "lemma_names": [
+       "color",
+       "colour"
+      ],
+      "cells": 4,
+      "examples": [
+       {
+        "reading": "wordnet:color:color.n.07",
+        "lemma": "color",
+        "gloss": "(physics) the characteristic of quarks that determines their role in the strong interaction"
+       },
+       {
+        "reading": "wordnet:colors:color.n.07",
+        "lemma": "colors",
+        "gloss": "(physics) the characteristic of quarks that determines their role in the strong interaction"
+       },
+       {
+        "reading": "wordnet:colour:color.n.07",
+        "lemma": "colour",
+        "gloss": "(physics) the characteristic of quarks that determines their role in the strong interaction"
+       }
+      ]
+     },
+     {
+      "first": "like.n.02",
+      "family": "hypernym",
+      "lemma_names": [
+       "like",
+       "ilk"
+      ],
+      "cells": 4,
+      "examples": [
+       {
+        "reading": "wiktionary:en-ilk-en-noun-tWPZuQgz:6aa1d42d6a36d92c0d12bcc5b47aa049d5e15fbaf2d8a4eeeffd355131e3198a",
+        "lemma": "ilk",
+        "gloss": "A type, race or category; a group of entities that have common characteristics such that they may be grouped together."
+       },
+       {
+        "reading": "wordnet:ilk:like.n.02",
+        "lemma": "ilk",
+        "gloss": "a kind of person"
+       },
+       {
+        "reading": "wordnet:like:like.n.02",
+        "lemma": "like",
+        "gloss": "a kind of person"
+       }
+      ]
+     },
+     {
+      "first": "description.n.03",
+      "family": "hypernym",
+      "lemma_names": [
+       "description"
+      ],
+      "cells": 2,
+      "examples": [
+       {
+        "reading": "wordnet:description:description.n.03",
+        "lemma": "description",
+        "gloss": "sort or variety"
+       },
+       {
+        "reading": "wordnet:descriptions:description.n.03",
+        "lemma": "descriptions",
+        "gloss": "sort or variety"
+       }
+      ]
+     },
+     {
+      "first": "genre.n.01",
+      "family": "hypernym",
+      "lemma_names": [
+       "genre"
+      ],
+      "cells": 2,
+      "examples": [
+       {
+        "reading": "wiktionary:en-genre-en-noun-4B4FrZUM:06da51c1ec4f56c63a53678daab37061a08f56f53c04bde31bd7ff50ae1eec7f",
+        "lemma": "genre",
+        "gloss": "A kind; a stylistic category or sort, especially of literature or other artworks."
+       },
+       {
+        "reading": "wordnet:genre:genre.n.01",
+        "lemma": "genre",
+        "gloss": "a kind of literary or artistic work"
+       }
+      ]
+     },
+     {
+      "first": "genus.n.01",
+      "family": "hypernym",
+      "lemma_names": [
+       "genus"
+      ],
+      "cells": 2,
+      "examples": [
+       {
+        "reading": "wiktionary:en-genus-en-noun-en:biotaxonomic_rank_above_species:e8e464d1d410b14ab90df32f12ddd679adbd681093c36e298e107d620c6a628e",
+        "lemma": "genus",
+        "gloss": "A category in the classification of organisms, ranking below family (Lat. familia) and above species."
+       },
+       {
+        "reading": "wordnet:genus:genus.n.01",
+        "lemma": "genus",
+        "gloss": "a general kind of something"
+       }
+      ]
+     },
+     {
+      "first": "like.n.01",
+      "family": "hypernym",
+      "lemma_names": [
+       "like",
+       "the_like",
+       "the_likes_of"
+      ],
+      "cells": 2,
+      "examples": [
+       {
+        "reading": "wordnet:like:like.n.01",
+        "lemma": "like",
+        "gloss": "a similar kind; ,"
+       },
+       {
+        "reading": "wordnet:likes:like.n.01",
+        "lemma": "likes",
+        "gloss": "a similar kind; ,"
+       }
+      ]
+     },
+     {
+      "first": "manner.n.03",
+      "family": "hypernym",
+      "lemma_names": [
+       "manner"
+      ],
+      "cells": 2,
+      "examples": [
+       {
+        "reading": "wordnet:manner:manner.n.03",
+        "lemma": "manner",
+        "gloss": "a kind"
+       },
+       {
+        "reading": "wordnet:manners:manner.n.03",
+        "lemma": "manners",
+        "gloss": "a kind"
+       }
+      ]
+     },
+     {
+      "first": "model.n.02",
+      "family": "hypernym",
+      "lemma_names": [
+       "model"
+      ],
+      "cells": 2,
+      "examples": [
+       {
+        "reading": "wordnet:model:model.n.02",
+        "lemma": "model",
+        "gloss": "a type of product"
+       },
+       {
+        "reading": "wordnet:models:model.n.02",
+        "lemma": "models",
+        "gloss": "a type of product"
+       }
+      ]
+     },
+     {
+      "first": "stripe.n.04",
+      "family": "hypernym",
+      "lemma_names": [
+       "stripe"
+      ],
+      "cells": 2,
+      "examples": [
+       {
+        "reading": "wordnet:stripe:stripe.n.04",
+        "lemma": "stripe",
+        "gloss": "a kind or category"
+       },
+       {
+        "reading": "wordnet:stripes:stripe.n.04",
+        "lemma": "stripes",
+        "gloss": "a kind or category"
+       }
+      ]
+     },
+     {
+      "first": "style.n.03",
+      "family": "hypernym",
+      "lemma_names": [
+       "style"
+      ],
+      "cells": 2,
+      "examples": [
+       {
+        "reading": "wordnet:style:style.n.03",
+        "lemma": "style",
+        "gloss": "a particular kind (as to appearance)"
+       },
+       {
+        "reading": "wordnet:styles:style.n.03",
+        "lemma": "styles",
+        "gloss": "a particular kind (as to appearance)"
+       }
+      ]
+     },
+     {
+      "first": "antitype.n.02",
+      "family": "hypernym",
+      "lemma_names": [
+       "antitype"
+      ],
+      "cells": 1,
+      "examples": [
+       {
+        "reading": "wordnet:antitype:antitype.n.02",
+        "lemma": "antitype",
+        "gloss": "an opposite or contrasting type"
+       }
+      ]
+     },
+     {
+      "first": "wiktionary:en-kind-en-noun-tWPZuQgz:31ebfb11498c322460267fc03f7b1f48523ac4bc1c4de5578389a426d4d29b18",
+      "family": "aligned",
+      "lemma_names": [],
+      "cells": 1,
+      "examples": [
+       {
+        "reading": "wiktionary:en-kind-en-noun-tWPZuQgz:31ebfb11498c322460267fc03f7b1f48523ac4bc1c4de5578389a426d4d29b18",
+        "lemma": "kind",
+        "gloss": "A type, race or category; a group of entities that have common characteristics such that they may be grouped together."
+       }
+      ]
+     },
+     {
+      "first": "wiktionary:en-kinds-en-noun--UQh0Kpx:1bbf553ca4e96bd30f47a43efe54b93a9ff35f79bf85ee5a18f38dd5a8a3ce64",
+      "family": "aligned",
+      "lemma_names": [],
+      "cells": 1,
+      "examples": [
+       {
+        "reading": "wiktionary:en-kinds-en-noun--UQh0Kpx:1bbf553ca4e96bd30f47a43efe54b93a9ff35f79bf85ee5a18f38dd5a8a3ce64",
+        "lemma": "kinds",
+        "gloss": "plural of kind"
+       }
+      ]
+     },
+     {
+      "first": "wiktionary:en-sort-en-noun-VKy91e~H:d852923a1b603e27bee5b8b59e50f4f3f0742358aa95831c727788b42cfb5005",
+      "family": "aligned",
+      "lemma_names": [],
+      "cells": 1,
+      "examples": [
+       {
+        "reading": "wiktionary:en-sort-en-noun-VKy91e~H:d852923a1b603e27bee5b8b59e50f4f3f0742358aa95831c727788b42cfb5005",
+        "lemma": "sort",
+        "gloss": "Manner, way; form of being or acting."
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "origin": "body.n.01",
+    "bank": "SOMETHING",
+    "origin_lemma_names": [
+     "body",
+     "organic_structure",
+     "physical_structure"
+    ],
+    "origin_cell": [
+     {
+      "reading": "wordnet:bodies:body.n.01",
+      "known": [
+       "0"
+      ],
+      "published": [
+       "0"
+      ],
+      "known_rule": "identity:stated",
+      "interpolated_rule": "identity:stated"
+     },
+     {
+      "reading": "wordnet:body:body.n.01",
+      "known": [
+       "0"
+      ],
+      "published": [
+       "0"
+      ],
+      "known_rule": "derived:law:SUBSTANTIVE_HEAD_IS_ONE_HOT",
+      "interpolated_rule": "derived:law:SUBSTANTIVE_HEAD_IS_ONE_HOT"
+     }
+    ],
+    "cells": 28,
+    "values": {
+     "0": 28
+    },
+    "first_hops": 2,
+    "top_first_hops": [
+     {
+      "first": "human_body.n.01",
+      "family": "hypernym",
+      "lemma_names": [
+       "human_body",
+       "physical_body",
+       "material_body",
+       "soma",
+       "build",
+       "figure",
+       "physique",
+       "anatomy",
+       "shape",
+       "bod",
+       "chassis",
+       "frame",
+       "form",
+       "flesh"
+      ],
+      "cells": 26,
+      "examples": [
+       {
+        "reading": "wiktionary:en-anatomy-en-noun-7NBMakzo:3277354103161d45ab8d84d47104f5329417d9dec9f0fe6d8d4cff6e1b24c75f",
+        "lemma": "anatomy",
+        "gloss": "The study of the parts of any organized body, to discover their situation, structure, and economy."
+       },
+       {
+        "reading": "wiktionary:en-bod-en-noun-v0e5dK1Z:a56e5a52a90e2c989f8ca7c80bff431b218870a3ddbfac2840a8ffac5cf74383",
+        "lemma": "bod",
+        "gloss": "The body."
+       },
+       {
+        "reading": "wiktionary:en-flesh-en-noun-en:Q13119823:511e670ed655d0df973c67fb741432e60e6cddf01c6da6216c97355cdcb815ea",
+        "lemma": "flesh",
+        "gloss": "The soft tissue of the body, especially muscle and fat."
+       }
+      ]
+     },
+     {
+      "first": "live_body.n.01",
+      "family": "hypernym",
+      "lemma_names": [
+       "live_body"
+      ],
+      "cells": 2,
+      "examples": [
+       {
+        "reading": "wordnet:system:system.n.08",
+        "lemma": "system",
+        "gloss": "the living body considered as made up of interdependent components forming a unified whole"
+       },
+       {
+        "reading": "wordnet:systems:system.n.08",
+        "lemma": "systems",
+        "gloss": "the living body considered as made up of interdependent components forming a unified whole"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "origin": "kangaroo.n.01",
+    "bank": "SOMETHING",
+    "origin_lemma_names": [
+     "kangaroo"
+    ],
+    "origin_cell": [
+     {
+      "reading": "wordnet:kangaroo:kangaroo.n.01",
+      "known": [
+       "+1"
+      ],
+      "published": [
+       "+1"
+      ],
+      "known_rule": "nsm:G18:763-835",
+      "interpolated_rule": "nsm:G18:763-835"
+     }
+    ],
+    "cells": 11,
+    "values": {
+     "+1": 11
+    },
+    "first_hops": 3,
+    "top_first_hops": [
+     {
+      "first": "wallaby.n.01",
+      "family": "hypernym",
+      "lemma_names": [
+       "wallaby",
+       "brush_kangaroo"
+      ],
+      "cells": 8,
+      "examples": [
+       {
+        "reading": "wiktionary:en-Wallaby-en-noun-WC0SkunC:2018d652fa2e50572092a404042a8e1f8eea66b89b7a05278498ba9ea58845f9",
+        "lemma": "wallaby",
+        "gloss": "A player for the Wallabies, the Australian national rugby union team."
+       },
+       {
+        "reading": "wiktionary:en-paddymelon-en-noun-rurOFhj5:130b3553e35261300df9cdca2bc1ca8212c920387940731eea0f75b355b21782",
+        "lemma": "paddymelon",
+        "gloss": "Alternative form of pademelon."
+       },
+       {
+        "reading": "wiktionary:en-pademelon-en-noun-fPaEfDx9:f6e0207d6f61cbb7c6ed7a62064937190a5c337eeb5cbba0130133101c5ccf56",
+        "lemma": "pademelon",
+        "gloss": "Alternative form of paddymelon (\u201cthe plant\u201d)."
+       }
+      ]
+     },
+     {
+      "first": "rat_kangaroo.n.01",
+      "family": "hypernym",
+      "lemma_names": [
+       "rat_kangaroo",
+       "kangaroo_rat"
+      ],
+      "cells": 2,
+      "examples": [
+       {
+        "reading": "wiktionary:en-potoroo-en-noun-M5K-L2DF:38a7f0d3657057c0318cffa09a0cd89b802dd36f2f8daa207189b9adaea30c3a",
+        "lemma": "potoroo",
+        "gloss": "Any small marsupial of the genus Potorous, endemic to Australia."
+       },
+       {
+        "reading": "wordnet:potoroo:potoroo.n.01",
+        "lemma": "potoroo",
+        "gloss": "Australian rat kangaroos"
+       }
+      ]
+     },
+     {
+      "first": "wiktionary:en-kangaroo-en-noun-en:Q5070208:b59409d015c8b580c045b6d184a88ddc37746ba81a01a7b19f0ed9ba20f5a0a9",
+      "family": "aligned",
+      "lemma_names": [],
+      "cells": 1,
+      "examples": [
+       {
+        "reading": "wiktionary:en-kangaroo-en-noun-en:Q5070208:b59409d015c8b580c045b6d184a88ddc37746ba81a01a7b19f0ed9ba20f5a0a9",
+        "lemma": "kangaroo",
+        "gloss": "A member of the Macropodidae family of large marsupials with strong hind legs for hopping, native to Australia and New Guinea."
+       }
+      ]
+     }
+    ]
+   }
+  ],
+  "SOMEONE": [
+   {
+    "origin": "part.n.01",
+    "bank": "SOMEONE",
+    "origin_lemma_names": [
+     "part",
+     "portion",
+     "component_part",
+     "component",
+     "constituent"
+    ],
+    "origin_cell": [
+     {
+      "reading": "wordnet:component:part.n.01",
+      "known": [
+       "0"
+      ],
+      "published": [
+       "0"
+      ],
+      "known_rule": "identity:stated",
+      "interpolated_rule": "identity:stated"
+     },
+     {
+      "reading": "wordnet:components:part.n.01",
+      "known": [
+       "0"
+      ],
+      "published": [
+       "0"
+      ],
+      "known_rule": "identity:stated",
+      "interpolated_rule": "identity:stated"
+     },
+     {
+      "reading": "wordnet:constituent:part.n.01",
+      "known": [
+       "0"
+      ],
+      "published": [
+       "0"
+      ],
+      "known_rule": "identity:stated",
+      "interpolated_rule": "identity:stated"
+     },
+     {
+      "reading": "wordnet:constituents:part.n.01",
+      "known": [
+       "0"
+      ],
+      "published": [
+       "0"
+      ],
+      "known_rule": "identity:stated",
+      "interpolated_rule": "identity:stated"
+     },
+     {
+      "reading": "wordnet:part:part.n.01",
+      "known": [
+       "0"
+      ],
+      "published": [
+       "0"
+      ],
+      "known_rule": "derived:law:SUBSTANTIVE_HEAD_IS_ONE_HOT",
+      "interpolated_rule": "derived:law:SUBSTANTIVE_HEAD_IS_ONE_HOT"
+     },
+     {
+      "reading": "wordnet:parts:part.n.01",
+      "known": [
+       "0"
+      ],
+      "published": [
+       "0"
+      ],
+      "known_rule": "identity:stated",
+      "interpolated_rule": "identity:stated"
+     },
+     {
+      "reading": "wordnet:portion:part.n.01",
+      "known": [
+       "0"
+      ],
+      "published": [
+       "0"
+      ],
+      "known_rule": "identity:stated",
+      "interpolated_rule": "identity:stated"
+     },
+     {
+      "reading": "wordnet:portions:part.n.01",
+      "known": [
+       "0"
+      ],
+      "published": [
+       "0"
+      ],
+      "known_rule": "identity:stated",
+      "interpolated_rule": "identity:stated"
+     }
+    ],
+    "cells": 5344,
+    "values": {
+     "0": 5344
+    },
+    "first_hops": 10,
+    "top_first_hops": [
+     {
+      "first": "substance.n.01",
+      "family": "hypernym",
+      "lemma_names": [
+       "substance"
+      ],
+      "cells": 5006,
+      "examples": [
+       {
+        "reading": "wiktionary:en-AB-en-noun-IzWekFHL:c4bb596545e2851bed0b0209bc50582189293d4d912473e77cb8ba513ac9bae2",
+        "lemma": "ab",
+        "gloss": "A blood type of the ABO system that has both blood antigens and may receive all blood types, and donate to AB."
+       },
+       {
+        "reading": "wiktionary:en-AB-en-noun-QV5NEQV4:9b0fe64a26965ce4d7693fe4185af75193e205c0890e69892c5e3fc40b3652f3",
+        "lemma": "ab",
+        "gloss": "A blood type of the ABO system that has both blood antigens and may receive all blood types, and donate to AB.\nA person with this blood type."
+       },
+       {
+        "reading": "wiktionary:en-ACE-en-noun-EHeM1aRz:fdbda6e3c291cd5ab2fb012e7ea25169b0a1dc2d3a0ae8f8dfe5e1265628418c",
+        "lemma": "ace",
+        "gloss": "Initialism of angiotensin converting enzyme."
+       }
+      ]
+     },
+     {
+      "first": "language_unit.n.01",
+      "family": "hypernym",
+      "lemma_names": [
+       "language_unit",
+       "linguistic_unit"
+      ],
+      "cells": 285,
+      "examples": [
+       {
+        "reading": "wiktionary:en-Aga-en-noun-J7Ywv6ym:f6951637f146b73679a10065a7f22ebd656679cadcd516ccd78c1c01c185fb5f",
+        "lemma": "aga",
+        "gloss": "Alternative letter-case form of AGA (an AGA cooker)."
+       },
+       {
+        "reading": "wiktionary:en-FAs-en-noun-If0rtZC1:13de436721672afe7ba715f5b0dba493d2bd303b848ab865ce430c1d405fd8eb",
+        "lemma": "fas",
+        "gloss": "plural of FA"
+       },
+       {
+        "reading": "wiktionary:en-Father-en-noun-Tzht~kLe:07866937cdb7ed28897b067d16522992d5dffe5918b34f7f0097a40734e4d7ed",
+        "lemma": "father",
+        "gloss": "A title given to priests."
+       }
+      ]
+     },
+     {
+      "first": "remainder.n.01",
+      "family": "hypernym",
+      "lemma_names": [
+       "remainder",
+       "balance",
+       "residual",
+       "residue",
+       "residuum",
+       "rest"
+      ],
+      "cells": 20,
+      "examples": [
+       {
+        "reading": "wiktionary:en-leftover-en-noun-hHX5ScLi:59558c8f0c7a98ea27f9b3961b714aecacb195727ebd0c8461058160021bb226",
+        "lemma": "leftover",
+        "gloss": "Something left behind; an excess or remainder."
+       },
+       {
+        "reading": "wiktionary:en-leftovers-en-noun--x4tXb6-:aa8ebd41ed7adf4a432a943e1498d2445982e319f486f08314c327082505500b",
+        "lemma": "leftovers",
+        "gloss": "plural of leftover"
+       },
+       {
+        "reading": "wiktionary:en-residual-en-noun-coDSALhE:85dcefc8f738a7980493b8533e47ad9ca266ce24d649b587ed28456ac775654f",
+        "lemma": "residual",
+        "gloss": "A remainder left over at the end of some process."
+       }
+      ]
+     },
+     {
+      "first": "item.n.01",
+      "family": "hypernym",
+      "lemma_names": [
+       "item",
+       "point"
+      ],
+      "cells": 12,
+      "examples": [
+       {
+        "reading": "wordnet:factoid:factoid.n.02",
+        "lemma": "factoid",
+        "gloss": "a brief (usually one sentence and usually trivial) news item"
+       },
+       {
+        "reading": "wordnet:incidental:incidental.n.02",
+        "lemma": "incidental",
+        "gloss": "an item that is incidental"
+       },
+       {
+        "reading": "wordnet:item:item.n.01",
+        "lemma": "item",
+        "gloss": "a distinct part that can be specified separately in a group of things that could be enumerated on a list"
+       }
+      ]
+     },
+     {
+      "first": "detail.n.02",
+      "family": "hypernym",
+      "lemma_names": [
+       "detail",
+       "particular",
+       "item"
+      ],
+      "cells": 10,
+      "examples": [
+       {
+        "reading": "wiktionary:en-detail-en-noun-h23EIHW8:c370c9181ed999c87f7dc37e7492d05289a47f096f16914a3d1e2c1e018c72f2",
+        "lemma": "detail",
+        "gloss": "A selected portion of a painting."
+       },
+       {
+        "reading": "wiktionary:en-particular-en-noun-0Z6RimsY:a2edb9bd363320d6ddbdc30b7068783c0657b9972e5ba6b6aa010d797bd38a88",
+        "lemma": "particular",
+        "gloss": "A small individual part of something larger; a detail, a point."
+       },
+       {
+        "reading": "wordnet:detail:detail.n.02",
+        "lemma": "detail",
+        "gloss": "a small part that can be considered separately from the whole"
+       }
+      ]
+     },
+     {
+      "first": "basis.n.03",
+      "family": "hypernym",
+      "lemma_names": [
+       "basis",
+       "base"
+      ],
+      "cells": 3,
+      "examples": [
+       {
+        "reading": "wordnet:base:basis.n.03",
+        "lemma": "base",
+        "gloss": "the most important or necessary part of something"
+       },
+       {
+        "reading": "wordnet:bases:basis.n.03",
+        "lemma": "bases",
+        "gloss": "the most important or necessary part of something"
+       },
+       {
+        "reading": "wordnet:basis:basis.n.03",
+        "lemma": "basis",
+        "gloss": "the most important or necessary part of something"
+       }
+      ]
+     },
+     {
+      "first": "unit.n.02",
+      "family": "hypernym",
+      "lemma_names": [
+       "unit"
+      ],
+      "cells": 3,
+      "examples": [
+       {
+        "reading": "wiktionary:en-unit-en-noun-3-slOTmd:b131db8199108082a5d1ce6b3e5acadaabcd0fd490283b52b576adcec11d47cf",
+        "lemma": "unit",
+        "gloss": "A basic, self-contained component or module that performs a specific function inside a computer system."
+       },
+       {
+        "reading": "wordnet:unit:unit.n.02",
+        "lemma": "unit",
+        "gloss": "an individual or group or structure or other entity regarded as a structural or functional constituent of a whole"
+       },
+       {
+        "reading": "wordnet:units:unit.n.02",
+        "lemma": "units",
+        "gloss": "an individual or group or structure or other entity regarded as a structural or functional constituent of a whole"
+       }
+      ]
+     },
+     {
+      "first": "member.n.02",
+      "family": "hypernym",
+      "lemma_names": [
+       "member"
+      ],
+      "cells": 2,
+      "examples": [
+       {
+        "reading": "wordnet:member:member.n.02",
+        "lemma": "member",
+        "gloss": "anything that belongs to a set or class"
+       },
+       {
+        "reading": "wordnet:members:member.n.02",
+        "lemma": "members",
+        "gloss": "anything that belongs to a set or class"
+       }
+      ]
+     },
+     {
+      "first": "subpart.n.01",
+      "family": "hypernym",
+      "lemma_names": [
+       "subpart"
+      ],
+      "cells": 2,
+      "examples": [
+       {
+        "reading": "wiktionary:en-subpart-en-noun-fL7UkTU4:e13400b9db7f6f22dbf9b79f02756d3cbeba4601d7b12eb45a6f6daffda7d1f4",
+        "lemma": "subpart",
+        "gloss": "Part of a part."
+       },
+       {
+        "reading": "wordnet:subpart:subpart.n.01",
+        "lemma": "subpart",
+        "gloss": "a part of a part"
+       }
+      ]
+     },
+     {
+      "first": "butt.n.02",
+      "family": "hypernym",
+      "lemma_names": [
+       "butt"
+      ],
+      "cells": 1,
+      "examples": [
+       {
+        "reading": "wordnet:butt:butt.n.02",
+        "lemma": "butt",
+        "gloss": "the part of a plant from which the roots spring or the part of a stalk or trunk nearest the roots"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "origin": "people.n.01",
+    "bank": "SOMEONE",
+    "origin_lemma_names": [
+     "people"
+    ],
+    "origin_cell": [
+     {
+      "reading": "wordnet:people:people.n.01",
+      "known": [
+       "0"
+      ],
+      "published": [
+       "0"
+      ],
+      "known_rule": "derived:law:SUBSTANTIVE_HEAD_IS_ONE_HOT",
+      "interpolated_rule": "derived:law:SUBSTANTIVE_HEAD_IS_ONE_HOT"
+     },
+     {
+      "reading": "wordnet:peoples:people.n.01",
+      "known": [
+       "0"
+      ],
+      "published": [
+       "0"
+      ],
+      "known_rule": "identity:stated",
+      "interpolated_rule": "identity:stated"
+     }
+    ],
+    "cells": 215,
+    "values": {
+     "0": 215
+    },
+    "first_hops": 42,
+    "top_first_hops": [
+     {
+      "first": "class.n.03",
+      "family": "hypernym",
+      "lemma_names": [
+       "class",
+       "stratum",
+       "social_class",
+       "socio-economic_class"
+      ],
+      "cells": 96,
+      "examples": [
+       {
+        "reading": "wiktionary:en-Academe-en-noun-zwHv6pPQ:f6018133a67ea229d7536f5fbe88748d160e20468a88afa82ffbaeb467bf02a6",
+        "lemma": "academe",
+        "gloss": "Alternative spelling of academe."
+       },
+       {
+        "reading": "wiktionary:en-booboisie-en-noun-sIAA7osI:6f7a4e5aae24b42868dcf9a2c510c3ebcef631a28ddad087378ebcb24d1c2ee3",
+        "lemma": "booboisie",
+        "gloss": "A social class made up of ignorant and uncultured people."
+       },
+       {
+        "reading": "wiktionary:en-brotherhood-en-noun-562xqktU:e6cfdc7cf925b5eee42c89ff18f130dc0b101cea0b694a1211b593e4c4f684ee",
+        "lemma": "brotherhood",
+        "gloss": "An association of people for any purpose, such as a society of monks; a fraternity."
+       }
+      ]
+     },
+     {
+      "first": "nation.n.02",
+      "family": "hypernym",
+      "lemma_names": [
+       "nation",
+       "land",
+       "country"
+      ],
+      "cells": 18,
+      "examples": [
+       {
+        "reading": "wiktionary:en-British-en-noun-o4Db7tyn:a1250d4d0a99d2b550536ec0c4c6a600ea05b5b97cfd4b781b48d30ccac9e982",
+        "lemma": "british",
+        "gloss": "Synonym of Welsh: the Welsh people."
+       },
+       {
+        "reading": "wiktionary:en-English-en-noun-en:people_of_England:529f44fa393f5f25a6b901c77e178e5ef3ad4439667b29a4bedf54971aee670b",
+        "lemma": "english",
+        "gloss": "The people of England, e.g., Englishmen and Englishwomen."
+       },
+       {
+        "reading": "wiktionary:en-English-en-noun-en:people_who_are_not_Amish:9265b9ff227f51ab14457714eec551da15fd03908c38e0b1b93d29fa96e20ebc",
+        "lemma": "english",
+        "gloss": "The non-Amish, people outside the Amish faith and community."
+       }
+      ]
+     },
+     {
+      "first": "coevals.n.01",
+      "family": "hypernym",
+      "lemma_names": [
+       "coevals",
+       "contemporaries",
+       "generation"
+      ],
+      "cells": 13,
+      "examples": [
+       {
+        "reading": "wordnet:beatniks:beat_generation.n.01",
+        "lemma": "beatniks",
+        "gloss": "a United States youth subculture of the 1950s; rejected possessions or regular work or traditional dress; for communal living and psychedelic drugs and anarchis"
+       },
+       {
+        "reading": "wordnet:beats:beat_generation.n.01",
+        "lemma": "beats",
+        "gloss": "a United States youth subculture of the 1950s; rejected possessions or regular work or traditional dress; for communal living and psychedelic drugs and anarchis"
+       },
+       {
+        "reading": "wordnet:bikers:rockers.n.01",
+        "lemma": "bikers",
+        "gloss": "originally a British youth subculture that evolved out of the teddy boys in the 1960s; wore black leather jackets and jeans and boots; had greased hair and rode"
+       }
+      ]
+     },
+     {
+      "first": "folk.n.01",
+      "family": "hypernym",
+      "lemma_names": [
+       "folk",
+       "folks",
+       "common_people"
+      ],
+      "cells": 11,
+      "examples": [
+       {
+        "reading": "wiktionary:en-folk-en-noun-wZ9XBXDQ:494ca6443926385b47c68033982bda855e8e25849cdfbff83fa744a0708fb32e",
+        "lemma": "folk",
+        "gloss": "People, persons."
+       },
+       {
+        "reading": "wiktionary:en-riffraff-en-noun-i8kSUhxs:91408859710b626be3721fc4610fff88eb0c156dca400da1660c8655007bc1d6",
+        "lemma": "riffraff",
+        "gloss": "The rabble; crowds; people of a low, disreputable or undesirable class or position."
+       },
+       {
+        "reading": "wordnet:countryfolk:country_people.n.02",
+        "lemma": "countryfolk",
+        "gloss": "people raised in or living in a rural environment; rustics"
+       }
+      ]
+     },
+     {
+      "first": "populace.n.01",
+      "family": "hypernym",
+      "lemma_names": [
+       "populace",
+       "public",
+       "world"
+      ],
+      "cells": 7,
+      "examples": [
+       {
+        "reading": "wiktionary:en-populace-en-noun-qX~QZANK:7d83d7975886daa8f2c7c1501251742e6eb5a89cbb8e459071b2db33992353f6",
+        "lemma": "populace",
+        "gloss": "The common people of a nation."
+       },
+       {
+        "reading": "wordnet:admass:admass.n.01",
+        "lemma": "admass",
+        "gloss": "the segment of the public that is easily influenced by mass media (chiefly British)"
+       },
+       {
+        "reading": "wordnet:populace:populace.n.01",
+        "lemma": "populace",
+        "gloss": "people in general considered as a whole"
+       }
+      ]
+     },
+     {
+      "first": "clientele.n.01",
+      "family": "hypernym",
+      "lemma_names": [
+       "clientele",
+       "patronage",
+       "business"
+      ],
+      "cells": 6,
+      "examples": [
+       {
+        "reading": "wiktionary:en-business-en-noun-KmlNVwf3:02710225fb12d716d95c216f2f4815dd1b9193de20d4c2235d24bb5a61d4aad4",
+        "lemma": "business",
+        "gloss": "One's dealings; patronage."
+       },
+       {
+        "reading": "wiktionary:en-clientele-en-noun-UBsroqpi:e87b1c6054c31b9600485d2767a0222ae395f1395f3087077f608d9e7baf87ca",
+        "lemma": "clientele",
+        "gloss": "The body or class of people who frequent an establishment or purchase a service, especially when considered as forming a more-or-less homogeneous group of clien"
+       },
+       {
+        "reading": "wordnet:business:clientele.n.01",
+        "lemma": "business",
+        "gloss": "customers collectively"
+       }
+      ]
+     },
+     {
+      "first": "age_group.n.01",
+      "family": "hypernym",
+      "lemma_names": [
+       "age_group",
+       "age_bracket",
+       "cohort"
+      ],
+      "cells": 5,
+      "examples": [
+       {
+        "reading": "wordnet:aged:aged.n.01",
+        "lemma": "aged",
+        "gloss": "people who are old collectively"
+       },
+       {
+        "reading": "wordnet:cohort:age_group.n.01",
+        "lemma": "cohort",
+        "gloss": "a group of people having approximately the same age"
+       },
+       {
+        "reading": "wordnet:elderly:aged.n.01",
+        "lemma": "elderly",
+        "gloss": "people who are old collectively"
+       }
+      ]
+     },
+     {
+      "first": "poor_people.n.01",
+      "family": "hypernym",
+      "lemma_names": [
+       "poor_people",
+       "poor"
+      ],
+      "cells": 5,
+      "examples": [
+       {
+        "reading": "wiktionary:en-poor-en-noun-Uev85HYU:ccdc2ade0b5f23d14b6e3acb6c214508194f2f9623fe6d2b7731057b64293b18",
+        "lemma": "poor",
+        "gloss": "The poor people of a society or the world collectively, the poor class of a society."
+       },
+       {
+        "reading": "wiktionary:en-poor-en-noun-en:poor_person:da30b04944a55bbec4db01266b39924e2498e1cef0914c489e6abf0edfb9b43d",
+        "lemma": "poor",
+        "gloss": "A poor person."
+       },
+       {
+        "reading": "wordnet:homeless:homeless.n.02",
+        "lemma": "homeless",
+        "gloss": "poor people who unfortunately do not have a home to live in"
+       }
+      ]
+     },
+     {
+      "first": "rich_people.n.01",
+      "family": "hypernym",
+      "lemma_names": [
+       "rich_people",
+       "rich"
+      ],
+      "cells": 4,
+      "examples": [
+       {
+        "reading": "wiktionary:en-rich-en-noun-uJy1RMVj:a283a77e84466fed4aed743ab8bf04caf619f9c6b9d66ba16db5f6a29ccc81c9",
+        "lemma": "rich",
+        "gloss": "The rich people of a society or the world collectively, the rich class of a society."
+       },
+       {
+        "reading": "wiktionary:en-riches-en-noun-fzljONwj:2e951d9096ed2cbbc4ffe761d6b2e78d7ae6f816a520768fcb8973c9350024b6",
+        "lemma": "riches",
+        "gloss": "Rich people."
+       },
+       {
+        "reading": "wordnet:rich:rich_people.n.01",
+        "lemma": "rich",
+        "gloss": "people who have possessions and wealth (considered as a group)"
+       }
+      ]
+     },
+     {
+      "first": "disabled.n.01",
+      "family": "hypernym",
+      "lemma_names": [
+       "disabled",
+       "handicapped"
+      ],
+      "cells": 3,
+      "examples": [
+       {
+        "reading": "wiktionary:en-handicapped-en-noun-wlyyxAG2:099bf851c9ae3ebf70b3358db53e6e9c600a0ac4820fefdc3ab8f6067137e175",
+        "lemma": "handicapped",
+        "gloss": "A disabled person."
+       },
+       {
+        "reading": "wordnet:disabled:disabled.n.01",
+        "lemma": "disabled",
+        "gloss": "people collectively who are crippled or otherwise physically handicapped"
+       },
+       {
+        "reading": "wordnet:handicapped:disabled.n.01",
+        "lemma": "handicapped",
+        "gloss": "people collectively who are crippled or otherwise physically handicapped"
+       }
+      ]
+     },
+     {
+      "first": "episcopacy.n.01",
+      "family": "hypernym",
+      "lemma_names": [
+       "episcopacy",
+       "episcopate"
+      ],
+      "cells": 3,
+      "examples": [
+       {
+        "reading": "wiktionary:en-episcopacy-en-noun-XP5EBTgu:4d7dd78685f52108848e674687d151dd63872e3bc432297cf51422ee1d7ae802",
+        "lemma": "episcopacy",
+        "gloss": "Bishops collectively: Synonym of episcopate."
+       },
+       {
+        "reading": "wordnet:episcopacy:episcopacy.n.01",
+        "lemma": "episcopacy",
+        "gloss": "the collective body of bishops"
+       },
+       {
+        "reading": "wordnet:episcopate:episcopacy.n.01",
+        "lemma": "episcopate",
+        "gloss": "the collective body of bishops"
+       }
+      ]
+     },
+     {
+      "first": "initiate.n.03",
+      "family": "hypernym",
+      "lemma_names": [
+       "initiate",
+       "enlightened"
+      ],
+      "cells": 3,
+      "examples": [
+       {
+        "reading": "wordnet:enlightened:initiate.n.03",
+        "lemma": "enlightened",
+        "gloss": "people who have been introduced to the mysteries of some field or activity"
+       },
+       {
+        "reading": "wordnet:initiate:initiate.n.03",
+        "lemma": "initiate",
+        "gloss": "people who have been introduced to the mysteries of some field or activity"
+       },
+       {
+        "reading": "wordnet:initiates:initiate.n.03",
+        "lemma": "initiates",
+        "gloss": "people who have been introduced to the mysteries of some field or activity"
+       }
+      ]
+     },
+     {
+      "first": "population.n.01",
+      "family": "hypernym",
+      "lemma_names": [
+       "population"
+      ],
+      "cells": 3,
+      "examples": [
+       {
+        "reading": "wiktionary:en-population-en-noun-80R5rJot:e61c6b7c94f4a96aa7373ea19e5f6f0a86db05f4185c44a919030a78727c9d75",
+        "lemma": "population",
+        "gloss": "The people living within a political or geographical boundary."
+       },
+       {
+        "reading": "wordnet:population:population.n.01",
+        "lemma": "population",
+        "gloss": "the people who inhabit a territory or state"
+       },
+       {
+        "reading": "wordnet:populations:population.n.01",
+        "lemma": "populations",
+        "gloss": "the people who inhabit a territory or state"
+       }
+      ]
+     },
+     {
+      "first": "dead.n.01",
+      "family": "hypernym",
+      "lemma_names": [
+       "dead"
+      ],
+      "cells": 2,
+      "examples": [
+       {
+        "reading": "wordnet:dead:dead.n.01",
+        "lemma": "dead",
+        "gloss": "people who are no longer living"
+       },
+       {
+        "reading": "wordnet:slain:slain.n.01",
+        "lemma": "slain",
+        "gloss": "people who have been slain (as in battle)"
+       }
+      ]
+     },
+     {
+      "first": "defeated.n.01",
+      "family": "hypernym",
+      "lemma_names": [
+       "defeated",
+       "discomfited"
+      ],
+      "cells": 2,
+      "examples": [
+       {
+        "reading": "wordnet:defeated:defeated.n.01",
+        "lemma": "defeated",
+        "gloss": "people who are defeated"
+       },
+       {
+        "reading": "wordnet:discomfited:defeated.n.01",
+        "lemma": "discomfited",
+        "gloss": "people who are defeated"
+       }
+      ]
+     },
+     {
+      "first": "doomed.n.01",
+      "family": "hypernym",
+      "lemma_names": [
+       "doomed",
+       "lost"
+      ],
+      "cells": 2,
+      "examples": [
+       {
+        "reading": "wordnet:doomed:doomed.n.01",
+        "lemma": "doomed",
+        "gloss": "people who are destined to die soon"
+       },
+       {
+        "reading": "wordnet:lost:doomed.n.01",
+        "lemma": "lost",
+        "gloss": "people who are destined to die soon"
+       }
+      ]
+     },
+     {
+      "first": "enemy.n.03",
+      "family": "hypernym",
+      "lemma_names": [
+       "enemy"
+      ],
+      "cells": 2,
+      "examples": [
+       {
+        "reading": "wordnet:enemies:enemy.n.03",
+        "lemma": "enemies",
+        "gloss": "any hostile group of people"
+       },
+       {
+        "reading": "wordnet:enemy:enemy.n.03",
+        "lemma": "enemy",
+        "gloss": "any hostile group of people"
+       }
+      ]
+     },
+     {
+      "first": "nationality.n.01",
+      "family": "hypernym",
+      "lemma_names": [
+       "nationality"
+      ],
+      "cells": 2,
+      "examples": [
+       {
+        "reading": "wiktionary:en-nationality-en-noun-xRLCcsZG:6e8188676a2303423f9dfc0d3e1973376ed40607ad6ee9500a5c43005f13af55",
+        "lemma": "nationality",
+        "gloss": "A people sharing a common origin, culture and/or language, and possibly constituting a nation-state."
+       },
+       {
+        "reading": "wordnet:nationality:nationality.n.01",
+        "lemma": "nationality",
+        "gloss": "people having common origins or traditions and often comprising a nation"
+       }
+      ]
+     },
+     {
+      "first": "pocket.n.07",
+      "family": "hypernym",
+      "lemma_names": [
+       "pocket"
+      ],
+      "cells": 2,
+      "examples": [
+       {
+        "reading": "wordnet:pocket:pocket.n.07",
+        "lemma": "pocket",
+        "gloss": "a small isolated group of people"
+       },
+       {
+        "reading": "wordnet:pockets:pocket.n.07",
+        "lemma": "pockets",
+        "gloss": "a small isolated group of people"
+       }
+      ]
+     },
+     {
+      "first": "timid.n.01",
+      "family": "hypernym",
+      "lemma_names": [
+       "timid",
+       "cautious"
+      ],
+      "cells": 2,
+      "examples": [
+       {
+        "reading": "wordnet:cautious:timid.n.01",
+        "lemma": "cautious",
+        "gloss": "people who are fearful and cautious"
+       },
+       {
+        "reading": "wordnet:timid:timid.n.01",
+        "lemma": "timid",
+        "gloss": "people who are fearful and cautious"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "origin": "kind.n.01",
+    "bank": "SOMEONE",
+    "origin_lemma_names": [
+     "kind",
+     "sort",
+     "form",
+     "variety"
+    ],
+    "origin_cell": [
+     {
+      "reading": "wordnet:form:kind.n.01",
+      "known": [
+       "0"
+      ],
+      "published": [
+       "0"
+      ],
+      "known_rule": "identity:stated",
+      "interpolated_rule": "identity:stated"
+     },
+     {
+      "reading": "wordnet:forms:kind.n.01",
+      "known": [
+       "0"
+      ],
+      "published": [
+       "0"
+      ],
+      "known_rule": "identity:stated",
+      "interpolated_rule": "identity:stated"
+     },
+     {
+      "reading": "wordnet:kind:kind.n.01",
+      "known": [
+       "0"
+      ],
+      "published": [
+       "0"
+      ],
+      "known_rule": "derived:law:SUBSTANTIVE_HEAD_IS_ONE_HOT",
+      "interpolated_rule": "derived:law:SUBSTANTIVE_HEAD_IS_ONE_HOT"
+     },
+     {
+      "reading": "wordnet:kinds:kind.n.01",
+      "known": [
+       "0"
+      ],
+      "published": [
+       "0"
+      ],
+      "known_rule": "identity:stated",
+      "interpolated_rule": "identity:stated"
+     },
+     {
+      "reading": "wordnet:sort:kind.n.01",
+      "known": [
+       "0"
+      ],
+      "published": [
+       "0"
+      ],
+      "known_rule": "identity:stated",
+      "interpolated_rule": "identity:stated"
+     },
+     {
+      "reading": "wordnet:sorts:kind.n.01",
+      "known": [
+       "0"
+      ],
+      "published": [
+       "0"
+      ],
+      "known_rule": "identity:stated",
+      "interpolated_rule": "identity:stated"
+     },
+     {
+      "reading": "wordnet:varieties:kind.n.01",
+      "known": [
+       "0"
+      ],
+      "published": [
+       "0"
+      ],
+      "known_rule": "identity:stated",
+      "interpolated_rule": "identity:stated"
+     },
+     {
+      "reading": "wordnet:variety:kind.n.01",
+      "known": [
+       "0"
+      ],
+      "published": [
+       "0"
+      ],
+      "known_rule": "identity:stated",
+      "interpolated_rule": "identity:stated"
+     }
+    ],
+    "cells": 68,
+    "values": {
+     "0": 68
+    },
+    "first_hops": 19,
+    "top_first_hops": [
+     {
+      "first": "type.n.01",
+      "family": "hypernym",
+      "lemma_names": [
+       "type"
+      ],
+      "cells": 20,
+      "examples": [
+       {
+        "reading": "wiktionary:en-nature-en-noun-9utai3nS:9b3d19c63c40fd14aa3f949e6630ad1c7df801c5808d087e1bfe2c74d904c260",
+        "lemma": "nature",
+        "gloss": "A requirement or powerful impulse of the body's physical form, especially\nSexual desire."
+       },
+       {
+        "reading": "wiktionary:en-nature-en-noun-BqdFZE8m:eebc8a25715b947a190c23c83b83d4c0070689210b625c559953f8055709b34a",
+        "lemma": "nature",
+        "gloss": "A product of the body's physical form, especially semen and vaginal fluids, menstrual fluid, and (obsolete) feces."
+       },
+       {
+        "reading": "wiktionary:en-nature-en-noun-FBdpXFJD:96a129c987aece49a15328f065488bb2f3d7520725885e645ed027865cecf51f",
+        "lemma": "nature",
+        "gloss": "A part of the body's physical form, especially (obsolete) the female genitalia."
+       }
+      ]
+     },
+     {
+      "first": "species.n.02",
+      "family": "hypernym",
+      "lemma_names": [
+       "species"
+      ],
+      "cells": 6,
+      "examples": [
+       {
+        "reading": "wiktionary:en-species-en-noun-6k8M8e74:e5881b9997273c4f4dd1dd95a71a2593a4c449ad4e746aa9aa13c95f9f35aa1f",
+        "lemma": "species",
+        "gloss": "A type or kind. (Compare race.)\nA group of sexually reproducing organisms of which any two individuals of the appropriate sexes or mating types can produce fert"
+       },
+       {
+        "reading": "wiktionary:en-species-en-noun-RHTMBmr7:21062476f2b4c614ab4589c44b101b12b9023bfbfa13f601d6fdd81c94aca0be",
+        "lemma": "species",
+        "gloss": "A type or kind. (Compare race.)"
+       },
+       {
+        "reading": "wiktionary:en-species-en-noun-Y0gWSs-S:ae49ef03574ef93a4f584b39a1c6551f40516dfcb91fc0d468fac189089e8739",
+        "lemma": "species",
+        "gloss": "A type or kind. (Compare race.)\nA particular type of atom, molecule, ion or other particle."
+       }
+      ]
+     },
+     {
+      "first": "brand.n.02",
+      "family": "hypernym",
+      "lemma_names": [
+       "brand",
+       "make"
+      ],
+      "cells": 5,
+      "examples": [
+       {
+        "reading": "wiktionary:en-brand-en-noun-mBWEgNfb:dc21a783d86a3e68d148838400ff5247a9b3c16891fedd6eb039d0c608e8ed7b",
+        "lemma": "brand",
+        "gloss": "Any specific type or variety of something; a distinct style or manner."
+       },
+       {
+        "reading": "wiktionary:en-make-en-noun-en:brand__marque__manufacturer:c64879842325e0547b2a95fc7ca0b8c83d8c7619a3e83c6c77400772b0df431f",
+        "lemma": "make",
+        "gloss": "Brand; marque; manufacturer; maker."
+       },
+       {
+        "reading": "wordnet:brand:brand.n.02",
+        "lemma": "brand",
+        "gloss": "a recognizable kind"
+       }
+      ]
+     },
+     {
+      "first": "flavor.n.03",
+      "family": "hypernym",
+      "lemma_names": [
+       "flavor",
+       "flavour"
+      ],
+      "cells": 5,
+      "examples": [
+       {
+        "reading": "wiktionary:en-flavor-en-noun-en:variety_of_taste:5c7764a0b883b1a309e7907f2b1abac8b3eec6217b9ed6f81af9306fefe699f2",
+        "lemma": "flavor",
+        "gloss": "A variety (of taste) attributed to an object (food, candy, chewing gum, medicine, etc)."
+       },
+       {
+        "reading": "wordnet:charm:charm.n.04",
+        "lemma": "charm",
+        "gloss": "(physics) one of the six flavors of quark"
+       },
+       {
+        "reading": "wordnet:flavor:flavor.n.03",
+        "lemma": "flavor",
+        "gloss": "(physics) the six kinds of quarks"
+       }
+      ]
+     },
+     {
+      "first": "art_form.n.01",
+      "family": "hypernym",
+      "lemma_names": [
+       "art_form"
+      ],
+      "cells": 4,
+      "examples": [
+       {
+        "reading": "wordnet:gothic:gothic.n.03",
+        "lemma": "gothic",
+        "gloss": "a style of architecture developed in northern France that spread throughout Europe between the 12th and 16th centuries; characterized by slender vertical piers "
+       },
+       {
+        "reading": "wordnet:moorish:moorish.n.01",
+        "lemma": "moorish",
+        "gloss": "a style of architecture common in Spain from the 13th to 16th centuries; characterized by horseshoe-shaped arches"
+       },
+       {
+        "reading": "wordnet:perpendicular:perpendicular.n.02",
+        "lemma": "perpendicular",
+        "gloss": "a Gothic style in 14th and 15th century England; characterized by vertical lines and a four-centered (Tudor) arch and fan vaulting"
+       }
+      ]
+     },
+     {
+      "first": "color.n.07",
+      "family": "hypernym",
+      "lemma_names": [
+       "color",
+       "colour"
+      ],
+      "cells": 4,
+      "examples": [
+       {
+        "reading": "wordnet:color:color.n.07",
+        "lemma": "color",
+        "gloss": "(physics) the characteristic of quarks that determines their role in the strong interaction"
+       },
+       {
+        "reading": "wordnet:colors:color.n.07",
+        "lemma": "colors",
+        "gloss": "(physics) the characteristic of quarks that determines their role in the strong interaction"
+       },
+       {
+        "reading": "wordnet:colour:color.n.07",
+        "lemma": "colour",
+        "gloss": "(physics) the characteristic of quarks that determines their role in the strong interaction"
+       }
+      ]
+     },
+     {
+      "first": "like.n.02",
+      "family": "hypernym",
+      "lemma_names": [
+       "like",
+       "ilk"
+      ],
+      "cells": 4,
+      "examples": [
+       {
+        "reading": "wiktionary:en-ilk-en-noun-tWPZuQgz:6aa1d42d6a36d92c0d12bcc5b47aa049d5e15fbaf2d8a4eeeffd355131e3198a",
+        "lemma": "ilk",
+        "gloss": "A type, race or category; a group of entities that have common characteristics such that they may be grouped together."
+       },
+       {
+        "reading": "wordnet:ilk:like.n.02",
+        "lemma": "ilk",
+        "gloss": "a kind of person"
+       },
+       {
+        "reading": "wordnet:like:like.n.02",
+        "lemma": "like",
+        "gloss": "a kind of person"
+       }
+      ]
+     },
+     {
+      "first": "description.n.03",
+      "family": "hypernym",
+      "lemma_names": [
+       "description"
+      ],
+      "cells": 2,
+      "examples": [
+       {
+        "reading": "wordnet:description:description.n.03",
+        "lemma": "description",
+        "gloss": "sort or variety"
+       },
+       {
+        "reading": "wordnet:descriptions:description.n.03",
+        "lemma": "descriptions",
+        "gloss": "sort or variety"
+       }
+      ]
+     },
+     {
+      "first": "genre.n.01",
+      "family": "hypernym",
+      "lemma_names": [
+       "genre"
+      ],
+      "cells": 2,
+      "examples": [
+       {
+        "reading": "wiktionary:en-genre-en-noun-4B4FrZUM:06da51c1ec4f56c63a53678daab37061a08f56f53c04bde31bd7ff50ae1eec7f",
+        "lemma": "genre",
+        "gloss": "A kind; a stylistic category or sort, especially of literature or other artworks."
+       },
+       {
+        "reading": "wordnet:genre:genre.n.01",
+        "lemma": "genre",
+        "gloss": "a kind of literary or artistic work"
+       }
+      ]
+     },
+     {
+      "first": "genus.n.01",
+      "family": "hypernym",
+      "lemma_names": [
+       "genus"
+      ],
+      "cells": 2,
+      "examples": [
+       {
+        "reading": "wiktionary:en-genus-en-noun-en:biotaxonomic_rank_above_species:e8e464d1d410b14ab90df32f12ddd679adbd681093c36e298e107d620c6a628e",
+        "lemma": "genus",
+        "gloss": "A category in the classification of organisms, ranking below family (Lat. familia) and above species."
+       },
+       {
+        "reading": "wordnet:genus:genus.n.01",
+        "lemma": "genus",
+        "gloss": "a general kind of something"
+       }
+      ]
+     },
+     {
+      "first": "like.n.01",
+      "family": "hypernym",
+      "lemma_names": [
+       "like",
+       "the_like",
+       "the_likes_of"
+      ],
+      "cells": 2,
+      "examples": [
+       {
+        "reading": "wordnet:like:like.n.01",
+        "lemma": "like",
+        "gloss": "a similar kind; ,"
+       },
+       {
+        "reading": "wordnet:likes:like.n.01",
+        "lemma": "likes",
+        "gloss": "a similar kind; ,"
+       }
+      ]
+     },
+     {
+      "first": "manner.n.03",
+      "family": "hypernym",
+      "lemma_names": [
+       "manner"
+      ],
+      "cells": 2,
+      "examples": [
+       {
+        "reading": "wordnet:manner:manner.n.03",
+        "lemma": "manner",
+        "gloss": "a kind"
+       },
+       {
+        "reading": "wordnet:manners:manner.n.03",
+        "lemma": "manners",
+        "gloss": "a kind"
+       }
+      ]
+     },
+     {
+      "first": "model.n.02",
+      "family": "hypernym",
+      "lemma_names": [
+       "model"
+      ],
+      "cells": 2,
+      "examples": [
+       {
+        "reading": "wordnet:model:model.n.02",
+        "lemma": "model",
+        "gloss": "a type of product"
+       },
+       {
+        "reading": "wordnet:models:model.n.02",
+        "lemma": "models",
+        "gloss": "a type of product"
+       }
+      ]
+     },
+     {
+      "first": "stripe.n.04",
+      "family": "hypernym",
+      "lemma_names": [
+       "stripe"
+      ],
+      "cells": 2,
+      "examples": [
+       {
+        "reading": "wordnet:stripe:stripe.n.04",
+        "lemma": "stripe",
+        "gloss": "a kind or category"
+       },
+       {
+        "reading": "wordnet:stripes:stripe.n.04",
+        "lemma": "stripes",
+        "gloss": "a kind or category"
+       }
+      ]
+     },
+     {
+      "first": "style.n.03",
+      "family": "hypernym",
+      "lemma_names": [
+       "style"
+      ],
+      "cells": 2,
+      "examples": [
+       {
+        "reading": "wordnet:style:style.n.03",
+        "lemma": "style",
+        "gloss": "a particular kind (as to appearance)"
+       },
+       {
+        "reading": "wordnet:styles:style.n.03",
+        "lemma": "styles",
+        "gloss": "a particular kind (as to appearance)"
+       }
+      ]
+     },
+     {
+      "first": "antitype.n.02",
+      "family": "hypernym",
+      "lemma_names": [
+       "antitype"
+      ],
+      "cells": 1,
+      "examples": [
+       {
+        "reading": "wordnet:antitype:antitype.n.02",
+        "lemma": "antitype",
+        "gloss": "an opposite or contrasting type"
+       }
+      ]
+     },
+     {
+      "first": "wiktionary:en-kind-en-noun-tWPZuQgz:31ebfb11498c322460267fc03f7b1f48523ac4bc1c4de5578389a426d4d29b18",
+      "family": "aligned",
+      "lemma_names": [],
+      "cells": 1,
+      "examples": [
+       {
+        "reading": "wiktionary:en-kind-en-noun-tWPZuQgz:31ebfb11498c322460267fc03f7b1f48523ac4bc1c4de5578389a426d4d29b18",
+        "lemma": "kind",
+        "gloss": "A type, race or category; a group of entities that have common characteristics such that they may be grouped together."
+       }
+      ]
+     },
+     {
+      "first": "wiktionary:en-kinds-en-noun--UQh0Kpx:1bbf553ca4e96bd30f47a43efe54b93a9ff35f79bf85ee5a18f38dd5a8a3ce64",
+      "family": "aligned",
+      "lemma_names": [],
+      "cells": 1,
+      "examples": [
+       {
+        "reading": "wiktionary:en-kinds-en-noun--UQh0Kpx:1bbf553ca4e96bd30f47a43efe54b93a9ff35f79bf85ee5a18f38dd5a8a3ce64",
+        "lemma": "kinds",
+        "gloss": "plural of kind"
+       }
+      ]
+     },
+     {
+      "first": "wiktionary:en-sort-en-noun-VKy91e~H:d852923a1b603e27bee5b8b59e50f4f3f0742358aa95831c727788b42cfb5005",
+      "family": "aligned",
+      "lemma_names": [],
+      "cells": 1,
+      "examples": [
+       {
+        "reading": "wiktionary:en-sort-en-noun-VKy91e~H:d852923a1b603e27bee5b8b59e50f4f3f0742358aa95831c727788b42cfb5005",
+        "lemma": "sort",
+        "gloss": "Manner, way; form of being or acting."
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "origin": "body.n.01",
+    "bank": "SOMEONE",
+    "origin_lemma_names": [
+     "body",
+     "organic_structure",
+     "physical_structure"
+    ],
+    "origin_cell": [
+     {
+      "reading": "wordnet:bodies:body.n.01",
+      "known": [
+       "0"
+      ],
+      "published": [
+       "0"
+      ],
+      "known_rule": "identity:stated",
+      "interpolated_rule": "identity:stated"
+     },
+     {
+      "reading": "wordnet:body:body.n.01",
+      "known": [
+       "0"
+      ],
+      "published": [
+       "0"
+      ],
+      "known_rule": "derived:law:SUBSTANTIVE_HEAD_IS_ONE_HOT",
+      "interpolated_rule": "derived:law:SUBSTANTIVE_HEAD_IS_ONE_HOT"
+     }
+    ],
+    "cells": 28,
+    "values": {
+     "0": 28
+    },
+    "first_hops": 2,
+    "top_first_hops": [
+     {
+      "first": "human_body.n.01",
+      "family": "hypernym",
+      "lemma_names": [
+       "human_body",
+       "physical_body",
+       "material_body",
+       "soma",
+       "build",
+       "figure",
+       "physique",
+       "anatomy",
+       "shape",
+       "bod",
+       "chassis",
+       "frame",
+       "form",
+       "flesh"
+      ],
+      "cells": 26,
+      "examples": [
+       {
+        "reading": "wiktionary:en-anatomy-en-noun-7NBMakzo:3277354103161d45ab8d84d47104f5329417d9dec9f0fe6d8d4cff6e1b24c75f",
+        "lemma": "anatomy",
+        "gloss": "The study of the parts of any organized body, to discover their situation, structure, and economy."
+       },
+       {
+        "reading": "wiktionary:en-bod-en-noun-v0e5dK1Z:a56e5a52a90e2c989f8ca7c80bff431b218870a3ddbfac2840a8ffac5cf74383",
+        "lemma": "bod",
+        "gloss": "The body."
+       },
+       {
+        "reading": "wiktionary:en-flesh-en-noun-en:Q13119823:511e670ed655d0df973c67fb741432e60e6cddf01c6da6216c97355cdcb815ea",
+        "lemma": "flesh",
+        "gloss": "The soft tissue of the body, especially muscle and fat."
+       }
+      ]
+     },
+     {
+      "first": "live_body.n.01",
+      "family": "hypernym",
+      "lemma_names": [
+       "live_body"
+      ],
+      "cells": 2,
+      "examples": [
+       {
+        "reading": "wordnet:system:system.n.08",
+        "lemma": "system",
+        "gloss": "the living body considered as made up of interdependent components forming a unified whole"
+       },
+       {
+        "reading": "wordnet:systems:system.n.08",
+        "lemma": "systems",
+        "gloss": "the living body considered as made up of interdependent components forming a unified whole"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "origin": "gse_closed_class:pronoun:no%20one",
+    "bank": "SOMEONE",
+    "origin_lemma_names": [],
+    "origin_cell": [
+     {
+      "reading": "gse_closed_class:pronoun:no%20one",
+      "known": [
+       "+1"
+      ],
+      "published": [
+       "+1"
+      ],
+      "known_rule": "stated:gse_closed_class:pronoun:no%20one",
+      "interpolated_rule": "stated:gse_closed_class:pronoun:no%20one"
+     }
+    ],
+    "cells": 1,
+    "values": {
+     "+1": 1
+    },
+    "first_hops": 1,
+    "top_first_hops": [
+     {
+      "first": "wiktionary:en-nobody-en-pron-wn~MbiXW:a69fff86af152a91048da23d78398bc667248d13903c963199115cb4da30b025",
+      "family": "sense_synonym",
+      "lemma_names": [],
+      "cells": 1,
+      "examples": [
+       {
+        "reading": "wiktionary:en-nobody-en-pron-wn~MbiXW:a69fff86af152a91048da23d78398bc667248d13903c963199115cb4da30b025",
+        "lemma": "nobody",
+        "gloss": "Not any person; the logical negation of somebody."
+       }
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ "person_hub": {
+  "origin": "person.n.01",
+  "lemma_names": [
+   "person",
+   "individual",
+   "someone",
+   "somebody",
+   "mortal",
+   "soul"
+  ],
+  "banks": {}
+ },
+ "seconds": 164.9
+}

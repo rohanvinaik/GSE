@@ -15,7 +15,7 @@ import pytest
 
 from GSE.curation.lexicon_builder import nsm, projection
 from GSE.curation.lexicon_builder import obligations as ob
-from GSE.curation.lexicon_builder.cells import BANK_INDEX, BANKS, NEG, POS, START, ZERO
+from GSE.curation.lexicon_builder.cells import BANK_INDEX, BANKS, NEG, POS, SILENT, START, ZERO
 from GSE.curation.lexicon_builder.coherence import Derivation, Observation
 from GSE.curation.lexicon_builder.inventory import Reading
 
@@ -46,18 +46,23 @@ READINGS = (
 ANIMAL, DOG, CAT, HORSE, BIRD, RUN, GRIM, ZORB1, ZORB2 = range(len(READINGS))
 
 
-def _lens() -> projection.LensOutput:
-    rows = np.array([DOG, CAT, HORSE], dtype=np.int64)
+def _lens(quiet: bool = False) -> projection.LensOutput:
+    """The test lens; with `quiet`, a second rule whose authored domain is {0, SILENT} on zorb 2's HEAR."""
+    rows, cols, allowed = [DOG, CAT, HORSE], [BANK_INDEX["MOVE"]] * 3, [POS] * 3
+    rules, premise_ids, rule_ids = [0, 0, 0], ["vn:t:dog", "vn:t:cat", "vn:t:horse"], ["TEST_MOVES"]
+    if quiet:
+        rows, cols, allowed = rows + [ZORB2], cols + [BANK_INDEX["HEAR"]], allowed + [ZERO | SILENT]
+        rules, premise_ids, rule_ids = rules + [1], premise_ids + ["vn:t:zorb"], rule_ids + ["TEST_QUIET"]
     restrictions = projection.Restrictions(
-        rows=rows,
-        cols=np.full(3, BANK_INDEX["MOVE"], dtype=np.int64),
-        allowed=np.full(3, POS, dtype=np.uint8),
-        rules=np.zeros(3, dtype=np.int32),
-        premises=np.arange(3, dtype=np.int32),
-        rule_ids=("TEST_MOVES",),
-        warrants=("a test lens rule",),
-        premise_ids=("vn:t:dog", "vn:t:cat", "vn:t:horse"),
-        rule_sources=("verbnet",),
+        rows=np.array(rows, dtype=np.int64),
+        cols=np.array(cols, dtype=np.int64),
+        allowed=np.array(allowed, dtype=np.uint8),
+        rules=np.array(rules, dtype=np.int32),
+        premises=np.arange(len(rows), dtype=np.int32),
+        rule_ids=tuple(rule_ids),
+        warrants=("a test lens rule",) * len(rule_ids),
+        premise_ids=tuple(premise_ids),
+        rule_sources=("verbnet",) * len(rule_ids),
     )
     zorb = ob.Obligation("TEST_ZORB_ALIVE", "ALIVE", POS, np.array([ZORB1, ZORB2]), 0, ("usas:t:zorb",))
     return projection.LensOutput(restrictions, {}, [zorb], {})
@@ -283,3 +288,32 @@ def test_a_known_located_obligation_is_a_stated_observation_of_its_source(outcom
     discovery = rounds[0]["discovery"]
     assert discovery["located_obligation_observations"] == 1  # the zorb group, located on its second reading
     assert discovery["located_observations_by_family"] == {"lens": 1}
+
+
+def test_each_round_is_measured_and_the_final_state_collapses_into_measured_senses(outcome):
+    inputs, rounds, final = outcome
+    assert {"orthogonal", "measure"} <= set(rounds[0]) and "rules" in rounds[0]["measure"]
+    collapsed = R.sense_collapse.collapse(R.sense_round(inputs, final))
+    residual = sum(len(w.residuals) for w in collapsed.words)
+    assert int((collapsed.sense_of >= 0).sum()) + residual == len(READINGS)
+    measured = R.measure.receipt(
+        final.settlement,
+        inputs.readings,
+        final.relations,
+        counts={},
+        senses=collapsed.columns(inputs.readings),
+        sense_scopes=R.sense_layer_scopes(collapsed, final),
+    )
+    assert {"census", "frequency", "H"} <= set(measured["layers"]["known"]["senses"])
+
+
+def test_an_unwarranted_zero_or_silent_cell_is_written_zero_and_a_warranted_one_is_kept():
+    stated = STATED + (_obs(ZORB1, "HEAR", ZERO | SILENT, "cc:zorb-quiet"),)  # no warrant for silence
+    inputs = R.compose(READINGS, _lens(quiet=True), _nsm(), stated, DERIVED, LINKS)
+    rounds, final = R.run(inputs)
+    assert _cell(final, "known", ZORB1, "HEAR") == ZERO
+    assert _class(inputs, final, "known", ZORB1, "HEAR") == "orthogonal"
+    assert _cell(final, "interpolated", ZORB1, "HEAR") == ZERO
+    assert _class(inputs, final, "interpolated", ZORB1, "HEAR") == "orthogonal"
+    assert rounds[0]["orthogonal"]["known"]["by_bank"] == {"HEAR": 1}
+    assert _cell(final, "known", ZORB2, "HEAR") == ZERO | SILENT  # the lens rule's domain permits silence

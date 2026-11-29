@@ -23,13 +23,14 @@ For each lemma and part of speech, over the round's closed state:
 4. One evidenced definition alone against the core (the one ordinary sense of two or more equal definitions) is an
    out-of-variance exception when it destructively interferes with the core, a load-bearing bank where their states
    have nothing in common: kept apart as its own record, with its interfering banks named, never averaged in.
-5. A sense's encoding, in each layer, is on each bank the states every evidenced member allows. A bank where they
-   allow nothing in common is a recorded conflict, written as the empty mask.
-6. Load-bearing banks: the banks decided in the known layer, on a definition, by a stated, law or admitted-rule
-   warrant (stated premises, profile derivations, lenses, NSM, located obligations and stated identities are all
-   stated warrants; laws include the part-of-speech laws). Inherited values never separate senses, because they are
-   interpolated: the grouping reads the known layer only, and the interpolated layer gives each sense its
-   interpolated encoding.
+5. A sense's encoding, in each layer, is its evidenced members' shared decided values (identical in the known layer
+   by construction), plus what the laws derive. A bank any member leaves open stays open; a bank where decided
+   members disagree (possible in the interpolated layer) is a recorded conflict, written as the empty mask.
+6. Load-bearing banks: the banks decided in the known layer, on a definition, by a stated warrant (stated premises,
+   profile derivations, lenses, NSM, located obligations, stated identities), a law beyond the part-of-speech laws,
+   or an admitted rule. Confined statements count (the lead's ruling of 2026-11-27): the prime profile's confinement
+   forbids generalizing to other words, and homonymy is about the word's own readings. Inherited values never
+   separate senses, because they are interpolated: the grouping reads the known layer only.
 7. Every part of speech present keeps at least one sense. Senses are numbered by their least member reading id:
    there is no main sense and no frequency.
 
@@ -118,6 +119,7 @@ class Sense:
     known: np.ndarray
     interpolated: np.ndarray
     prime: bool = False  # a prime reading's sense
+    roots: dict[str, list[str]] = field(default_factory=dict)  # load-bearing bank -> the rules that decided it
     conflicts: dict[str, dict[str, list[str]]] = field(default_factory=dict)
     splits: dict[str, dict[str, list[str]]] = field(default_factory=dict)  # other sense -> unequal, interfering
     against_core: list[str] = field(default_factory=list)  # an exception's banks incompatible with the core
@@ -135,6 +137,7 @@ class Sense:
             "members": [readings[r].reading_id for r in self.members],
             "evidenced": [readings[r].reading_id for r in self.evidenced],
             "load_bearing": list(self.load_bearing),
+            "roots": self.roots,
             "known": encoding(self.known),
             "interpolated": encoding(self.interpolated),
             "conflicts": self.conflicts,
@@ -162,6 +165,7 @@ class Senses:
     known: State
     interpolated: State
     receipt: dict
+    scopes: dict[str, np.ndarray] = field(default_factory=dict)  # the laws' guard scopes over the senses
 
     def columns(self, readings) -> dict[str, np.ndarray]:
         """Per sense, as `measure.census` takes a population: both layers' masks, lemma, part of speech, kind, and
@@ -190,14 +194,28 @@ def _fits(acc: np.ndarray, mask: np.ndarray) -> bool:
     return bool(((acc & mask) != 0).all())
 
 
+def _shared(masks: np.ndarray) -> tuple[np.ndarray, np.ndarray]:
+    """The members' shared decided values: on each bank the value every member decides identically, open (the
+    starting mask) where any member leaves it open, and empty where decided members disagree (a recorded conflict).
+    Returns the encoding and the conflicting banks."""
+    if not masks.shape[0]:
+        return START.copy(), np.zeros(len(START), dtype=bool)
+    decided = _POPCOUNT[masks] == 1
+    values = np.bitwise_or.reduce(np.where(decided, masks, 0), axis=0)
+    disagree = _POPCOUNT[values] >= 2
+    out = np.where(decided.all(axis=0), values, START).astype(np.uint8)
+    out[disagree] = 0
+    return out, disagree
+
+
 def _combine(masks: np.ndarray) -> np.ndarray:
     return np.bitwise_and.reduce(masks, axis=0) if masks.shape[0] else START.copy()
 
 
 def _conflicts(masks: np.ndarray, rows, readings) -> dict[str, list[str]]:
-    combined = _combine(masks)
+    _, disagree = _shared(masks)
     out = {}
-    for b in np.flatnonzero(combined == 0).tolist():
+    for b in np.flatnonzero(disagree).tolist():
         out[BANKS[b]] = sorted({f"{readings[r].reading_id}:{label(m)}" for r, m in zip(rows, masks[:, b].tolist())})
     return out
 
@@ -277,7 +295,7 @@ def evidence_masks(rnd: Round) -> tuple[np.ndarray, np.ndarray]:
     lawful = cls == code.get("law", -1)
     evidence = (narrowed & (stated | (lawful & ~by_pos_law))).any(axis=1)
     decided = _POPCOUNT[rnd.known] == 1
-    bearing = decided & np.isin(cls, [code[n] for n in LOAD_BEARING_WARRANTS if n in code])
+    bearing = decided & np.isin(cls, [code[n] for n in LOAD_BEARING_WARRANTS if n in code]) & ~by_pos_law
     return evidence, bearing
 
 
@@ -294,12 +312,28 @@ def _sense_facts(senses: list[Sense], facts: dict[str, np.ndarray]) -> dict[str,
     return out
 
 
-def _close(senses: list[Sense], masks: np.ndarray, facts: dict[str, np.ndarray]) -> State:
+def lift(result: Senses, reading_scopes: dict[str, np.ndarray]) -> dict[str, np.ndarray]:
+    """Reading-level scopes as sense-level ones, as the guard facts are: a scope holds of a sense when it holds of
+    every evidenced member (of every member, if none is). An empty lifted scope is kept, so every name resolves."""
+    out = {}
+    for name, mask in reading_scopes.items():
+        held = np.zeros(len(result.senses), dtype=bool)
+        for i, s in enumerate(result.senses):
+            rows = list(s.evidenced) or list(s.members)
+            held[i] = bool(rows) and bool(np.asarray(mask)[rows].all())
+        out[name] = held
+    return out
+
+
+def sense_scopes(senses: list[Sense], facts: dict[str, np.ndarray]) -> dict[str, np.ndarray]:
+    """The laws' guard scopes over the senses: their part of speech, and the facts every evidenced member holds."""
     readings = tuple(Reading(s.sense_id, s.lemma, s.pos, "") for s in senses)
+    return guards.scopes(readings, {r.scope for r in laws.compile_laws()}, facts)
+
+
+def _close(senses: list[Sense], masks: np.ndarray, scopes: dict[str, np.ndarray]) -> State:
     state = State(tuple(s.sense_id for s in senses), masks.copy())
-    relations = laws.compile_laws()
-    scopes = guards.scopes(readings, {r.scope for r in relations}, facts)
-    close(state, relations, scopes)
+    close(state, laws.compile_laws(), scopes)
     return state
 
 
@@ -328,8 +362,12 @@ def collapse(rnd: Round) -> Senses:
             members = tuple(sorted(group.members, key=lambda r: readings[r].reading_id))
             evid = tuple(sorted(group.evidenced, key=lambda r: readings[r].reading_id))
             basis = list(evid) or list(members)
-            interp_basis = [r for r in members if r in set(evid) or (rnd.interpolated[r] != START).any()] or basis
-            k_masks, i_masks = rnd.known[basis], rnd.interpolated[interp_basis]
+            k_masks, i_masks = rnd.known[basis], rnd.interpolated[basis]
+            roots = {
+                BANKS[b]: sorted({rnd.rule_ids[int(rnd.known_rule[r, b])] for r in evid if bearing[r, b]})
+                for b in load.tolist()
+                if bearing[list(evid), b].any()
+            }
             sense = Sense(
                 sense_id=f"sense:{lemma}:{pos}:{n + 1}",
                 lemma=lemma,
@@ -339,13 +377,14 @@ def collapse(rnd: Round) -> Senses:
                 members=members,
                 evidenced=evid,
                 load_bearing=load_names,
-                known=_combine(k_masks),
-                interpolated=_combine(i_masks),
+                known=_shared(k_masks)[0],
+                interpolated=_shared(i_masks)[0],
+                roots=roots,
                 conflicts={
                     k: v
                     for k, v in (
                         ("known", _conflicts(k_masks, basis, readings)),
-                        ("interpolated", _conflicts(i_masks, interp_basis, readings)),
+                        ("interpolated", _conflicts(i_masks, basis, readings)),
                     )
                     if v
                 },
@@ -388,13 +427,66 @@ def collapse(rnd: Round) -> Senses:
         )
     known = np.array(known_rows, dtype=np.uint8).reshape(-1, len(BANKS))
     interpolated = np.array(interpolated_rows, dtype=np.uint8).reshape(-1, len(BANKS))
-    facts = _sense_facts(senses, rnd.facts)
-    known_state, interpolated_state = _close(senses, known, facts), _close(senses, interpolated, facts)
+    scopes = sense_scopes(senses, _sense_facts(senses, rnd.facts))
+    known_state, interpolated_state = _close(senses, known, scopes), _close(senses, interpolated, scopes)
     for i, s in enumerate(senses):
         s.known, s.interpolated = known_state.masks[i], interpolated_state.masks[i]
-    out = Senses(senses, words, sense_of, known_state, interpolated_state, {})
+    out = Senses(senses, words, sense_of, known_state, interpolated_state, {}, scopes)
     out.receipt = census(out, readings) | {"seconds": round(time.perf_counter() - started, 2)}
     return out
+
+
+IDENTITY_COPY = "identity:stated"  # a value a stated identity copied from another reading: not a root of its own
+
+
+def stability(result: Senses, readings, examples: int = 20) -> dict:
+    """Which encodings are stable across their instantiations (03:28; TrialLedger's load-bearing question).
+
+    `single`: senses whose load-bearing values come from one evidenced member while they also hold evidence-free
+    members. `multi`: senses with two or more evidenced members, and for each load-bearing bank whether it rests on
+    independent roots: two or more distinct rules decided it, a value copied by a stated identity not counting as a
+    root of its own. A root is the rule that decided the cell, so two records of one lens rule count as one."""
+    single = [s for s in result.senses if s.kind == "sense" and len(s.evidenced) == 1 and len(s.members) > 1]
+    multi = [s for s in result.senses if len(s.evidenced) >= 2]
+
+    def independent(sense, bank) -> bool:
+        return len({r for r in sense.roots[bank] if r != IDENTITY_COPY}) >= 2
+
+    kinds = Counter()
+    independent_cells, dependent_cells = Counter(), Counter()
+    for sense in multi:
+        flags = [independent(sense, bank) for bank in sense.roots]
+        kinds["all" if flags and all(flags) else "some" if any(flags) else "none"] += 1
+        for bank, flag in zip(sense.roots, flags):
+            (independent_cells if flag else dependent_cells)[bank] += 1
+    shown = sorted(single, key=lambda x: (x.lemma != "see", -len(x.members), x.lemma, x.pos))[:examples]
+    return {
+        "single": {
+            "senses": len(single),
+            "absorbed_members": sum(len(x.members) - 1 for x in single),
+            "cells": sum(len(x.roots) for x in single),
+            "by_bank": dict(Counter(b for x in single for b in x.roots).most_common()),
+            "examples": [
+                {
+                    "word": f"{x.lemma}/{x.pos}",
+                    "sense": x.sense_id,
+                    "evidenced": readings[x.evidenced[0]].reading_id,
+                    "absorbed": len(x.members) - 1,
+                    "values": {b: label(int(x.known[BANKS.index(b)])) for b in x.roots},
+                    "roots": x.roots,
+                }
+                for x in shown
+            ],
+        },
+        "multi": {
+            "senses": len(multi),
+            "by_independence": dict(sorted(kinds.items())),
+            "cells_with_independent_roots": sum(independent_cells.values()),
+            "cells_without": sum(dependent_cells.values()),
+            "independent_by_bank": dict(independent_cells.most_common()),
+            "dependent_by_bank": dict(dependent_cells.most_common()),
+        },
+    }
 
 
 def census(result: Senses, readings) -> dict:
@@ -428,6 +520,7 @@ def census(result: Senses, readings) -> dict:
         },
         "known": result.known.census(),
         "interpolated": result.interpolated.census(),
+        "stability": stability(result, readings),
     }
 
 

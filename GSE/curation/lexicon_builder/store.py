@@ -310,7 +310,9 @@ def sense_rows(npz_path: Path, records_path: Path) -> tuple[list[dict], list[tup
                     "provenance": {
                         "sense_id": sid,
                         "kind": r["kind"],
+                        "prime": r.get("prime", False),
                         "load_bearing": r["load_bearing"],
+                        "roots": r.get("roots", {}),
                         "standing": standing,
                         "known": r["known"],
                         "interpolated": r["interpolated"],

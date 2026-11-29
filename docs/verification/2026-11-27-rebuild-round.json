@@ -1,12 +1,12 @@
 {
  "format": "GSE.rebuild-round/1",
  "code": {
-  "head": "3b4b9adac8c3c6cabb658c78b0ca1f85231d2aa7",
+  "head": "7cec618feafb2e237ea680a76f83da5eb16bcd65",
   "uncommitted": [],
   "sha256": {
    "data/lexicon_builder/rebuild/cohort.jsonl": "67f91348627decc531d4fc6e668b70950e6b6333482df0f8c37a0a446ebf9424",
    "GSE/curation/lexicon_builder/bank_laws.json": "1ff3bf0f05ced92eace8925d65b49b34a3a83fd421c0f45339a77b94b107772b",
-   "scripts/lexicon_rebuild_discovery.py": "a51bffd988e55e35c31b226c066893cbf1a057190ee8585a3b62cd10c7f9a23c",
+   "scripts/lexicon_rebuild_discovery.py": "44f278ad7a9eef16d780e1a44b0f198c7ef71e259f222d691b5473a43d7b6d5c",
    "GSE/curation/lexicon_builder/cells.py": "121a600ab4324b98e7f11135fd3fd7bc895d1ca242848b22dadf35ef23772c67",
    "GSE/curation/lexicon_builder/relations.py": "7b6500d897454919c0e7dbddb5d8ed47cac027fbaee997851de568f80f0ae0f5",
    "GSE/curation/lexicon_builder/closure.py": "3bf17b90bd690dfa177a4ccba6fe297124026e13c25634b924f97c2a6bcffa42",
@@ -14,13 +14,13 @@
    "GSE/curation/lexicon_builder/guards.py": "1105a3e15198fd79413f0e2acf858e8f4c20e6fbcf83f6179ef298961a38a3c7",
    "GSE/curation/lexicon_builder/restrictions.py": "390036868b7c5312f80682f3773b65ee99fad08b0bcc3512fafe5c669cda7f39",
    "GSE/curation/lexicon_builder/projection.py": "d1713c650161f236797a013ef4399e57d1e8c1f589ce34332ce3857c18df9cbd",
-   "GSE/curation/lexicon_builder/nsm.py": "66521f8fa6ded27302c5abc1b266ad33080e54d87e521dc221538bcbb7487521",
+   "GSE/curation/lexicon_builder/nsm.py": "bb98ffb33cf1f25258e7693e8ce4607f92236c78bf03973355c3934dfd7fd032",
    "GSE/curation/lexicon_builder/nsm_frames.py": "93de6c4424e91aa707154a02438cca4e5797ef8e29bf9f2fd38d646371d7b43e",
    "GSE/curation/lexicon_builder/nsm_text.py": "2757d42636a41f2a180f5aa89f98ee63ec962ca1eb71da495f273dca4f04c0b9",
    "GSE/curation/lexicon_builder/nsm_typing.py": "e58528ccb57ef1c7fd4240afaf66dd98c289f1daba9f5e4fc5b3c70fdee969c4",
    "GSE/curation/lexicon_builder/obligations.py": "faf794b61a5898cce14237bcac70b1094840a3705c96d23504b99ad6a655651e",
    "GSE/curation/lexicon_builder/inheritance.py": "6427f452585d95fdf4b05c4fef2ee2442a047118c9a6378f01db4145c4d0afc6",
-   "GSE/curation/lexicon_builder/coherence.py": "4bba689b6802f56367ffe0d194d4d1b342c67daaf2a9bf41781cf3a2e4e3f2ea",
+   "GSE/curation/lexicon_builder/coherence.py": "78791ebdb76456ebba610f0127e2e5e7c0c6d65c901883a8b3fd76e603d67727",
    "GSE/curation/lexicon_builder/admission.py": "8807ddd73e2b8d13766822f49b602a9ab62de064d45644b3c234394d9586f08e",
    "GSE/curation/lexicon_builder/extensions.py": "18a43fe3d210b7c6581ace3b7025fd9679581bda264e0f6c6244e30d138c20a4",
    "GSE/curation/lexicon_builder/identities.py": "49d75affa94256a1fa2312f2ce66f48263552eb7c51f2d4e8d073abcda61a544",
@@ -42,7 +42,7 @@
   "lens_restrictions": 3803,
   "nsm_restrictions": 158,
   "obligations": {
-   "single": 2390,
+   "single": 2650,
    "groups": 255
   },
   "graph": {
@@ -314,7 +314,7 @@
  "rounds": [
   {
    "round": 1,
-   "settle_seconds": 10.53,
+   "settle_seconds": 10.07,
    "links_in_force": 0,
    "known": {
     "bits": 35956032.00914546,
@@ -1456,6 +1456,8 @@
    "discovery": {
     "located_obligation_observations": 0,
     "located_observations_by_family": {},
+    "located_observations_by_family_state": {},
+    "located_groups_by_family": {},
     "stated_cells_excluded_as_conflicts": 2,
     "types": 19117,
     "inner_rounds": [
@@ -1474,8 +1476,8 @@
      }
     ],
     "admitted": [],
-    "admitted_evidence": [],
-    "seconds": 30.53
+    "admitted_and_narrowed_evidence": [],
+    "seconds": 28.98
    },
    "identities": {
     "resolver": true,
@@ -1488,8 +1490,8 @@
     "links_added_by_standing": {}
    },
    "admitted_relations_in_force": 0,
-   "seconds": 44.46,
-   "peak_memory_mb": 9385.1
+   "seconds": 42.06,
+   "peak_memory_mb": 9886.8
   }
  ],
  "final_state": {
@@ -1501,16 +1503,16 @@
  "seconds": {
   "load": {
    "sources": {
-    "verbnet": 0.48,
-    "usas": 0.22,
-    "framenet": 3.16,
-    "ratings": 4.45
+    "verbnet": 0.47,
+    "usas": 0.21,
+    "framenet": 3.07,
+    "ratings": 4.31
    },
-   "load": 11.05,
-   "wordnet": 1.17,
-   "compose": 96.37
+   "load": 10.67,
+   "wordnet": 1.13,
+   "compose": 90.91
   },
-  "total": 156.79
+  "total": 147.63
  },
- "peak_memory_mb": 9385.1
+ "peak_memory_mb": 10030.3
 }
