@@ -2389,6 +2389,502 @@
           "tests/test_lexicon_conditional_rules.py::test_fear_noun_template_does_not_claim_a_verb_or_an_unaligned_frame"
         ]
       }
+    },
+    {
+      "rule_id": "USAS_VERB_MOVING",
+      "kind": "SOURCE_CONTRACT_PROJECTION",
+      "review_state": "FOUNDER_APPROVED",
+      "pos": [
+        "VERB"
+      ],
+      "category": "M1",
+      "signs": "+",
+      "fixed_pole": "+1",
+      "frames": [
+        "Arriving",
+        "Body_movement",
+        "Bringing",
+        "Burying",
+        "Cause_fluidic_motion",
+        "Cause_motion",
+        "Cause_to_move_in_place",
+        "Change_direction",
+        "Cotheme",
+        "Departing",
+        "Dispersal",
+        "Drop_in_on",
+        "Escaping",
+        "Fleeing",
+        "Fluidic_motion",
+        "Getting_underway",
+        "Halt",
+        "Intentional_traversing",
+        "Mass_motion",
+        "Motion",
+        "Motion_directional",
+        "Motion_noise",
+        "Moving_in_place",
+        "Operate_vehicle",
+        "Passing",
+        "Path_shape",
+        "Placing",
+        "Quitting_a_place",
+        "Removing",
+        "Ride_vehicle",
+        "Self_motion",
+        "Setting_out",
+        "Shoot_projectiles",
+        "Smuggling",
+        "Travel",
+        "Traversing",
+        "Vehicle_landing",
+        "Visit_host_arrival",
+        "Visit_host_departure",
+        "Visiting_scenario_arrival",
+        "Visiting_scenario_departing",
+        "Visitor_arrival",
+        "Visitor_departure"
+      ],
+      "frame_roots": [
+        "Motion",
+        "Self_motion",
+        "Cause_motion",
+        "Body_movement",
+        "Arriving",
+        "Departing",
+        "Traversing",
+        "Placing",
+        "Removing",
+        "Bringing",
+        "Path_shape",
+        "Motion_directional",
+        "Change_direction",
+        "Operate_vehicle",
+        "Ride_vehicle",
+        "Escaping",
+        "Quitting_a_place",
+        "Cause_to_move_in_place",
+        "Moving_in_place",
+        "Getting_underway",
+        "Halt",
+        "Mass_motion",
+        "Fluidic_motion"
+      ],
+      "frames_required": "WHERE_FRAMENET_COVERS_THE_LEMMA",
+      "framenet_lookup": "WORD_AND_MORPHOLOGICAL_BASES",
+      "family": "movement",
+      "coordinate": "MOVE",
+      "companions": {},
+      "residual": [],
+      "coverage": "PROVISIONAL_LEMMA_POS_CATEGORY_CONTRACT",
+      "warrant": "USAS guide p.17, M1 Moving, coming and going: \"Terms depicting movement (towards and away from X)\" (data/external/usas/semtags.txt line 100). A verb of M1 has movement as its own content: MOVE +1. An unsigned or '+' tag; a '-' tag is not movement. FrameNet corroborates where it covers the lemma and part of speech: when FrameNet has the word, or one of its morphological base forms (WordNet morphy: exception lists and detachment rules; the USAS lexicon lists inflected forms such as arrived and killed), a lexical unit of it in one of these frames is required; a word FrameNet does not have stands on USAS alone (F115). The frames are the listed roots and their FrameNet Inheritance descendants. Guide p.1-2: a '+' or '-' marks a positive or negative position on the category's scale (\"Antonymity of conceptual classifications is indicated by +/- markers\"). Rohan approved 2026-11-27: \"USAS contracts for prime-aligned verb categories, with FrameNet corroboration where it exists (F115): M1 to MOVE, E1-E6 to FEEL with sign, L1 to ALIVE, Q2 to SAY, X3 to SEE/HEAR/TOUCH.\" (openspec/changes/rebuild-lexicon-symbolic-closure/tasks.md, Rohan's decisions, 2026-11-27)",
+      "decision": "Rohan approved 2026-11-27: \"USAS contracts for prime-aligned verb categories, with FrameNet corroboration where it exists (F115): M1 to MOVE, E1-E6 to FEEL with sign, L1 to ALIVE, Q2 to SAY, X3 to SEE/HEAR/TOUCH.\" (openspec/changes/rebuild-lexicon-symbolic-closure/tasks.md, Rohan's decisions, 2026-11-27)",
+      "research": [
+        "https://ucrel.lancs.ac.uk/usas/usas_guide.pdf#page=17",
+        "data/external/usas/semtags.txt#L100",
+        "https://framenet2.icsi.berkeley.edu/"
+      ],
+      "positive": "arrive.verb, depart.verb and flee.verb (M1; FrameNet Arriving, Departing, Fleeing): MOVE +1",
+      "must_not": "a verb FrameNet covers only outside the motion frames (a price moving in Change_position_on_a_scale alone); an M1 noun or adjective; an M1- tag",
+      "empirical_refs": [],
+      "origin": "FOUNDER_APPROVED_SOURCE_CONTRACT_2026_11_27",
+      "residual_warrants": {},
+      "reading_facts": [],
+      "tier": "CONDITIONAL"
+    },
+    {
+      "rule_id": "USAS_VERB_FEELING",
+      "kind": "SOURCE_CONTRACT_PROJECTION",
+      "review_state": "FOUNDER_APPROVED",
+      "pos": [
+        "VERB"
+      ],
+      "categories": [
+        "E1",
+        "E2",
+        "E3",
+        "E4",
+        "E4.1",
+        "E4.2",
+        "E5",
+        "E6"
+      ],
+      "signs": "+-",
+      "fixed_pole": "+1",
+      "frames": [
+        "Annoyance",
+        "Desiring",
+        "Emotion_active",
+        "Emotion_directed",
+        "Emotion_heat",
+        "Emotions",
+        "Emotions_by_possibility",
+        "Emotions_by_stimulus",
+        "Emotions_of_mental_activity",
+        "Emotions_success_or_failure",
+        "Experiencer_focus",
+        "Experiencer_obj",
+        "Fear",
+        "Feeling",
+        "Ineffability",
+        "Just_found_out",
+        "Mental_stimulus_exp_focus",
+        "Mental_stimulus_stimulus_focus",
+        "Others_situation_as_stimulus",
+        "Preference",
+        "Stimulus_focus"
+      ],
+      "frame_roots": [
+        "Emotions",
+        "Experiencer_focus",
+        "Experiencer_obj",
+        "Emotion_directed",
+        "Emotion_active",
+        "Emotions_of_mental_activity",
+        "Feeling",
+        "Stimulus_focus",
+        "Emotion_heat",
+        "Mental_stimulus_exp_focus",
+        "Mental_stimulus_stimulus_focus"
+      ],
+      "frames_required": "WHERE_FRAMENET_COVERS_THE_LEMMA",
+      "framenet_lookup": "WORD_AND_MORPHOLOGICAL_BASES",
+      "family": "feeling_verb",
+      "coordinate": "FEEL",
+      "companions": {},
+      "residual": [],
+      "coverage": "PROVISIONAL_LEMMA_POS_CATEGORY_CONTRACT",
+      "warrant": "USAS guide p.10-11, E Emotional actions, states and processes: E1 general, E2 liking, E3 calm/violent/angry, E4 happy/sad (E4.1, E4.2), E5 fear/bravery/shock, E6 worry, concern, confident (data/external/usas/semtags.txt lines 54-61). A verb of an E category has a feeling as its own content: FEEL +1, whatever its sign (the sign is the feeling's valence, not its presence). Emotion adjectives and nouns stay with the existing contracts. Only E4.1 is also signed (USAS_VERB_HAPPY_SAD_POLE): the existing contracts sign E5 and E6 only through FrameNet's Fear frame, which has no verbs, and guide p.11 lists AMAZED (-) under E5 and CAREFUL (-) under E6, neither a bad felt state. FrameNet corroborates where it covers the lemma and part of speech: when FrameNet has the word, or one of its morphological base forms (WordNet morphy: exception lists and detachment rules; the USAS lexicon lists inflected forms such as arrived and killed), a lexical unit of it in one of these frames is required; a word FrameNet does not have stands on USAS alone (F115). The frames are the listed roots and their FrameNet Inheritance descendants. Rohan approved 2026-11-27: \"USAS contracts for prime-aligned verb categories, with FrameNet corroboration where it exists (F115): M1 to MOVE, E1-E6 to FEEL with sign, L1 to ALIVE, Q2 to SAY, X3 to SEE/HEAR/TOUCH.\" (openspec/changes/rebuild-lexicon-symbolic-closure/tasks.md, Rohan's decisions, 2026-11-27)",
+      "decision": "Rohan approved 2026-11-27: \"USAS contracts for prime-aligned verb categories, with FrameNet corroboration where it exists (F115): M1 to MOVE, E1-E6 to FEEL with sign, L1 to ALIVE, Q2 to SAY, X3 to SEE/HEAR/TOUCH.\" (openspec/changes/rebuild-lexicon-symbolic-closure/tasks.md, Rohan's decisions, 2026-11-27)",
+      "research": [
+        "https://ucrel.lancs.ac.uk/usas/usas_guide.pdf#page=10",
+        "https://ucrel.lancs.ac.uk/usas/usas_guide.pdf#page=11",
+        "data/external/usas/semtags.txt#L54-L61",
+        "https://framenet2.icsi.berkeley.edu/"
+      ],
+      "positive": "adore.verb (E2+), detest.verb (E2-), dread.verb (E5-), worry.verb (E6-) (FrameNet Experiencer_focus, Experiencer_obj, Emotion_active): FEEL +1",
+      "must_not": "a verb FrameNet covers only outside the emotion frames (E3- violence: beat and batter in Cause_harm, including the inflected battering); an emotion adjective or noun; GOOD from an E5 or E6 sign (care.verb, E6-)",
+      "empirical_refs": [],
+      "origin": "FOUNDER_APPROVED_SOURCE_CONTRACT_2026_11_27",
+      "residual_warrants": {},
+      "reading_facts": [],
+      "tier": "CONDITIONAL"
+    },
+    {
+      "rule_id": "USAS_VERB_HAPPY_SAD_POLE",
+      "kind": "SOURCE_CONTRACT_PROJECTION",
+      "review_state": "FOUNDER_APPROVED",
+      "pos": [
+        "VERB"
+      ],
+      "category": "E4.1",
+      "frames": [
+        "Annoyance",
+        "Emotion_active",
+        "Emotion_directed",
+        "Emotion_heat",
+        "Emotions",
+        "Emotions_by_possibility",
+        "Emotions_by_stimulus",
+        "Emotions_of_mental_activity",
+        "Emotions_success_or_failure",
+        "Experiencer_focus",
+        "Fear",
+        "Feeling",
+        "Just_found_out",
+        "Mental_stimulus_exp_focus",
+        "Others_situation_as_stimulus"
+      ],
+      "frame_roots": [
+        "Emotions",
+        "Experiencer_focus",
+        "Experiencer_obj",
+        "Emotion_directed",
+        "Emotion_active",
+        "Emotions_of_mental_activity",
+        "Feeling",
+        "Stimulus_focus",
+        "Emotion_heat",
+        "Mental_stimulus_exp_focus",
+        "Mental_stimulus_stimulus_focus"
+      ],
+      "frames_excluded": [
+        "Desiring",
+        "Experiencer_obj",
+        "Ineffability",
+        "Mental_stimulus_stimulus_focus",
+        "Preference",
+        "Stimulus_focus"
+      ],
+      "frames_required": "ALWAYS",
+      "framenet_lookup": "WORD_AND_MORPHOLOGICAL_BASES",
+      "family": "feeling_verb",
+      "coordinate": "GOOD",
+      "companions": {
+        "FEEL": "+1"
+      },
+      "residual": [],
+      "coverage": "PROVISIONAL_LEMMA_POS_CATEGORY_CONTRACT",
+      "warrant": "USAS guide p.10, E4.1 Happy/sad: Happy, \"Terms depicting (level of) happiness\" (data/external/usas/semtags.txt line 58). As in USAS_OWN_HAPPY_SAD_STATE, the signed tag locates the experiencer's felt valence: E4.1+ GOOD +1, E4.1- GOOD -1, with FEEL +1 on the same reading; GOOD concerns the quality of the feeling, not a judgement of its bearer. An unsigned tag fixes no pole. That contract's must_not is \"delighted.verb as a cause of another person's emotion\", so the frames are the experiencer-subject emotion frames: the feeling family without Experiencer_obj, Stimulus_focus, Mental_stimulus_stimulus_focus and Ineffability (the stimulus is the subject) or Desiring and Preference (wanting and preferring, not a felt valence). FrameNet is ALWAYS required: without a frame the experiencer reading cannot be told from the causative one. Lookup on the word and its morphological bases (WordNet morphy). Guide p.1-2: a '+' or '-' marks a positive or negative position on the category's scale (\"Antonymity of conceptual classifications is indicated by +/- markers\"). Rohan approved 2026-11-27: \"USAS contracts for prime-aligned verb categories, with FrameNet corroboration where it exists (F115): M1 to MOVE, E1-E6 to FEEL with sign, L1 to ALIVE, Q2 to SAY, X3 to SEE/HEAR/TOUCH.\" (openspec/changes/rebuild-lexicon-symbolic-closure/tasks.md, Rohan's decisions, 2026-11-27)",
+      "decision": "Rohan approved 2026-11-27: \"USAS contracts for prime-aligned verb categories, with FrameNet corroboration where it exists (F115): M1 to MOVE, E1-E6 to FEEL with sign, L1 to ALIVE, Q2 to SAY, X3 to SEE/HEAR/TOUCH.\" (openspec/changes/rebuild-lexicon-symbolic-closure/tasks.md, Rohan's decisions, 2026-11-27)",
+      "research": [
+        "https://ucrel.lancs.ac.uk/usas/usas_guide.pdf#page=10",
+        "data/external/usas/semtags.txt#L58",
+        "https://framenet2.icsi.berkeley.edu/"
+      ],
+      "positive": "mourn.verb (E4.1-; Experiencer_focus): GOOD -1, FEEL +1; enjoy.verb (E4.1+; Emotions_of_mental_activity): GOOD +1, FEEL +1",
+      "must_not": "cheer.verb and delight.verb as causing another person's emotion (E4.1+; Experiencer_obj only); an unsigned happy/sad tag; a verb FrameNet does not have (arse.verb, to be silly)",
+      "empirical_refs": [],
+      "origin": "FOUNDER_APPROVED_SOURCE_CONTRACT_2026_11_27",
+      "residual_warrants": {},
+      "reading_facts": [],
+      "tier": "CONDITIONAL"
+    },
+    {
+      "rule_id": "USAS_VERB_LIFE_POLE",
+      "kind": "SOURCE_CONTRACT_PROJECTION",
+      "review_state": "FOUNDER_APPROVED",
+      "pos": [
+        "VERB"
+      ],
+      "category": "L1",
+      "frames": [
+        "Being_born",
+        "Dead_or_alive",
+        "Death",
+        "Execution",
+        "Giving_birth",
+        "Killing",
+        "Resurrection",
+        "Subsisting",
+        "Surviving"
+      ],
+      "frame_roots": [
+        "Death",
+        "Killing",
+        "Dead_or_alive",
+        "Being_born",
+        "Giving_birth",
+        "Surviving",
+        "Resurrection"
+      ],
+      "frames_required": "WHERE_FRAMENET_COVERS_THE_LEMMA",
+      "framenet_lookup": "WORD_AND_MORPHOLOGICAL_BASES",
+      "family": "life_verb",
+      "coordinate": "ALIVE",
+      "companions": {},
+      "residual": [],
+      "coverage": "PROVISIONAL_LEMMA_POS_CATEGORY_CONTRACT",
+      "warrant": "USAS guide p.16, L1 Life and living things: \"Terms relating to life and death\" (data/external/usas/semtags.txt line 97). On a verb the signed tag locates the vitality pole: L1+ ALIVE +1 (LIVE (+)), L1- ALIVE -1, the DEAD pole (KILL (-), ASSASSINATED (-)), as VN_VITALITY writes it for a dying transition. The definition is topical (\"relating to\"), so it does not carry the prime to other parts of speech: among the guide's own adjectives FATAL (-) stands beside DECEASED (-), and the sign does not tell a word's own vitality from an association with death (measured: losing.adj, obituary.adj). Adjectives and nouns are not bound. An unsigned tag (BIOLOGICAL, FERAL) fixes no pole. FrameNet corroborates where it covers the lemma and part of speech: when FrameNet has the word, or one of its morphological base forms (WordNet morphy: exception lists and detachment rules; the USAS lexicon lists inflected forms such as arrived and killed), a lexical unit of it in one of these frames is required; a word FrameNet does not have stands on USAS alone (F115). The frames are the listed roots and their FrameNet Inheritance descendants. Guide p.1-2: a '+' or '-' marks a positive or negative position on the category's scale (\"Antonymity of conceptual classifications is indicated by +/- markers\"). Rohan approved 2026-11-27: \"USAS contracts for prime-aligned verb categories, with FrameNet corroboration where it exists (F115): M1 to MOVE, E1-E6 to FEEL with sign, L1 to ALIVE, Q2 to SAY, X3 to SEE/HEAR/TOUCH.\" (openspec/changes/rebuild-lexicon-symbolic-closure/tasks.md, Rohan's decisions, 2026-11-27)",
+      "decision": "Rohan approved 2026-11-27: \"USAS contracts for prime-aligned verb categories, with FrameNet corroboration where it exists (F115): M1 to MOVE, E1-E6 to FEEL with sign, L1 to ALIVE, Q2 to SAY, X3 to SEE/HEAR/TOUCH.\" (openspec/changes/rebuild-lexicon-symbolic-closure/tasks.md, Rohan's decisions, 2026-11-27)",
+      "research": [
+        "https://ucrel.lancs.ac.uk/usas/usas_guide.pdf#page=16",
+        "data/external/usas/semtags.txt#L97",
+        "https://framenet2.icsi.berkeley.edu/"
+      ],
+      "positive": "live.verb and survive.verb (L1+; Dead_or_alive, Surviving): ALIVE +1; die.verb and kill.verb (L1-; Death, Killing): ALIVE -1",
+      "must_not": "fatal.adj, lethal.adj and obituary.adj (L1-, relating to death); an unsigned L1 tag (biological); an L1 noun (bereavement, deathbed); bury.verb, covered by FrameNet only outside the life frames (Burying), including the inflected buried",
+      "empirical_refs": [],
+      "origin": "FOUNDER_APPROVED_SOURCE_CONTRACT_2026_11_27",
+      "residual_warrants": {},
+      "reading_facts": [],
+      "tier": "CONDITIONAL"
+    },
+    {
+      "rule_id": "USAS_VERB_SPEECH",
+      "kind": "SOURCE_CONTRACT_PROJECTION",
+      "review_state": "FOUNDER_APPROVED",
+      "pos": [
+        "VERB"
+      ],
+      "categories": [
+        "Q2",
+        "Q2.1",
+        "Q2.2"
+      ],
+      "signs": "+",
+      "fixed_pole": "+1",
+      "frames": [
+        "Affirm_or_deny",
+        "Bragging",
+        "Chatting",
+        "Commitment",
+        "Communication",
+        "Communication_manner",
+        "Communication_noise",
+        "Communication_response",
+        "Complaining",
+        "Discussion",
+        "Judgment_communication",
+        "Judgment_direct_address",
+        "Predicting",
+        "Quarreling",
+        "Questioning",
+        "Reading_aloud",
+        "Reassuring",
+        "Reporting",
+        "Request",
+        "Request_entity",
+        "Reveal_secret",
+        "Speak_on_topic",
+        "Statement",
+        "Suasion",
+        "Summarizing",
+        "Telling",
+        "Warning"
+      ],
+      "frame_roots": [
+        "Communication",
+        "Statement",
+        "Telling",
+        "Request",
+        "Questioning",
+        "Commitment",
+        "Chatting",
+        "Speak_on_topic",
+        "Communication_manner",
+        "Communication_response",
+        "Reporting",
+        "Discussion",
+        "Complaining",
+        "Suasion",
+        "Judgment_communication",
+        "Reveal_secret",
+        "Affirm_or_deny",
+        "Bragging",
+        "Warning"
+      ],
+      "frames_excluded": [
+        "Gesture",
+        "Recording"
+      ],
+      "frames_required": "WHERE_FRAMENET_COVERS_THE_LEMMA",
+      "framenet_lookup": "WORD_AND_MORPHOLOGICAL_BASES",
+      "family": "speech",
+      "coordinate": "SAY",
+      "companions": {},
+      "residual": [],
+      "coverage": "PROVISIONAL_LEMMA_POS_CATEGORY_CONTRACT",
+      "warrant": "USAS guide p.23-24, Q2 Speech acts: Q2.1 \"Terms relating to spoken communication\", Q2.2 \"Speech acts terms\" (data/external/usas/semtags.txt lines 142-144). A verb of Q2 has saying as its own content: SAY +1. An unsigned or '+' tag; a '-' tag is not speaking (CLAM (-), KEPT ... MOUTH SHUT (-), p.23-24). FrameNet corroborates where it covers the lemma and part of speech: when FrameNet has the word, or one of its morphological base forms (WordNet morphy: exception lists and detachment rules; the USAS lexicon lists inflected forms such as arrived and killed), a lexical unit of it in one of these frames is required; a word FrameNet does not have stands on USAS alone (F115). The frames are the listed roots and their FrameNet Inheritance descendants, except Gesture and Recording, which are not saying. Guide p.1-2: a '+' or '-' marks a positive or negative position on the category's scale (\"Antonymity of conceptual classifications is indicated by +/- markers\"). Rohan approved 2026-11-27: \"USAS contracts for prime-aligned verb categories, with FrameNet corroboration where it exists (F115): M1 to MOVE, E1-E6 to FEEL with sign, L1 to ALIVE, Q2 to SAY, X3 to SEE/HEAR/TOUCH.\" (openspec/changes/rebuild-lexicon-symbolic-closure/tasks.md, Rohan's decisions, 2026-11-27)",
+      "decision": "Rohan approved 2026-11-27: \"USAS contracts for prime-aligned verb categories, with FrameNet corroboration where it exists (F115): M1 to MOVE, E1-E6 to FEEL with sign, L1 to ALIVE, Q2 to SAY, X3 to SEE/HEAR/TOUCH.\" (openspec/changes/rebuild-lexicon-symbolic-closure/tasks.md, Rohan's decisions, 2026-11-27)",
+      "research": [
+        "https://ucrel.lancs.ac.uk/usas/usas_guide.pdf#page=23",
+        "https://ucrel.lancs.ac.uk/usas/usas_guide.pdf#page=24",
+        "data/external/usas/semtags.txt#L142-L144",
+        "https://framenet2.icsi.berkeley.edu/"
+      ],
+      "positive": "chat.verb, announce.verb and answer.verb (Q2.1, Q2.2; Chatting, Statement, Communication_response): SAY +1",
+      "must_not": "clam.verb (Q2.1-: not speaking); a Q2 noun; a verb FrameNet covers only outside the communication frames",
+      "empirical_refs": [],
+      "origin": "FOUNDER_APPROVED_SOURCE_CONTRACT_2026_11_27",
+      "residual_warrants": {},
+      "reading_facts": [],
+      "tier": "CONDITIONAL"
+    },
+    {
+      "rule_id": "USAS_VERB_PERCEPTION_MODE",
+      "kind": "SOURCE_CONTRACT_PROJECTION",
+      "review_state": "FOUNDER_APPROVED",
+      "pos": [
+        "VERB"
+      ],
+      "categories": [
+        "X3.1",
+        "X3.2",
+        "X3.4",
+        "X3.5"
+      ],
+      "signs": "+",
+      "fixed_pole": "+1",
+      "modes_from": "VN_USAS_PERCEPTION_MODE",
+      "frames": [
+        "Becoming_aware",
+        "Perception_active",
+        "Perception_experience",
+        "Punctual_perception"
+      ],
+      "frame_roots": [
+        "Becoming_aware",
+        "Perception_active",
+        "Perception_experience",
+        "Punctual_perception"
+      ],
+      "frames_excluded": [
+        "Touring"
+      ],
+      "frames_required": "ALWAYS",
+      "framenet_lookup": "WORD_AND_MORPHOLOGICAL_BASES",
+      "family": "perception",
+      "companions": {},
+      "residual": [],
+      "coverage": "PROVISIONAL_LEMMA_POS_CATEGORY_CONTRACT",
+      "warrant": "USAS guide p.32-33, X3 Sensory: X3.1 taste, X3.2 sound, X3.4 sight, X3.5 smell (data/external/usas/semtags.txt lines 202-207). The modality and its prime come from VN_USAS_PERCEPTION_MODE's own table (X3.2 HEARING: HEAR, X3.4 VISION: SEE; taste and smell have no prime), so the map is one; X3.3 touch is USAS_VERB_TOUCH_MODE, on the same table. As that rule's warrant says, USAS fixes the modality and not the perception function: VerbNet's perceive gives it there, and an experiencer-subject FrameNet perception frame gives it here, ALWAYS required (a sound-emission verb such as clank, X3.2 in Make_noise, is not hearing; nor is hum in Perception_body, where a body part is the locus of a sensation). A '-' tag is not perceiving (BLIND (-), p.33). The frames are the listed roots and their Inheritance descendants, except Touring. Lookup on the word and its morphological bases (WordNet morphy). Guide p.1-2: a '+' or '-' marks a positive or negative position on the category's scale (\"Antonymity of conceptual classifications is indicated by +/- markers\"). Rohan approved 2026-11-27: \"USAS contracts for prime-aligned verb categories, with FrameNet corroboration where it exists (F115): M1 to MOVE, E1-E6 to FEEL with sign, L1 to ALIVE, Q2 to SAY, X3 to SEE/HEAR/TOUCH.\" (openspec/changes/rebuild-lexicon-symbolic-closure/tasks.md, Rohan's decisions, 2026-11-27)",
+      "decision": "Rohan approved 2026-11-27: \"USAS contracts for prime-aligned verb categories, with FrameNet corroboration where it exists (F115): M1 to MOVE, E1-E6 to FEEL with sign, L1 to ALIVE, Q2 to SAY, X3 to SEE/HEAR/TOUCH.\" (openspec/changes/rebuild-lexicon-symbolic-closure/tasks.md, Rohan's decisions, 2026-11-27)",
+      "research": [
+        "https://ucrel.lancs.ac.uk/usas/usas_guide.pdf#page=32",
+        "https://ucrel.lancs.ac.uk/usas/usas_guide.pdf#page=33",
+        "data/external/usas/semtags.txt#L202-L207",
+        "https://framenet2.icsi.berkeley.edu/"
+      ],
+      "positive": "glimpse.verb (X3.4; Punctual_perception): SEE +1; overhear.verb (X3.2; Perception_experience): HEAR +1",
+      "must_not": "clank.verb (X3.2 sound emission; Make_noise only); hum.verb (X3.2; Perception_body); blind.verb (X3.4-); a taste or smell verb (no prime)",
+      "empirical_refs": [],
+      "origin": "FOUNDER_APPROVED_SOURCE_CONTRACT_2026_11_27",
+      "residual_warrants": {},
+      "reading_facts": [],
+      "tier": "CONDITIONAL"
+    },
+    {
+      "rule_id": "USAS_VERB_TOUCH_MODE",
+      "kind": "SOURCE_CONTRACT_PROJECTION",
+      "review_state": "FOUNDER_APPROVED",
+      "pos": [
+        "VERB"
+      ],
+      "categories": [
+        "X3.3"
+      ],
+      "signs": "+",
+      "fixed_pole": "+1",
+      "modes_from": "VN_USAS_PERCEPTION_MODE",
+      "frames": [
+        "Manipulation",
+        "Perception_active",
+        "Perception_experience",
+        "Punctual_perception",
+        "Spatial_contact"
+      ],
+      "frame_roots": [
+        "Manipulation",
+        "Perception_active",
+        "Perception_experience",
+        "Spatial_contact"
+      ],
+      "frames_excluded": [
+        "Aiming",
+        "Ingestion",
+        "Touring"
+      ],
+      "frames_required": "ALWAYS",
+      "framenet_lookup": "WORD_AND_MORPHOLOGICAL_BASES",
+      "family": "touch",
+      "companions": {},
+      "residual": [],
+      "coverage": "PROVISIONAL_LEMMA_POS_CATEGORY_CONTRACT",
+      "warrant": "USAS guide p.33, X3.3 Sensory: Touch, \"Sensory terms relating to touch\", examples FINGER, STROKE, TICKLE (data/external/usas/semtags.txt line 205). The prime comes from VN_USAS_PERCEPTION_MODE's table (X3.3 TOUCHING: TOUCH; amended 2026-11-27 under the decision below), shared with USAS_VERB_PERCEPTION_MODE. TOUCH is contact, so its frames are the contact frames (Manipulation, Spatial_contact) and the experiencer-subject perception frames, ALWAYS required, with their Inheritance descendants except Aiming, Ingestion and Touring. A '-' tag is not touching. Lookup on the word and its morphological bases (WordNet morphy). Guide p.1-2: a '+' or '-' marks a positive or negative position on the category's scale (\"Antonymity of conceptual classifications is indicated by +/- markers\"). Rohan approved 2026-11-27: \"USAS contracts for prime-aligned verb categories, with FrameNet corroboration where it exists (F115): M1 to MOVE, E1-E6 to FEEL with sign, L1 to ALIVE, Q2 to SAY, X3 to SEE/HEAR/TOUCH.\" (openspec/changes/rebuild-lexicon-symbolic-closure/tasks.md, Rohan's decisions, 2026-11-27)",
+      "decision": "Rohan approved 2026-11-27: \"USAS contracts for prime-aligned verb categories, with FrameNet corroboration where it exists (F115): M1 to MOVE, E1-E6 to FEEL with sign, L1 to ALIVE, Q2 to SAY, X3 to SEE/HEAR/TOUCH.\" (openspec/changes/rebuild-lexicon-symbolic-closure/tasks.md, Rohan's decisions, 2026-11-27)",
+      "research": [
+        "https://ucrel.lancs.ac.uk/usas/usas_guide.pdf#page=33",
+        "data/external/usas/semtags.txt#L205",
+        "https://framenet2.icsi.berkeley.edu/"
+      ],
+      "positive": "stroke.verb, finger.verb and touch.verb (X3.3; Manipulation, Spatial_contact): TOUCH +1",
+      "must_not": "an X3.3 verb FrameNet covers only outside the contact and perception frames; an X3.3- tag; an X3.3 noun or adjective (tactile, tingly)",
+      "empirical_refs": [],
+      "origin": "FOUNDER_APPROVED_SOURCE_CONTRACT_2026_11_27",
+      "residual_warrants": {},
+      "reading_facts": [],
+      "tier": "CONDITIONAL"
     }
   ],
   "residual_contract": {
@@ -2730,16 +3226,18 @@
         "X3.2": "HEARING",
         "X3.4": "VISION",
         "X3.1": "OTHER_OR_UNSPECIFIED",
-        "X3.3": "OTHER_OR_UNSPECIFIED",
+        "X3.3": "TOUCHING",
         "X3.5": "OTHER_OR_UNSPECIFIED"
       },
       "mode_coordinates": {
         "HEARING": "HEAR",
-        "VISION": "SEE"
+        "VISION": "SEE",
+        "TOUCHING": "TOUCH"
       },
       "residual_options": [
         "HEARING",
         "VISION",
+        "TOUCHING",
         "OTHER_OR_UNSPECIFIED",
         "UNRESOLVED"
       ],
@@ -2780,7 +3278,10 @@
           "required_specific_channel": null
         }
       ],
-      "tier": "CONDITIONAL"
+      "tier": "CONDITIONAL",
+      "amendments": [
+        "2026-11-27: X3.3 (Sensory: touch) is TOUCHING, written TOUCH; it was OTHER_OR_UNSPECIFIED. Rohan approved 2026-11-27: \"USAS contracts for prime-aligned verb categories, with FrameNet corroboration where it exists (F115): M1 to MOVE, E1-E6 to FEEL with sign, L1 to ALIVE, Q2 to SAY, X3 to SEE/HEAR/TOUCH.\" (openspec/changes/rebuild-lexicon-symbolic-closure/tasks.md, Rohan's decisions, 2026-11-27) The table is shared with USAS_VERB_PERCEPTION_MODE and USAS_VERB_TOUCH_MODE (modes_from)."
+      ]
     }
   ],
   "foundation_file": "foundation.json",

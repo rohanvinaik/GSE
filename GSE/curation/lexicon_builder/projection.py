@@ -97,6 +97,8 @@ UPOS: dict[str, frozenset[str]] = {
     }.items()
 }
 FRAMENET_POS = {"ADJ": "a", "NOUN": "n", "VERB": "v", "ADV": "adv"}
+WORDNET_POS = {"ADJ": "a", "NOUN": "n", "VERB": "v", "ADV": "r"}
+MORPHOLOGICAL_BASES = "WORD_AND_MORPHOLOGICAL_BASES"
 
 # VN_EXISTENCE authority: "VerbNet exist class or existence transition, not participant mention".
 EXIST_CLASS = "exist-47.1"
@@ -184,6 +186,8 @@ class Sources:
 
     `links` resolves a VerbNet membership's attached sense keys (`VerbNetParser.definition_links`).
     `ratings` maps a rating or association source to its observations per lemma.
+    `bases` gives a word's morphological base forms in a UPOS (WordNet morphy's exception lists and detachment
+    rules), for a source rule whose FrameNet lookup includes them; the USAS lexicon lists inflected forms.
     """
 
     verbnet: dict = field(default_factory=dict)
@@ -191,6 +195,7 @@ class Sources:
     usas: dict = field(default_factory=dict)
     framenet: dict = field(default_factory=dict)
     ratings: dict[str, dict[str, int]] = field(default_factory=dict)
+    bases: Callable[[str, str], tuple[str, ...]] = lambda word, pos: ()
 
 
 def label(mask: int) -> str:
@@ -473,8 +478,12 @@ def _verbnet_lens(index: dict, sources: Sources, book: dict, w: _Writer) -> dict
 # --- USAS with FrameNet: source contracts at lemma and part of speech ------------------------------------------
 
 
-def _match(rule: dict, pos: str, tag: str) -> tuple[str, str | int]:
-    """("skip", ""), ("refused", reason) or ("pole", state bit) for one USAS alternative under one rule."""
+def _match(rule: dict, pos: str, tag: str) -> tuple[str, str | tuple[str, int]]:
+    """("skip", ""), ("refused", reason) or ("pole", (bank, state bit)) for one USAS alternative under one rule.
+
+    A signed-pole rule takes its coordinate's pole from the tag's sign. A `fixed_pole` rule (the 2026-11-27 verb
+    contracts) writes its coordinate at that pole on an unsigned tag or one signed within `signs`; with `modes_from`
+    its coordinate is the prime the named perception rule's mode table gives the tag's category."""
     categories = rule.get("categories") or [rule["category"]]
     parts = tag.split("/")
     named = [m for part in parts if (m := _TAG.fullmatch(part)) and m["category"] in categories]
@@ -485,16 +494,30 @@ def _match(rule: dict, pos: str, tag: str) -> tuple[str, str | int]:
     if len(parts) > 1:
         return "refused", "SLASH_TAG_JOINT_MEMBERSHIP"
     marks = named[0]["marks"]
+    if marks and not _SIGNED.fullmatch(marks):
+        return "refused", "UNHANDLED_TAG_MARKER"
+    if marks and marks[0] not in rule.get("signs", "+-"):
+        return "refused", "SIGN_OUTSIDE_RULE"
+    if "fixed_pole" in rule:
+        coordinate = rule["_modes"].get(named[0]["category"]) if "modes_from" in rule else rule["coordinate"]
+        if coordinate is None:
+            return "refused", "MODE_WITHOUT_PRIME"
+        return "pole", (coordinate, _VALUE[rule["fixed_pole"]])
     if not marks:
         return "refused", "UNSIGNED_TAG_NO_POLE"
-    if not _SIGNED.fullmatch(marks):
-        return "refused", "UNHANDLED_TAG_MARKER"
-    if marks[0] not in rule.get("signs", "+-"):
-        return "refused", "SIGN_OUTSIDE_RULE"
     pole = POS if marks[0] == "+" else NEG
     if pole == NEG and rule["coordinate"] not in BIPOLAR:
         return "refused", "NO_NEGATIVE_POLE"
-    return "pole", pole
+    return "pole", (rule["coordinate"], pole)
+
+
+def _with_modes(rule: dict, book: dict) -> dict:
+    """A `modes_from` rule with its category -> prime table, read from the named perception rule (one map)."""
+    if "modes_from" not in rule:
+        return rule
+    source = next(r for r in book["native_residual_rules"] if r["rule_id"] == rule["modes_from"])
+    banks = source["mode_coordinates"]
+    return rule | {"_modes": {cat: banks.get(mode) for cat, mode in source["category_modes"].items()}}
 
 
 def _reading_facts(rule: dict) -> list[str]:
@@ -504,19 +527,23 @@ def _reading_facts(rule: dict) -> list[str]:
 _RANK = {"used": 3, "unbound": 2, "refused": 1, "recorded_only": 0}
 
 
-def _apply_source_rule(rule, lemma, pos, tag, pole, sources, groups, w) -> tuple[str, str]:
+def _apply_source_rule(rule, lemma, pos, tag, claim, sources, groups, w) -> tuple[str, str]:
     """A located tag binds its lemma and part of speech. With one reading it restricts that reading and sets the
     rule's reading facts on it. With several it is an obligation over them that carries the facts; they hold of the
-    reading it is located on."""
-    units = [
-        u for u in sources.framenet.get(lemma, ()) if u.pos == FRAMENET_POS.get(pos) and u.frame_name in rule["frames"]
-    ]
-    if not units:
+    reading it is located on. FrameNet corroborates through a unit of the word in one of the rule's frames, always,
+    or (`frames_required`: WHERE_FRAMENET_COVERS_THE_LEMMA) only when FrameNet has the word in that part of speech.
+    With `framenet_lookup` WORD_AND_MORPHOLOGICAL_BASES the word's base forms count as the word (arrived: arrive)."""
+    words = [lemma]
+    if rule.get("framenet_lookup") == MORPHOLOGICAL_BASES:
+        words += [b for b in sources.bases(lemma, pos) if b != lemma]
+    own = [u for word in words for u in sources.framenet.get(word, ()) if u.pos == FRAMENET_POS.get(pos)]
+    units = [u for u in own if u.frame_name in rule["frames"]]
+    if not units and (own or rule.get("frames_required", "ALWAYS") != "WHERE_FRAMENET_COVERS_THE_LEMMA"):
         return "refused", "NO_ALIGNED_FRAME"
     rows = groups.get((lemma, pos))
     if rows is None:
         return "unbound", "NO_READING_FOR_LEMMA_POS"
-    claims = {rule["coordinate"]: pole} | {bank: _VALUE[v] for bank, v in rule.get("companions", {}).items()}
+    claims = dict([claim]) | {bank: _VALUE[v] for bank, v in rule.get("companions", {}).items()}
     premises = (f"usas:{lemma}:{pos}:{tag}", *sorted({f"framenet:{u.word}.{u.pos}:{u.frame_name}" for u in units}))
     if rows.size == 1:
         for bank, allowed in claims.items():
@@ -531,7 +558,7 @@ def _apply_source_rule(rule, lemma, pos, tag, pole, sources, groups, w) -> tuple
 
 
 def _usas_lens(groups: dict, sources: Sources, book: dict, w: _Writer) -> None:
-    rules = book["source_rules"]
+    rules = [_with_modes(rule, book) for rule in book["source_rules"]]
     for rule in rules:
         w.declare(rule["rule_id"], _warrant(rule), USAS_FRAMENET)
     for lemma in sorted(sources.usas):
@@ -639,9 +666,15 @@ def competence(book_path: Path = laws.LAWS) -> dict[str, dict]:
             }
     for rule in book["source_rules"]:
         signs = rule.get("signs", "+-")
-        writes = {rule["coordinate"]: label((POS if "+" in signs else 0) | (NEG if "-" in signs else 0))}
-        writes |= dict(rule.get("companions", {}))
         categories = rule.get("categories") or [rule["category"]]
+        if "modes_from" in rule:
+            modes = _with_modes(rule, book)["_modes"]
+            writes = {modes[c]: rule["fixed_pole"] for c in categories if modes.get(c)}
+        elif "fixed_pole" in rule:
+            writes = {rule["coordinate"]: rule["fixed_pole"]}
+        else:
+            writes = {rule["coordinate"]: label((POS if "+" in signs else 0) | (NEG if "-" in signs else 0))}
+        writes |= dict(rule.get("companions", {}))
         out[rule["rule_id"]] = {
             "source": USAS_FRAMENET,
             "binding": "LEMMA_POS: an obligation; a restriction and the reading facts only on a single reading",
@@ -922,6 +955,7 @@ def load_sources() -> tuple[Sources, dict[str, float]]:
         usas=usas.entries,
         framenet=fn.entries,
         ratings=ratings,
+        bases=lambda word, pos: tuple(wordnet._morphy(word, WORDNET_POS[pos])) if pos in WORDNET_POS else (),
     )
     return sources, {k: round(v, 2) for k, v in seconds.items()}
 
