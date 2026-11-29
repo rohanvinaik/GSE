@@ -20,6 +20,154 @@ pointed to. These are its instruments:
 The independent reading of this framework (GPT-6.2 Sol, recorded before this design was written) is in
 `docs/readings/2026-11-26-rebuild-consult/`. Where it differs from Rohan, Rohan governs.
 
+## Thesis from the full chat
+
+The lexicon is the definitional grounding basis for GSE. It encodes each genuine sense as a point or a set of
+remaining possibilities over the build's fixed NSM-derived banks. The construction problem is to establish what
+each sense means, what it excludes, and what evidence leaves open. Rohan put the purpose plainly on November
+23 at 18:07:50: “It makes "common sense" a computable object.” The construction does this by expressing relations
+that let one warranted observation constrain several coordinates, reach other readings, and activate further
+relations. The goal is a stable resource that GSE actually uses to encode meaning in sentences.
+
+### What the lexicon represents
+
+A lexical sense encodes only definitional content expressible over the closed basis. *Dog* and *cat* can occupy
+nearly the same region of that basis while denoting distinct kinds. World identity, situation facts, and the
+sentence's grammatical bindings have their own representations. For example, what *this* picks out depends on
+the sentence and context. Its lexical content supplies constraints for that selection. Word-level identity and
+sentence-side selection use the same constraint logic at their respective scales. The pronoun *he* and chemical
+*He* are a runtime test of whether the system applies that logic.
+
+Definitions are observations about senses. Keep at least one sense for every attested part of speech. Within a
+part of speech, merge evidenced definitions when their warranted load-bearing encodings are equal, as specified
+in E10. Record the interfering banks where a homonym splits and preserve a lone contradictory definition as a
+typed exception. Evidence-free definitions can join an eligible unique core under E10. Multiple eligible senses
+leave a residual. The ordinary frequency of a word guides work on its evidence and rules. It supplies no
+frequency-defined main sense. The November 25 rulings on *lock*, load-bearing equality, exceptions and sentence
+selection settle these points in E10–E11.
+
+### How the permitted representation space contracts
+
+Start from the authored primes, grammatical frames, NSM explications and source observations within each
+parser's declared competence. The independent sources are lenses onto the same language, with different scopes
+and binding strengths. Apply hard rules first. A signed value needs a positive root. A zero records proven
+absence and silence records a proven lack of assertion on a bank. An open mask records surviving legal states.
+When a relation removes a state, its warrant and premises explain the reduction even if the cell stays open.
+
+Cross-bank relations are the basic operations. Constraints can entail content, forbid values, or leave only
+one legal placement for a fact, and several premises can do jointly what none does alone. Rohan's October 29
+05:31:04 prompt calls for NSM and harmonizing because the relationships are “*causative*, not statistical.”
+Population agreement makes a candidate visible. Authority to propagate comes from typed structure,
+independent stated confirmation, exposure to counterexamples, retained lawful alternatives and positive reach
+under E5–E6. Unknowns count as neither support nor opposition. If a contradiction separates under a justified
+type, narrow the rule and replay it. Otherwise, the exact disagreement is a finding. The old “clean lexicon”
+and recurring gaps in the new one can suggest candidate rules. Premises come from the competent evidence and
+laws, with correlated encodings counted once.
+
+The prompts give concrete examples of the guards and the scale at which they apply.
+
+| Ruling | Consequence |
+| --- | --- |
+| October 29 at 12:13:19, evaluatives and size | Within this evaluative convention, BIG=0 holds exactly when there is no size-relevant encoding. The evaluative label alone cannot decide BIG. |
+| October 29 at 12:13:19, WANT | −1 means NOT WANT, 0 means orthogonal to wanting, and +1 means WANT. A missing WANT observation leaves alternatives open. |
+| October 29 at 20:02:19 and November 18 at 18:05:28, BE | The sense's own stative denotation warrants BE=+1. A copula in the wording of a definition or reference to an entity supplies no such warrant by itself. |
+| November 12 at 11:41:51, SOME TIME | Use a sentence-level duration construction. |
+| November 19 at 12:43:28, BODY | Constitutive anatomical content, including a verified defining genus, warrants BODY=+1. |
+| November 23 at 14:46:29, I and YOU | First- and second-person reference license their respective banks. Generic self has I=0 and YOU=0. |
+
+TrialLedger supplies the distinction between known facts and strict consequences, and interpolated defaults.
+Typed links carry only declared properties within their applicability, with named defeaters. Suspend a default
+on conflict. Closure, inheritance, sense obligations and rule admission operate across the population to a
+fixed point, with cold replay agreeing with incremental replay. The same process handles source-native
+structure beyond WordNet and keeps source scope visible.
+
+### What SSL predicts and what the build measures
+
+Zipf prioritizes work on common language. Significance weighting prioritizes a constraint's reach, including
+the sub-kinds a high-κ hub or cross-bank law can constrain. Carefully warranted inputs at the front can enable
+first-generation rules, then conjunctive and chained consequences that constrain further readings and expose
+typed exceptions. This is the amplification the chat calls for. A shrinking representation space follows from
+removing joint possibilities. Super-linear or exponential contraction is the expected SSL regime where the
+constraints propagate with sufficient reach, and its realization here is an empirical claim to measure.
+
+Count decisions and remaining banks by frequency band, as requested November 23 at 18:20:28. Also report
+specification bits: the sum of per-cell `log2 |mask|` measures marginal freedom and upper-bounds joint freedom.
+Where joint enumeration is tractable, report the exact count of legal joint configurations and its base-two
+log. A relation can eliminate joint configurations while all its marginal masks stay the same. Label any
+unmeasured joint part explicitly. Use the round receipts in E9 to attribute contraction to direct premises,
+structural consequences or admitted population laws. The earlier equal-budget comparisons against Zipf alone
+were requests to measure amplification, alongside full-corpus replay and the living experiment notebook.
+
+### Checkpoint, completion and typed external input
+
+Deliver the first stable checkpoint through the real GSE runtime. Resolve the high-frequency, ordinary-language
+cases so GSE can do its everyday NLP work, and validate the candidate with held-out ordinary prose and
+load-bearing controls, including the *he* / *He* distinction. A sparse artifact can be a checkpoint by the
+November 12 and 23 instructions when it passes validation and provides that functionality. Continue the same
+closure and measurement process from the stronger basis across the full population. A finished build accounts
+for every sense-bank with a warranted decision, proven silence or named residual. The κ stop is the exhaustion
+of admissible reach at the current evidence frontier. Task 12 governs replacement of the runtime resource.
+
+The October prompts proposed typed model assistance for remaining specific cells. The November 25 ruling now
+governs lexical writes: a model supplies teaching information. E12 offers legal survivors and their warrants
+only for genuine bounded choices after the bulk is measured, with abstention available. A usable answer enters
+as a candidate premise for rules. The separate November 27 decision authorizes typed hub teaching as labelled
+interpolated premises under declared applicability, subject to inherited conflicts and NSM audit. Known-layer
+confirmation still comes from stated evidence. Both routes preserve the warrant chain and must pass through
+the same closure.
+
+### Prompt trail and governing records
+
+Times for chat prompts are local to New York. Quoted prompts and the operational requests surrounding them
+are in the [full chronological prompt archive](founder-chat-prompts.jsonl). The archive spans October 29 to
+November 29 across three saved parts of this chat. It records the end of the earlier execution phase November
+25 at 00:12:02 and resumes November 29 at 18:45:32. The intervening rulings below are recorded in the design,
+proposal and tasks, which are separate sources for that period.
+
+- **October 24–25, founder record.** F056/F059 delimit source competence and warranted meaning. F067/F073/F088
+  give combinatorial laws and conditional elimination. F101/F108 make independent cross-source coherence the
+  discovery instrument. F118/F140 distinguish absence and proven silence from uncertainty. F078/F148 bound
+  external input. See the [founder words](../../../docs/program/LEXICON_FOUNDER_WORDS_2026-10-24.md).
+- **October 29, design and implementation.** At 05:05:43 Rohan asked for the full implementation implications.
+  At 05:31:04 he named the source of causal relations, distinguished *dog* and *cat*, and bounded the model
+  input and output. At 12:13:19 he specified signed WANT, a conditional BIG=0 convention and the sentence-side
+  ownership boundary. At 13:46:53 he answered “Require justification for each remaining bank.” At 18:00:44 he
+  reiterated “Reuse the existing GSE machinery, keep unknowns distinct from zero,” and called for validating
+  the replacement. The November 1 and early November 11 continuation messages exercised these points on
+  YOU/BODY, abbreviation, derived identity and population rules.
+- **November 11–12, SSL loop.** The November 11 12:10:43 and 13:38:04 prompts tie Zipf-front teaching to
+  corpus-wide symbolic constraints with typed exceptions and recursive refinement. At 13:42:30 and 13:56:57
+  Rohan supplied SSL and asked for a reproducible workflow, then asked for exception refinement and replay
+  at 15:13:21. The November 12 prompts request grounded chained and conjunctive rules, an equal-budget control,
+  the living experiment record, and validated sparse publication from 12:47:42.
+- **November 13–23, tests and checkpoint.** The DO/HAPPEN, BE, anatomical BODY and pronoun rulings distinguish
+  what a sense itself denotes from what happens around it. On November 23 at 15:17:19–16:54:59 Rohan called for
+  the usable checkpoint first, and permitted inspecting the old lexicon and current gaps for hypotheses.
+  At 17:46:57–18:20:28 he used the pronoun/helium failure to demand consistent, complete constraint application,
+  named TrialLedger, and asked for both filled-bank counts and constraint collapse over Zipf bands. At
+  19:41:09 he asked for “a single, correct system.”
+- **November 24–25, checkpoint correction.** At 03:09:02 on November 24 the checkpoint had to “power the full
+  repertoire of GSE tools for the majority of sane uses.” At 14:32:19 and 14:38:59 he asked for recovered
+  context and a durable record after compaction, and at 17:36:29 set the practical bar at basic English
+  coverage. The [release 022 delivery receipt](../../../docs/readings/2026-11-13-ssl-explicit-genera/ssl-api-checkpoint-delivery.json)
+  recorded an expression for “The dog runs.” and scoped its validation to publication and a consumer smoke
+  check. In the November 25 follow-up probe of 022, both content tokens, *dog* and *runs*, were unread and
+  emitted no word-bank values. Even a replayed, published file can leave ordinary content unusable. At
+  00:12:02 on November 25 Rohan reported that another agent had intervened. The later [senses6 activation
+  record](../../../docs/verification/2026-11-26-pointer-senses6.md) reports an improved predecessor release.
+  The [replacement proposal](proposal.md) records why the older construction path had to change, including
+  thresholded rating associations, per-definition execution and missing inter-bank laws.
+- **November 25–27, later governing design.** E10–E12 and the [November 27 decisions](tasks.md#rohans-decisions-2026-11-27-from-the-measured-state-about-7-decided-hub-reach-top-50--72m-cells)
+  record rulings on sense equality, no main sense, grammatical selection, the two bounded teaching routes
+  and source scope. Older language in the [requirement delta](specs/lexicon-construction/spec.md) still
+  describes merging on compatibility and unconditional evidence-free absorption, and describes model use
+  solely as a tail. E10 and the dated November 27 hub-teaching decision govern those cases pending
+  reconciliation of that wording.
+- **November 29, recovery.** At 18:46:15 Rohan asked to set up the thesis from “All my prompts, across the
+  entire context we have from the full multi-compact session.” At 18:47:13 he asked for the prompts to be
+  retrievable by another agent. The archive preserves the operational decisions and replies as well as the
+  design prompts.
+
 ## The artifact this change delivers
 
 Rohan, 2026-11-25 01:53: "What's left after this isn't *a* definitions, it's an encoded vector of the concept of what
