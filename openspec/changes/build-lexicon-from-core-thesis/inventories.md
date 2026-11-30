@@ -33,7 +33,7 @@ Counting rules.
   `suf`, `prefix` and `pre` the affix is the template's own argument; for `af`, `affix` and `surf` it is the one
   argument that begins or ends with a hyphen, and a template with several such arguments is not counted. `confix`
   and `con` templates are not read for an affix.
-- The measuring scripts ran in a scratch directory and are not kept. Each rule above is the whole of what they did.
+- `scripts/lexicon_inventories.py` reproduces every count here (`.venv/bin/python scripts/lexicon_inventories.py --out <file>`, about two minutes). It is read-only and its output does not depend on run order.
 
 ## §a Where base words are enumerated from
 
@@ -45,7 +45,7 @@ just the *base*, not every conjugated form of it".
 | Option | What it lists | Measured count | What it implies |
 |---|---|---|---|
 | A. WordNet 3.0 lemmas (S2) | the lemmas of its synsets, with WordNet's own sense division | 156,584 (lemma, part of speech) pairs over 148,730 lemma names; of the names, 69,466 contain `_` or `-` and 34,477 begin with a capital; lowercase single-word pairs 70,883 (noun 41,547, verb 8,408, adj 17,290, adv 3,638) | no inflected forms except as listed lemmas; includes proper names and multiword entries; F219 treats WordNet as a jump-start and not gold; derived forms such as `runner` are lemmas of their own |
-| B. Wiktionary entries with a plain sense (S1) | every (word, part of speech) key with at least one sense that is not form-of or alt-of | 790,380 keys over 746,579 words (noun 405,914, adj 155,044, name 139,813, verb 49,296, adv 24,432, phrase 3,275, intj 3,201, prefix 1,728, suffix 1,142, others fewer); lowercase single-word content keys 449,696 (noun 261,104, adj 133,806, verb 32,754, adv 22,032) | inflected forms are left out by their own form-of statement (615,106 content keys are form-only); `alt_of` variants are left out only when every sense is alt-of; includes `name` (proper names, F168.4) and affix entries; of the 449,696, 216,108 carry an affix etymology template, so how many are base words depends on §c; no frequency basis (any cut-off would be a threshold) |
+| B. Wiktionary entries with a plain sense (S1) | every (word, part of speech) key with at least one sense that is not form-of or alt-of | 790,380 keys over 746,579 words (noun 405,914, adj 155,044, name 139,813, verb 49,296, adv 24,432, phrase 3,275, intj 3,201, prefix 1,728, suffix 1,142, others fewer); lowercase single-word content keys 449,696 (noun 261,104, adj 133,806, verb 32,754, adv 22,032) | inflected forms are left out by their own form-of statement (611,352 content keys are form-only); `alt_of` variants are left out only when every sense is alt-of; includes `name` (proper names, F168.4) and affix entries; of the 449,696, 216,108 carry an affix etymology template, so how many are base words depends on §c; no frequency basis (any cut-off would be a threshold) |
 | C. A and B together on content words | lowercase single-word content keys in both | 63,909 (noun 37,471, adj 15,220, verb 7,727, adv 3,491) | the smallest list; leaves out 6,974 WordNet lowercase single-word pairs that B lacks and 385,787 Wiktionary keys that A lacks |
 | D. The current cohort (S3) | the old artifact's lexemes | 91,980 content (lemma, part of speech) keys over 67,174 lemmas (all parts of speech: 100,785 keys, 401,596 readings); 7,389 keys are `name` (23,876 readings); of the 91,980: 73,772 are plain Wiktionary keys, 15,390 are form-only Wiktionary keys, 2,818 are in neither, 68,952 are WordNet pairs | it takes the spelling selection of the old lexicon (F239 repudiates its unit) and lists 15,390 inflected forms as entries |
 | E. A or B | the union on lowercase single-word content keys | 456,670 (449,696 plus 6,974) | the largest list that uses both sources |
@@ -89,7 +89,7 @@ speech in S1.
 Form-of senses with at least one of the tags plural, singular, present, past, participle, gerund, third-person,
 second-person, first-person, indicative, subjunctive, infinitive, comparative, superlative, genitive or possessive:
 533,252, by part of speech noun 329,054, verb 160,314, name 36,968, adj 6,389, adv 235, suffix 182, pron 48, num 36,
-det 15, phrase 8, intj 3. The tag sets (893 distinct in all), most frequent first:
+det 15, phrase 8, intj 3. The tag sets (892 distinct in all), most frequent first:
 
 | Tag set | Form-of senses |
 |---|---|
@@ -111,7 +111,7 @@ det 15, phrase 8, intj 3. The tag sets (893 distinct in all), most frequent firs
 
 Form-of senses with none of those tags: 1,371. Their tag sets, most frequent first: rare 248; agent 149; in-compounds
 with morpheme 119; uncommon 78; attributive 62; diminutive 61; feminine 56; rare with uncountable 47; euphemistic 46.
-`agent`, `diminutive` and `feminine` read as derivational and belong to §c.
+Whether the `agent`, `diminutive` and `feminine` forms are inflection or derivation is for the rulings on §b and §c.
 
 ### Wiktionary: the head entry's own `forms` list (S1)
 
@@ -134,8 +134,9 @@ variant is the same base word with another spelling or its own base word is desi
    nonstandard 642, which the data attaches to the same rows.
 2. Whether an archaic or obsolete form (`goeth`) is the same modifier as the plain one with a usage label, or a
    different modifier.
-3. Whether comparative and superlative are modifiers. WordNet morphy treats them as inflection (adjective rules
-   er and est); Wiktionary also lists -er (comparative) as an affix category, 89 entries (§c).
+3. Whether comparative and superlative are modifiers. The data has WordNet morphy suffix rules er and est for
+   adjectives, the Wiktionary form-of tags comparative (2,997 sets of that tag alone) and superlative (3,226), and the
+   Wiktionary affix category "English terms suffixed with -er (comparative)" with 89 entries (§c).
 4. Whether a WordNet exception entry or a morphy rule may establish a spelling-to-base-word relation where S1 has no
    form-of statement (the 279, 193 and 175 forms above), given that no relation is mapped by a suffix rule written for
    the case (F180).
@@ -154,13 +155,27 @@ agentive -er has a cell ruled.
   -er (agent noun)", which is a structured field. Neither says which bank the affix writes.
 - WordNet (S2) states that two lemmas are derivationally related. It does not name the affix or which side is the
   base. The affix column below is read off the spelling, taking the shorter spelling as the base; that is this
-  document's rule and not WordNet's statement. Of 22,179 pairs, 13,223 are not a simple affix by that rule.
+  document's rule and not WordNet's statement. Of 22,179 pairs, 13,225 do not differ by a suffix on that rule (two differ by a prefix).
   By the parts of speech joined: a verb and a noun 10,737; a noun and an adjective or satellite 9,485; two nouns
   1,017; a verb and an adjective or satellite 939; a satellite and an adverb 1.
-- No source measured here gives a semantic role for an affix. VerbNet, FrameNet and USAS were not searched for affix
-  statements. `data/external/wiktionary/wiktionary-en.sqlite` is empty (0 bytes), and `wiktionary_primitives.db` holds
-  tables of keyword and genus patterns, primitive values from them (`word_primitives`, 8,061,042 rows), genus
-  hierarchy and word relations (synonym, antonym, hyponym, meronym, holonym), none of them an affix statement.
+- Searched for affix statements, in the repository's data:
+  - USAS (`data/external/usas/semantic_lexicon_en.tsv`, 54,798 lines): 20 entries begin or end with a hyphen. They
+    are tagged as words, with semantic-field tags: anti- (A6.1- E2-), non- (Z6), re- (N6+), intra- (M6), ex- (T1.1.1),
+    self- (S5-), socio- (S1.1.1), e- (Y2 and F3), long- (T1.3+ N3.7+ N3.3+ N3.2+), medium- (N3.2 N3.1), three- (N1),
+    one-million- (N1), him- (Z8m), French- (Z2), and -based (M6 A2.2), -listed (I2.1), -synth (K3), -type (A4.1),
+    -Reuter (Z3c Z1mf). A tag names a semantic field. It does not name a bank, and no suffix of the §c table is among
+    them.
+  - VerbNet (237 class files in `~/nltk_data/corpora/verbnet`): none mentions a suffix, affix or nominalization.
+  - FrameNet 1.7 (`~/nltk_data/corpora/framenet_v17`): 4 of 1,221 frame files and 11 of 13,572 lexical-unit files
+    mention "suffix" or "affix"; among them the frame Negation, whose definition mentions negational affixes, and the
+    lexical units affix.v and affixed.a, which are the word itself. No frame relation or lexical unit states a
+    derivational affix. `miscXML/lexeme_to_wordformR1.7.xml` lists the word forms of 46,811 lexemes, 24,588 of them
+    with more than one (for example "1,000", "1000", "thousand"); it was not examined for inflection beyond a sample.
+  - Wiktionary and WordNet are the tables below. `data/external/wiktionary/wiktionary-en.sqlite` is empty (0 bytes),
+    and `wiktionary_primitives.db` holds tables of keyword and genus patterns, primitive values from them
+    (`word_primitives`, 8,061,042 rows), genus hierarchy and word relations (synonym, antonym, hyponym, meronym,
+    holonym), none of them an affix statement.
+  - In the sources searched, no semantic role or cell is stated for an affix.
 - The "base part of speech" column counts the entries of that part of speech that the base's spelling has anywhere in
   S1. It is not the part of speech of the base word the template meant. Of the 237,068 affix templates read (232,426
   keys), 11,567 name no base argument; a base that is a word of another language is counted by its spelling only.
@@ -188,15 +203,15 @@ would write.
 | -able | 3,031 | adj 2,928, noun 101, adv 2 | verb 2,936, noun 1,916, adj 427 | 97 (v>s 69, v>a 28) | 3,985 -able | abolish+-able=abolishable | no source warrant, needs his ruling |
 | -an | 2,704 | adj 1,430, noun 1,121, name 151 | name 1,638, noun 399, adj 72 | 41 (n>a 40, n>s 1) | 2,850 -an | abecedary+-an=abecedarian | no source warrant, needs his ruling |
 | -al | 2,522 | adj 2,265, noun 244, verb 5 | noun 2,001, verb 365, adj 279 | 239 (n>a 143, n>s 85, v>n 11) | 3,612 -al | alphabēticus+-al=alphabetical | no source warrant, needs his ruling |
-| -ed | 2,476 | adj 1,976, verb 482, noun 13 | noun 2,097, verb 1,092, adj 291 | none | 3,291 -ed | abandon+-ed=abandoned | no source warrant, needs his ruling; also an inflection (§b) |
-| -ing | 2,145 | noun 1,163, verb 696, adj 260 | verb 1,716, noun 1,695, adj 333 | 753 (v>n 753) | 1,920 -ing; 364 -ing (gerund noun) | abide+-ing=abiding | no source warrant, needs his ruling; also an inflection (§b) |
+| -ed | 2,476 | adj 1,976, verb 482, noun 13 | noun 2,097, verb 1,092, adj 291 | none | 3,291 -ed | abandon+-ed=abandoned | no source warrant, needs his ruling; the affix also appears in §b's form-of data |
+| -ing | 2,145 | noun 1,163, verb 696, adj 260 | verb 1,716, noun 1,695, adj 333 | 753 (v>n 753) | 1,920 -ing; 364 -ing (gerund noun) | abide+-ing=abiding | no source warrant, needs his ruling; the affix also appears in §b's form-of data |
 | -ally | 1,978 | adv 1,975, adj 3 | adj 1,965, noun 265, name 12 | none | 2,693 -ally | academic+-ally=academically | no source warrant, needs his ruling |
 | -ize | 1,876 | verb 1,870, adj 4, noun 2 | noun 1,477, adj 951, verb 384 | 130 (n>v 106, a>v 13, s>v 11) | 2,570 -ize | civil+-ize=civilize | no source warrant, needs his ruling |
 | -ity | 1,864 | noun 1,842, intj 13, adj 6 | adj 1,773, noun 690, verb 122 | 333 (s>n 173, a>n 160) | 2,593 -ity | able+-ity=ability | no source warrant, needs his ruling |
 | -ate | 1,784 | verb 669, noun 668, adj 444 | noun 704, adj 103, verb 103 | 26 (n>v 21, n>s 2, v>n 2, n>a 1) | 1,085 -ate (verb); 724 -ate (adjective); 641 -ate (chemical) | abbreviate | no source warrant, needs his ruling |
 | -ish | 1,777 | adj 1,670, name 42, noun 35 | noun 1,529, verb 899, adj 626 | none | 2,036 -ish | Pole+-ish=Polish | no source warrant, needs his ruling |
-| -eth | 1,766 | verb 1,749, adj 10, noun 7 | verb 1,750, noun 1,191, adj 312 | none | 456 -eth | twenty+-eth=twentieth | no source warrant, needs his ruling; the verb rows are an archaic inflection (§b) |
-| -est | 1,676 | verb 1,595, adj 71, adv 4 | verb 1,649, noun 1,133, adj 294 | none | 274 -est | fore+-est=first | no source warrant, needs his ruling; also an inflection (§b) |
+| -eth | 1,766 | verb 1,749, adj 10, noun 7 | verb 1,750, noun 1,191, adj 312 | none | 456 -eth | twenty+-eth=twentieth | no source warrant, needs his ruling; 1,749 of its 1,766 result keys are verbs, and §b lists archaic third-person forms |
+| -est | 1,676 | verb 1,595, adj 71, adv 4 | verb 1,649, noun 1,133, adj 294 | none | 274 -est | fore+-est=first | no source warrant, needs his ruling; the affix also appears in §b's form-of data |
 | -ous | 1,661 | adj 1,640, suffix 16, adv 3 | noun 651, verb 194, adj 76 | 105 (n>s 61, n>a 44) | 2,107 -ous | Fabaceae+-ous=fabaceous | no source warrant, needs his ruling |
 | -ful | 1,359 | adj 719, noun 632, adv 8 | noun 1,311, verb 1,115, adj 243 | none | 773 -ful (adjectives); 647 -ful (nouns) | skill+-ful=skillful | no source warrant, needs his ruling |
 | -ation | 1,040 | noun 1,030, name 4, verb 3 | verb 829, noun 338, adj 82 | 120 (v>n 120) | 1,554 -ation | connote+-ation=connotation | no source warrant, needs his ruling |
@@ -244,7 +259,7 @@ count; example; the cells it would write.
 | bio- | 1,095 | noun 744, adj 275, verb 61 | noun 856, adj 355, verb 319 | 1,449 | tech+bio-=biotech | no source warrant, needs his ruling |
 | intra- | 890 | adj 817, adv 50, noun 20 | adj 559, noun 474, verb 155 | 1,014 | luminal+intra-=intraluminal | no source warrant, needs his ruling |
 
-S1 lists 13,581 distinct affix strings in all (confix combinations included); the tables show 32 suffixes and 22 prefixes. The long tail is not
+S1 lists 4,422 distinct affix strings in all; the tables show 32 suffixes and 22 prefixes. The long tail is not
 tabulated. Other template families (confix 10,051 templates, compound 26,857, blend 9,102, clipping 2,335) are
 not affix rows and are not tabulated.
 
@@ -255,18 +270,18 @@ F245.1 rules that -er in `runner` (base `run` plus the agentive -er) writes SOME
 | Row | Source and count | Cells and warrant |
 |---|---|---|
 | -er, agentive (the `runner` case) | S1 category "English terms suffixed with -er (agent noun)": 4,201 entries; S1 template `suffix` or `af` naming -er: 6,427 keys; WordNet verb-and-noun pairs ending -er: 892 (`crawl` and `crawler`, `adopt` and `adopter`) | SOMEONE +1 as the head, ruled (F245.1). The identifying source is the open point: the agent-noun category is a structured field of S1; a bare template or a WordNet pair does not say agentive |
-| -er, occupation | S1 category "(occupation)": 975 | no source warrant, needs his ruling (it names persons; no F-number covers it) |
+| -er, occupation | S1 category "(occupation)": 975 | no source warrant, needs his ruling (no F-number rules it) |
 | -er, inhabitant | S1 category "(inhabitant)": 412 | no source warrant, needs his ruling |
 | -er, other categories | relational 156, ideology 155, measurement 113, frequentative 49, entertainment 33, and the unsubcategorised "-er" 3,574 | no source warrant, needs his ruling |
 | -er, instrument | WordNet pairs such as `grind` and `grinder`, `fend` and `fender`, `suspend` and `suspender` (these name things, not persons); S1 has no instrument subcategory | not covered by F245.1; no source warrant, needs his ruling |
-| -er, comparative | S1 category "(comparative)": 89; WordNet morphy adjective rule | an inflection (§b), not a derivation |
+| -er, comparative | S1 category "(comparative)": 89; WordNet morphy adjective rule | no source warrant, needs his ruling; the WordNet morphy rule and the form-of tags are §b's data |
 | -or (agent noun) | S1 category "-or (agent noun)": 117 of 695 "-or" entries | no source warrant, needs his ruling |
 
 ### What a ruling on §c has to settle
 
-1. Which affixes are derivational modifiers at all, from the candidates above and the 13,581 in S1.
+1. Which affixes are derivational modifiers at all, from the candidates above and the 4,422 in S1.
 2. For each, the cells it writes, each with its warrant, or "writes nothing" (it then relates the form to its base
-   only). The data warrants no cell write for any affix other than agentive -er.
+   only). In the sources searched, no cell write is warranted for any affix other than agentive -er.
 3. The source that identifies the agentive -er words: the S1 agent-noun category, a template argument, or another.
 4. Whether the occupation and inhabitant -er and the -or agent nouns are agentive (SOMEONE) as well.
 5. Where an affix is also an inflection (-ed, -ing, -est, -eth), which side it falls on (§b).

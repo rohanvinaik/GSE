@@ -56,7 +56,7 @@ A +1 or -1 SHALL be written only because a source assertion or a rule with satis
 - **THEN** the alternatives it removes narrow the remaining cells (F242.1, F195)
 
 ### Requirement: The unit is the base word
-The lexicon's unit SHALL be the base word, one unambiguous definition. A spelling SHALL NOT be a lexical entry. Each distinct word SHALL be its own base word; synonyms SHALL NOT be folded (F247.1). Inflected and derived forms SHALL be a base word plus modifiers, and a homonym a selection among base words (F238, F239, F242.3).
+The lexicon's unit SHALL be the base word, one unambiguous definition. A spelling SHALL NOT be a lexical entry. Each distinct word SHALL be its own base word; synonyms SHALL NOT be folded (F247.1). An inflected form SHALL be a base word plus a modifier, a derived form a base word plus a derivational modifier where one is ruled for it, and a homonym a selection among base words (F238, F239, F242, F242.3, F245.1).
 
 #### Scenario: Synonyms are different words
 - **WHEN** two synonyms are encoded

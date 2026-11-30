@@ -24,7 +24,7 @@ These are checks, not thresholds. A checkpoint reads a round run with the method
   `residual_definitions`, `readings_in_a_sense`) and `measure`.
 - Domain and unit (R28). Every number is read with the cohort digest in the receipt and its unit. After task 1.2 the
   unit is the base word and a count of base words is not compared with the M0 count of (lemma, part of speech) senses.
-- The last receipts on file (2026-11-27, before commit 41ae95b and so not the baseline) show, on the cohort of
+- The last receipts on file (2026-11-27; they are not the baseline, because the root rows have changed since) show, on the cohort of
   401,596 readings and 22,489,376 cells: known +1 15,771, -1 278, 0 1,254,089, SILENT 5,515; of the known decided
   cells 1,253,450 come from laws; 100,866 senses over 100,785 words (unit: lemma and part of speech); 4 exceptions;
   81 words with several senses. The M0 run below replaces them as the baseline.
@@ -58,7 +58,7 @@ These are checks, not thresholds. A checkpoint reads a round run with the method
   - Does: give both files one `basis_id` that names 56 banks and NUMBER (the string is the implementer's choice,
     constrained by both files and a test agreeing); add a check that every bank a profile claim, authored law,
     boundary cell or root row names is in `BANKS`, a negative pole folded with its sign, or a named skip.
-  - Satisfies: "An antonym is a sign flip", "Huge is a multiplier in size", "Antonym folding".
+  - Satisfies: "An antonym is a sign flip", "Antonym folding".
   - Tests: new `tests/test_lexicon_basis.py`; changed `tests/test_lexicon_authored_laws.py`; unchanged
     `tests/test_GSE_curation_schema.py` still passes.
   - Check: `.venv/bin/python -m pytest -q -p no:randomly tests/test_lexicon_basis.py tests/test_lexicon_authored_laws.py tests/test_GSE_curation_schema.py`.
@@ -123,7 +123,7 @@ These are checks, not thresholds. A checkpoint reads a round run with the method
     receipt's `inputs.readings`); `inputs.readings` falls by the number of inflection senses folded into `spellings`
     rows (report the number); the count of base words is read as a result and is not compared with M0's 100,866
     senses; `conflict` stays at 0 or each conflict is named with its causes.
-  - Depends: 1.1 to 1.4.
+  - Depends: 1.1 to 1.4; his ruling W1 (§a, §b, §c).
 
 ## 2. The four values, the informational zero, intensity
 
@@ -162,10 +162,9 @@ These are checks, not thresholds. A checkpoint reads a round run with the method
     states are eliminated and 0 and Null remain; the approved root and zero rows are a separate source (3.6). The
     valency censor's 79,780 zeros (audit E7) are not in the live code: `valency_absence` is named only in the
     docstring of `GSE/lexicon/valency.py`.
-  - Does: (1) remove NSM rule 8; (2) produce the re-audit table of every other zero source, each row with the cells
-    it writes at M0, whether its derivation names F243.5 (the sign carries no information), and its warrant, for his
-    ruling W10; a zero whose derivation does not name F243.5 is not written, and its cell stays unresolved (Null is
-    written only by decision, task 2.1); (3) a check that every written 0 carries a recorded warrant (G1).
+  - Does: (1) remove NSM rule 8; (2) produce the re-audit table of every other zero source: each row gives the
+    cells the source writes at M0, the derivation it records, and the warrant it cites, so that he can rule W10; the
+    task writes no disposition for a row; (3) a check that every written 0 carries a recorded warrant (G1).
   - Satisfies: "No zero for every noun", "The reviewed zero table", "GOOD for dog is Null".
   - Tests: removed `tests/test_lexicon_nsm_completeness.py`; changed `tests/test_lexicon_orthogonality.py`,
     `tests/test_lexicon_authored_laws.py`, `tests/test_lexicon_inheritance.py`; new `tests/test_lexicon_zero_warrant.py`.
@@ -186,19 +185,21 @@ These are checks, not thresholds. A checkpoint reads a round run with the method
   - Tests: new `tests/test_lexicon_number.py`; changed `tests/test_lexicon_store.py`,
     `tests/test_GSE_lexicon_modifier_hierarchy.py`, `tests/test_GSE_api_encoder.py`.
   - Check: `.venv/bin/python -m pytest -q -p no:randomly tests/test_lexicon_number.py tests/test_lexicon_store.py tests/test_GSE_lexicon_modifier_hierarchy.py tests/test_GSE_api_encoder.py`.
-  - Depends: 1.2; his ruling W8.
+  - Depends: 1.2; his rulings W1 on §a (through 1.2) and W8.
 - [ ] 2.4 Positive-warrant check: a signed value with no positive source is reported as missing a positive warrant
   (F204); both halves of F242.1 in the check's comments.
   - Touches: `measure.py` (new `missing_positive_warrant`, a field of `receipt`); `scripts/rebuild_lexicon.py`
     (`warrant_classes`).
   - Exists: `warrant_classes` already names, per decided cell, its class (stated, profile derivation, law, lens, NSM,
     stated identity, root row, obligation, admitted rule, inherited default, consequence of defaults).
-  - Does: report, per class, the decided +1 and -1 cells whose class is an obligation, a consequence of defaults or
-    nothing positive; task 3.9 re-bases the check on ledger chains.
+  - Does: report, per warrant class, the decided +1 and -1 cells. Whether a cell forced by an obligation or a
+    consequence of defaults has a positive warrant is his ruling W13, so those classes are reported under their own
+    names and are not counted as missing or present until it is given; task 3.9 re-bases the check on ledger
+    chains.
   - Satisfies: "Exclusion alone does not define", "Exclusion encodes a significant amount".
   - Tests: changed `tests/test_lexicon_measure.py`.
   - Check: `.venv/bin/python -m pytest -q -p no:randomly tests/test_lexicon_measure.py`.
-  - Depends: 2.1.
+  - Depends: 2.1; his ruling W13 for the classes it names.
 - [ ] 2.5 Negation and opposition apart (F243.12).
   - Touches: `nsm.py` (the chart mapping `_EXACT`, `_ADAPTED`, `_METADATA`; the reading of "n't", "can't" and "don't
     want"), `nsm_text.py`, `laws.py`; `cells.py` (`NEGATIVE_POLES`).
@@ -213,11 +214,11 @@ These are checks, not thresholds. A checkpoint reads a round run with the method
 - [ ] 2.6 Checkpoint M2, after 2.1 to 2.5.
   - Run: the method with `<cp>` = `m2a` after 2.1 alone, then `m2` after 2.4.
   - Check, m2a: every count of the round census equals M0's under the new name (a pure rename moves nothing).
-  - Check, m2: known `0` falls from M0 (the removed zero sources were most of the 1,253,450 `law` cells) and `bits`
-    rises with `residual`, which is the correct direction since a zero without a warrant is withdrawn; `conflict`
-    does not rise; the cell census is unchanged by NUMBER (task 2.3); the receipt lists the signed cells missing a
-    positive warrant, by class.
-  - Depends: 2.1 to 2.4.
+  - Check, m2: the receipt reports known `0`, `bits` and `residual` against M0 by zero source; the cells of NSM
+    rule 8 are reported on their own, and the other sources' direction is not asserted until W10 is ruled;
+    `conflict` does not rise; the cell census is unchanged by NUMBER (task 2.3); the receipt lists the signed cells by
+    warrant class as task 2.4 reports them.
+  - Depends: 2.1 to 2.5; his rulings W1 on §a (through 2.3), W8 and W13.
 
 ## 3. Propagation and standing
 
@@ -256,7 +257,7 @@ These are checks, not thresholds. A checkpoint reads a round run with the method
   - Satisfies: "Usually good, sometimes violated", "Candidate, not rule", "Agreement alone writes nothing".
   - Tests: changed `tests/test_lexicon_population_admission.py`, `tests/test_lexicon_population_coherence.py`.
   - Check: `.venv/bin/python -m pytest -q -p no:randomly tests/test_lexicon_population_admission.py tests/test_lexicon_population_coherence.py`.
-  - Depends: 3.2, 3.9.
+  - Depends: 3.2, 3.9; his ruling W1 on §a (through 3.9).
 - [ ] 3.4 Independence by lineage; the two-dataset condition as a gate on which relations may narrow, never a value
   (the thesis's `[synthesis]`; F243.11 is "I think you should be able to figure it out").
   - Touches: `coherence.py` (`datasets`, `disjoint_masks`, `identity_family`, `_independent`,
@@ -267,22 +268,24 @@ These are checks, not thresholds. A checkpoint reads a round run with the method
   - Satisfies: "Same evidence twice", "Candidate, not rule".
   - Tests: changed `tests/test_lexicon_population_coherence.py`.
   - Check: `.venv/bin/python -m pytest -q -p no:randomly tests/test_lexicon_population_coherence.py`.
-  - Depends: 3.9.
+  - Depends: 3.9; his ruling W1 on §a (through 3.9).
 - [ ] 3.5 Inheritance: carry what a hub's own definition states, as a default, vetoed by a member's own evidence.
   - Touches: `inheritance.py` (kept: `FAMILIES`, `Graph`, `carry`, `settle`; `SYNONYMY`, `_equalize` per W6);
-    `wiktionary_binding.py` (`_align`, `Taxonomy`, the `aligned` family: removed); `identities.py`, `obligations.py`
-    (per W2); `extensions.py` (`from_binding`, `resolve_identities`, `join_classes`).
+    `wiktionary_binding.py` (`_align`, `Taxonomy`, the `aligned` family: kept or removed per W12); `identities.py`,
+    `obligations.py` (per W2); `extensions.py` (`from_binding`, `resolve_identities`, `join_classes`).
   - Exists: hub carry as a default with a veto is built and tested (`tests/test_lexicon_inheritance.py`); the
-    editor-link unique-ancestor alignment has no source; the obligation mechanism cites F073's "semantic sudoku"
+    editor-link unique-ancestor alignment writes 46,559 `aligned` edges (the 2026-11-26 binding receipt) and no quote
+    asks for it; the obligation mechanism cites F073's "semantic sudoku"
     passage, thesis Principle 6.9.
-  - Does: remove `_align` and the `aligned` family; keep or remove `obligations.py` and `identities.py` as he rules;
-    state in `inheritance.py` that the within-synset equality (`SYNONYMY`) stands or is lifted as he rules.
+  - Does: keep or remove `_align`, `Taxonomy` and the `aligned` family as he rules W12; keep or remove
+    `obligations.py` and `identities.py` as he rules W2; state in `inheritance.py` that the within-synset equality
+    (`SYNONYMY`) stands or is lifted as he rules W6. No module is removed before its ruling.
   - Satisfies: "A rule struck for putting a prime on every person", "A member's own evidence vetoes the carry".
   - Tests: changed `tests/test_lexicon_inheritance.py`, `tests/test_lexicon_wiktionary_binding.py`,
     `tests/test_lexicon_obligations.py` and `tests/test_lexicon_identities.py` (removed if W2 removes the modules).
   - Check: `.venv/bin/python -m pytest -q -p no:randomly tests/test_lexicon_inheritance.py tests/test_lexicon_wiktionary_binding.py tests/test_lexicon_obligations.py tests/test_lexicon_identities.py`.
-  - Depends: 1.3; his rulings W2 and W6.
-- [ ] 3.6 The root table and the reviewed zero table as sources. Built in 41ae95b; what remains is below.
+  - Depends: 1.3; his rulings W1 (§b), W2, W6 and W12.
+- [ ] 3.6 The root table and the reviewed zero table as sources: what remains.
   - Touches: `GSE/curation/external_sources/wordnet_hierarchy.py` (`ROOT_ROWS`: 109 rows, 95 writing, 12 WITHDRAWN,
     2 STRUCK; `writing_rows`, `RootRow`, `chart_prime_links`); `scripts/rebuild_lexicon.py`
     (`wordnet_root_observations`, `ROOT_ROW_RULE`).
@@ -297,7 +300,7 @@ These are checks, not thresholds. A checkpoint reads a round run with the method
   - Satisfies: "The reviewed zero table", "A rule struck for putting a prime on every person".
   - Tests: changed `tests/test_GSE_curation_external_sources_wordnet_hierarchy.py`, `tests/test_lexicon_rebuild_round.py`.
   - Check: `.venv/bin/python -m pytest -q -p no:randomly tests/test_GSE_curation_external_sources_wordnet_hierarchy.py tests/test_lexicon_rebuild_round.py`.
-  - Depends: 3.9; his ruling W3 for item 2 (item 1 does not wait).
+  - Depends: 3.9; his rulings W1 on §a (through 3.9) for item 1 and W3 for item 2.
 - [ ] 3.7 Source lenses with declared competence; USAS with FrameNet corroboration (F233).
   - Touches: `projection.py` (`load_sources`, `project`, `LensOutput`), `guards.py` (kept).
   - Exists: the lenses write restrictions keyed by reading id; ratings write nothing; the USAS contracts with
@@ -308,7 +311,7 @@ These are checks, not thresholds. A checkpoint reads a round run with the method
     `SIGNED_FELT_VALENCE_DOMAIN` of `bank_laws.json` carry a feeling noun's valence, F173.1).
   - Tests: changed `tests/test_lexicon_source_lenses.py`, `tests/test_lexicon_authored_laws.py`.
   - Check: `.venv/bin/python -m pytest -q -p no:randomly tests/test_lexicon_source_lenses.py tests/test_lexicon_usas_verb_contracts.py tests/test_lexicon_authored_laws.py`.
-  - Depends: 1.2, 3.9.
+  - Depends: 1.2, 3.9; his ruling W1 on §a (through 1.2).
 - [ ] 3.8 Censors admissible only if spine-sourced and plural-preserving; a model-authored or a priori constraint
   does not gate.
   - Touches: new `censors.py` (`admissible`); `coherence.py` (`censor`, `_near_misses`); `admission.py`
@@ -319,7 +322,7 @@ These are checks, not thresholds. A checkpoint reads a round run with the method
   - Satisfies: "An authored censor".
   - Tests: new `tests/test_lexicon_censors.py`.
   - Check: `.venv/bin/python -m pytest -q -p no:randomly tests/test_lexicon_censors.py`.
-  - Depends: 3.9.
+  - Depends: 3.9; his ruling W1 on §a (through 3.9).
 - [ ] 3.9 The ledger (G4): observations and derivations with premise lineage, so every value carries its warrant.
   - Touches: new `ledger.py`; `coherence.py` (`Observation`, `Derivation`, `Conflict`); `closure.py`
     (`Derivations`); `lineage.py` (`Lineage`); `senses.py` (`Sense.roots`, `Sense.standing`); `store.py`
@@ -332,7 +335,7 @@ These are checks, not thresholds. A checkpoint reads a round run with the method
     "A model answer without a rule is tossed".
   - Tests: new `tests/test_lexicon_ledger.py`; changed `tests/test_lexicon_store.py`.
   - Check: `.venv/bin/python -m pytest -q -p no:randomly tests/test_lexicon_ledger.py tests/test_lexicon_store.py`.
-  - Depends: 1.2.
+  - Depends: 1.2; his ruling W1 on §a (through 1.2).
 - [ ] 3.10 Checkpoint M3, after 3.1 to 3.9.
   - Run: the method with `<cp>` = `m3`.
   - Check: the replay of task 3.1 is true; every decided cell has a ledger chain ending in observations (the count
@@ -340,7 +343,7 @@ These are checks, not thresholds. A checkpoint reads a round run with the method
     class as before; `rounds[-1].discovery.admitted` may rise (a counterexample no longer blocks a default) and each
     admitted relation is a proposal with its vetoes listed; if W2 removes the obligation mechanism, `inputs.obligations`
     falls to 0; `conflict` is 0 or named.
-  - Depends: 3.1 to 3.9.
+  - Depends: 3.1 to 3.9; his ruling W1 on §a (through 3.9).
 
 ## 4. Senses and selection
 
@@ -358,7 +361,7 @@ These are checks, not thresholds. A checkpoint reads a round run with the method
     measures the effect".
   - Tests: new `tests/test_lexicon_load_bearing.py`; changed `tests/test_lexicon_sense_collapse.py`.
   - Check: `.venv/bin/python -m pytest -q -p no:randomly tests/test_lexicon_load_bearing.py tests/test_lexicon_sense_collapse.py`.
-  - Depends: 3.9, 1.2.
+  - Depends: 3.9, 1.2; his ruling W1 on §a (through 1.2).
 - [ ] 4.2 The two-stage collapse, procedure.
   - Touches: `senses.py` (`collapse`, `collapse_word`, `_homonyms`, `_minimum_partition`, `SEARCH_BUDGET`, the module
     docstring at senses.py:11-17); `GSE/lexicon/senses.py` (`reading`, `_agreement`, `_possible`);
@@ -370,11 +373,11 @@ These are checks, not thresholds. A checkpoint reads a round run with the method
   - Does, in order. (1) Stage one, interference: each candidate definition's vector is its reading's known masks
     (`evidence_masks`). (2) Stage two, equality: within a (lemma, part of speech), the evidenced readings are grouped
     by their masks on the load-bearing banks (task 4.1); a group is one base word. This is a grouping by key, so the
-    node budget and `_minimum_partition` are removed. (3) A reading is out-of-variance when leaving it out makes the
-    rest one group and it does not belong to that group; it is set aside as noise (F248.2): kept as a record with the
-    interfering banks named, not a base word, not shaping the core. When the rest would be a single reading, both
-    stay as base words (plurality is lawful, 5.8; his ruling W11). (4) A reading with no evidence of its own joins
-    the base word when there is exactly one, and otherwise stays a named residual. (5) Every part of speech present
+    node budget and `_minimum_partition` are removed. (3) A single input that breaks the coherence of the others on a
+    load-bearing bank is an out-of-variance exception (F173.2); it is set aside as noise (F248.2): kept as a record
+    with the interfering banks named, not a base word, not shaping the core. How a single input is told from one of
+    two interfering readings waits on W11. (4) A reading with no evidence of its own joins
+    the base word when its (lemma, part of speech) has one, and otherwise stays a named residual. (5) Every part of speech present
     keeps at least one base word (the grouping is by part of speech). (6) A bank on which the evidenced members of a
     base word differ and which is not load-bearing is Null by the rule of F243.10, with that rule as its decision
     entry. (7) The runtime reads `set_aside` from the artifact in place of the member count, and reads Null from the
@@ -384,7 +387,7 @@ These are checks, not thresholds. A checkpoint reads a round run with the method
   - Tests: changed `tests/test_lexicon_sense_collapse.py`, `tests/test_lexicon_senses_reader.py`,
     `tests/test_lexicon_word_sense_acceptance.py`.
   - Check: `.venv/bin/python -m pytest -q -p no:randomly tests/test_lexicon_sense_collapse.py tests/test_lexicon_senses_reader.py tests/test_lexicon_word_sense_acceptance.py`.
-  - Depends: 4.1, 1.2, 3.9; his ruling W11 for step (3)'s two-reading case.
+  - Depends: 4.1, 1.2, 3.9; his rulings W1 on §a (through 1.2) and W11 for step (3).
 - [ ] 4.3 Grammar types the banks, procedure.
   - Touches: new `GSE/lexicon/typed_constraints.py` (`typed_constraints(pos, role)`); composes with
     `GSE/symbolic/clause_selection.py` (`solve`, `_type`, `_np_head`), `GSE/symbolic/frame_selection.py`
@@ -401,12 +404,14 @@ These are checks, not thresholds. A checkpoint reads a round run with the method
     rule that narrowed each bank. (6) Hand the row to `solve` as the single virtual definition of the unknown word,
     so the frame and bearer constraints prune against it. (7) Number and inflection are read from the sentence and
     attach nothing to the base: `florbles` and `florble` are one base spelling.
-  - Satisfies: "An unknown word arrives typed", "The florbles".
-  - Tests: changed `tests/test_lexicon_store.py` (the assertion at lines 166-167 becomes: the token is still without
-    a definition and its typed constraint set is non-empty and fills no bank); new
-    `tests/test_lexicon_typed_unknown.py`; changed `tests/test_clause_selection.py`.
+  - Satisfies: "An unknown word arrives typed" for verbs and adjectives; "The florbles" waits on W9, because
+    `florbles` is a noun.
+  - Tests: new `tests/test_lexicon_typed_unknown.py` (verb and adjective cases) and changed
+    `tests/test_clause_selection.py`. The assertion at `tests/test_lexicon_store.py:166-167` (`florbles` unknown, no
+    primitives) stays as it is until W9; after W9 it becomes: the token is still without a definition and its typed
+    constraint set is non-empty and fills no bank.
   - Check: `.venv/bin/python -m pytest -q -p no:randomly tests/test_lexicon_store.py tests/test_lexicon_typed_unknown.py tests/test_clause_selection.py`.
-  - Depends: 2.1; his ruling W9 for the noun part (the verb and adjective parts do not wait).
+  - Depends: 2.1; his ruling W9 for the noun part and the florbles test (the verb and adjective parts do not wait).
 - [ ] 4.4 Sentence-side selection among base words, procedure.
   - Touches: `GSE/symbolic/clause_selection.py` (`solve`, `_senses`, `_frames`, `_arguments`); `GSE/symbolic/frame_selection.py`
     (`frame_hosts`, `surviving`); `GSE/lexicon/senses.py` (`read_senses(allowed=)`); `GSE/api/encoder.py`
@@ -425,7 +430,7 @@ These are checks, not thresholds. A checkpoint reads a round run with the method
   - Satisfies: "A prior only orders", "A zero-attested reading is allowed and audited".
   - Tests: changed `tests/test_clause_selection.py`; new `tests/test_lexicon_selection_prior.py`.
   - Check: `.venv/bin/python -m pytest -q -p no:randomly tests/test_clause_selection.py tests/test_lexicon_selection_prior.py`.
-  - Depends: 1.3, 4.2, 4.3; his rulings W4 and W7.
+  - Depends: 1.3, 4.2, 4.3; his rulings W1 (§a, §b), W4 and W7.
 - [ ] 4.5 The runtime artifact in base-word form (G5).
   - Touches: `store.py` (`TABLES`, `create`, `write_entries`, `write_senses`, `sense_rows`, `from_round`,
     `write_artifact`, `acceptance`, `WITNESSES`); `native_records.py` (`records`, `validate`);
@@ -446,16 +451,16 @@ These are checks, not thresholds. A checkpoint reads a round run with the method
   - Tests: changed `tests/test_lexicon_store.py`, `tests/test_lexicon_senses_reader.py`,
     `tests/test_GSE_api_encoder.py`, `tests/test_clause_selection.py`, `tests/test_lexicon_word_sense_acceptance.py`.
   - Check: `.venv/bin/python -m pytest -q -p no:randomly tests/test_lexicon_store.py tests/test_lexicon_senses_reader.py tests/test_GSE_api_encoder.py tests/test_clause_selection.py tests/test_lexicon_word_sense_acceptance.py`.
-  - Depends: 1.2, 1.3, 2.1, 2.3, 3.9, 4.2.
+  - Depends: 1.2, 1.3, 2.1, 2.3, 3.9, 4.2; his rulings W1 (§a, §b), W8 and W11.
 - [ ] 4.6 Checkpoint M4, after 4.1 to 4.5.
   - Run: the method with `<cp>` = `m4`, then `store.acceptance` over the written artifact (the six WITNESSES through
     `GSEEncoder`, never the active pointer).
   - Check: base words per (lemma, part of speech) are reported for `lock`, `go` and `went`, and the number of base
     words is a result with no constant in the code that fixes it (`grep -n "SEARCH_BUDGET" GSE/curation/lexicon_builder/senses.py`
     finds nothing); `exceptions` is the count of set-aside readings and each names its interfering banks;
-    `readings_in_a_sense` still equals `inputs.readings`; in the witnesses, `florbles` is still without a definition
-    and carries a typed constraint set, and `lock` still has several candidates.
-  - Depends: 4.1 to 4.5.
+    `readings_in_a_sense` still equals `inputs.readings`; in the witnesses, `lock` still has several candidates; the
+    `florbles` witness (still without a definition, carrying a typed constraint set) is checked only after W9.
+  - Depends: 4.1 to 4.5; his rulings W1, W8, W9 and W11.
 
 ## 5. Measurement and discipline
 
@@ -467,7 +472,7 @@ These are checks, not thresholds. A checkpoint reads a round run with the method
   - Satisfies: "A measured number", "A count names its unit".
   - Tests: changed `tests/test_lexicon_measure.py`.
   - Check: `.venv/bin/python -m pytest -q -p no:randomly tests/test_lexicon_measure.py`.
-  - Depends: 1.2.
+  - Depends: 1.2; his ruling W1 on §a (through 1.2).
 - [ ] 5.2 Unresolved decisions reported with a named reason as identified, abstained or wrong, apart.
   - Touches: `measure.py` (`receipt`); `senses.py` (`Word.residuals`: `FITS_SEVERAL_HOMONYMS`,
     `NO_EVIDENCE_SEVERAL_SENSES`); `coherence.py` (`Conflict`); `clause_selection.solve` (a domain left unrestricted).
@@ -477,7 +482,7 @@ These are checks, not thresholds. A checkpoint reads a round run with the method
   - Satisfies: "Three outcomes reported apart".
   - Tests: changed `tests/test_lexicon_measure.py`, `tests/test_lexicon_rebuild_round.py`.
   - Check: `.venv/bin/python -m pytest -q -p no:randomly tests/test_lexicon_measure.py tests/test_lexicon_rebuild_round.py`.
-  - Depends: 4.4.
+  - Depends: 4.4; his rulings W1, W4, W7 and W9 (through 4.4).
 - [ ] 5.3 Disagreements recorded per word, per bank and per source or rule (the `i` and `you` finding is one).
   - Touches: `coherence.py` (`Conflict`, `closure_conflicts`).
   - Exists: a conflict names its reading, bank, roots, rules and restrictions.
@@ -485,12 +490,14 @@ These are checks, not thresholds. A checkpoint reads a round run with the method
   - Satisfies: "A named disagreement".
   - Tests: changed `tests/test_lexicon_population_coherence.py`.
   - Check: `.venv/bin/python -m pytest -q -p no:randomly tests/test_lexicon_population_coherence.py`.
-  - Depends: 3.9.
+  - Depends: 3.9; his ruling W1 on §a (through 3.9).
 - [ ] 5.4 Hubs ordered by reach over the IS-A genealogy and the relations between banks.
   - Touches: `measure.py` (new `hub_order`; uses `_components`, `rule_reach`), `inheritance.py` (`Graph`).
   - Exists: `docs/verification/2026-11-27-rebuild-hub-reach.json` records a hub reach; no committed script writes it.
     Model hub teaching is deleted.
-  - Does: `hub_order(graph, relations)` orders hubs by reach over both graphs; a hub's value is never set by it.
+  - Does: `hub_order(graph, relations)` orders hubs by kappa, as F243.13 does, over the IS-A genealogy and the
+    relations between banks (his "Both"); how the two graphs combine into one order is not stated in his words or the
+    thesis, so the receipt reports the kappa of each graph and the combination used; a hub's value is never set by it.
   - Satisfies: "Order, not author".
   - Tests: changed `tests/test_lexicon_measure.py`.
   - Check: `.venv/bin/python -m pytest -q -p no:randomly tests/test_lexicon_measure.py`.
@@ -510,27 +517,31 @@ These are checks, not thresholds. A checkpoint reads a round run with the method
   - Tests: new `tests/test_lexicon_tail.py` (with a fake model: the number of calls equals the number of residual
     cells asked, and the round runner does not import `tail`).
   - Check: `.venv/bin/python -m pytest -q -p no:randomly tests/test_lexicon_tail.py`.
-  - Depends: 3.9, 5.2, checkpoint M4.
+  - Depends: 3.9, 5.2, checkpoint M4; his ruling W1 and those M4 waits on.
 - [ ] 5.7 The consistency baseline: one baseline throughout, no claim of accuracy.
   - Touches: `scripts/rebuild_lexicon.py` (`provenance_of_code`); `inventory.py` (`digest`).
-  - Does: every checkpoint receipt names the same cohort digest and the code digests of its round; a change of cohort
-    is a new baseline and says so.
+  - Does: every checkpoint receipt names the sha256 of the file `data/lexicon_builder/rebuild/cohort.jsonl` in
+    `code.sha256`; a change of cohort is a new baseline, so M0 is run again and says so.
   - Satisfies: "A measured number".
-  - Check: `grep -h '"sha256"' docs/verification/*-m*-round.json` shows one cohort digest across the checkpoints of
-    a baseline.
+  - Check: `python3 -c "import glob,json; print(len({json.load(open(f))['code']['sha256']['data/lexicon_builder/rebuild/cohort.jsonl'] for f in glob.glob('docs/verification/*-m*-round.json')}))"`
+    prints 1. It fails when two checkpoints of one baseline name different cohort files.
   - Depends: 0.2.
-- [ ] 5.8 The pointer follows the build with no publish cycle; at most three copies (F203, F219).
-  - Touches: `data/lexicon_active.json` (now `lexicon_builder/2026-11-12/sparse-release-022-senses6.db`), the copies
-    under `data/lexicon_builder/`.
-  - Does: the pointer changes only when he accepts the checkpoint M4 artifact; the local
-    `__pycache__/teaching.cpython-314.pyc` is deleted by hand (it is untracked and git-ignored, so no commit).
-  - Check: `git ls-files | grep -c teaching` prints 0.
-  - Depends: 4.6.
+- [ ] 5.8 The pointer follows the build with no publish cycle (F203: "just set the pointed and stop this nonsense
+  'publish' cycle").
+  - Touches: `data/lexicon_active.json` (now `lexicon_builder/2026-11-12/sparse-release-022-senses6.db`);
+    `GSE/curation/lexicon_builder/__pycache__/teaching.cpython-314.pyc`.
+  - Does: when the artifact of task 4.5 is written, `data/lexicon_active.json` is set to it, and no publish step
+    stands between the two. The copy limit ("at most three copies") is cited to F219 in the record the retired plan
+    carried and the audit could not verify it (design.md, carried-over table), so no check is made on it. The stale
+    `teaching.cpython-314.pyc` is deleted by hand.
+  - Check: `test ! -e GSE/curation/lexicon_builder/__pycache__/teaching.cpython-314.pyc; echo $?` prints 0, and
+    `cat data/lexicon_active.json` names the artifact of task 4.5.
+  - Depends: 4.5.
 - [ ] 5.9 Checkpoint M5, after 5.1 to 5.8.
   - Run: the method with `<cp>` = `m5`.
   - Check: the receipt names its unit and cohort digest; identified, abstained and wrong are three separate counts;
     `hub_order` is present; the checkpoint numbers M0 to M5 are read side by side with each unit named.
-  - Depends: 5.1 to 5.8.
+  - Depends: 5.1 to 5.8; his rulings those tasks wait on.
 
 ## 6. Housekeeping on the record
 
@@ -541,5 +552,7 @@ These are checks, not thresholds. A checkpoint reads a round run with the method
     `test_lexicon_population_coherence.py`, `test_lexicon_store.py`, `test_lexicon_inheritance.py`.
   - Satisfies: none; a record check.
   - Check: `grep -rIl "rebuild-lexicon-symbolic-closure" . --exclude-dir=.git --exclude-dir=.venv --exclude-dir=archive`
-    lists only `AGENTS.md` and `docs/verification/2026-11-30-openspec-plan-audit.md`.
+    lists exactly `AGENTS.md`, `docs/verification/2026-11-30-openspec-plan-audit.md` and
+    `openspec/changes/build-lexicon-from-core-thesis/tasks.md` (this check names it). Each of the other files it
+    listed before the task, including `bank_laws.json`, is repointed.
   - Depends: none.
