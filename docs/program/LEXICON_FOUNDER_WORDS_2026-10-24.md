@@ -1883,3 +1883,11 @@ On your opern question--the former
 *Context: the core thesis is written at /Users/rohanvinaik/Projects/rohan-vinaik.github.io/papers/Core Documents/GSE/GSE_CORE_THESIS.md (1,425 lines, uncommitted); the assistant noted the GSE repository's openspec rebuild plan predates it and contradicts it.*
 
 Record it properly, and we probably need to completely retire and rewrite the openspec plan. It probably has some good ideas, some work I was genuinely doing, but much of it is probably hallucinated nonsense
+
+## F247 · 2026-11-30 (early) UTC−05:00 · session 4f6c61ee
+
+*Context (the assistant's three open questions on the new plan): 1. How do synonyms fold into one base word? 2. Left-to-right resolution of modifier chains, and "not very good" versus "very not good" (sentence_architecture.md, not reaffirmed since): still wanted, or idea-dump only? 3. How is an out-of-variance exception handled (F173.2 "should be handled thus")?*
+
+1. Synonyms SHOULDN'T fold into one base word. Homynym collapse is because the words are literally the same word with the same spelling, and we need to tease out what each seperate possible legitimate unique definition represents. A synonym is just the same concept in a different word, and we encode each distinct word, just the *base*, not every conjugated form of it. We literally, in some of the "vision"/"proof" packets, compute the similarity of words mathematically. Synonyms are DIFFERENT words, not something to be collapsed. How else would you be able to parse and understand written text, without a hand-built set of pointers that would degenerate into some insane and messy bundle of nonsense.
+2, Both can be true. It's just an idea dump, but the core idea should be relatively coherent across all the information I've shared with you.
+3. Not sure what that means without context
