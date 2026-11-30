@@ -22,6 +22,10 @@ A cell SHALL hold +1, -1, 0 or Null, or SHALL be unresolved (more than one legal
 - **WHEN** a bank has no opposite pole, such as FEEL
 - **THEN** its legal values are +1 or 0 (F040) and Null (F242.7), and -1 is not legal
 
+#### Scenario: The artifact names the fourth value Null
+- **WHEN** a decided Null cell is written to the runtime artifact
+- **THEN** the artifact names it Null, keeps it apart from an unresolved cell in the same row, and no consumer reads it as one (F242.2, F242.7)
+
 ### Requirement: Null is written by decision when asserting would overstate warrant
 A bank SHALL be Null when it is "neither relevant or not relevant" and any confident assertion would be "unhelpful, impossible to do properly, or actively misleading" (F242.7, F059, F140). Absence of evidence alone SHALL NOT write Null and SHALL leave the cell unresolved [synthesis: the thesis's reading, 6.13, not F242.7].
 
@@ -80,6 +84,10 @@ NUMBER SHALL hold a relative scale position only on banks where words are rankab
 - **WHEN** "very very good" and "extremely good" are considered
 - **THEN** they are approximately the same, GOOD with a higher scale position; the example is sentence_architecture.md:13 (F210) and is not binding (F247.2)
 
+#### Scenario: A level is an order, not a count
+- **WHEN** NUMBER is stored for a base word
+- **THEN** it is a position in an order among words ranked on one bank, and it is not a count of HIER marks or a magnitude (F096, F098; thesis S9)
+
 ### Requirement: Negation and opposition are different
 The bank NOT SHALL be the concept of negation. Opposition SHALL be the sign -1 on a bank (F243.12).
 
@@ -93,6 +101,10 @@ At the sentence scale the part of speech and head type SHALL decide which banks 
 #### Scenario: The florbles
 - **WHEN** "The florbles are bigger than the blobbles" is read with two unknown words
 - **THEN** each arrives as a noun and an object, related by size, and the plural is separable from the base (F167)
+
+#### Scenario: An unknown word arrives typed
+- **WHEN** a word with no definition is read in a sentence
+- **THEN** the part of speech and head type the sentence gives it remove the banks that cannot apply to it, and no bank is filled (F167, F057)
 
 ### Requirement: Sentence-scale selection among base words is part of propagation
 The base word for a spelling SHALL be selected by the sentence's grammatical constraint as part of constraint propagation, not as a later stage. A usage prior MAY order the candidates to check and SHALL NOT admit one unchecked. The prior can be allowed to stand in for now (F243.9: "usage prior can be allowed to stand in for now") (F198, F242.4).
@@ -134,6 +146,10 @@ A bank SHALL count as load-bearing for a sense only when it is the same across t
 - **WHEN** retracting any single member leaves a bank decided by another independent source
 - **THEN** the bank is confirmed, and single if one member carries it alone, with no number of members required (thesis 5.5, [synthesis]; F245.3 says only "math answers it")
 
+#### Scenario: Retraction measures the effect
+- **WHEN** one premise is retracted and the closure is recomputed
+- **THEN** its effect is reported as withheld, no_consumer, narrowed, guarded, redundant or inactive and by no other name (TrialLedger)
+
 ### Requirement: Every value carries its warrant, and a model is never the warrant
 Every value SHALL carry the rule or source that warrants it, and an addition with neither SHALL be removed. A model's answer SHALL NOT be a value's warrant. A tail model SHALL take typed input on the residual only, and its answer SHALL be a candidate that passes the rules unless a specific reason warrants an exception (F176, F180, F243.1).
 
@@ -159,12 +175,24 @@ A cell's domain SHALL start as every legal value and SHALL narrow only where a t
 - **WHEN** two admitted constraints leave a cell no legal value
 - **THEN** it is a conflict that names both causes, and nothing is chosen by vote
 
+#### Scenario: Order does not matter
+- **WHEN** the same relations are applied in two orders, or one set after another, from the opening state
+- **THEN** the closed state is equal and every removal names its relation (TrialLedger `coherence.close`)
+
 ### Requirement: Rules have kinds and results have standings
 A rule SHALL be strict, default or proposal, and a result SHALL be known, interpolated or proposed. The weakest premise SHALL govern, a proposal SHALL NOT be built on, and a program SHALL NOT promote a standing (TrialLedger `coherence.py`; thesis 6.15 [synthesis]).
 
 #### Scenario: A default stays interpolated
 - **WHEN** a value is carried by a default relation
 - **THEN** its standing is interpolated and never known
+
+#### Scenario: A proposal is not built on
+- **WHEN** a result rests on a proposal
+- **THEN** it is shown apart as proposed, and no known or interpolated result takes it as a premise
+
+#### Scenario: The weakest premise governs
+- **WHEN** a conclusion rests on a known premise and an interpolated one
+- **THEN** its standing is interpolated
 
 ### Requirement: A counterexample demotes a rule to a default with a veto
 A rule with a known counterexample SHALL be kept as a default, with the counterexample as a forbidding guard. It SHALL NOT be discarded. Exceptions SHALL be retractable records confirmed from the input, never from the builder's own output (F148, F235.4).
@@ -193,6 +221,10 @@ A hub's definitional content SHALL be carried to its members as a default throug
 #### Scenario: A rule struck for putting a prime on every person
 - **WHEN** a hub rule would put SOMETHING on every person
 - **THEN** the rule is struck (F237)
+
+#### Scenario: A member's own evidence vetoes the carry
+- **WHEN** a member's own evidence contradicts a carried default
+- **THEN** the default is suspended for that member, and nothing is chosen by vote (F219, F220)
 
 ### Requirement: A relation between banks found across datasets is a candidate
 A relation stable across words that appear in more than one dataset SHALL be a candidate rule, admitted only after symbolic or common-sense validation. Coherence SHALL NOT be a statistic (F101, F108, F112, F225).
@@ -233,6 +265,10 @@ The build SHALL be against one self-consistent baseline, claiming precision and 
 - **WHEN** a number is reported
 - **THEN** it names the data it was measured on
 
+#### Scenario: A count names its unit
+- **WHEN** a round reports a number of base words
+- **THEN** it names the unit, and a count of base words is not compared with a count of (lemma, part of speech) senses (F144, thesis 0.4)
+
 ### Requirement: Repairs are symbolic and unresolved decisions are named
 A wrong assignment SHALL be repaired by a symbolic rule or a post-assignment cleanup, never by a word-specific fit. Unresolved decisions SHALL be reported with a named reason, as identified, abstained or wrong (F124, thesis 6.18).
 
@@ -240,9 +276,60 @@ A wrong assignment SHALL be repaired by a symbolic rule or a post-assignment cle
 - **WHEN** a fix names one word
 - **THEN** it is refused and a rule is sought instead
 
+#### Scenario: Three outcomes reported apart
+- **WHEN** a round reports its unresolved decisions
+- **THEN** identified, abstained and wrong are separate counts, each with its reasons (thesis 6.18)
+
 ### Requirement: Hubs are determined in kappa order over both graphs
 Highest-reach hubs SHALL be determined first, with kappa computed over both the IS-A genealogy and the relations between banks. A hub's value SHALL NOT come from a model (F243.13, F235.2).
 
 #### Scenario: Order, not author
 - **WHEN** hubs are ordered
 - **THEN** order is by reach over both graphs, and values come from rules and sources
+
+### Requirement: A base word is one record with a cell for each of the 56 banks
+A base word SHALL be one record holding its part of speech, a cell for each of the 56 banks, its NUMBER position on the banks where words are rankable, the standing of each cell, the readings collapsed into it and the readings set aside as noise (F167, F242.3, F248.2).
+
+#### Scenario: A base word's cells
+- **WHEN** a base word is written
+- **THEN** it has 56 cells, each holding a legal value of its bank or a status, and each decided cell carries its ledger entries (F242.7, F140)
+
+### Requirement: A spelling is related to base words and modifiers by a source statement
+A spelling SHALL be related to the base words it can name and to the modifiers that make it a form of one. Each relation SHALL cite a source statement. A spelling SHALL NOT be mapped by stripping an affix without one (F238, F242.3, F180).
+
+#### Scenario: A spelling with several base words
+- **WHEN** "lock" is looked up
+- **THEN** every base word it can name is returned with its part of speech, and the sentence scale selects among them (F167, F198)
+
+#### Scenario: An inflected spelling maps by a source statement
+- **WHEN** "ran" is mapped
+- **THEN** the mapping cites a source statement of its inflection and its base, and not a suffix rule written for the case (F238, F180)
+
+### Requirement: A modifier writes only the cells its record declares
+An inflectional modifier SHALL write no cell at the word scale. A derivational modifier SHALL write only the cells its record declares, each with a source warrant or his ruling, and an affix with neither writes nothing (F242.3, F245.1, F180).
+
+#### Scenario: An inflection writes no cell
+- **WHEN** "ran" is read as "run" with a past-tense modifier
+- **THEN** the word-scale cells are those of "run" (thesis 3.3)
+
+#### Scenario: A derivation without a warrant writes nothing
+- **WHEN** an affix has no source warrant for any cell and no ruling
+- **THEN** it relates its form to its base, writes no cell, and is listed as waiting for a ruling (F180)
+
+### Requirement: Every cell value traces through the ledger to observations
+Each decided cell SHALL cite ledger entries, an observation of a native source record or a derivation by a rule with its premises, and the chain SHALL end in observations. A model's tail answer SHALL enter as a proposal and SHALL NOT be a premise (F176, F180, F243.1).
+
+#### Scenario: A value traces to observations
+- **WHEN** a cell holds +1 by a rule
+- **THEN** its derivation names the rule and its premises, and each premise resolves to an observation or a reviewed row (F180)
+
+#### Scenario: A tail answer is a proposal
+- **WHEN** the tail model answers for a residual cell
+- **THEN** the answer is recorded as a proposal and writes the cell only if it passes the rules (F243.1)
+
+### Requirement: The runtime reads the base word and Null
+The runtime artifact SHALL give each base word one row that consumers read by spelling and part of speech, and SHALL store Null apart from an unresolved cell. A consumer SHALL NOT read an unresolved or Null cell as a sign (F167, F242.2).
+
+#### Scenario: Null is not unresolved to the runtime
+- **WHEN** a consumer reads a cell that is Null and a cell that is unresolved
+- **THEN** it can tell them apart and treats neither as +1, -1 or 0 (F140, F242.7)

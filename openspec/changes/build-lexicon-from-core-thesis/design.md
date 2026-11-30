@@ -2,7 +2,7 @@
 
 ## Authority
 
-1. Rohan's words, the founder record F001-F249 (`docs/program/LEXICON_FOUNDER_WORDS_2026-10-24.md`). The later
+1. Rohan's words, the founder record F001-F250 (`docs/program/LEXICON_FOUNDER_WORDS_2026-10-24.md`). The later
    F-number governs where two differ. Pasted "Heads up" notes are context, not his claims.
 2. `GSE_CORE_THESIS.md` (`~/Projects/rohan-vinaik.github.io/papers/Core Documents/GSE/`), written from that record.
    Part IX lists what a rebuild must satisfy (R1-R30); this design has one section for each. Its `[synthesis]`
@@ -10,11 +10,14 @@
 3. The code, for what exists, and the audit `docs/verification/2026-11-30-openspec-plan-audit.md` for the BUILT /
    CONTRADICTS / MISSING statements below. `docs/THEORY.md` is known-invalid and is not used.
 
-This is a plan, not a build (F241: "we're working on theory, not build instructions"). Nothing here launches a model
-at scale (F175, F177, F180). No question is open.
+This is a plan, not a build (F241: "we're working on theory, not build instructions"). F250 approved making it
+concrete ("Sounds good to me. Let's do it"): each task names the code it touches, the scenarios it satisfies, its
+check and its dependency. Nothing here launches a model at scale (F175, F177, F180). The rulings the plan still waits
+for are in the section Rulings the plan waits for; no task decides one.
 
-Module paths are under `GSE/curation/lexicon_builder/`. Each section gives the requirement and its sources, then the
-code: what exists and is consistent, what contradicts it and must change, and what is missing.
+Module paths are under `GSE/curation/lexicon_builder/` unless a path is given in full. Each section gives the
+requirement and its sources, then the code: what exists and is consistent, what contradicts it and must change, and
+what is missing. Part G states the record shapes the tasks build to.
 
 ## Part A. The representation
 
@@ -33,10 +36,16 @@ is a real bank among the 56.
 - F243.2, asked whether HIER_PLUS and HIER_MINUS leave the 56 banks because they are operator metadata ("Yup"): HIER is "a way to keep it in balanced ternary while also encoding the actual meaning, preserving scale and
   scope". Reverse-polish encoding of the lexicon is "not now".
 - No relation between the INTENSITY bank and the scalar is stated beyond these quotations, and the plan adds none.
-- Exists: `cells.py` `BANKS` (56) and its bipolar set (`START` at cells.py:29); `prime_profiles.json`.
-- Must change: `prime_profiles.json` carries `basis_id: GSE_LEXICAL_72_SIGNED_58_V1` and decides 58 coordinates; F242.5
-  gives 56 (thesis 2.1).
-- Missing: the NUMBER scalar and the HIER modifier in any record.
+- Exists: `cells.py` `BANKS` (56) and its bipolar set (`START` at cells.py:29); `prime_profiles.json` with 72 profiles
+  (HIER_PLUS and HIER_MINUS among them) and `bank_laws.json`. Both JSON files carry
+  `basis_id: GSE_LEXICAL_72_SIGNED_58_V1`; no code or test reads it.
+- Contradicts: a degree level is stored as an integer per bank. `store.Entry.hierarchy` and
+  `definition_states.hierarchy` hold `{"INTENSITY": 2}`, `store.write_entries` requires the bank decided nonzero, and
+  `GSE/api/encoder.py` `_encode_definition_primitives` turns a level into HIER_PLUS or HIER_MINUS markers.
+  `GSE/lexicon/modifier_hierarchy.py` holds four 11-position scales (-5 to +5) and
+  `data/external/intensity_ground_truth.json` holds levels -3 to +3. Thesis S9 names these numeric magnitudes as not
+  part of GSE.
+- Missing: NUMBER as a relative position in any record (Part G, G2).
 
 ### R2. Four values, two statuses (thesis 2.2, 2.3; F118, F140, F242.2, F242.7)
 +1, -1, 0, Null; or unresolved, or conflict. Null, 0 and unresolved are never conflated. F242.2: "Silent is empty.
@@ -44,7 +53,14 @@ Null. Not 0." F140: a bank confirmed silent "is not uncertain or an unresolved d
 - Exists: `cells.py` keeps ZERO and SILENT as separate bits and has the decided / residual / conflict statuses
   (cells.py:1-6, 16).
 - Must change: the code names the fourth value SILENT and describes 0 as "explicit absence" (F118's gloss); the value
-  is Null, and 0 is "definitionally NOT relevant" (F242.7).
+  is Null, and 0 is "definitionally NOT relevant" (F242.7). The name is in `cells.py`, `coherence.py`,
+  `inheritance.py`, `laws.py`, `measure.py`, `nsm.py`, `nsm_audit.py`, `orthogonality.py`, `projection.py`,
+  `relations.py`, `restrictions.py`, `senses.py`, `store.py`, `scripts/lexicon_rebuild_discovery.py` and
+  `scripts/lexicon_word_coherence.py`; `"empty"` (the authored word for it) is in `bank_laws.json` and
+  `prime_profiles.json`; 14 test files outside `tests/_archive` name it. The artifact writes it into `builder_metadata` (`states`,
+  `masks_encoding`), and the runtime accepts an artifact only when `builder_metadata.format` equals
+  `GSE.lexicon.definitions.VERSION` (`GSE.lexicon-builder/1`). Renaming the label is therefore a format change that
+  the writer and the readers make together.
 
 ### R3. Legal values of a bank (thesis 2.2; F040, F242.7)
 A bank with an opposite pole has +1, -1, 0 and Null. A bank without one has +1 or 0 (F040: "Use only 0/+1 for unpaired
@@ -61,11 +77,21 @@ their relation is similarity between their vectors: "We literally, in some of th
 similarity of words mathematically. Synonyms are DIFFERENT words, not something to be collapsed." (F247.1). The
 measure is not specified; the AGENTS.md rule that no cosine is the resolver holds. Inflected and derived forms are a
 base word plus modifiers (F238, R5, R6).
-- Exists: the reading (one source record) and, above it, a sense keyed by lemma and part of speech (`senses.py`,
-  `store.py`).
-- Must change: the lemma-and-part-of-speech key is the spelling-keyed unit F239 repudiates. `form_of` of an inflected
-  form is an interpolated edge between readings and becomes a fold into its base word.
-- Missing: the base-word record and its relation to spellings.
+- Exists: the reading (one source record, `inventory.Reading`) and, above it, a sense keyed by lemma and part of speech
+  (`senses.collapse` groups `by_word[(lemma, pos)]`; `store.write_senses` writes `word_senses(lemma, pos, sense)`).
+  `wiktionary_binding._target` binds a `form_of` or `alt_of` sense to its target lemma's readings in its own part of
+  speech: one reading gives a stated identity edge (a known class, `_Classes`), several give an `IdentityObligation`
+  that `identities.resolve` settles between rounds. `inheritance.SYNONYMY` gives the readings of one WordNet synset
+  one meaning, and `inheritance._equalize` intersects their known masks.
+- Must change: the lemma-and-part-of-speech key is the spelling-keyed unit F239 repudiates. A `form_of` sense of an
+  inflected form is a reading of its own today; it becomes a spelling-to-base-word relation with a modifier (G5), so
+  no reading and no between-round identity resolution is needed for inflection: the base word is selected at the
+  sentence scale (R8). `alt_of`, `synonyms` and `hypernyms` are not inflection and keep their present handling until
+  he rules (Rulings the plan waits for, W5).
+- Open against F247.1: `inheritance.SYNONYMY` makes the lemmas of one synset share one meaning in the known layer.
+  F247.1 says synonyms are different words and F248.1 gives identical encodings only to degree-ranked words. The plan
+  does not change it (W6).
+- Missing: the base-word record and its relation to spellings (G2, G5).
 
 ### R5. Inflection is a modifier on a base word (thesis 3.3, 3.4; F238, F242.3, F247.1)
 F242.3: "Conjugation doesn't exist, it's just the base word plus a few modifiers." Tense is a modifier of the base
@@ -73,7 +99,11 @@ word. How the sentence scale carries it (sentence_architecture.md:52, 58) and th
 dimensions (Definition 3.4, sentence_architecture.md:66) are idea-dump origin (F210) and are not a
 requirement.
 - Exists: the runtime composes the word and sentence scales by bundling (`GSE/api/encoder.py:565-578`, thesis 4.1b).
-- Missing: an inflection-as-modifier mechanism. The "sim 1.0" reading of `ran`/`run` as a cosine is not used.
+  The sentence scale carries tense, aspect and mood as syntactic primitives (`GSE/scales/syntactic_structure.py`:
+  `SyntacticPrimitive`, bank C), and `GSE/symbolic/expression.py` lifts a trace into atoms, operators and negations.
+  `GSE/lexicon/similarity.py` `semantic_similarity` treats `ran` and `run` as cosine 1.0, which thesis S1 says is not
+  used as a resolver.
+- Missing: the inflectional modifier record (G3) and the spelling-to-base-word relation (G5).
 
 ### R6. Modifiers (thesis 3.5-3.7; F243.2, F245.1, F098; sentence_architecture.md:35-45)
 An inflected form is a base word plus modifiers (F242.3, F247.1). The hierarchy is a modifier (F243.2). A derivational
@@ -82,17 +112,27 @@ no bank's presence or sign (F098); numeric magnitudes (1.5, 10, 11-position scal
 chain resolution and `not very good` against `very not good` are idea-dump material, not binding; F247.2: "Both can
 be true. It's just an idea dump, but the core idea should be relatively coherent across all the information I've
 shared with you."
-- Exists: nothing.
-- Missing: the modifier system.
+- Exists: sentence-scale handling of degree and negation in `GSE/symbolic/expression.py` (`sign_uptake`,
+  `bind_degree_modifiers`, `_bound_intensifier`, `Negation`) and `GSE/lexicon/modifier_hierarchy.py`
+  (`get_modifier_encoding`, the numeric scales named under R1). These are the idea-dump line the thesis does not make
+  binding (F247.2); the plan changes none of them except where R1's contradiction reaches the artifact.
+- Missing: the derivational modifier record (G3); no code writes a cell from an affix.
 
 ## Part C. Selection and collapse
 
 ### R7. Grammar constrains meaning first (thesis 4.2-4.4; F014, F015, F018, F057, F167)
 Part of speech and head type decide which banks apply; an unknown word arrives with a typed constraint set (the
 florbles, F167).
-- Exists: the sentence-scale harness, outside `lexicon_builder/`.
+- Exists: the sentence-scale harness, outside `lexicon_builder/`: `GSE/symbolic/clause_selection.py` `solve` (a
+  sentence's sense selection as one constraint problem pruned to a fixpoint, over `word_senses`),
+  `GSE/symbolic/frame_selection.py` (`clause_pattern`, `frame_hosts`, `slot_type`, `surviving`),
+  `GSE/lexicon/senses.py` `read_senses(allowed=)` and `GSE/api/encoder.py` `lexical_lookup(allowed=)`. The head laws
+  that part of speech selects are `bank_laws.json` (`MODIFIER_HEADS_NO_SUBSTANTIVE`, `VERB_HEADS_NO_SUBSTANTIVE`,
+  `SUBSTANTIVE_HEAD_IS_ONE_HOT` for primes) through `guards.scopes`, at the builder only.
+- Contradicts: `tests/test_lexicon_store.py:166-167` asserts that `florbles` is `unknown` with no primitives, so a
+  word with no definition arrives with nothing, not with a typed constraint set.
 - Missing: a mechanism that types an unknown word from the shape of the sentence and lets part of speech type the
-  banks.
+  banks at the runtime (task 4.3).
 
 ### R8. Sentence-side selection, with a Zipf prior that only orders (thesis 4.5, 4.6; F197, F198, F242.4, F243.9, F245.2)
 Selection among base words is part of propagation, not a later stage (F198). F242.4: a "zipf-based usage filter for
@@ -101,8 +141,16 @@ a gloss to just let those fly in without being checked for correctness". F197 ba
 frequency-defined main sense. F243.9: "usage prior can be allowed to stand in for now. We can work on the better
 version when we have a working lexicon." F245.2: a zero-attested reading is allowed and audited; the SSL section 9.2
 frequency block is not applied as a gate.
-- Exists: nothing for the prior.
-- Missing: the prior, the check order (thesis Definition 4.7, `[synthesis]`), the selection itself.
+- Exists: `clause_selection.solve` removes values with no support and ranks none ("Elimination only: no definition
+  is ranked"); it reads a sense's `_type` from SOMEONE. `GSE/symbolic/grounding.py` `_select_by_coherence` keeps the
+  frequency-primary type thread unless a candidate beats it by `_COHERENCE_MARGIN`, and `_hdc_overrides` has a
+  "Zipfian attestation" guard (`_synset_attested`, grounding.py:438) that stops a zero-attested synset overriding an
+  attested primary: that is the SSL section 9.2 block F245.2 says is not applied as a gate. It serves the type-thread
+  resolver `AGENTS.md` names, and the plan does not edit it (W7).
+- Sources of a per-sense usage figure that are present: WordNet `lemma.count()` (per lemma-synset) and
+  `measure.subtlex_counts` (per spelling, not per sense). Which one orders the check is not decided (W4).
+- Missing: the prior, the check order (thesis Definition 4.7, `[synthesis]`), the selection of a base word as part of
+  `solve`.
 
 ### R9. Records collapse into base words by coherence (thesis 5.1-5.7; F167, F168.1, F173.2, F235.4, F242.3, F248.2)
 Interference produces each candidate definition's vector; equality across the load-bearing banks decides which
@@ -110,25 +158,42 @@ candidates are one base word (F168.1, F235.4, F242.3). At least one base word pe
 count, threshold or vote. A definition that contradicts the core on a load-bearing bank is an out-of-variance
 exception (F173.2); F248.2, asked whether it becomes its own sense, stays attached as a flagged exception, or is set
 aside, answered "Set aside as noise". It is not a sense and does not shape the core.
-- Exists: `senses.py` forms senses by interference (a bank decided by a warrant leaves two masks sharing no state),
-  keyed by lemma and part of speech.
+- Exists: `senses.collapse` calls `collapse_word` for each (lemma, pos); `_homonyms` and `_minimum_partition` find the
+  fewest groups with no two members interfering (a load-bearing bank where their known states share no state), under
+  `SEARCH_BUDGET = 200_000` nodes; `evidence_masks` gives each reading's evidence and load-bearing banks;
+  `Sense.standing` is "confirmed" or "single". `GSE/lexicon/senses.py` `reading` reads a sense of fewer than two
+  members as an exception (`len(s.get("members", ())) >= 2`).
 - Must change: interference alone decides; equality over the load-bearing banks is not applied, and the module
-  docstring calls equality brittle (senses.py:11-17).
-- Missing: the two stages together, and the set-aside of an out-of-variance definition.
+  docstring calls equality brittle (senses.py:11-17). `collapse_word` sets an evidenced group of one aside as an
+  exception only when `len(cores) == 1` and a core has `>= 2` evidenced members; the thesis says a single input
+  (F173.2) and no count. The `SEARCH_BUDGET` guard is a node budget with no source. The runtime `reading` repeats the
+  member count.
+- Missing: the two stages together, and the set-aside of an out-of-variance definition as noise (F248.2).
 
 ### R10. The output is a concept vector (thesis 5.9, 5.10; F167)
 F167: "an encoded vector of the concept of what the word represents". That an incomplete vector keeps its unresolved
 domains and fabricates no value is the thesis's own Definition 5.10 `[synthesis]`, from `cells.py:1-6`.
-- Exists: `cells.py` masks keep unresolved domains. `store.py` writes the runtime artifact.
-- Must change: the artifact is keyed by the sense, not the base word (R4).
-- Missing: the NUMBER scale position in the artifact. The thesis fixes only that composition of the scales is part of
-  it (F243.8).
+- Exists: `cells.py` masks keep unresolved domains. `store.write_artifact` writes the runtime artifact; its tables
+  are `lexemes` (one row per reading), `definition_states` (masks, `known_masks`, `hierarchy`), `primitive_values`,
+  `cell_warrants`, `source_observations`, `sense_residuals` and `word_senses`. The runtime reads them in
+  `GSE/lexicon/senses.py`, `GSE/lexicon/definitions.py`, `GSE/lexical_evidence.py`, `GSE/symbolic/clause_selection.py`
+  (`_senses`) and `GSE/api/encoder.py`.
+- Must change: the artifact is keyed by the sense, not the base word (R4). Its `word_senses.assignments` and `open`
+  hold only the signs -1, 0 and +1 and leave out a bank whose mask allows SILENT, so a runtime reader cannot tell a
+  Null cell from an unresolved one: `GSE/lexicon/senses.py` `_possible` reads a bank no sense speaks to as every
+  sign, and `clause_selection._type` reads SOMEONE 0 as "something" with Null absent from its domain.
+- Missing: the NUMBER scale position in the artifact (G2) and a stored Null (G5). The thesis fixes only that
+  composition of the scales is part of it (F243.8).
 
 ## Part D. Warrant
 
 ### R11. Every value carries its warrant (thesis 1.3; F176, F180)
-- Exists: `lineage.py` records where each inherited value came from; `closure.py` names the cause of every removal.
-- Missing: an append-only ledger of observations and derivations; `ledger.py` does not exist.
+- Exists: `coherence.Observation` (reading, bank, states, family, root, generalizes) and `coherence.Derivation`
+  (reading, bank, states, rule, premises); `closure.Derivations` (the row, bank, removed states and relation of every
+  removal); `lineage.Lineage` (where each inherited value came from); `coherence.Conflict`; the artifact's
+  `cell_warrants` and `source_observations`.
+- Missing: one persisted record that joins them per decided cell, with premise lineage down to observations (G4);
+  `ledger.py` does not exist.
 
 ### R12. A model's answer is never the warrant (thesis 1.6, 7.23; F078, F119, F148, F175-F180, F243.1)
 F180: "If some addition doesn't have a rule behind it or a direct warrant from the underlying NLP data sources we have,
@@ -136,21 +201,32 @@ then it gets tossed." A tail model takes typed input on the residual only; its a
 the rules unless a specific reason warrants an exception (F243.1).
 - Exists: no model call in the build; hub teaching is deleted (F235.2). A stale `teaching.cpython-314.pyc` remains in
   `__pycache__`.
-- Missing: the tail with the F243.1 exception; `tail.py` does not exist.
+- Missing: the tail with the F243.1 exception; `tail.py` does not exist. The stale `teaching.cpython-314.pyc` is an
+  untracked, git-ignored file in `__pycache__`.
 
 ### R13. Signed values need a positive warrant; zeros are derived; no mass or template zeros (thesis 2.12, 6.5, 6.7, 6.8; F184, F194, F195, F204, F234, F236, F237, F243.3, F243.5)
 A sign is written only on a positive warrant (F204). A 0 is written only by F243.5's rule. The one table of zeros is
 the reviewed zero table he approved (F236, F237: "yes, agree with your read"). F194: "Others should NOT be
 automatically filled in with zeros."
-- Exists: `orthogonality.py` and `nsm.py` rule 8 write zeros.
+- Exists: `orthogonality.py` (`orthogonal`, `write`, `apply`, `apply_settlement`, `silence_warrants`) and `nsm.py`
+  rule 8 (`completeness_zeros`, `expressible_banks`, nsm.py:578-710) write zeros. The root table and the reviewed zero
+  table are built (commit 41ae95b): `GSE/curation/external_sources/wordnet_hierarchy.py` `ROOT_ROWS` holds 109 rows,
+  of which `writing_rows()` returns 95 (13 SOURCED_CHART, 16 SOURCED_EXPONENT, 28 APPROVED_GLOSS, 38 APPROVED_ZERO);
+  12 are WITHDRAWN and 2 are STRUCK and write nothing. `scripts/rebuild_lexicon.py` `wordnet_root_observations`
+  reads them as stated observations confined to their own readings, and they reach a kind through inheritance as an
+  interpolated default.
 - Must change: NSM completeness zeros (`nsm.py` rule 8, `tests/test_lexicon_nsm_completeness.py`) set a bank an
   explication does not mention to 0; F243.3 (""Good" for "dog" is none, not 0", asked 0 or Null: Null) and F243.5 give the zero rule. Zeros carried
   along kind-of and similar_to have no source in the thesis.
 - Class C risk / unsupported, not read to rule level (audit E7, tasks 5.1): zeros from POS head laws (1,253,536 cells:
-  substantive banks of verb and adjective heads, SOMETHING of adjectives) and the valency censor's 79,780 zeros.
+  substantive banks of verb and adjective heads, SOMETHING of adjectives; 1,253,450 known cells of class `law` in the
+  2026-11-27 receipt) and the valency censor's 79,780 zeros (not in the live code: `valency_absence` is named only in
+  the docstring of `GSE/lexicon/valency.py`).
   Grounded only for adjectives (F057: "Can an adjective or adverb carry a "THING: +1" score? Of course not."). They
   are re-audited in task 2.2.
-- Missing: the F243.5 rule; the reviewed zero table, grounded and not built.
+- Missing: the F243.5 rule as a check on every zero; a Null value in the root and zero tables (`RootRow.value` is
+  -1, 0 or +1). Whether F235.3 and F237 approve carrying each hub zero to the hub's kinds is not stated in the
+  record (W3).
 
 ### R14. Null is written by decision (thesis 6.13, 2.2; F059, F140, F242.7, F243.3, F243.10)
 F242.7: Null is "neither relevant or not relevant, any confident assertion of meaning would be unhelpful, impossible to
@@ -158,7 +234,8 @@ do properly, or actively misleading, as ternary encoding does not encode intensi
 significance of information, so encoding anything would assign it more information-theoretic warrant than could
 possibly be applicable". Absence of evidence alone leaves a cell unresolved; that is the thesis's reading (6.13)
 `[synthesis]`. Asked whether GOOD for dog is 0 or Null, he answered: ""Good" for "dog" is none, not 0. Dog is not "good" as an inherent element of its encoding, but sentences *can* assign "good" to "dog" (see: "who's a good dog?")" (F243.3). That is, Null. Members that differ on a bank that is not load-bearing give Null (F243.10).
-- Exists: the bit that holds it (`cells.py`, as SILENT).
+- Exists: the bit that holds it (`cells.py`, as SILENT); authored silences in `bank_laws.json` (`"empty"`) under
+  `laws._boundaries`; 5,515 known SILENT cells in the 2026-11-27 round receipt.
 - Must change: the code and docstrings describe the value as proven silence and never a value (R2).
 - Missing: the criterion as a rule, the F243.3 and F243.10 cases, the admissible-censor route (F059).
 
@@ -171,7 +248,8 @@ of its code.
 - Missing: a cold-against-incremental replay check.
 
 ### R16. Rule kinds and result standings (thesis 6.15 `[synthesis]`; TrialLedger `coherence.py`, `THEORY_OF_THE_CASE.md`)
-- Exists: known and interpolated standings in `inheritance.py` and `lineage.py`.
+- Exists: known and interpolated standings in `inheritance.py` (`STATED`, `PROPOSED` on links, `Settlement`) and
+  `lineage.py`; the rule kinds are not named in code.
 - Missing: "proposed", "weakest premise governs", and "a consumer declares the standings it accepts".
 
 ### R17. A counterexample demotes a rule to a default and becomes its veto (thesis 6.16, 7.16, 7.17; F148, F183, F235.4)
@@ -181,24 +259,29 @@ overly BROAD set of admission rules. It's like, you know, how "bad" means "good"
 propogation, it's only natural to see wide admission of spurious matches. That's how you know you're doing
 "constraint" right". It is sarcasm: constraint propagation must not produce wide, spurious admission, so it agrees
 with the no-threshold rule (thesis 1.5). That reading is the lead's `[synthesis]`; no rule is taken from F183.
-- Exists: `admission.py` implements the Significance Weighting gate (stated-fact confirmation, plurality, reach).
-- Must change: a candidate relation is proposed only when its exact counterexample set is empty, and a counterexample
-  only narrows or is recorded as a finding.
+- Exists: `admission.py` implements the Significance Weighting gate (`Reach`, `Verdict`, `stage`, `judge`,
+  `admission_round`, `discover`): stated-fact confirmation, plurality, reach. `coherence.Candidate` and
+  `coherence.censor` carry the counterexample sets.
+- Must change: a candidate relation is proposed only when its exact counterexample set is empty ("Every time" means
+  the counterexample set is empty, coherence.py docstring), and a counterexample only narrows or is recorded as a
+  finding.
 - Missing: the default-with-veto outcome.
 
 ### R18. Independence by lineage (thesis 6.2; F116, F171, F243.11, TLT:92-96)
 F243.11 is "Not sure what this condition is, but I think you should be able to figure it out, no?". Reading the
 two-dataset condition as a gate on which relations may narrow, never a value, is the thesis's `[synthesis]` (6.24).
-- Exists: `coherence.py` counts two encodings of one observation once.
-- Must change: the dataset-family witness rules in `coherence.py` have no source (audit E6).
+- Exists: `coherence.py` counts two encodings of one observation once (`Observation.root`, `Settlement.settle`).
+- Must change: the dataset-family witness rules in `coherence.py` (`datasets`, `disjoint_masks`, `_independent`,
+  `_confirming_witnesses`) have no source (audit E6).
 
 ### R19. Inheritance carries what a hub's own definition states (thesis 6.19, 6.20; F041, F185, F219-F221, F235-F237)
 A hub's definitional content reaches its members as a default through a reviewed rule, vetoed by a member's own
 evidence; the external hierarchy is a jump-start (F219).
-- Exists: `inheritance.py`, `lineage.py`, `extensions.py`, `wiktionary_binding.py`.
-- Must change: the Wiktionary editor-link unique-ancestor alignment and the obligation mechanism (`identities.py`,
-  `obligations.py`) have no source (audit E8).
-- Missing: the root table as a source with a status on each row (F235.1, F236, F237).
+- Exists: `inheritance.py` (`FAMILIES`, `Graph`, `carry`, `settle`), `lineage.py`, `extensions.py`,
+  `wiktionary_binding.py`; the root table as a source with a status on each row, built (R13).
+- Must change: the Wiktionary editor-link unique-ancestor alignment (`wiktionary_binding._align`) has no source
+  (audit E8). The obligation mechanism (`obligations.py`, `identities.py`) cites F073's "semantic sudoku" passage,
+  which is thesis Principle 6.9; the audit found no quote asking for the mechanism itself (W2).
 
 ### R20. Cross-dataset stable relations are candidates (thesis 6.23; F101, F106, F108, F109, F112, F225)
 Admitted only after symbolic or common-sense validation. TrialLedger `THEORY_OF_THE_CASE.md`:92-96: "Agreement alone
@@ -207,7 +290,7 @@ does not assign a value; supported constraints eliminate alternatives."
 - Must change: agreement of independent sources settles a value in `coherence.py`.
 
 ### R21. A censor must be spine-sourced and plural-preserving (thesis 6.22, 7.21; F059, NS section 9)
-- Exists: the principle in `admission.py`.
+- Exists: the principle in `admission.py`; `coherence.censor` builds a negative constraint.
 - Missing: `censors.py` does not exist.
 
 ### R22. Disagreements are localised (thesis 6.24; F112, F148)
@@ -231,8 +314,10 @@ TrialLedger's marginal retraction, with the closed vocabulary withheld, no_consu
 inactive, measures a premise's effect (thesis 5.6, 6.17). "Confirmed" / "single" is the thesis's `[synthesis]` (5.5);
 F245.3 is "IDK man, math answers it. "significance weighting" and the trialledger example", with no number of
 members.
-- Exists: `senses.py` standing "confirmed" / "single".
-- Missing: the sameness test and the retraction measure.
+- Exists: `senses.py` standing "confirmed" / "single" (`_confirmed`, `root_family`); `measure.rule_reach` measures
+  each rule's leave-one-out reach on its own scope.
+- Missing: the sameness test and the marginal-retraction effect codes (withheld, no_consumer, narrowed, guarded,
+  redundant, inactive).
 
 ### R26. Identified, abstained, wrong (thesis 6.18; TLT:166-167)
 - Missing: the three outcomes reported separately.
@@ -241,7 +326,9 @@ members.
 - Missing: any stated rule. A review check.
 
 ### R28. Measurements carry their domain (thesis 0.4, 7.5; SW section 13)
-- Exists: `measure.py` (H, census, reach, by cohort).
+- Exists: `measure.py` (`joint`, `census`, `frequency_buckets`, `rule_reach`, `receipt`), run by
+  `scripts/rebuild_lexicon.py`; its receipts name their cohort. After task 1.2 the counted unit changes from
+  (lemma, pos) senses to base words.
 
 ### R29. Hubs in kappa order; model hub-teaching deleted (thesis 7.12, 7.12b; F235.2, F243.13)
 F243.13: kappa is computed over "Both": the IS-A genealogy and the relations between banks.
@@ -254,6 +341,123 @@ meaning." The first half is the positive-warrant rule of R13 (F204, F184); the s
 (F195). The thesis's Proposition 7.7, that a vector of only 0 and Null is not a definition, is its `[synthesis]`; F184
 and F204 do not say it, and it is not a requirement here.
 - Missing: the check that a signed value has a positive warrant (task 2.4).
+
+## Part G. Data contracts
+
+The record shapes the tasks build to. Each is derived from the thesis. Where the thesis does not fix a detail it is
+marked **implementer's choice, constrained by** the stated constraint. Field types are Python's; "mask" is the four-bit
+cell mask of `cells.py` (+1 = 1, -1 = 2, 0 = 4, Null = 8).
+
+### G1. Cell (thesis 2.2, 2.3, 2.6d, 5.6b, 6.15; `cells.py`, TrialLedger `coherence.py`)
+
+| Field | Type | Meaning and invariant |
+|---|---|---|
+| `bank` | one of the 56 names in `cells.BANKS` | never one of the 14 negative poles, HIER_PLUS, HIER_MINUS or NUMBER |
+| `mask` | 4-bit int | the values still legal; starts at `cells.START[bank]` (a bipolar bank: all four; a unipolar bank: +1, 0, Null) and only loses bits |
+| `status` | decided, unresolved, conflict | derived from `mask`: one bit, several, none. Never stored apart from it |
+| `standing` | known, interpolated, proposed | the weakest premise governs; a proposal is never a premise; a program never raises it |
+| `confirmation` | confirmed, single, none | only for a bank that is load-bearing for the base word; no number of members is required (5.6b) |
+| `entries` | tuple of ledger entry ids (G4) | non-empty for every cell whose mask is narrower than its start |
+
+Invariants. A decided +1 or -1 has at least one ledger entry that is an observation of a positive statement or a
+derivation by a rule with satisfied guards (F204). A decided 0 names the rule or approved row that derived the
+orthogonality (F243.5, F236, F237). A decided Null names the decision (a censor, a rule or a ruling; F242.7). A
+conflict names every cause. No other writer sets a bit.
+
+### G2. Base word (thesis 3.1, 5.9, 5.10, 2.13-2.15)
+
+| Field | Type | Meaning and invariant |
+|---|---|---|
+| `base_word_id` | str | **implementer's choice, constrained by**: deterministic from the evidence (`senses.py` numbers a word's senses by their least member reading id and the rule is kept); not a (lemma, part of speech) key; unique |
+| `spelling` | str | the base spelling it is cited by; a label, never its identity |
+| `pos` | str | one part of speech, as the source states it; a spelling's records of several parts of speech give several base words (F167) |
+| `cells` | 56 cells (G1) | one per bank, in `cells.BANKS` order |
+| `number` | map bank to position | only for banks where words are rankable by hierarchy; absent on a bank whose cell is 0 or Null (as `store.write_entries` already refuses a hierarchy on an undecided or zero base); changes no cell (F098, F243.6) |
+| `load_bearing` | tuple of banks | the banks decided by warrant and the same across the evidenced members (F235.4) |
+| `members` | tuple of reading ids | the readings (native source records) collapsed into it, with each marked evidenced or absorbed |
+| `set_aside` | tuple of reading ids | out-of-variance readings, kept as records with the interfering banks named, never in `cells` (F248.2) |
+| `usage_prior` | optional ordering key | orders the check and admits nothing (F242.4); its source is not decided (W4) |
+
+A position in `number` is **implementer's choice, constrained by**: it is a place in an order among words ranked on
+one bank (ties allowed), with no unit and no magnitude (F096, F098, thesis S9); it is not a count of HIER marks; it is
+warranted by a ranking source (W8); it is stored beside the cells and never as a cell. Two degree-ranked words have
+equal `cells` and different `number` (F248.1).
+
+### G3. Modifier (thesis 3.3, 3.11; F238, F242, F242.3, F245.1)
+
+| Field | Type | Meaning and invariant |
+|---|---|---|
+| `modifier_id` | str | **implementer's choice, constrained by**: stable and readable, e.g. `infl:past`, `deriv:-er:agentive` |
+| `kind` | inflectional, derivational | intensity is not a modifier kind: it is a base word's `number` |
+| `tags` | frozenset of str | the source's own tags that establish it (Wiktionary form-of tags, or the WordNet rule or exception it comes from) |
+| `base_pos`, `result_pos` | sets of str | the parts of speech it attaches to and yields |
+| `writes` | tuple of (bank, value, warrant) | derivational only. Each write names the source statement or the F-number that warrants it. An inflectional modifier has `writes == ()` (thesis 3.3) |
+| `sentence_scale` | tuple of str | the sentence-scale features it carries, such as tense. Origin material (F210, F247.2); **implementer's choice, constrained by** the features `GSE/scales/syntactic_structure.py` already has |
+| `ruling` | F-number or none | `deriv:-er:agentive` has F245.1: it writes (SOMEONE, +1) as the head |
+
+Applying a modifier. The applied form's cells are the base word's cells that rest on observations, with the modifier's
+`writes` set, closed under the laws of the applied form's own role. **Implementer's choice, constrained by** thesis
+3.11 (the valence of the base is kept and the modifier writes the substantive head, "a different bank profile from a
+predicate head") and by Principle 1.5: a write that meets a decided cell of another value is a named conflict, never
+a choice. The verb-head-law zeros of the base (`VERB_HEADS_NO_SUBSTANTIVE`) rest on its role, so they do not carry to
+a noun it becomes.
+
+### G4. Ledger entry (thesis 1.3, 6.2, 6.15-6.17; `coherence.Observation`, `coherence.Derivation`, `closure.Derivations`)
+
+| Field | Type | Meaning and invariant |
+|---|---|---|
+| `entry_id` | str | deterministic from the other fields; the ledger is append-only |
+| `kind` | observation, derivation, exception | an exception is a counterexample recorded against a rule (F148) |
+| `subject` | reading id or base word id | an observation is of a reading; a derivation may be of either |
+| `bank`, `states` | bank name, mask | the states the entry leaves legal; an entry only narrows |
+| observation: `family`, `root`, `generalizes` | str, str, bool | the dataset, the native record, and whether the source confines it to its own reading (as `coherence.Observation`) |
+| derivation: `rule`, `rule_kind`, `premises` | str, strict, default or proposal, tuple of entry ids | `premises` are earlier entries, so the graph is acyclic and every chain ends in observations or reviewed rows |
+| exception: `rule`, `confirmed_from`, `retracted` | str, tuple of observation ids, bool | confirmed from observations only, never from derivations (F235.4); retractable |
+| `standing` | known, interpolated, proposed | the weakest premise governs |
+
+The effect of an entry (withheld, no_consumer, narrowed, guarded, redundant or inactive) is computed by marginal
+retraction at measurement and is not stored. The hand-defined rows (prime profiles, closed-class entries, the root
+and zero tables) are observations with their own `family` and `root`, as `wordnet_root_observations` already writes
+them. A tail answer is a derivation of `rule_kind` proposal with the typed input as its premises (F243.1).
+
+### G5. Runtime artifact and the spelling relation (thesis 3.1, 3.2, 4.1b; `store.py`)
+
+**Implementer's choice, constrained by**: the runtime accepts an artifact only when `builder_metadata.format` equals
+`GSE.lexicon.definitions.VERSION`; the hex mask encoding (one digit per bank, Null as bit 8) is lossless and is kept;
+every consumer named under R10 still reads one row per base word by spelling and part of speech; a Null cell is
+stored apart from an unresolved one. The shapes:
+
+| Table | Fields | Meaning |
+|---|---|---|
+| `base_words` | `base_word_id`, `spelling`, `pos`, `masks`, `known_masks`, `number` (JSON map), `standing` (JSON map), `load_bearing`, `members`, `set_aside` | one row per base word (G2) |
+| `spellings` | `spelling`, `base_word_id`, `modifiers` (ordered JSON list of `modifier_id`), `via` | a surface string related to a base word and the modifiers that make it a form of it |
+| `modifiers` | the fields of G3 | the modifier inventory the ruling on inventories.md §b and §c fixes |
+| `ledger` | the fields of G4 | the append-only ledger |
+| `word_senses` | as now, one row per base word (lemma is the base spelling, `sense` its ordinal), and a `null` list of the banks decided Null | what the runtime already reads, so consumers move one at a time |
+
+Rules for `spellings`. A base spelling maps to its base words with an empty `modifiers`. An inflected spelling maps to
+the base words of its source-stated base (its lemma and part of speech) with the inflectional modifier its source
+statement gives; `via` names that statement (a Wiktionary form-of record and its tags, a WordNet exception entry, a
+WordNet morphy rule). No spelling is mapped by a suffix rule written for the case (F180). A spelling that can name
+several base words keeps every row; the sentence scale selects among them (R8) and the artifact never picks.
+
+## Rulings the plan waits for
+
+No task decides one of these. A task that depends on one says so.
+
+| Id | The question | Tasks that wait |
+|---|---|---|
+| W1 | His rulings on `inventories.md`: §a where base words are enumerated from, §b the inflectional modifier set, §c the derivational affixes and the cells each writes | 1.2 (§a), 1.3 (§b), 1.4 (§c) |
+| W2 | Whether `obligations.py` and `identities.py` stand on F073 (thesis Principle 6.9) or are removed | 3.5 |
+| W3 | Whether F235.3 and F237 approve carrying each hub zero to the hub's kinds as an interpolated default | 3.6 |
+| W4 | The source of a per-sense usage prior (WordNet `lemma.count()`, or another) | 4.4 |
+| W5 | Whether an `alt_of` variant (alternative spelling, abbreviation, misspelling) is the same base word with another spelling or its own base word | 1.3 |
+| W6 | Whether `inheritance.SYNONYMY` (the lemmas of one WordNet synset share one meaning in the known layer) stands under F247.1 | 3.5 |
+| W7 | Whether the margin constants and the zero-attestation guard of `grounding.py` stay in the type-thread resolver | 4.4 |
+| W8 | The source that ranks words on a bank for NUMBER (the ranking data present is `data/external/scalar-adj`, with numeric levels in `intensity_ground_truth.json`) | 2.3 |
+| W9 | Whether F167's florbles passage warrants a rule that a noun's head is one of the eight substantive banks (thesis 4.3 Remark, `[synthesis]`) | 4.3 |
+| W10 | Which zero sources stand after the F243.5 re-audit: the table task 2.2 produces for the authored role laws and for zeros carried along kind-of and similar_to | 2.2 |
+| W11 | With only two evidenced readings that interfere on a load-bearing bank, is either set aside as noise (F248.2), or are they two base words? The leave-one-out reading of "a single input" needs a remainder that is itself a coherent set | 4.2 |
 
 ## Stated by the thesis, not a question
 
@@ -271,8 +475,8 @@ Only items the audit classed GROUNDED or BUILT-AND-CONSISTENT, each with the F-n
 | Relations between banks are the atoms; conjunctive propagation | F088, F067, F073 |
 | Positive values need a positive root | F204, F184, F242.1 |
 | Inheritance as TrialLedger defaults with defeaters; hub silence not carried | F219, F220, F041 |
-| Root table with a status on each row; writes only if sourced or approved | F235.1, F236, F237, F180 |
-| Reviewed zero table, approved before install | F236, F237, F194, F195 |
+| Root table with a status on each row; writes only if sourced or approved (built, 41ae95b) | F235.1, F236, F237, F180 |
+| Reviewed zero table, approved before install (built, 41ae95b) | F236, F237, F194, F195 |
 | USAS contracts with FrameNet corroboration | F233 |
 | No noun GOOD-0 law | F234 |
 | Feeling nouns carry their feeling's valence | F173.1 |

@@ -4,10 +4,12 @@ Rohan, 2026-11-29 (F246): "Record it properly, and we probably need to completel
 plan. It probably has some good ideas, some work I was genuinely doing, but much of it is probably hallucinated
 nonsense". F239: "you took the old lexicon's unit. The lexicon that I've repeatedly described as a worthless piece of
 crap that your ENTIRE job is to replace." The thesis is `GSE_CORE_THESIS.md`
-(`~/Projects/rohan-vinaik.github.io/papers/Core Documents/GSE/`), written from the founder record F001-F249. This
+(`~/Projects/rohan-vinaik.github.io/papers/Core Documents/GSE/`), written from the founder record F001-F250. This
 change is the plan to build the lexicon that thesis describes. It invents nothing. The retired plan's elements are
-classed in `docs/verification/2026-11-30-openspec-plan-audit.md`; F241: "we're working on theory, not build
-instructions", so this change is a plan only and implements nothing.
+classed in `docs/verification/2026-11-30-openspec-plan-audit.md`. F250 approved making the plan concrete ("Sounds
+good to me. Let's do it"), so each task names the code it touches, the scenarios it satisfies, its test files and
+command and its dependency. F241: "we're working on theory, not build instructions", so this change is still a plan
+and implements nothing.
 
 ## What Changes
 
@@ -16,8 +18,12 @@ instructions", so this change is a plan only and implements nothing.
   thesis states it.
 - The design gives one section per thesis requirement (Part IX R1-R30): the requirement, what exists in the code, what
   contradicts it, what is missing.
+- The design's Part G gives the record shapes: cell, base word, modifier, ledger entry and the runtime artifact.
 - The tasks order the work foundations first: base words and modifiers, the four values and intensity, propagation
-  and standing, senses, then measurement. Each existing module is marked kept, changed or removed.
+  and standing, senses, then measurement. Each existing module is marked kept, changed or removed, and each task
+  group ends in a measured checkpoint.
+- `inventories.md` drafts, from the data in the repository, the lists he rules on: where base words are enumerated
+  from, the inflectional modifiers and the derivational affixes. No row of it is decided here.
 - Only GROUNDED items of the retired plan carry over, each with its F-number. Dropped items are listed in an appendix
   of the design.
 
@@ -32,6 +38,6 @@ instructions", so this change is a plan only and implements nothing.
 
 ## Impact
 
-- Documents only. No code, data, thesis, founder record, `docs/readings` or existing `docs/verification` receipt is
-  changed by this change.
+- Documents only: this change's own files and the thesis section of `AGENTS.md`. No code, data, thesis, founder
+  record, `docs/readings` or existing `docs/verification` receipt is changed by this change.
 - The code under `GSE/curation/lexicon_builder/` is the subject of the tasks, not of this change's own edits.
