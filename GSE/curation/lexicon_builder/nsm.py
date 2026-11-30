@@ -18,27 +18,31 @@ The rules, as decided (the lead's brief of 2026-11-26):
    operators are content.
 3. Head record. Substantive banks are written only from the head line, the first line of the explication, which
    says what the thing is. Substantives elsewhere are participants and give nothing.
-4. An explication writes no zero. A bank it does not mention is untouched, except by rule 8.
+4. An explication's own lines write no zero. A bank it does not mention is untouched, except by rule 8.
 5. Molecules. A head line "X [m] of one kind" carries the molecule X's own content, compiled from X's explication,
    to the explicated word.
 6. Templates. A template's content goes to the member lemmas the record itself lists. Wider field membership is
    recorded, never applied.
 7. Records of kind "other" and cross-linguistic explications write nothing.
-8. Silence (the lead's ruling of 2026-11-27). An explication is a complete reductive paraphrase of its sense, so on
-   the explicated sense every EXPRESSIBLE bank it neither mentions nor reaches through its molecules is
-   definitionally SILENT: F118 ("empty is silence") and F140 (confirmed silence is decided), warranted by the
-   explication's completeness. It is not a fill:
-   - zero is never written this way;
+8. Completeness zeros (F193, F194, F195, F118; this replaces the ruling of 2026-11-27 that wrote
+   SILENT). An explication is a complete reductive paraphrase of its sense, so on the
+   explicated sense every EXPRESSIBLE bank it neither mentions nor reaches through its molecules is shown orthogonal
+   to the word by the word's own full explication, and is 0, explicit absence ("0 is explicit absence; empty is
+   silence", F118). Rohan, F194: "For the ones that are completely orthogonal to a valid definition of the word
+   should be zeros. Others should NOT be automatically filled in with zeros." The confident zero comes from the
+   word's own explication and from nowhere else, and:
    - a bank no record's compiled content ever writes (`expressible_banks`) is not one NSM can express, and is never
-     silenced;
+     zeroed;
    - a bank the explication mentions in any way (content, or a substantive it names as a participant) is not
-     silenced, nor any bank reached through a molecule it names anywhere, recursively; an explication naming a
-     molecule no record explicates is not known to be complete, and silences nothing;
+     zeroed, nor any bank reached through a molecule it names anywhere, recursively; an explication naming a
+     molecule no record explicates is not known to be complete, and zeroes nothing;
    - on a verb or an adjective, the banks its own head law decides (`bank_laws.json`: no substantive head, and an
-     adjective's SOMETHING 0) are the law's explicit absence, and are not silenced;
+     adjective's SOMETHING 0) are the law's explicit absence, and are left to the law;
+   - molecule content is not zeroed;
    - it applies to a restriction (one reading, or the one the head category types) and joins the joint obligation
      over typed candidates, never an UNTYPED obligation and never a template, which is not one sense's paraphrase.
-   Silence never carries along kind-of; the inheritance rule already forbids it.
+   A completeness zero never carries along kind-of; the inheritance rule already forbids it. A template slot, or a
+   bank the word's own explication does not settle, stays open.
 
 How the chart's forms are read in running text, where the rules needed a reading of the chart:
 
@@ -447,11 +451,11 @@ class _Writer:
         self.aligner = nsm_typing.Aligner(readings, self.index, MOST_GENERAL)
 
     def bind(
-        self, rule_id: str, warrant: str, lemma: str, pos: str, masks: dict[str, int], category=None, silent=frozenset()
+        self, rule_id: str, warrant: str, lemma: str, pos: str, masks: dict[str, int], category=None, zeros=frozenset()
     ) -> dict:
         """Rule 1 with the typed alignment proof (`nsm_typing`): a restriction on the one reading (or the one the
-        head category types), an obligation over the typed readings, or over all of them, `UNTYPED`. `silent` (rule
-        8) joins the restriction and the typed obligation as SILENT, and is dropped from an UNTYPED obligation."""
+        head category types), an obligation over the typed readings, or over all of them, `UNTYPED`. `zeros` (rule
+        8) joins the restriction and the typed obligation as 0, and is dropped from an UNTYPED obligation."""
         rows = self.index.get((lemma, pos), [])
         entry = {"rule_id": rule_id, "lemma": lemma, "pos": pos, "readings": len(rows)}
         if not rows:
@@ -465,17 +469,17 @@ class _Writer:
         witness, first = self.observations.setdefault(observation, (rule, rule_id))
         if first != rule_id:
             entry["same_as"] = first
-        whole = masks | {b: SILENT for b in sorted(silent)}
+        whole = masks | {b: ZERO for b in sorted(zeros)}
         if len(rows) == 1:
             self.restrictions.extend((rows[0], BANK_INDEX[b], m, rule) for b, m in whole.items())
-            return entry | {"disposition": "RESTRICTION", "reading": rows[0], "silent": sorted(silent)}
+            return entry | {"disposition": "RESTRICTION", "reading": rows[0], "completeness_zeros": sorted(zeros)}
         typed = self.aligner.type(category, rows)
         entry["typing"] = typed.receipt()
         if typed.rows:
             self.warrants[rule] = f"{warrant}, typed by the head category {typed.category}"
         if len(typed.rows) == 1:
             self.restrictions.extend((typed.rows[0], BANK_INDEX[b], m, rule) for b, m in whole.items())
-            return entry | {"disposition": "RESTRICTION", "reading": typed.rows[0], "silent": sorted(silent)}
+            return entry | {"disposition": "RESTRICTION", "reading": typed.rows[0], "completeness_zeros": sorted(zeros)}
         members = np.array(typed.rows or rows, dtype=np.int64)
         claim = whole if typed.rows else masks  # an UNTYPED obligation is not a paraphrase of one known reading's sense
         banks = tuple(claim)
@@ -484,7 +488,7 @@ class _Writer:
         self.obligations.extend(Obligation(rule_id, (b,), (claim[b],), members, False, witness) for b in banks)
         disposition = "OBLIGATION" if typed.rows else "UNTYPED"
         out = entry | {"disposition": disposition, "joint": len(banks) > 1, "rows": int(members.size)}
-        return out | {"silent": sorted(silent) if typed.rows else []}
+        return out | {"completeness_zeros": sorted(zeros) if typed.rows else []}
 
     def output(self, receipt) -> Compiled:
         r = np.array(self.restrictions, dtype=np.int64).reshape(-1, 4)
@@ -571,7 +575,7 @@ def _template(record: Record, w: _Writer) -> dict:
     return entry | {"disposition": "TEMPLATE", "pos": pos, "members": bound}
 
 
-# --- Silence (rule 8) -----------------------------------------------------------------------------------------
+# --- Completeness zeros (rule 8) -----------------------------------------------------------------------------------------
 
 
 def expressible_banks(records) -> frozenset[str]:
@@ -629,15 +633,17 @@ _HEAD_ROLE |= {p: "own_role=modifier_property_only" for p in guards.ADJECTIVE}
 
 @cache
 def _head_law_banks(pos: str) -> frozenset[str]:
-    """The banks the authored head law of this part of speech decides (its explicit absence, not silence)."""
+    """The banks the authored head law of this part of speech decides (its explicit absence, left to the law)."""
     role = _HEAD_ROLE.get(pos)
     if role is None:
         return frozenset()
     return frozenset(b for r in laws.compile_laws() if r.scope == role for b in r.banks)
 
 
-def silence(key: str, reads: dict, explicated: dict, expressible: frozenset[str]) -> tuple[frozenset[str], str]:
-    """Rule 8: the banks an explication leaves definitionally silent on its sense, or none with the reason.
+def completeness_zeros(
+    key: str, reads: dict, explicated: dict, expressible: frozenset[str]
+) -> tuple[frozenset[str], str]:
+    """Rule 8: the banks an explication shows orthogonal to its sense (zero), or none with the reason.
     `explicated` maps a lemma to the keys of its supported explications, of any part of speech."""
     reached, missing = _reach(key, reads, explicated, frozenset())
     if reached is None:
@@ -699,10 +705,10 @@ def compile_records(records, readings) -> Compiled:
         }
         rule_id = f"nsm:{record.key}"
         warrant = _warrant(record, f.lemma, f.pos, f.frame)
-        silent, why = silence(record.key, reads, explicated, expressible) if masks else (frozenset(), "")
+        zeros, why = completeness_zeros(record.key, reads, explicated, expressible) if masks else (frozenset(), "")
         if why:
-            entry["silence_withheld"] = why
-        receipt.append(entry | w.bind(rule_id, warrant, f.lemma, f.pos, masks, category, silent))
+            entry["completeness_withheld"] = why
+        receipt.append(entry | w.bind(rule_id, warrant, f.lemma, f.pos, masks, category, zeros))
     return w.output(receipt)
 
 
