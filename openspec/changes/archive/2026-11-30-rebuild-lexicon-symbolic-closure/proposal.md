@@ -1,3 +1,10 @@
+> **RETIRED 2026-11-30 per F246.** Rohan, 2026-11-29 (F246): "Record it properly, and we probably need to completely
+> retire and rewrite the openspec plan. It probably has some good ideas, some work I was genuinely doing, but much of
+> it is probably hallucinated nonsense". This change is archived without applying its spec deltas. It is superseded
+> by the change `build-lexicon-from-core-thesis` and by the core thesis
+> (`~/Projects/rohan-vinaik.github.io/papers/Core Documents/GSE/GSE_CORE_THESIS.md`). The audit of this plan is
+> `docs/verification/2026-11-30-openspec-plan-audit.md`. What follows is unchanged.
+
 ## Why
 
 Rohan, 2026-11-26: "throw everything in the trash and start over, full new openspec plan and everything." The
