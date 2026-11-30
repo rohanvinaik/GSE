@@ -4,10 +4,12 @@ task traces to a section of `design.md` (R-numbers are the thesis's Part IX).
 
 ## 0. Decisions that gate the foundations
 
-- [ ] 0.1 Take the points the thesis leaves open to Rohan before building on them: how base words are enumerated (R4),
-  the INTENSITY bank against the NUMBER scalar (R1), the status of the modifier operation system (R6), what "handled
-  thus" means for an exception (R9), and F183 against the no-threshold rule (R17). Record each ruling, in his words,
-  in `docs/rulings.md` or the project's rulings file. Traces to: design, "Left open by the thesis".
+- [ ] 0.1 Take the points still open to Rohan before building on them: how synonyms are folded into one base word
+  (R4); left-to-right modifier-chain order and `not very good` against `very not good`, origin only (R6); how an
+  out-of-variance exception is handled, F173.2 "handled thus" (R9); F183's wide admission ("it results in an overly
+  BROAD set of admission rules ... That's how you know you're doing "constraint" right") against the no-threshold
+  rule, which the thesis leaves side by side (R17); the better tie-break (R8). Record each ruling, in his words, in
+  `docs/rulings.md` or the project's rulings file. Traces to: design, "Left open by the thesis".
 
 ## 1. The unit and the basis
 
@@ -35,8 +37,8 @@ task traces to a section of `design.md` (R-numbers are the thesis's Part IX).
   `bank_laws.json` changed. Traces to: R13.
 - [ ] 2.3 Intensity: NUMBER as a relative position on banks where words are rankable, changing no bank's presence or
   sign; HIER as the hierarchy modifier outside the banks. Disposition: new. Traces to: R1, R6.
-- [ ] 2.4 Positive-identity check: a vector of only 0 and Null is reported as undefined. Disposition: new, in
-  `measure.py`. Traces to: R30, R13.
+- [ ] 2.4 Positive-warrant check: a signed value with no positive source is reported as missing a positive warrant
+  (F204); both halves of F242.1 stated in the check's comments. Disposition: new, in `measure.py`. Traces to: R30, R13.
 
 ## 3. Propagation and standing
 
@@ -48,7 +50,8 @@ task traces to a section of `design.md` (R-numbers are the thesis's Part IX).
   guard; exceptions are retractable records confirmed from the input. Change the gate to stop requiring an empty
   counterexample set and to stop letting agreement settle a value. Disposition: `admission.py`, `coherence.py`
   changed. Traces to: R17, R20.
-- [ ] 3.4 Independence by lineage; the two-dataset condition as a gate on which relations may narrow, never a value.
+- [ ] 3.4 Independence by lineage; the two-dataset condition as a gate on which relations may narrow, never a value
+  (the thesis's `[synthesis]`; F243.11 is "I think you should be able to figure it out").
   Disposition: `coherence.py` changed. Traces to: R18, R20.
 - [ ] 3.5 Inheritance: carry what a hub's own definition states, as a default, vetoed by a member's own evidence.
   Remove the editor-link unique-ancestor alignment and the obligation mechanism unless Rohan grounds them.
@@ -66,12 +69,14 @@ task traces to a section of `design.md` (R-numbers are the thesis's Part IX).
 
 ## 4. Senses and selection
 
-- [ ] 4.1 Load-bearing by marginal retraction, reported in the TrialLedger vocabulary (withheld, no_consumer,
-  narrowed, guarded, redundant, inactive), replacing "decided by a warrant" and the plan's own verdict names.
-  Disposition: new; `admission.py` changed. Traces to: R25.
-- [ ] 4.2 The two-stage collapse: interference builds each candidate vector; equality over load-bearing banks merges
-  records into a base word; at least one base word per part of speech; a bank that differs across members and is not
-  load-bearing is Null. No count, threshold or vote. Disposition: `senses.py` changed; the interference-only rule
+- [ ] 4.1 The load-bearing sameness test he accepted (F235.4, "Yes": the same across a sense's evidenced members,
+  with exceptions recorded, neither messy nor brittle), measured by marginal retraction in the TrialLedger vocabulary
+  (withheld, no_consumer, narrowed, guarded, redundant, inactive), replacing "decided by a warrant" and the plan's own
+  verdict names. Confirmed / single is the thesis's `[synthesis]`, no number of members. Disposition: new;
+  `admission.py` changed. Traces to: R25.
+- [ ] 4.2 The two-stage collapse: interference builds each candidate vector; equality over load-bearing banks (task 4.1's sameness
+  test) merges records into a base word; at least one base word per part of speech; a bank that differs across
+  members and is not load-bearing is Null (F243.10). No count, threshold or vote. Disposition: `senses.py` changed; the interference-only rule
   and its "equality is brittle" docstring removed. Traces to: R9, R14.
 - [ ] 4.3 Grammar types the banks: part of speech and head type decide which banks apply; an unknown word arrives
   with a typed constraint set (the florbles). Disposition: new, composed with the existing sentence-scale harness.

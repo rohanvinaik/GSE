@@ -12,7 +12,7 @@ The lexicon SHALL be a closed basis of 56 banks, the 72 primitive names with eac
 - **THEN** it is BIG with a larger scale position, not a change in count or in any other bank (F243.6)
 
 ### Requirement: A cell has four values and two statuses
-A cell SHALL hold +1, -1, 0 or Null, or SHALL be unresolved (more than one legal value) or in conflict (none). Null, 0 and unresolved SHALL NOT be conflated. A bank with no opposite pole SHALL have no -1 (F040, F242.7).
+A cell SHALL hold +1, -1, 0 or Null, or SHALL be unresolved (more than one legal value) or in conflict (none). Null, 0 and unresolved SHALL NOT be conflated (F242.2, F242.7, F140). A bank with no opposite pole SHALL have no -1 (F040: "Use only 0/+1 for unpaired primes"; that this agrees with F242.7's definition of -1 is the thesis's reading [synthesis]).
 
 #### Scenario: Null is decided, not unresolved
 - **WHEN** a bank is decided to be neither relevant nor irrelevant to a word
@@ -23,32 +23,40 @@ A cell SHALL hold +1, -1, 0 or Null, or SHALL be unresolved (more than one legal
 - **THEN** its legal values are +1, 0 and Null, and -1 is not legal (F040)
 
 ### Requirement: Null is written by decision when asserting would overstate warrant
-A bank SHALL be Null when it is neither relevant nor not relevant to the word and any confident assertion would be unhelpful, impossible to do properly or misleading. Absence of evidence SHALL leave the cell unresolved and SHALL NOT write Null (F242.7, F059, F140).
+A bank SHALL be Null when it is "neither relevant or not relevant" and any confident assertion would be "unhelpful, impossible to do properly, or actively misleading" (F242.7, F059, F140). Absence of evidence alone SHALL NOT write Null and SHALL leave the cell unresolved [synthesis: the thesis's reading, 6.13, not F242.7].
 
 #### Scenario: GOOD for dog is Null
 - **WHEN** the GOOD bank of "dog" is decided
 - **THEN** it is Null and not 0, because a sentence can assign "good" to a dog ("who's a good dog?") but it is not part of the definition (F243.3)
 
 ### Requirement: A bank is 0 only when its sign carries no information
-A bank SHALL be 0 only when definitional orthogonality is derived: flipping the sign changes no information and gives no wrong information about the word. A 0 SHALL carry its recorded warrant. No mass-zero law and no template zero SHALL be written (F243.5, F194, F234).
+A bank SHALL be 0 only when definitional orthogonality is derived: flipping the sign changes no information and gives no wrong information about the word. A 0 SHALL carry its recorded warrant. The one table of zeros allowed is the reviewed zero table he approved (F236, F237). No other mass-zero law and no template zero SHALL be written (F243.5, F194, F234).
 
 #### Scenario: No zero for every noun
 - **WHEN** a rule would set GOOD to 0 on every noun that is not a feeling
 - **THEN** the rule is refused and no cell changes (F234)
 
+#### Scenario: The reviewed zero table
+- **WHEN** a row of the reviewed zero table is approved with its reason
+- **THEN** it may write its zero, with that reason as its warrant (F236, F237)
+
 ### Requirement: A signed value needs a positive warrant
-A +1 or -1 SHALL be written only because a source assertion or a rule with satisfied guards states it of the word's own definition. Exclusion of every other value SHALL NOT write a sign, and a vector of only 0 and Null SHALL NOT count as defined (F184, F204, F242.1).
+A +1 or -1 SHALL be written only because a source assertion or a rule with satisfied guards states it of the word's own definition (F204, F184). F242.1 has two halves: "Exclusion ALONE does not encode meaning. But exclusion can and does encode a very significant amount of meaning."
 
 #### Scenario: Exclusion alone does not define
 - **WHEN** every state of a bank but +1 has been removed and no positive source states it
 - **THEN** the cell is reported as missing a positive warrant and is not written as +1 (F204)
 
+#### Scenario: Exclusion encodes a significant amount
+- **WHEN** a bank is decided 0 by the rule of F243.5
+- **THEN** the alternatives it removes narrow the remaining cells (F242.1, F195)
+
 ### Requirement: The unit is the base word
-The lexicon's unit SHALL be the base word, one unambiguous definition. A spelling SHALL NOT be a lexical entry. Synonyms, homonyms, inflected forms and derived forms SHALL be a base word plus modifiers, or a selection among base words at the sentence scale (F238, F239, F242.3).
+The lexicon's unit SHALL be the base word, one unambiguous definition. A spelling SHALL NOT be a lexical entry. Synonyms, homonyms, inflected forms and derived forms SHALL be a base word plus modifiers, or a selection among base words (F238, F239, F242.3).
 
 #### Scenario: Ran and run are one word
-- **WHEN** "ran" and "run" are looked up at the word scale
-- **THEN** they are one base word, and tense is carried by a modifier active at the sentence scale (F238, F242.3)
+- **WHEN** "ran" and "run" are looked up
+- **THEN** they are one base word with a tense modifier (F238, F242.3); that tense matters only at the sentence scale is origin text (sentence_architecture.md:52, 58; F210)
 
 ### Requirement: A derivational modifier can write cells
 A derivational modifier SHALL be applied to a base word as a modifier, and it MAY write cells of its own (F242, F245.1).
@@ -64,9 +72,9 @@ NUMBER SHALL hold a relative scale position only on banks where words are rankab
 - **WHEN** "tired" and "exhausted" are encoded
 - **THEN** they share every bank and sign and differ only in NUMBER (F098)
 
-#### Scenario: Very very good
-- **WHEN** "very very good" and "extremely good" are encoded
-- **THEN** both are approximately the same, GOOD with a higher scale position, and the amount is not a number in a cell (origin SA:13, F210)
+#### Scenario: Very very good (origin material, not a binding requirement)
+- **WHEN** "very very good" and "extremely good" are considered
+- **THEN** they are approximately the same, GOOD with a higher scale position; this is the idea dump's example (sentence_architecture.md:13, F210), kept as origin and not reaffirmed
 
 ### Requirement: Negation and opposition are different
 The bank NOT SHALL be the concept of negation. Opposition SHALL be the sign -1 on a bank (F243.12).
@@ -101,18 +109,22 @@ A spelling's records SHALL be collapsed by coherence: two definitions are the sa
 - **THEN** a few base words remain, and the number is a result, not an input (F167)
 
 ### Requirement: Senses are decided in two stages
-Interference SHALL produce each candidate definition's vector. Equality across the load-bearing banks SHALL then decide which candidates are one base word. A single input that destroys coherence SHALL be handled as an out-of-variance exception (F242.3, F173.2).
+Interference SHALL produce each candidate definition's vector. Equality across the load-bearing banks SHALL then decide which candidates are one base word (F242.3). A single input that destroys coherence SHALL be an out-of-variance exception (F173.2). How an exception is handled is not specified.
 
 #### Scenario: Both stages
 - **WHEN** two records have the same encodings on every load-bearing bank
-- **THEN** they are one base word, and a lone record that breaks the coherence is kept as an exception (F173.2)
+- **THEN** they are one base word, and a lone record that breaks the coherence is an out-of-variance exception (F173.2)
 
-### Requirement: Load-bearing is measured by marginal retraction
-A premise SHALL be load-bearing when retracting it alone, with all constraints recomputed, changes the result. Each input SHALL be labelled withheld, no_consumer, narrowed, guarded, redundant or inactive. A bank differing across a sense's members and not load-bearing SHALL be Null (F168.2, F235.4, F243.10).
+### Requirement: A bank is load-bearing only when it is the same across a sense's evidenced members
+A bank SHALL count as load-bearing for a sense only when it is the same across the sense's evidenced members (F235.4, his answer "Yes"), with exceptions recorded against the rule. A bank that differs across members and is not load-bearing SHALL be Null (F243.10). A premise's effect SHALL be measured by marginal retraction, labelled withheld, no_consumer, narrowed, guarded, redundant or inactive (TrialLedger).
 
-#### Scenario: Two independent members
+#### Scenario: Members differ on a bank that is not load-bearing
+- **WHEN** a sense's evidenced members differ on a bank that no rule reads
+- **THEN** the bank is Null (F243.10)
+
+#### Scenario: Confirmed or single [synthesis]
 - **WHEN** retracting any single member leaves a bank decided by another independent source
-- **THEN** the bank is confirmed, and if one member carries it alone it is single, with no number of members required (F245.3)
+- **THEN** the bank is confirmed, and single if one member carries it alone, with no number of members required (thesis 5.5, [synthesis]; F245.3 says only "math answers it")
 
 ### Requirement: Every value carries its warrant, and a model is never the warrant
 Every value SHALL carry the rule or source that warrants it, and an addition with neither SHALL be removed. A model's answer SHALL NOT be a value's warrant. A tail model SHALL take typed input on the residual only, and its answer SHALL be a candidate that passes the rules unless a specific reason warrants an exception (F176, F180, F243.1).
@@ -133,14 +145,14 @@ A bank SHALL be filled only because an admitted constraint leaves one state. No 
 - **THEN** the cell stays unresolved (F225)
 
 ### Requirement: Domains start full and narrow only on typed statements
-A cell's domain SHALL start as every legal value and SHALL narrow only where a typed statement states it. Silence SHALL NOT narrow. Closure SHALL be order-independent, and an empty domain SHALL be a named conflict with its causes (F236, Definition 6.14).
+A cell's domain SHALL start as every legal value and SHALL narrow only where a typed statement states it. Silence SHALL NOT narrow. Closure SHALL be order-independent, and an empty domain SHALL be a named conflict with its causes (TrialLedger `coherence.py`; thesis 6.14 [synthesis]).
 
 #### Scenario: A conflict names its causes
 - **WHEN** two admitted constraints leave a cell no legal value
 - **THEN** it is a conflict that names both causes, and nothing is chosen by vote
 
 ### Requirement: Rules have kinds and results have standings
-A rule SHALL be strict, default or proposal, and a result SHALL be known, interpolated or proposed. The weakest premise SHALL govern, a proposal SHALL NOT be built on, and a program SHALL NOT promote a standing (F236, Definition 6.15).
+A rule SHALL be strict, default or proposal, and a result SHALL be known, interpolated or proposed. The weakest premise SHALL govern, a proposal SHALL NOT be built on, and a program SHALL NOT promote a standing (TrialLedger `coherence.py`; thesis 6.15 [synthesis]).
 
 #### Scenario: A default stays interpolated
 - **WHEN** a value is carried by a default relation
@@ -204,7 +216,7 @@ The lexicon SHALL hold the definitional contribution only. World facts, referent
 
 #### Scenario: Hatred
 - **WHEN** "hatred", a noun for a feeling, is encoded
-- **THEN** it carries the negative valence of the feeling, as the base "hate" does (F173)
+- **THEN** it carries the negative valence of the feeling (F173.1: "Be *very judicious about this, but yes, choose (c)"), and the rule is applied only to a noun that denotes a feeling
 
 ### Requirement: Consistency over accuracy, and measurements carry their domain
 The build SHALL be against one self-consistent baseline, claiming precision and not accuracy. Any measurement SHALL be reported with its domain, a replay SHALL show consistency and not correctness, and SemCor constants SHALL NOT be cited as constants of this lexicon (F144, thesis 0.4).

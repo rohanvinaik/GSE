@@ -22,14 +22,24 @@ the thesis.
 ### R1. The basis (thesis 2.1, 2.6; F076, F098, F125-F126, F242.5, F242.8, F243.2, F243.6, F244)
 72 names, 14 opposite-pole pairs folded to the sign of one bank, 58 signed coordinates, 56 banks; HIER_PLUS and
 HIER_MINUS set aside as the hierarchy modifier; NUMBER is the 73rd name, an operation outside the 56; INTENSITY is a
-real bank among the 56.
+real bank among the 56. His words on intensity:
+- F125: "INTENSITY marks degree-bearing content; NUMBER holds relative strength".
+- F126: "Yes, intensity encodes that there is a measure of intensity that is relevant. "Number" encodes what the
+  intensity *is*".
+- F243.6: "the "number" IS intensity. Scalar multiplier on the banks of the word's encoding in each bank, so the scalar is
+  only for the banks that are genuinely representative of the hierarchy of words in only the banks in which the words
+  are rankable by hierarchy."
+- F244, asked whether INTENSITY is a real bank or only the multiplier stored somewhere: "On your opern question--the
+  former" (a real bank; the count stays 56).
+- F243.2: HIER is "a way to keep it in balanced ternary while also encoding the actual meaning, preserving scale and
+  scope". Reverse-polish encoding of the lexicon is "not now" (F243.2); that is settled, not open.
 - Exists: `cells.py` `BANKS` (56) and its bipolar set (`START` at cells.py:29); `prime_profiles.json`.
 - Contradicts: `prime_profiles.json` still carries `basis_id: GSE_LEXICAL_72_SIGNED_58_V1` and decides 58
   coordinates (thesis 2.1, conflict C1: F242.5 governs, 56). The retired plan's "72 primes x 56 = 4,032" counted the
   14 negative poles as separate readings (audit, E3); F076 says they are one word with a sign flip.
 - Missing: no NUMBER scalar and no treatment of HIER anywhere in a record (retired plan: only "NUMBER and hierarchy
-  stay separate", task 1.2). The thesis does not say how the INTENSITY bank and NUMBER relate beyond F243.6 and
-  F244. Open.
+  stay separate", task 1.2). The thesis states no further relation between the INTENSITY bank and the scalar than the
+  quotations above (thesis 2.14); none is added here.
 
 ### R2. Four values, two statuses (thesis 2.2, 2.3; F118, F140, F242.2, F242.7)
 +1, -1, 0, Null; or unresolved, or conflict. Null, 0 and unresolved are never conflated.
@@ -39,7 +49,10 @@ real bank among the 56.
   never a value" (E11, spec R1), against F140 and F242.2 ("Silent is empty. Null. Not 0.").
 - Missing: the name Null, and its criterion (R14).
 
-### R3. No -1 on a unipolar bank (thesis 2.2; F040, F243.4)
+### R3. No -1 on a unipolar bank (thesis 2.2; F040)
+F040: "Use only 0/+1 for unpaired primes (recommended)". F242.7 defines -1 as "the exact OPPOSITE of this word". That
+the two agree, because -1 is definable only where an opposite pole exists, is the thesis's reading `[synthesis]`; F243.4
+("Not sure what O10.4 is talking about, where would that conflict?") says nothing about -1 itself.
 - Exists: `cells.py:29` starts unpaired banks at {+1, 0, SILENT}. Built-and-consistent.
 - Contradicts: nothing found. Missing: nothing.
 
@@ -52,21 +65,25 @@ real bank among the 56.
   capability name "definition-indexed" and its "unit of the finished lexicon is the SENSE" contradict F239 and
   F242.3. `form_of`/`alt_of` is carried as an interpolated edge between readings, not as a fold into a base word.
 - Missing: the fold of synonyms, inflected forms and derived forms into one base word plus modifiers.
-- Open: the thesis does not say how the set of base words is enumerated, only what one is (Definition 3.1).
+- Homonym enumeration is given by the collapse of R9 (F167, F168.1). Open: how synonyms are folded into one base word;
+  F242.3 says they "have all been folded into a single "base" word with modifiers" and no source states the procedure.
 
-### R5. The word scale is blind to inflection (thesis 3.3, 3.4; F238, F242.3; F210 for the mechanism)
-Reaffirmed: tense and number are not word-scale meaning. Not reaffirmed: the pre-instantiated informational-zero
-dimensions (Definition 3.4), which are idea-dump origin.
+### R5. Inflection is a modifier on a base word (thesis 3.3, 3.4; F238, F242.3; sentence_architecture.md:52, 58 for the mechanism)
+Reaffirmed (F238, F242.3): "Conjugation doesn't exist, it's just the base word plus a few modifiers." Origin
+(sentence_architecture.md:52, 58, idea dump F210): at the word scale the meaning of `ran` and `run` is identical and
+tense matters only at the sentence scale. The words "sentence scale" for tense are from that origin text, not from
+F238 or F242.3. Not reaffirmed: the pre-instantiated informational-zero dimensions (Definition 3.4, sentence_architecture.md:66).
 - Exists: the runtime composes the word and sentence scales by bundling (`GSE/api/encoder.py:565-578`, thesis 4.1b).
-- Missing: an inflection-as-modifier mechanism at the sentence scale. Not carried over: the "sim 1.0" reading of
-  `ran`/`run` as a cosine (thesis S1, C10).
+- Missing: an inflection-as-modifier mechanism. Not carried over: the "sim 1.0" reading of `ran`/`run` as a cosine
+  (thesis S1, C10).
 
-### R6. Modifier chains (thesis 3.5-3.7; F096-F098; origin F210, not reaffirmed)
-Left-to-right resolution; `not very good` differs from `very not good`; intensity is a relative position that changes
-no bank's presence or sign.
+### R6. Modifiers (thesis 3.5-3.7; F242.3, F243.2, F245.1 reaffirm modifiers; F096-F098; F210 for chain order)
+Reaffirmed: a word is a base word plus modifiers (F242.3); the hierarchy is a modifier (F243.2); a derivational
+modifier writes cells (F245.1, `runner`). Origin only (F210, sentence_architecture.md:35-45): left-to-right chain
+resolution and the `not very good` / `very not good` distinction. Intensity is a relative position that changes no
+bank's presence or sign (F098). Numeric magnitudes (1.5, 10, 11-position scales) are superseded (thesis S9, C12).
 - Exists: nothing. Contradicts: nothing.
-- Missing: the modifier operation system. The thesis marks it origin and not reaffirmed; the plan carries it as
-  origin and does not decide it. Numeric magnitudes (1.5, 10, 11-position scales) are superseded (thesis S9, C12).
+- Missing: the modifier system. Only chain order and the not-very distinction stay origin-only.
 
 ### R7. Grammar constrains meaning first (thesis 4.2-4.4; F015, F057, F167)
 - Exists: the sentence-scale harness is outside `lexicon_builder/`; the retired plan only delegated to it (E11).
@@ -95,10 +112,13 @@ of speech present; no count, threshold or vote; out-of-variance inputs handled a
   banks; F235.4 answers "Yes" to the same-across-evidenced-members test; F242.3 says both stages (thesis C5). The
   proposal line "Senses form from equal encodings" contradicted the plan's own design.
 - Missing: the two-stage reading (interference builds each vector; equality over load-bearing banks merges records).
-- Open: "handled thus" for an out-of-variance exception is not specified; the thesis reads it as a censor or a
-  default with a veto (5.3 remark) and says he has not said so.
+- Open: F173.2 says an out-of-variance exception "should be handled thus" and does not say how. The plan uses his term
+  and specifies no outcome.
 
-### R10. The output is a concept vector, and an incomplete vector invents nothing (thesis 5.9, 5.10; F167)
+
+### R10. The output is a concept vector (thesis 5.9, 5.10; F167)
+F167: "an encoded vector of the concept of what the word represents". The thesis's Definition 5.10, that an incomplete
+vector keeps its unresolved domains and fabricates no value, is its own `[synthesis]` (from `cells.py:1-6`), not F167.
 - Exists: `cells.py` masks keep unresolved domains. `store.py` writes the runtime artifact.
 - Contradicts: the artifact is keyed by the sense, not the base word (R4). Missing: the NUMBER scale position in the
   artifact. The runtime consumer contract is not settled by the thesis beyond composition being part of it (F243.8).
@@ -126,29 +146,35 @@ of speech present; no count, threshold or vote; out-of-variance inputs handled a
     with zeros". (F194 did answer "Yes, do so, properly" to a note from a side agent proposing zeros from a full
     explication; F243.3 and F243.5 are later.)
   - The zero warrant "explicit absence" (F118 wording, superseded by F242.7; thesis C4).
-  - Zeros written by POS head laws (1,253,536 cells: substantive banks of verb and adjective heads, SOMETHING of
-    adjectives) and the valency censor's 79,780 zeros. Grounded only for adjectives (F057), not for verbs.
-    Not read to rule level by the audit.
   - "Zeros carry along kind-of and similar_to" (tasks, 2026-11-27 findings): the thesis does not address it.
   - "Confident zeros are censors carved from near-misses": F059 makes a censor leave a bank empty; F243.5 gives the
     zero rule; the thesis keeps them apart (Definition 6.4, Principle 6.7).
-- Missing: the informational-zero rule of F243.5 (task 2.2). The reviewed zero table (F236, F237) is
-  grounded and not built.
+- Class C risk / unsupported, not read to rule level (audit, E7 and tasks 5.1): zeros written by POS head laws
+  (1,253,536 cells: substantive banks of verb and adjective heads, SOMETHING of adjectives) and the valency censor's
+  79,780 zeros. Grounded only for adjectives (F057: "Can an adjective or adverb carry a "THING: +1" score? Of
+  course not."). To be re-audited in task 2.2; not declared contradicting here.
+- Missing: the informational-zero rule of F243.5 (task 2.2). The one allowed table of zeros is the reviewed zero
+  table he approved (F236, F237: "yes, agree with your read"); it is grounded and not built. No other mass or
+  template zero.
 
 ### R14. Null is written by decision (thesis 6.13, 2.2; F059, F140, F242.7, F243.3, F243.10)
+F242.7 gives the criterion: Null is "neither relevant or not relevant, any confident assertion of meaning would be
+unhelpful, impossible to do properly, or actively misleading, as ternary encoding does not encode intensity of
+information-theoretic significance of information, so encoding anything would assign it more information-theoretic
+warrant than could possibly be applicable". That the absence of evidence alone does not write Null is the thesis's
+reading (thesis 6.13, `[synthesis]`), not F242.7.
 - Exists: the bit that holds it (`cells.py`, as SILENT).
 - Contradicts: "silence records a proven lack of assertion", written as a state "never a value" (above).
-- Missing: the criterion (asserting would overstate warrant), the dog/GOOD case, F243.10 (members differ on a bank
-  that is not load-bearing give Null), and the admissible-censor route. Open: no rule is given for Null beyond these;
-  what "neither relevant nor not relevant" means for a bank in general is not stated.
+- Missing: the name Null; the dog/GOOD case as a scenario (F243.3); F243.10 (members differ on a bank that is not
+  load-bearing give Null), which needs the sameness test of R25; the admissible-censor route (F059).
 
 ## Part E. Propagation and standing
 
-### R15. Domains start full; silence never narrows; closure is order-independent (thesis 6.14; F236, TLC)
+### R15. Domains start full; silence never narrows; closure is order-independent (thesis 6.14, `[synthesis]` from TrialLedger `coherence.py` docstring and `THEORY_OF_THE_CASE.md`; F236 names TrialLedger as the working example only)
 - Exists: `relations.py`, `closure.py`, `restrictions.py`; 9 tests in the retired plan; cold-versus-incremental replay
   was "still to do". Built-and-consistent.
 
-### R16. Rule kinds and result standings (thesis 6.15; F236, TLT)
+### R16. Rule kinds and result standings (thesis 6.15, `[synthesis]` from TrialLedger `coherence.py` and `THEORY_OF_THE_CASE.md`; F236 does not state them)
 - Exists: known and interpolated standings in `inheritance.py` and `lineage.py`.
 - Missing: the "proposed" standing, "weakest premise governs", and "a consumer declares the standings it accepts".
 
@@ -157,13 +183,18 @@ of speech present; no count, threshold or vote; out-of-variance inputs handled a
 - Contradicts: "a relation is proposed only when its exact counterexample set is empty" (spec R4) with no
   default-and-veto outcome (spec R5 only narrows or records a finding). F148: "A rule is valid even if its not
   perfect. Rules have exceptions."
-- Missing: the default-with-veto outcome. Open (thesis 1.4 remark): F183 says constraint propagation "results in an
-  overly BROAD set of admission rules"; the thesis does not reconcile this with Principle 1.5 and the plan does not.
+- Missing: the default-with-veto outcome.
+- Open (thesis 1.4): F183, in full: "Ah, yes, *constraint* propogation. When done right, it results in an overly BROAD
+  set of admission rules. It's like, you know, how "bad" means "good"? When I speak of constraint propogation, it's
+  only natural to see wide admission of spurious matches. That's how you know you're doing "constraint" right". The
+  thesis leaves it side by side with Principle 1.5 (no threshold, no vote, no similarity); how the wide admission is
+  cut down is not in the record, and the plan does not decide it.
 
 ### R18. Independence by lineage (thesis 6.2; F116, F171, TLT:92-96)
 - Exists: `coherence.py` counts two encodings of one observation once. The dataset-family witness rules are
-  unsupported (audit E6) and the "two-dataset condition" is F243.11, read by the thesis as a gate on which relations
-  may narrow, never as a value (thesis 6.24 remark, `[synthesis]`).
+  unsupported (audit E6). The two-dataset condition: F243.11 is "Not sure what this condition is, but I think you
+  should be able to figure it out, no?". Reading it as a gate on which relations may narrow, never a value, is the
+  thesis's `[synthesis]` (thesis 6.24 remark).
 
 ### R19. Inheritance carries what a hub's own definition states (thesis 6.19, 6.20; F041, F185, F219-F221, F235-F237)
 - Exists: `inheritance.py`, `lineage.py`, `extensions.py`, `wiktionary_binding.py` (form_of and alt_of as edges).
@@ -192,12 +223,20 @@ Exists in intent only; no check is built.
 
 ## Part F. Measurement and standing of the build
 
-### R25. Load-bearing is measured by marginal retraction (thesis 5.6, 6.17; F168.2, F235.4, F245.3)
+### R25. Load-bearing: the sameness test, measured by marginal retraction (thesis 5.2, 5.5, 5.6, 6.17; F168.1, F168.2, F235.4, F243.10, F245.3)
+F235.4: asked whether a bank counts as load-bearing "only when it's the same across a sense's evidenced members", he
+answered "Yes, but you should read the "significance weighting" paper before you decide on this", and named the two
+failures: too messy (a bank folded in despite overruling context) and too brittle (banks left empty although strong
+information resolves them). So the test is sameness across a sense's evidenced members, applied with exceptions
+recorded against the rule (R17), not all-or-nothing (that last clause is the thesis's reading, `[synthesis]`).
+F243.10 gives the result when it fails: members differ on a bank that is not load-bearing, so Null. TrialLedger's
+marginal retraction, with its closed vocabulary, is the mechanism that measures a premise's effect (thesis 5.6, 6.17).
 - Exists: nothing. The retired plan defined load-bearing as "decided by a warrant" and used its own six verdict names
   (ADMITTED, NARROWED, FINDING, UNCONFIRMED, UNEXPOSED, NO_REACH), which are not the TrialLedger effect codes
-  (withheld, no_consumer, narrowed, guarded, redundant, inactive) the thesis uses.
-- `senses.py` standing "confirmed" / "single" is consistent with thesis 5.5 but is a `[synthesis]`; F245.3 says "math
-  answers it", with no count.
+  (withheld, no_consumer, narrowed, guarded, redundant, inactive) the thesis uses. The F235.4 sameness test was not
+  implemented.
+- `senses.py` standing "confirmed" / "single" is consistent with thesis 5.5 but is a `[synthesis]`; F245.3 says only
+  "IDK man, math answers it. "significance weighting" and the trialledger example". No number of members.
 
 ### R26. Identified, abstained, wrong (thesis 6.18; TLT:166-167)
 - Missing: the retired audit counted four error kinds (task 12.1), not these three outcomes.
@@ -213,20 +252,22 @@ Exists in intent only; no check is built.
 - Exists: hub teaching is deleted (F235.2).
 - Missing: the order over both the IS-A genealogy and the relations between banks (F243.13: "Both").
 
-### R30. A positive identity in every defined word (thesis 7.7; F184, F204, F242.1)
-- Missing: the check. A vector of only 0 and Null is not a definition.
+### R30. Positive warrant, and both halves of F242.1 (thesis 2.12; F184, F204, F242.1)
+F242.1, both halves: "Exclusion ALONE does not encode meaning. But exclusion can and does encode a very significant
+amount of meaning." The first half is the positive-warrant rule of R13 (F204, F184). The second half is why confident
+zeros matter (F195). The thesis's Requirement R30 and Proposition 7.7, that a vector of only 0 and Null is not a
+definition, is its `[synthesis]`; F184 and F204 do not say it, and it is not carried as a requirement.
+- Missing: the check that a signed value has a positive warrant (task 2.4).
 
 ## Left open by the thesis (not resolved here)
 
-- How the INTENSITY bank and the NUMBER scalar relate (thesis 2.14).
-- How the set of base words is enumerated (R4).
-- The modifier operation system's status: origin only, not reaffirmed (R6).
-- What "handled thus" means for out-of-variance exceptions (R9).
+- How synonyms are folded into one base word (R4). Homonym enumeration is the collapse of F167 and F168.1 (R9).
+- Left-to-right modifier-chain order and the `not very good` / `very not good` distinction: origin only, F210 (R6).
+- How an out-of-variance exception is handled: F173.2 says "handled thus" without saying how (R9).
 - F183's wide admission against Principle 1.5 (R17).
 - The better tie-break than the usage prior (R8, F243.9).
-- Reverse-polish encoding of the lexicon: "not now" (F243.2).
+- A relation between the INTENSITY bank and NUMBER beyond F125, F126, F243.6 and F244 (R1): none is stated.
 - The composition operation: part of the thesis (F243.8); the runtime bundles; which is correct is not his ruling.
-- Whether a Null-for-"neither" rule exists beyond F242.7, F243.3 and F243.10 (R14).
 
 ## Carried over from the retired plan
 
