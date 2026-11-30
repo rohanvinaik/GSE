@@ -1804,3 +1804,9 @@ Yes to both. Look in on the thesis, spread out over all the relevant source docu
 
 1. Yes
 2. yes, agree with your read
+
+## F238 · 2026-11-29 (evening) UTC−05:00 · session 4f6c61ee
+
+Are we seriously not actually doing conjugation handling for words? One of the EARLIEST elements of this was to make GSE be a system that encodes the definition of ideas, and relate conjugated forms to the root. I literally, in "'/Users/rohanvinaik/Projects/rohan-vinaik.github.io/papers/Core Documents/GSE/sentence_architecture.md'", describe it as inspired in part by Newspeak. That means the WHOLE fucking project isn't even *slighly* built right, jesus Christ. Which probably also is what causes the homynym issue.
+
+Ugggh, you have so THOROUGHLY fucked this entire project up, God damn it
