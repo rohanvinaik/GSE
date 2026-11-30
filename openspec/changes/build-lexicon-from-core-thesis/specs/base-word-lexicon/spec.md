@@ -52,11 +52,15 @@ A +1 or -1 SHALL be written only because a source assertion or a rule with satis
 - **THEN** the alternatives it removes narrow the remaining cells (F242.1, F195)
 
 ### Requirement: The unit is the base word
-The lexicon's unit SHALL be the base word, one unambiguous definition. A spelling SHALL NOT be a lexical entry. Synonyms, homonyms, inflected forms and derived forms SHALL be a base word plus modifiers, or a selection among base words (F238, F239, F242.3).
+The lexicon's unit SHALL be the base word, one unambiguous definition. A spelling SHALL NOT be a lexical entry. Each distinct word SHALL be its own base word; synonyms SHALL NOT be folded (F247.1). Inflected and derived forms SHALL be a base word plus modifiers, and a homonym a selection among base words (F238, F239, F242.3).
+
+#### Scenario: Synonyms are different words
+- **WHEN** two synonyms are encoded
+- **THEN** each is its own base word, and their relation is similarity between their vectors, not a fold (F247.1)
 
 #### Scenario: Ran and run are one word
 - **WHEN** "ran" and "run" are looked up
-- **THEN** they are one base word with a tense modifier (F238, F242.3); that tense matters only at the sentence scale is origin text (sentence_architecture.md:52, 58; F210)
+- **THEN** they are one base word with a tense modifier (F238, F242.3; F247.1: "just the *base*, not every conjugated form"); that tense matters only at the sentence scale is origin text (sentence_architecture.md:52, 58; F210)
 
 ### Requirement: A derivational modifier can write cells
 A derivational modifier SHALL be applied to a base word as a modifier, and it MAY write cells of its own (F242, F245.1).
@@ -66,11 +70,11 @@ A derivational modifier SHALL be applied to a base word as a modifier, and it MA
 - **THEN** -er writes SOMEONE as the head, beyond relating "runner" to "run" (F245.1)
 
 ### Requirement: Intensity is a relative position that changes no bank
-NUMBER SHALL hold a relative scale position only on banks where words are rankable by hierarchy. It SHALL NOT change which banks are filled or any sign, and SHALL NOT be an absolute number with a unit. Synonyms differing by degree SHALL be one word with different NUMBER (F096, F098, F243.6).
+NUMBER SHALL hold a relative scale position only on banks where words are rankable by hierarchy. It SHALL NOT change which banks are filled or any sign, and SHALL NOT be an absolute number with a unit. NUMBER is a relative measure between otherwise-identical words (F098, F243.6).
 
 #### Scenario: Tired and exhausted
 - **WHEN** "tired" and "exhausted" are encoded
-- **THEN** they share every bank and sign and differ only in NUMBER (F098)
+- **THEN** they are distinct base words (F247.1), and may share every bank and sign and differ in NUMBER (F098) [synthesis: F098 called them "the same word", which F247.1 supersedes as to folding]
 
 #### Scenario: Very very good (origin material, not a binding requirement)
 - **WHEN** "very very good" and "extremely good" are considered

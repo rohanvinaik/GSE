@@ -58,15 +58,26 @@ the two agree, because -1 is definable only where an opposite pole exists, is th
 
 ## Part B. The unit and its modifiers
 
-### R4. The base word is the unit (thesis 3.1, 3.2; F238, F239, F242.3)
+### R4. The base word is the unit (thesis 3.1, 3.2; F238, F239, F242.3, F247.1)
 - Exists: nothing. The unit in the code is the reading (one source record) and, above it, a sense keyed by lemma
   and part of speech (`senses.py`, `store.py`).
 - Contradicts: the lemma-and-part-of-speech sense is the spelling-keyed unit F239 repudiates. The retired plan's
   capability name "definition-indexed" and its "unit of the finished lexicon is the SENSE" contradict F239 and
   F242.3. `form_of`/`alt_of` is carried as an interpolated edge between readings, not as a fold into a base word.
-- Missing: the fold of synonyms, inflected forms and derived forms into one base word plus modifiers.
-- Homonym enumeration is given by the collapse of R9 (F167, F168.1). Open: how synonyms are folded into one base word;
-  F242.3 says they "have all been folded into a single "base" word with modifiers" and no source states the procedure.
+- Missing: the fold of inflected and derived forms into a base word plus modifiers.
+- F247.1, in full: "Synonyms SHOULDN'T fold into one base word. Homynym collapse is because the words are literally
+  the same word with the same spelling, and we need to tease out what each seperate possible legitimate unique
+  definition represents. A synonym is just the same concept in a different word, and we encode each distinct word,
+  just the *base*, not every conjugated form of it. We literally, in some of the "vision"/"proof" packets, compute the
+  similarity of words mathematically. Synonyms are DIFFERENT words, not something to be collapsed. How else would you
+  be able to parse and understand written text, without a hand-built set of pointers that would degenerate into some
+  insane and messy bundle of nonsense." So: each distinct word is its own base word; synonymy is similarity between
+  distinct base words' vectors; homonym collapse is only for one spelling's several definitions (R9).
+- F242.3's "Synonyms don't exsit, because they've all been folded into a single "base" word with modifiers" was a
+  doublespeak analogy and is superseded by F247.1 (later outranks). That reading is `[synthesis]`. The thesis's
+  Principle 3.2 and Principle 2.15 (synonyms differing by degree are one word) are superseded to that extent.
+- Not specified: the similarity measure. F247.1 says only that similarity is computed mathematically, and the AGENTS.md
+  rule that no cosine is the resolver still holds; this plan names no measure.
 
 ### R5. Inflection is a modifier on a base word (thesis 3.3, 3.4; F238, F242.3; sentence_architecture.md:52, 58 for the mechanism)
 Reaffirmed (F238, F242.3): "Conjugation doesn't exist, it's just the base word plus a few modifiers." Origin
@@ -78,12 +89,14 @@ F238 or F242.3. Not reaffirmed: the pre-instantiated informational-zero dimensio
   (thesis S1, C10).
 
 ### R6. Modifiers (thesis 3.5-3.7; F242.3, F243.2, F245.1 reaffirm modifiers; F096-F098; F210 for chain order)
-Reaffirmed: a word is a base word plus modifiers (F242.3); the hierarchy is a modifier (F243.2); a derivational
-modifier writes cells (F245.1, `runner`). Origin only (F210, sentence_architecture.md:35-45): left-to-right chain
-resolution and the `not very good` / `very not good` distinction. Intensity is a relative position that changes no
+Reaffirmed: an inflected form is a base word plus modifiers (F242.3, F247.1: "just the *base*, not every conjugated
+form"); the hierarchy is a modifier (F243.2); a derivational
+modifier writes cells (F245.1, `runner`). Origin material, not binding (F210, sentence_architecture.md:35-45): left-to-right chain
+resolution and the `not very good` / `very not good` distinction. F247.2: "Both can be true. It's just an idea dump,
+but the core idea should be relatively coherent across all the information I've shared with you."  Intensity is a relative position that changes no
 bank's presence or sign (F098). Numeric magnitudes (1.5, 10, 11-position scales) are superseded (thesis S9, C12).
 - Exists: nothing. Contradicts: nothing.
-- Missing: the modifier system. Only chain order and the not-very distinction stay origin-only.
+- Missing: the modifier system. Chain order and the not-very distinction are origin material and are not requirements.
 
 ### R7. Grammar constrains meaning first (thesis 4.2-4.4; F015, F057, F167)
 - Exists: the sentence-scale harness is outside `lexicon_builder/`; the retired plan only delegated to it (E11).
@@ -260,13 +273,14 @@ zeros matter (F195). The thesis's Requirement R30 and Proposition 7.7, that a ve
 definition, is its `[synthesis]`; F184 and F204 do not say it, and it is not carried as a requirement.
 - Missing: the check that a signed value has a positive warrant (task 2.4).
 
-## Left open by the thesis (not resolved here)
+## Left open (not resolved here)
 
-- How synonyms are folded into one base word (R4). Homonym enumeration is the collapse of F167 and F168.1 (R9).
-- Left-to-right modifier-chain order and the `not very good` / `very not good` distinction: origin only, F210 (R6).
-- How an out-of-variance exception is handled: F173.2 says "handled thus" without saying how (R9).
-- A relation between the INTENSITY bank and NUMBER beyond F125, F126, F243.6 and F244 (R1): none is stated.
-- The composition operation: part of the thesis (F243.8); the runtime bundles; which is correct is not his ruling.
+- How an out-of-variance exception is handled: F173.2 says "handled thus" without saying how (R9). F247.3, asked, said
+  "Not sure what that means without context".
+
+Not questions, recorded as facts: no relation between the INTENSITY bank and NUMBER is stated beyond F125, F126,
+F243.6 and F244 (R1); the composition operation is part of the thesis (F243.8), the runtime bundles, and which is
+correct is not his ruling.
 
 ## Deferred by him, not open now
 
@@ -304,6 +318,7 @@ Each is UNSUPPORTED or CONTRADICTS per the audit, and is not carried.
 
 | Dropped item | Reason |
 |---|---|
+| Folding synonyms into one base word; "tired" and "exhausted" as one word | F247.1 (supersedes F242.3's doublespeak analogy and thesis 2.15) |
 | "Definition-indexed" lexicon; the SENSE as the unit | Spelling-keyed unit; F239, F242.3 |
 | "Agreement settles a value" | Thesis 1.5, 5.4; F225 |
 | Senses by interference only; "Equal encodings SHALL NOT be required"; "equality withdrawn by F235" | F168.1, F235.4, F242.3; no F-number withdraws equality |

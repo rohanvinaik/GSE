@@ -4,9 +4,9 @@ task traces to a section of `design.md` (R-numbers are the thesis's Part IX).
 
 ## 0. Decisions that gate the foundations
 
-- [ ] 0.1 Take the points still open to Rohan before building on them: how synonyms are folded into one base word
-  (R4); left-to-right modifier-chain order and `not very good` against `very not good`, origin only (R6); how an
-  out-of-variance exception is handled, F173.2 "handled thus" (R9). F183 is not a question (design R17, the lead's
+- [ ] 0.1 Take the points still open to Rohan before building on them: how an out-of-variance exception is handled,
+  F173.2 "handled thus" (R9). It is the only open point. Synonyms are not folded (F247.1), and chain order and `not
+  very good` / `very not good` are origin material, not binding (F247.2). F183 is not a question (design R17, the lead's
   reading, `[synthesis]`), and the better tie-break is deferred by him until a working lexicon exists (F243.9). Record each ruling, in his words, in
   `docs/rulings.md` or the project's rulings file. Traces to: design, "Left open by the thesis".
 
@@ -19,9 +19,9 @@ task traces to a section of `design.md` (R-numbers are the thesis's Part IX).
   spellings related to base words and not keyed as entries. Disposition: `senses.py` and `store.py` changed; the
   lemma-and-part-of-speech sense key removed from them. Traces to: R4, R10.
 - [ ] 1.3 Modifiers: inflection as a modifier active at the sentence scale, and derivation as a modifier that can
-  write cells (`runner`: -er writes SOMEONE as the head). Modifier chain resolution is carried as origin only until
-  task 0.1. Disposition: new module; `wiktionary_binding.py` `form_of`/`alt_of` changed from an interpolated edge to a
-  fold of a form into its base word. Traces to: R4, R5, R6.
+  write cells (`runner`: -er writes SOMEONE as the head). Modifier chain resolution is origin material and is
+  not planned as a requirement (F247.2). Disposition: new module; `wiktionary_binding.py` `form_of` of an inflected form changed from an interpolated edge to a
+  fold into its base word; synonyms stay distinct base words (F247.1). Traces to: R4, R5, R6.
 
 ## 2. The four values, the informational zero, intensity
 
