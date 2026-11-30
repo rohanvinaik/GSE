@@ -76,9 +76,9 @@ NUMBER SHALL hold a relative scale position only on banks where words are rankab
 - **WHEN** "tired" and "exhausted" are encoded
 - **THEN** they are two entries with identical bank encodings, the same banks and signs, differing only by NUMBER (F098, F247.1, F248.1: "Yes")
 
-#### Scenario: Very very good (origin material, not a binding requirement)
+#### Scenario: Very very good (idea-dump example, not a requirement)
 - **WHEN** "very very good" and "extremely good" are considered
-- **THEN** they are approximately the same, GOOD with a higher scale position; this is the idea dump's example (sentence_architecture.md:13, F210), kept as origin and not reaffirmed
+- **THEN** they are approximately the same, GOOD with a higher scale position; the example is sentence_architecture.md:13 (F210) and is not binding (F247.2)
 
 ### Requirement: Negation and opposition are different
 The bank NOT SHALL be the concept of negation. Opposition SHALL be the sign -1 on a bank (F243.12).

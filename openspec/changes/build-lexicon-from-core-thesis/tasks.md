@@ -4,11 +4,9 @@ task traces to a section of `design.md` (R-numbers are the thesis's Part IX).
 
 ## 0. Decisions that gate the foundations
 
-- [ ] 0.1 Check that the rulings file holds F247 and F248 in his words. No point is open: synonyms are not folded
-  (F247.1); chain order and `not very good` / `very not good` are origin material, not binding (F247.2); an
-  out-of-variance exception is set aside as noise (F248.2); F183 is not a question (design R17, the lead's reading,
-  `[synthesis]`); the better tie-break is deferred by him until a working lexicon exists (F243.9). Traces to: design,
-  "Left open".
+- [ ] 0.1 Check that the rulings file holds, in his words, the rulings the tasks rest on: F247 (synonyms are distinct
+  base words; chain order is idea-dump material), F248 (tired and exhausted; an out-of-variance definition is set aside
+  as noise), F243.9 (usage prior), F243.1 (tail). Traces to: design, Authority.
 
 ## 1. The unit and the basis
 
@@ -19,14 +17,14 @@ task traces to a section of `design.md` (R-numbers are the thesis's Part IX).
   spellings related to base words and not keyed as entries. Disposition: `senses.py` and `store.py` changed; the
   lemma-and-part-of-speech sense key removed from them. Traces to: R4, R10.
 - [ ] 1.3 Modifiers: inflection as a modifier active at the sentence scale, and derivation as a modifier that can
-  write cells (`runner`: -er writes SOMEONE as the head). Modifier chain resolution is origin material and is
+  write cells (`runner`: -er writes SOMEONE as the head). Modifier chain resolution is idea-dump material and is
   not planned as a requirement (F247.2). Disposition: new module; `wiktionary_binding.py` `form_of` of an inflected form changed from an interpolated edge to a
   fold into its base word; synonyms stay distinct base words (F247.1). Traces to: R4, R5, R6.
 
 ## 2. The four values, the informational zero, intensity
 
-- [ ] 2.1 Null. Rename SILENT to Null throughout and state its criterion (asserting would overstate warrant). Remove
-  the statement that it is never a value. Implement F243.3 (GOOD for dog) and F243.10 as scenarios. Disposition:
+- [ ] 2.1 Null. Rename SILENT to Null throughout and state its criterion (asserting would overstate warrant). State
+  that Null is a value. Implement F243.3 (GOOD for dog) and F243.10 as scenarios. Disposition:
   `cells.py` changed (bit name and comments; "0 is explicit absence" wording removed). Traces to: R2, R14.
 - [ ] 2.2 The informational-zero rule of F243.5 (sign carries no information, flipping it gives none or a wrong one),
   written as the only zero warrant, each zero carrying its recorded warrant. Remove NSM completeness zeros
@@ -41,7 +39,7 @@ task traces to a section of `design.md` (R-numbers are the thesis's Part IX).
 
 ## 3. Propagation and standing
 
-- [ ] 3.1 Closure kept; add the cold-against-incremental replay that the retired plan left "still to do".
+- [ ] 3.1 Closure kept; add the cold-against-incremental replay check.
   Disposition: `relations.py`, `closure.py`, `restrictions.py` kept. Traces to: R15.
 - [ ] 3.2 Standings: add "proposed", weakest-premise-governs and a consumer-declared set of accepted standings.
   Disposition: `inheritance.py`, `lineage.py` changed. Traces to: R16.
@@ -62,16 +60,15 @@ task traces to a section of `design.md` (R-numbers are the thesis's Part IX).
 - [ ] 3.7 Source lenses with declared competence; USAS with FrameNet corroboration (F233). Disposition:
   `projection.py`, `guards.py` kept. Traces to: R23.
 - [ ] 3.8 Censors admissible only if spine-sourced and plural-preserving; a model-authored or a priori constraint
-  does not gate. Disposition: new (`censors.py` was never built). Traces to: R21.
+  does not gate. Disposition: new (`censors.py` does not exist). Traces to: R21.
 - [ ] 3.9 A ledger of observations and derivations with premise lineage, so every value carries its warrant and a
-  value with none is removed. Disposition: new (`ledger.py` was never built); `lineage.py` kept. Traces to: R11.
+  value with none is removed. Disposition: new (`ledger.py` does not exist); `lineage.py` kept. Traces to: R11.
 
 ## 4. Senses and selection
 
 - [ ] 4.1 The load-bearing sameness test he accepted (F235.4, "Yes": the same across a sense's evidenced members,
   with exceptions recorded, neither messy nor brittle), measured by marginal retraction in the TrialLedger vocabulary
-  (withheld, no_consumer, narrowed, guarded, redundant, inactive), replacing "decided by a warrant" and the plan's own
-  verdict names. Confirmed / single is the thesis's `[synthesis]`, no number of members. Disposition: new;
+  (withheld, no_consumer, narrowed, guarded, redundant, inactive); no other verdict names. Confirmed / single is the thesis's `[synthesis]`, no number of members. Disposition: new;
   `admission.py` changed. Traces to: R25.
 - [ ] 4.2 The two-stage collapse: interference builds each candidate vector; equality over load-bearing banks (task 4.1's sameness
   test) merges records into a base word; at least one base word per part of speech; a bank that differs across
@@ -101,8 +98,8 @@ task traces to a section of `design.md` (R-numbers are the thesis's Part IX).
 - [ ] 5.5 Repairs only as symbolic rules or a post-assignment cleanup; a word-specific fit is refused. Disposition:
   review check, no module. Traces to: R27.
 - [ ] 5.6 The tail, typed in and typed out on the residual only; its answer is a candidate that passes the rules
-  unless a specific reason warrants an exception (F243.1); no mass model call. Disposition: new (`tail.py` was never
-  built), planned only after the bulk is measured. Traces to: R12.
+  unless a specific reason warrants an exception (F243.1); no mass model call. Disposition: new (`tail.py` does not
+  exist), planned only after the bulk is measured. Traces to: R12.
 - [ ] 5.7 The consistency baseline: one baseline throughout, no claim of accuracy. Disposition: review check.
   Traces to: R24.
 - [ ] 5.8 The pointer follows the build with no publish cycle; at most three copies (F203, F219). Remove the stale
