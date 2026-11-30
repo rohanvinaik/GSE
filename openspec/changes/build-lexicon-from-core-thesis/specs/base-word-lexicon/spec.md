@@ -74,7 +74,7 @@ NUMBER SHALL hold a relative scale position only on banks where words are rankab
 
 #### Scenario: Tired and exhausted
 - **WHEN** "tired" and "exhausted" are encoded
-- **THEN** they are distinct base words (F247.1), and may share every bank and sign and differ in NUMBER (F098) [synthesis: F098 called them "the same word", which F247.1 supersedes as to folding]
+- **THEN** they are two entries with identical bank encodings, the same banks and signs, differing only by NUMBER (F098, F247.1, F248.1: "Yes")
 
 #### Scenario: Very very good (origin material, not a binding requirement)
 - **WHEN** "very very good" and "extremely good" are considered
@@ -113,11 +113,15 @@ A spelling's records SHALL be collapsed by coherence: two definitions are the sa
 - **THEN** a few base words remain, and the number is a result, not an input (F167)
 
 ### Requirement: Senses are decided in two stages
-Interference SHALL produce each candidate definition's vector. Equality across the load-bearing banks SHALL then decide which candidates are one base word (F242.3). A single input that destroys coherence SHALL be an out-of-variance exception (F173.2). How an exception is handled is not specified.
+Interference SHALL produce each candidate definition's vector. Equality across the load-bearing banks SHALL then decide which candidates are one base word (F242.3). A single input that destroys coherence is an out-of-variance exception (F173.2) and SHALL be set aside as noise (F248.2): it is not a sense and does not shape the core.
 
 #### Scenario: Both stages
 - **WHEN** two records have the same encodings on every load-bearing bank
 - **THEN** they are one base word, and a lone record that breaks the coherence is an out-of-variance exception (F173.2)
+
+#### Scenario: An out-of-variance exception is noise
+- **WHEN** one definition of a word contradicts the core of the rest on a load-bearing bank
+- **THEN** it is set aside as noise, is not a sense, and does not change the core (F248.2)
 
 ### Requirement: A bank is load-bearing only when it is the same across a sense's evidenced members
 A bank SHALL count as load-bearing for a sense only when it is the same across the sense's evidenced members (F235.4, his answer "Yes"), with exceptions recorded against the rule. A bank that differs across members and is not load-bearing SHALL be Null (F243.10). A premise's effect SHALL be measured by marginal retraction, labelled withheld, no_consumer, narrowed, guarded, redundant or inactive (TrialLedger).

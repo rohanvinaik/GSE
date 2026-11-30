@@ -4,11 +4,11 @@ task traces to a section of `design.md` (R-numbers are the thesis's Part IX).
 
 ## 0. Decisions that gate the foundations
 
-- [ ] 0.1 Take the points still open to Rohan before building on them: how an out-of-variance exception is handled,
-  F173.2 "handled thus" (R9). It is the only open point. Synonyms are not folded (F247.1), and chain order and `not
-  very good` / `very not good` are origin material, not binding (F247.2). F183 is not a question (design R17, the lead's
-  reading, `[synthesis]`), and the better tie-break is deferred by him until a working lexicon exists (F243.9). Record each ruling, in his words, in
-  `docs/rulings.md` or the project's rulings file. Traces to: design, "Left open by the thesis".
+- [ ] 0.1 Check that the rulings file holds F247 and F248 in his words. No point is open: synonyms are not folded
+  (F247.1); chain order and `not very good` / `very not good` are origin material, not binding (F247.2); an
+  out-of-variance exception is set aside as noise (F248.2); F183 is not a question (design R17, the lead's reading,
+  `[synthesis]`); the better tie-break is deferred by him until a working lexicon exists (F243.9). Traces to: design,
+  "Left open".
 
 ## 1. The unit and the basis
 
@@ -75,7 +75,8 @@ task traces to a section of `design.md` (R-numbers are the thesis's Part IX).
   `admission.py` changed. Traces to: R25.
 - [ ] 4.2 The two-stage collapse: interference builds each candidate vector; equality over load-bearing banks (task 4.1's sameness
   test) merges records into a base word; at least one base word per part of speech; a bank that differs across
-  members and is not load-bearing is Null (F243.10). No count, threshold or vote. Disposition: `senses.py` changed; the interference-only rule
+  members and is not load-bearing is Null (F243.10). No count, threshold or vote. A lone definition that contradicts the core on a load-bearing bank is set aside as
+  noise, not made a sense and not allowed to shape the core (F248.2). Disposition: `senses.py` changed; the interference-only rule
   and its "equality is brittle" docstring removed. Traces to: R9, R14.
 - [ ] 4.3 Grammar types the banks: part of speech and head type decide which banks apply; an unknown word arrives
   with a typed constraint set (the florbles). Disposition: new, composed with the existing sentence-scale harness.

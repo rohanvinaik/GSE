@@ -12,7 +12,7 @@
    statements below. `docs/THEORY.md` is known-invalid and is not used.
 
 This is a plan, not a build (F241: "we're working on theory, not build instructions"). Nothing here launches a model
-at scale (F175, F177, F180). Where the thesis leaves a point open, the design says so and does not resolve it.
+at scale (F175, F177, F180). Where the thesis leaves a point open, the design says so and does not resolve it. None is open now.
 
 Module paths are under `GSE/curation/lexicon_builder/`. "Built" means the audit found it built and consistent with
 the thesis.
@@ -117,7 +117,7 @@ bank's presence or sign (F098). Numeric magnitudes (1.5, 10, 11-position scales)
 
 ### R9. Records collapse into base words by coherence (thesis 5.1-5.7; F167, F168.1, F173.2, F225, F242.3)
 Same sense if the records resolve to the same encodings across the load-bearing banks; at least one base word per part
-of speech present; no count, threshold or vote; out-of-variance inputs handled as exceptions.
+of speech present; no count, threshold or vote; an out-of-variance input is set aside as noise (F248.2).
 - Exists: `senses.py` forms senses by interference (a bank decided by a warrant leaves two masks sharing no state),
   keyed by lemma and part of speech.
 - Contradicts: interference alone, and "Equal encodings SHALL NOT be required" (spec R10; design L41-43; the claim at
@@ -125,8 +125,9 @@ of speech present; no count, threshold or vote; out-of-variance inputs handled a
   banks; F235.4 answers "Yes" to the same-across-evidenced-members test; F242.3 says both stages (thesis C5). The
   proposal line "Senses form from equal encodings" contradicted the plan's own design.
 - Missing: the two-stage reading (interference builds each vector; equality over load-bearing banks merges records).
-- Open: F173.2 says an out-of-variance exception "should be handled thus" and does not say how. The plan uses his term
-  and specifies no outcome.
+- F173.2 says an out-of-variance exception "should be handled thus" without saying how. F248.2 answers: "Set aside as
+  noise" (asked whether it becomes its own sense, stays attached as a flagged exception, or is set aside). It is not
+  a sense and does not shape the core.
 
 
 ### R10. The output is a concept vector (thesis 5.9, 5.10; F167)
@@ -273,12 +274,11 @@ zeros matter (F195). The thesis's Requirement R30 and Proposition 7.7, that a ve
 definition, is its `[synthesis]`; F184 and F204 do not say it, and it is not carried as a requirement.
 - Missing: the check that a signed value has a positive warrant (task 2.4).
 
-## Left open (not resolved here)
+## Left open
 
-- How an out-of-variance exception is handled: F173.2 says "handled thus" without saying how (R9). F247.3, asked, said
-  "Not sure what that means without context".
+Nothing. The last open point, the out-of-variance exception (F173.2), is answered by F248.2.
 
-Not questions, recorded as facts: no relation between the INTENSITY bank and NUMBER is stated beyond F125, F126,
+Recorded as facts, not questions: no relation between the INTENSITY bank and NUMBER is stated beyond F125, F126,
 F243.6 and F244 (R1); the composition operation is part of the thesis (F243.8), the runtime bundles, and which is
 correct is not his ruling.
 
@@ -304,7 +304,7 @@ Only items the audit classed GROUNDED or BUILT-AND-CONSISTENT, each with the F-n
 | Feeling nouns carry their feeling's valence | F173.1 |
 | Sentence-side selection is the same constraint logic | F198 |
 | At least one sense for each part of speech present | F167 |
-| Out-of-variance exception for a lone definition | F173.2 |
+| Out-of-variance definition is not a sense | F173.2, F248.2 (set aside as noise) |
 | Disagreement is investigated, not voted | F112 |
 | Each round measured: H, census, reach | F222, F058 |
 | Scale: whole-population rounds, not per-definition | F222 |
