@@ -1797,3 +1797,10 @@ Okay, yeah, we need to fix all of this. Update all the build plan/records/docume
 *Context (the assistant's two asks): 1. Approve or strike the A′ and B rows of the WordNet root table (the assistant recommended striking entity.n.01 and physical_entity.n.01 → SOMETHING, because they put SOMETHING on every person). 2. Draft the full zero table (each hub row with its NSM reason) for Rohan to rule on in one pass?*
 
 Yes to both. Look in on the thesis, spread out over all the relevant source documents and projects  whenever thinking through how stuff should be build. When it comes to constraint propogation, the TrialLedger project is an example of constraint propogation in a working project
+
+## F237 · 2026-11-29 (evening) UTC−05:00 · session 4f6c61ee
+
+*Context (the assistant's two questions): 1. The boundary case: artifact.n.01 → SOMETHING stays (no persons under it); add matter.n.03 → SOMETHING (NSM chart LITTLE~FEW box: "a little of this something (e.g. water)") and natural_object.n.01 → SOMETHING (gloss "an object occurring naturally; not made by man")? 2. The draft zero table: Tier 1 head-record zeros (person, people, word, kind, artifact hubs; PART and WORDS under artifact held out; I/YOU on ordinary nouns held out for Rohan), Tier 2 content zeros (artifact ALIVE 0; word and kind ALIVE, TOUCH, MOVE 0; time_period WHERE, BIG 0; location WHEN 0), and the rejected candidates.*
+
+1. Yes
+2. yes, agree with your read
