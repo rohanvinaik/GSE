@@ -24,7 +24,7 @@ task traces to a section of `design.md` (R-numbers are the thesis's Part IX).
 ## 2. The four values, the informational zero, intensity
 
 - [ ] 2.1 Null. Rename SILENT to Null throughout and state its criterion (asserting would overstate warrant). State
-  that Null is a value. Implement F243.3 (asked 0 or Null for GOOD of dog: "none, not 0", read as Null) and F243.10 as scenarios. Disposition:
+  that Null is a value. Implement F243.3 (asked 0 or Null for GOOD of dog: "none, not 0", that is, Null) and F243.10 as scenarios. Disposition:
   `cells.py` changed (bit name and comments; "0 is explicit absence" wording removed). Traces to: R2, R14.
 - [ ] 2.2 The informational-zero rule of F243.5 (sign carries no information, flipping it gives none or a wrong one),
   written as the only zero warrant, each zero carrying its recorded warrant. Remove NSM completeness zeros

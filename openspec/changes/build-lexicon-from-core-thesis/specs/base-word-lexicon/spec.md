@@ -27,7 +27,7 @@ A bank SHALL be Null when it is "neither relevant or not relevant" and any confi
 
 #### Scenario: GOOD for dog is Null
 - **WHEN** the GOOD bank of "dog" is decided
-- **THEN** it is Null and not 0 (F243.3, asked 0 or Null: ""Good" for "dog" is none, not 0"; the thesis reads "none" as Null [synthesis]), because a sentence can assign "good" to a dog ("who's a good dog?") but it is not part of the definition
+- **THEN** it is Null and not 0 (F243.3, asked 0 or Null: ""Good" for "dog" is none, not 0", that is, Null), because a sentence can assign "good" to a dog ("who's a good dog?") but it is not part of the definition
 
 ### Requirement: A bank is 0 only when its sign carries no information
 A bank SHALL be 0 only when definitional orthogonality is derived: flipping the sign changes no information and gives no wrong information about the word. A 0 SHALL carry its recorded warrant. The one table of zeros allowed is the reviewed zero table he approved (F236, F237). No other mass-zero law and no template zero SHALL be written (F243.5, F194, F234).

@@ -144,7 +144,7 @@ the reviewed zero table he approved (F236, F237: "yes, agree with your read"). F
 automatically filled in with zeros."
 - Exists: `orthogonality.py` and `nsm.py` rule 8 write zeros.
 - Must change: NSM completeness zeros (`nsm.py` rule 8, `tests/test_lexicon_nsm_completeness.py`) set a bank an
-  explication does not mention to 0; F243.3 (""Good" for "dog" is none, not 0", asked 0 or Null, read as Null) and F243.5 give the zero rule. Zeros carried
+  explication does not mention to 0; F243.3 (""Good" for "dog" is none, not 0", asked 0 or Null: Null) and F243.5 give the zero rule. Zeros carried
   along kind-of and similar_to have no source in the thesis.
 - Class C risk / unsupported, not read to rule level (audit E7, tasks 5.1): zeros from POS head laws (1,253,536 cells:
   substantive banks of verb and adjective heads, SOMETHING of adjectives) and the valency censor's 79,780 zeros.
@@ -157,7 +157,7 @@ F242.7: Null is "neither relevant or not relevant, any confident assertion of me
 do properly, or actively misleading, as ternary encoding does not encode intensity of information-theoretic
 significance of information, so encoding anything would assign it more information-theoretic warrant than could
 possibly be applicable". Absence of evidence alone leaves a cell unresolved; that is the thesis's reading (6.13)
-`[synthesis]`. Asked whether GOOD for dog is 0 or Null, he answered: ""Good" for "dog" is none, not 0. Dog is not "good" as an inherent element of its encoding, but sentences *can* assign "good" to "dog" (see: "who's a good dog?")" (F243.3). The thesis reads "none" as Null `[synthesis]`. Members that differ on a bank that is not load-bearing give Null (F243.10).
+`[synthesis]`. Asked whether GOOD for dog is 0 or Null, he answered: ""Good" for "dog" is none, not 0. Dog is not "good" as an inherent element of its encoding, but sentences *can* assign "good" to "dog" (see: "who's a good dog?")" (F243.3). That is, Null. Members that differ on a bank that is not load-bearing give Null (F243.10).
 - Exists: the bit that holds it (`cells.py`, as SILENT).
 - Must change: the code and docstrings describe the value as proven silence and never a value (R2).
 - Missing: the criterion as a rule, the F243.3 and F243.10 cases, the admissible-censor route (F059).
