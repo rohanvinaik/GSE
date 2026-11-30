@@ -686,8 +686,9 @@ def _culprits(graph, batch, current, known, found, forced, new_conflicts, node_o
     A joint conflict is a carried state that fits the known layer but not what interpolation already made of the
     node, an empty cell the known layer does not have, or an obligation the known layer satisfies and the
     interpolated layer does not. TrialLedger: "An empty domain is a named conflict with the causes that removed its
-    values". The causes are the defaults on the cells themselves, and on the banks an obligation constrains, at the
-    nodes of the readings it ranges over. Interpolation reaches a reading only by a default landing on its node, or by
+    values". The causes are the defaults on the cells themselves, and those on the banks an obligation constrains, at
+    the nodes of the readings it ranges over, whose state is outside the states the obligation allows there. A
+    default that agrees with the obligation is no cause. Interpolation reaches a reading only by a default landing on its node, or by
     an obligation forcing it from interpolated exclusions, so through each forcing or located fact the obligations of
     the forcing group count too. A default on any other bank at those nodes is not a cause and stays. A group it
     passes through that was counted by identity class is a culprit too: its class rests on proposed identities.
@@ -716,9 +717,13 @@ def _culprits(graph, batch, current, known, found, forced, new_conflicts, node_o
     for g in seen_groups:
         own = np.flatnonzero(batch.group == g)
         member = np.isin(batch.owner, own)
-        at = node_of_row[batch.rows[member]]
-        cols = batch.cols[batch.owner[member]]
-        cells[at[at >= 0], cols[at >= 0]] = True
+        m_rows, m_owner = batch.rows[member], batch.owner[member]
+        cols, allowed = batch.cols[m_owner], batch.allowed[m_owner]
+        # A default is a cause only where its state is outside the states the obligation allows on that bank.
+        outside = (current.masks[m_rows, cols] & allowed) == 0
+        at = node_of_row[m_rows]
+        keep = (at >= 0) & outside
+        cells[at[keep], cols[keep]] = True
     row_nodes = node_of_row[list(rows)] if rows else np.zeros(0, dtype=np.int64)
     nodes.update(row_nodes[row_nodes >= 0].tolist())
     nodes.update(np.flatnonzero(cells.any(axis=1)).tolist())

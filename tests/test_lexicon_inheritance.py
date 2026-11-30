@@ -329,6 +329,28 @@ def test_a_joint_conflict_suspends_only_the_defaults_on_the_banks_the_obligation
     assert out.interpolated_conflicts == []
 
 
+def test_a_default_that_agrees_with_the_obligation_is_not_a_cause_and_is_not_held():
+    # The obligation is on two banks of one witness group: one of (b, c) moves (MOVE +1) and is not heard (HEAR 0).
+    # The hub's MOVE 0 is outside what the obligation allows, so it is the cause and is held. The hub's HEAR 0 is on
+    # an obligation bank too, but it agrees with the obligation: it survives.
+    s = _state(3)
+    _set(s, 0, "MOVE", 0)
+    _set(s, 0, "HEAR", 0)
+    groups = {"hub": [0], "b": [1], "c": [2]}
+    links = [("hypernym", "hub", "b"), ("hypernym", "hub", "c")]
+    batch = Batch.of(
+        [
+            Obligation("t:one-moves", "MOVE", POS, [1, 2], witness=1),
+            Obligation("t:one-moves", "HEAR", ZERO, [1, 2], witness=1),
+        ]
+    )
+    out = _settle(s, groups, links, obligations=batch)
+    for row in (1, 2):
+        assert _get(out.state, row, "MOVE") == _start("MOVE")  # outside the allowed states: held
+        assert _get(out.state, row, "HEAR") == ZERO and out.inherited[row, B["HEAR"]]  # agrees: survives
+    assert {(x["node"], x["bank"]) for x in out.suspensions()} == {("b", "MOVE"), ("c", "MOVE")}
+
+
 def test_the_known_layer_closes_obligations_to_a_fixed_point():
     s = _state(3)
     _set(s, 0, "MOVE", 0)
