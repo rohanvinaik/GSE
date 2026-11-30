@@ -441,30 +441,34 @@ class Carry:
         return int(self.rows.size)
 
 
-def emissions(node_masks: np.ndarray, proposals: np.ndarray) -> np.ndarray:
-    """What each node gives its receivers: its own value where decided, else the proposals still legal for it."""
-    return np.where(_POPCOUNT[node_masks] == 1, node_masks, proposals & node_masks)
+def emissions(node_masks: np.ndarray, proposals: np.ndarray, confined: np.ndarray | None = None) -> np.ndarray:
+    """What each node gives its receivers: its own value where decided, else the proposals still legal for it. A
+    decided cell in `confined` (nodes x banks) gives nothing: its statement is confined to its own reading."""
+    decided = _POPCOUNT[node_masks] == 1
+    out = np.where(decided, node_masks, proposals & node_masks)
+    return out if confined is None else np.where(decided & confined, 0, out).astype(out.dtype)
 
 
-def proposals(graph: Graph, node_masks: np.ndarray) -> np.ndarray:
+def proposals(graph: Graph, node_masks: np.ndarray, confined: np.ndarray | None = None) -> np.ndarray:
     """The OR, over every incoming edge, of the states carried to each node, to a fixed point."""
     p = np.zeros_like(node_masks)
     if graph.src.size == 0:
         return p
     carries = graph.carries
     while True:
-        given = emissions(node_masks, p)[graph.src] & carries
+        given = emissions(node_masks, p, confined)[graph.src] & carries
         incoming = np.bitwise_or.reduceat(given, graph.edge_starts, axis=0)
         if (incoming == p[graph.targets]).all():
             return p
         p[graph.targets] = incoming
 
 
-def carry(state: State, graph: Graph, known: State | None = None, held=None, held_equal=None) -> Carry:
+def carry(state: State, graph: Graph, known: State | None = None, held=None, held_equal=None, confined=None) -> Carry:
     """Run one inheritance pass on `state` in place and return what changed.
 
     `known` is the known layer the defaults are checked against (the state itself when omitted). `held` and
-    `held_equal` (nodes x banks) are cells where defaults, or synonym equality, are suspended.
+    `held_equal` (nodes x banks) are cells where defaults, or synonym equality, are suspended. `confined` (nodes x
+    banks) are decided cells whose statement is confined to its own reading: they carry nothing to a kind.
     """
     known = state if known is None else known
     shape = (len(graph.keys), _WIDTH)
@@ -473,7 +477,7 @@ def carry(state: State, graph: Graph, known: State | None = None, held=None, hel
     current = graph.node_masks(state.masks)
     known_nodes = graph.node_masks(known.masks)
     known_broken = graph.node_any(known.masks == 0)
-    p = proposals(graph, current)
+    p = proposals(graph, current, confined)
     owned = np.zeros(shape[0], dtype=bool)
     owned[graph.owned] = True
     reaching = owned[:, None] & (p != 0) & ~known_broken
@@ -539,6 +543,9 @@ class Settlement:
     landed: np.ndarray  # nodes x banks: a default landed on the node in the final round
     lineage: Lineage  # where every carried value came from
     receipt: dict
+    confined: np.ndarray | None = (
+        None  # nodes x banks: decided cells that carry nothing (statements confined to a reading)
+    )
 
     @property
     def interpolated(self) -> np.ndarray:
@@ -555,7 +562,7 @@ class Settlement:
         """Every suspended node cell: its reasons, the states reaching it, its known states, its readings, and the
         edges that gave each state."""
         g = self.graph
-        given = emissions(g.node_masks(self.state.masks), self.proposals)
+        given = emissions(g.node_masks(self.state.masks), self.proposals, self.confined)
         known_nodes = g.node_masks(self.known.masks)
         names = [f.name for f in g.families]
         out = []
@@ -712,6 +719,7 @@ def settle(
     classes=None,
     known_classes=None,
     record=None,
+    confined: np.ndarray | None = None,
 ) -> Settlement:
     """The joint round, leaving `state` untouched.
 
@@ -737,12 +745,16 @@ def settle(
     A proposed link never acts in the known layer. Readings of one class whose known states have nothing in common on
     a bank are not equalized there (`Settlement.identity_conflicts`).
 
+    `confined` (readings x banks) are the cells whose statement is confined to its own reading (a prime profile's):
+    the node holding one carries nothing out of that bank to a kind, in either layer.
+
     `record`, a `closure.Derivations`, receives every removal the known layer's closure makes; the known layer's steps
     come back in order (`Settlement.known_steps`): ("close", first, end) spans of `record`, ("identity", rows, cols,
     old, new) and ("force", rows, cols, obligation, facts).
     """
     started = time.perf_counter()
     relations = tuple(relations)
+    confined_nodes = None if confined is None else graph.node_any(np.asarray(confined, dtype=bool))
     batch = obligations if obligations is not None else ob.Batch.of(())
     known = state.copy()
     known_scopes = {name: mask.copy() for name, mask in (scopes or {}).items()}
@@ -771,7 +783,7 @@ def settle(
         inherited = np.zeros(current.masks.shape, dtype=bool)
         forced, last, passes = [], None, 0
         while True:
-            step = carry(current, graph, known=known, held=held, held_equal=held_equal)
+            step = carry(current, graph, known=known, held=held, held_equal=held_equal, confined=confined_nodes)
             passes += 1
             landed |= step.landed
             equalized |= step.equalized
@@ -844,7 +856,8 @@ def settle(
         held_equal=held_equal,
         proposals=step.proposals,
         landed=landed,
-        lineage=trace(graph, final_nodes, emissions(final_nodes, step.proposals), landed),
+        lineage=trace(graph, final_nodes, emissions(final_nodes, step.proposals, confined_nodes), landed),
+        confined=confined_nodes,
         known_conflicts=known_forcing.described(batch, known) if known_forcing is not None else [],
         identity_conflicts=[
             {"reading": state.readings[int(r)], "bank": BANKS[int(c)]}

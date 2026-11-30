@@ -317,3 +317,38 @@ def test_an_unwarranted_zero_or_silent_cell_is_written_zero_and_a_warranted_one_
     assert _class(inputs, final, "interpolated", ZORB1, "HEAR") == "orthogonal"
     assert rounds[0]["orthogonal"]["known"]["by_bank"] == {"HEAR": 1}
     assert _cell(final, "known", ZORB2, "HEAR") == ZERO | SILENT  # the lens rule's domain permits silence
+
+
+def test_only_the_writing_root_rows_become_stated_observations_on_their_own_readings():
+    from collections import Counter
+
+    readings = (
+        Reading("wordnet:person:person.n.01", "person", "noun", ""),
+        Reading("wordnet:individual:person.n.01", "individual", "noun", ""),
+        Reading("wordnet:entity:entity.n.01", "entity", "noun", ""),  # STRUCK
+        Reading("wordnet:part:part.n.01", "part", "noun", ""),  # WITHDRAWN
+        Reading("wordnet:dog:dog.n.01", "dog", "noun", ""),  # no row
+    )
+    skipped = Counter()
+    found = R.wordnet_root_observations(readings, skipped)
+    assert {o.reading for o in found} == {"wordnet:person:person.n.01", "wordnet:individual:person.n.01"}
+    by_bank = {o.bank: o.states for o in found if o.reading == "wordnet:person:person.n.01"}
+    assert by_bank["SOMEONE"] == POS and all(by_bank[b] == ZERO for b in by_bank if b != "SOMEONE")
+    assert set(by_bank) == {"SOMEONE", "SOMETHING", "PEOPLE", "BODY", "KIND", "PART", "WORDS"}
+    assert all(
+        o.family == "wordnet" and o.root.startswith("wordnet_root:person.n.01:") and not o.generalizes for o in found
+    )
+    assert skipped["root_row_synset_not_in_cohort:know.v.01"] == 1  # a writing row whose synset the cohort lacks
+
+
+def test_a_root_row_cell_is_its_own_warrant_class_and_a_profile_cell_is_confined():
+    table = R.RuleTable()
+    codes = [
+        table("stated:wordnet_root:person.n.01:SOMEONE"),
+        table("stated:prime_profile:SEE"),
+        table("derived:law:X"),
+    ]
+    classes = table.classes()
+    assert classes[codes[0]] == R.WORDNET_ROOT and R.CLASSES[R.WORDNET_ROOT] == "wordnet_root"
+    assert classes[codes[1]] == R.STATED
+    assert [table.ids[c].startswith(R.CONFINED_RULES) for c in codes] == [False, True, True]

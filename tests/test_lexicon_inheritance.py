@@ -522,3 +522,16 @@ def test_the_known_layer_records_its_removals_and_steps_in_order():
     assert set(identity[1].tolist()) == {1} and set(identity[2].tolist()) == {B["FEEL"], B["ALIVE"]}
     assert out.known_steps[0][1:] == (0, int(arrays["rows"].size))
     assert _get(out.known, 1, "ALIVE") == POS and not out.interpolated[1].any()
+
+
+def test_a_confined_cell_carries_nothing_to_a_kind_and_an_unconfined_one_does():
+    # The hub's MOVE is confined to its own reading (a prime profile's statement); its FEEL is a root row's value.
+    s = _state(3)
+    for bank in ("MOVE", "FEEL"):
+        _set(s, 0, bank, +1)
+    confined = np.zeros(s.masks.shape, dtype=bool)
+    confined[0, B["MOVE"]] = True
+    out = _settle(s, {"hub": [0], "kind": [1], "other": [2]}, [("hypernym", "hub", "kind")], confined=confined)
+    assert _get(out.state, 1, "FEEL") == POS and out.interpolated[1, B["FEEL"]]
+    assert _get(out.state, 1, "MOVE") == _start("MOVE")  # nothing came down
+    assert _get(out.state, 0, "MOVE") == POS  # the hub keeps its own value

@@ -844,3 +844,56 @@ def test_state_branch_carries_no_be_identity():
     parser.load()
     for synset in ("illness.n.01", "context.n.02", "earthquake.n.02"):
         assert "BE" not in parser.to_primitives_for_definition(synset)
+
+
+# ---------- the root rows (F185, F235-F237) ----------
+
+from GSE.curation.external_sources import wordnet_hierarchy as wh  # noqa: E402
+
+
+class TestRootRows:
+    def test_only_sourced_and_approved_rows_write(self):
+        statuses = {row.status for row in wh.ROOT_ROWS}
+        assert statuses == {
+            wh.SOURCED_CHART,
+            wh.SOURCED_EXPONENT,
+            wh.APPROVED_GLOSS,
+            wh.APPROVED_ZERO,
+            wh.STRUCK,
+            wh.WITHDRAWN,
+        }
+        assert all(row.status in wh.WRITING for row in wh.writing_rows())
+        assert not {r.synset for r in wh.writing_rows()} & {"entity.n.01", "physical_entity.n.01", "part.n.01"}
+        assert {r.synset for r in wh.ROOT_ROWS if r.status == wh.STRUCK} == {"entity.n.01", "physical_entity.n.01"}
+
+    def test_every_row_has_a_warrant_and_a_zero_row_has_its_reason(self):
+        assert all(row.warrant for row in wh.ROOT_ROWS)
+        zeros = [r for r in wh.ROOT_ROWS if r.status == wh.APPROVED_ZERO]
+        assert zeros and all(r.value == 0 and r.reason for r in zeros)
+        assert all(r.value != 0 for r in wh.ROOT_ROWS if r.status != wh.APPROVED_ZERO)
+
+    def test_a_chart_row_is_the_reading_the_chart_binds(self):
+        links = wh.chart_prime_links()
+        rows = [r for r in wh.ROOT_ROWS if r.status == wh.SOURCED_CHART]
+        assert len(rows) == 13 and all(r.synset in links for r in rows)
+
+    def test_the_withdrawn_rows_are_kept_as_recorded(self):
+        withdrawn = {(r.synset, r.bank) for r in wh.ROOT_ROWS if r.status == wh.WITHDRAWN}
+        assert ("part.n.01", "PART") in withdrawn and ("social_group.n.01", "PEOPLE") in withdrawn
+        assert len(withdrawn) == 12
+
+    def test_every_row_names_a_real_synset_and_a_legal_state(self):
+        from nltk.corpus import wordnet as wn
+
+        from GSE.curation.lexicon_builder.cells import BANK_INDEX, NEG, POS, START, ZERO
+
+        sign = {1: POS, -1: NEG, 0: ZERO}
+        for row in wh.ROOT_ROWS:
+            assert wn.synset(row.synset) and row.bank in BANK_INDEX
+            assert START[BANK_INDEX[row.bank]] & sign[row.value] or row.status in (wh.STRUCK, wh.WITHDRAWN)
+
+    def test_the_tier_one_head_records_zero_the_other_substantives(self):
+        by = {(r.synset, r.bank): r.value for r in wh.writing_rows()}
+        assert by[("person.n.01", "SOMEONE")] == 1 and by[("person.n.01", "SOMETHING")] == 0
+        assert ("artifact.n.01", "PART") not in by and ("artifact.n.01", "WORDS") not in by  # held out
+        assert by[("time_period.n.01", "BIG")] == 0 and by[("location.n.01", "WHEN")] == 0

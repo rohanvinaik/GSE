@@ -71,7 +71,7 @@ from GSE.curation.lexicon_builder import (  # noqa: E402
 from GSE.curation.lexicon_builder import obligations as ob  # noqa: E402
 from GSE.curation.lexicon_builder import orthogonality as orth  # noqa: E402
 from GSE.curation.lexicon_builder import senses as sense_collapse  # noqa: E402
-from GSE.curation.lexicon_builder.cells import BANKS, BIT_NAMES, START, State  # noqa: E402
+from GSE.curation.lexicon_builder.cells import BANKS, BIT_NAMES, NEG, POS, START, ZERO, State  # noqa: E402
 from GSE.curation.lexicon_builder.closure import Derivations  # noqa: E402
 
 COHORT = ROOT / "data/lexicon_builder/rebuild/cohort.jsonl"
@@ -92,7 +92,8 @@ MAX_ROUNDS = 64  # a guard only: every admission removes states, so the loop end
     CONSEQUENCE,
     IDENTITY,
     ORTHOGONAL,
-) = range(12)
+    WORDNET_ROOT,
+) = range(13)
 CLASSES = (
     "untouched",
     "stated",
@@ -106,6 +107,7 @@ CLASSES = (
     "inherited_consequence",
     "stated_identity",
     "orthogonal",
+    "wordnet_root",
 )
 _PREFIX_CLASS = {
     "stated": STATED,
@@ -119,6 +121,8 @@ _PREFIX_CLASS = {
     "orthogonal": ORTHOGONAL,
 }
 _STATE_BITS = tuple(BIT_NAMES)
+ROOT_ROW_RULE = "stated:wordnet_root:"  # the rule of a cell a WordNet root row states
+CONFINED_RULES = ("stated:prime_profile:", "derived:")  # premises confined to their own reading: they carry nothing
 
 
 def _discovery():
@@ -163,7 +167,13 @@ class RuleTable:
 
     def classes(self) -> np.ndarray:
         """The warrant class of every rule code, by its prefix; an authored law has none of the others."""
-        return np.array([_PREFIX_CLASS.get(r.split(":", 1)[0], LAW) for r in self.ids], dtype=np.uint8)
+        return np.array(
+            [
+                WORDNET_ROOT if r.startswith(ROOT_ROW_RULE) else _PREFIX_CLASS.get(r.split(":", 1)[0], LAW)
+                for r in self.ids
+            ],
+            dtype=np.uint8,
+        )
 
 
 @dataclass
@@ -193,6 +203,7 @@ class Inputs:
     checks: tuple
     table: RuleTable
     counts: dict
+    confined: np.ndarray | None = None  # readings x banks: premise cells a prime profile confines to their reading
 
 
 def _nsm_records(compiled) -> dict[str, str]:
@@ -290,6 +301,8 @@ def compose(
     premise_settlement = coherence.settle(stated, ids)
     premise_conflicts = coherence.apply(premises, premise_settlement, derivations)
     premise_rule = _premise_rules(stated, derivations, ids, before, premises.masks, table)
+    confining = [i for i, r in enumerate(table.ids) if r.startswith(CONFINED_RULES)]
+    confined = np.isin(premise_rule, confining) if confining else np.zeros(premise_rule.shape, dtype=bool)
     general_premises = State.opening(ids)
     coherence.apply(general_premises, premise_settlement.generalizing(), derivations)
     law_relations = laws.compile_laws()
@@ -369,7 +382,30 @@ def compose(
         checks=checks,
         table=table,
         counts=counts,
+        confined=confined,
     )
+
+
+def wordnet_root_observations(readings, skipped) -> list:
+    """The root table's writing rows (`wordnet_hierarchy.writing_rows`: sourced or approved, never struck or withdrawn)
+    as stated observations on the root synset's own WordNet readings. Each is confined to its own readings: it reaches
+    a kind only as the inheritance default, assumed until overruled, never as a witness that generalizes."""
+    from GSE.curation.external_sources import wordnet_hierarchy
+
+    groups = inheritance.wordnet_groups(readings)
+    states = {1: POS, -1: NEG, 0: ZERO}
+    out = []
+    for row in wordnet_hierarchy.writing_rows():
+        rows = groups.get(row.synset)
+        if not rows:
+            skipped[f"root_row_synset_not_in_cohort:{row.synset}"] += 1
+            continue
+        for r in rows:
+            root = f"wordnet_root:{row.synset}:{row.bank}"
+            out.append(
+                coherence.Observation(readings[r].reading_id, row.bank, states[row.value], "wordnet", root, False)
+            )
+    return out
 
 
 def load(cohort: Path = COHORT) -> tuple[Inputs, dict]:
@@ -388,6 +424,7 @@ def load(cohort: Path = COHORT) -> tuple[Inputs, dict]:
     stated = discovery.closed_class(index, skipped)
     profile_stated, profile_derived = discovery.prime_profiles(index, skipped, bindings)
     stated += profile_stated + discovery.approved_anchors(index, bindings, skipped)
+    stated += wordnet_root_observations(readings, skipped)
     seconds["load"] = round(time.perf_counter() - started, 2)
     started = time.perf_counter()
     links = list(inheritance.wordnet_links())
@@ -572,7 +609,15 @@ def settle_round(inputs: Inputs, admitted=(), admitted_scopes=None, graph=None, 
     started = time.perf_counter()
     record = Derivations()
     settlement = inheritance.settle(
-        inputs.premises, graph, relations, scopes, inputs.batch, classes=classes, known_classes=known, record=record
+        inputs.premises,
+        graph,
+        relations,
+        scopes,
+        inputs.batch,
+        classes=classes,
+        known_classes=known,
+        record=record,
+        confined=inputs.confined,
     )
     # Rohan, 2026-11-25 17:56: a cell whose content every constraint eliminates is 0, unless silence is warranted.
     warrants = orth.silence_warrants(len(inputs.ids), relations, settlement.known_scopes, inputs.batch)
@@ -604,6 +649,7 @@ def discover_round(inputs: Inputs, settled: Settled) -> tuple[list, dict, dict]:
         inputs.batch,
         classes=settled.classes,
         known_classes=settled.known_classes,
+        confined=inputs.confined,
     )
     orth.apply(general.known, settled.relations, general.known_scopes, settled.silence_warrants)
     # An obligation located in the known layer is a stated observation of its source family (the lead's ruling,
