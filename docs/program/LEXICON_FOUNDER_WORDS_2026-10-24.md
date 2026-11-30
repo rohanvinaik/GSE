@@ -1869,3 +1869,11 @@ Derivation--yes
 *Context (the assistant's question): the code has a separate INTENSITY bank among the 56; "Is that a real bank, or only the multiplier stored somewhere? If it isn't a bank, the count is 55."*
 
 On your opern question--the former
+
+## F245 · 2026-11-29 (late evening) UTC−05:00 · session 4f6c61ee
+
+*Context (the assistant's three open questions): 1. Does -er in "runner" (base run + agentive -er) write a cell of its own (SOMEONE as the head), or only relate runner to run and set its grammatical role? 2. Does SSL §9.2's guard ("a zero-corpus-attestation reading cannot override an attested primary") still hold alongside the usage prior? 3. How many evidenced members does a sense need before a bank counts as load-bearing?*
+
+1. Yes
+2. Ugh, let's just let it allow and audit to make sure it's not slop
+3. IDK man, math answers it. "significance weighting" and the trialledger example
