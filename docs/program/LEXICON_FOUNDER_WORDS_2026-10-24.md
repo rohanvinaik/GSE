@@ -1863,3 +1863,9 @@ Derivation--yes
 11. Not sure what this condition is, but I think you should be able to figure it out, no?
 12. The "not" bank is the concept of negation, not opposite. This is where the "love vs hate" thing comes into play--they are opposites, yet also very similar words in terms of their core meaning.
 13. Both
+
+## F244 · 2026-11-29 (late evening) UTC−05:00 · session 4f6c61ee
+
+*Context (the assistant's question): the code has a separate INTENSITY bank among the 56; "Is that a real bank, or only the multiplier stored somewhere? If it isn't a bank, the count is 55."*
+
+On your opern question--the former
