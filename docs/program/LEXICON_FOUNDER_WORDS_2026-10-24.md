@@ -1891,3 +1891,10 @@ Record it properly, and we probably need to completely retire and rewrite the op
 1. Synonyms SHOULDN'T fold into one base word. Homynym collapse is because the words are literally the same word with the same spelling, and we need to tease out what each seperate possible legitimate unique definition represents. A synonym is just the same concept in a different word, and we encode each distinct word, just the *base*, not every conjugated form of it. We literally, in some of the "vision"/"proof" packets, compute the similarity of words mathematically. Synonyms are DIFFERENT words, not something to be collapsed. How else would you be able to parse and understand written text, without a hand-built set of pointers that would degenerate into some insane and messy bundle of nonsense.
 2, Both can be true. It's just an idea dump, but the core idea should be relatively coherent across all the information I've shared with you.
 3. Not sure what that means without context
+
+## F248 · 2026-11-30 UTC−05:00 · session 4f6c61ee
+
+*Context (the assistant's two questions): 1. Reading F098 with F247: tired and exhausted are two entries (distinct words) whose bank encodings are identical, same banks and signs, differing only by NUMBER — "the same word" in meaning, "different" in intensity. Is that right? 2. The out-of-variance exception (F173.2): a word's definitions cohere into a core except one lone definition that contradicts the core on a load-bearing bank. Does it become its own sense, stay attached as a flagged exception that does not shape the core, or get set aside as noise?*
+
+1. Yes
+2, Set aside as noise
