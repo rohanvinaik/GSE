@@ -1,4 +1,6 @@
-Audit of the OpenSpec change `rebuild-lexicon-symbolic-closure`. Authorities: the founder record F001-F246 (`docs/program/LEXICON_FOUNDER_WORDS_2026-10-24.md`) and `GSE_CORE_THESIS.md`. Date: 2026-11-30.
+# Audit of the OpenSpec change rebuild-lexicon-symbolic-closure (2026-11-30)
+
+Authorities: the founder record docs/program/LEXICON_FOUNDER_WORDS_2026-10-24.md (F001–F246) and GSE_CORE_THESIS.md (rohan-vinaik.github.io/papers/Core Documents/GSE/). Written by a read-only reviewer agent; reproduced verbatim.
 
 AUDIT of openspec/changes/rebuild-lexicon-symbolic-closure/ against the founder words (F001-F246) and GSE_CORE_THESIS.md. Read-only. Facts only.
 
