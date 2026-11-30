@@ -1845,3 +1845,21 @@ Derivation--yes
 7. Not a contradiction. Some words are messy, can be said to be barely but not perfectly 0 in banks. If it's *definitionally* orthogonal to the core meaning of a word, it is scroed 0. 1 means "this bank is directly applicable. -1 means "this bank is the exact OPPOSITE of this word". 0 means "this bank is definitionally NOT relevant to this word, it is an information-theoretic channel that carries ~0 bits of information about the word. Knowing if it's more 1 or -1 in actuality in this bank tells you *nothing* about the word that can resolve it even slightly usefully". <Null> means "¯\_(ツ)_/¯", as in "this bank is neither relevant or not relevant, any confident assertion of meaning would be unhelpful, impossible to do properly, or actively misleading, as ternary encoding does not encode intensity of information-theoretic significance of information, so encoding anything would assign it more information-theoretic warrant than could possibly be applicable"
 8. 73 is the "full" count (72 plus one for intensity, a multipler, as I discussed in my prompts at SOME point), but it's less in practice, and again, with ternary encoding it should be obvious why
 9. Morphology--answered enough already?
+
+## F243 · 2026-11-29 (late evening) UTC−05:00 · session 4f6c61ee
+
+*Context: his answers to the thesis's open questions, numbered in order O10.1–O10.9, then 10 = O10.12 (members differ on a non-load-bearing bank: unresolved or Null?), 11 = O10.13 (two-dataset condition: gate on relations or values?), 12 = O10.14 (is* not *the sign operator, the NOT bank, or both?), 13 = O10.15 (κ over IS-A only, or IS-A plus bank relations?).*
+
+1. Candidate that can enter, but it must pass the rules UNLESS there's a specific reason that warrants an exception to a rule.
+2. Yup. It's a "bank", but really it's just a way to keep it in balanced ternary while also encoding the actual meaning, preserving scale and scope. Orwell was a fucking genuis, this is precisely why the rigidly-fixed lexicon of Newspeak has arbitrary modifiers for intensity ("doubleplus good/bad"). It's such an elegant fucking concept of language, I even once tried encoding the lexicon in reverse-polish notation (and would like to consider it again at some point, not now)
+3. "Good" for "dog" is none, not 0. Dog is not "good" as an inherent element of its encoding, but sentences *can* assign "good" to "dog" (see: "who's a good dog?"). It's not flat-out orthogonal to goodness, but it's not a core part of the definition of "dog". 
+4. Not sure what O10.4 is talking about, where would that conflict?
+5. That's the entire point here. If sign doesn't matter, doesn't actually contain information that resolves meaning, that flipping the sign literally doesn't change the amnount of information present, or even give you incorrect information, then that means it's orthogonal, as in definitionally not able to encode meaning about this word, so it's confidently, definitionally, literally "0" in that bank. This should be clear to you, is there anything about this not clear still?
+6. Hm? No...the "number" IS intensity. Scalar multiplier on the banks of the word's encoding in each bank, so the scalar is only for the banks that are genuinely representative of the hierarchy of words in only the banks in which the words are rankable by hierarchy. "Huge" is a multiplier in size, not in count or any other bank (large in size, still one object). Is this not clear?
+7. ?
+8. It is part of the core thesis, but is this part not already built in the project?
+9. We'll see, but I'm thinking that usage prior can be allowed to stand in for now. We can work on the better version when we have a working lexicon
+10. Null
+11. Not sure what this condition is, but I think you should be able to figure it out, no?
+12. The "not" bank is the concept of negation, not opposite. This is where the "love vs hate" thing comes into play--they are opposites, yet also very similar words in terms of their core meaning.
+13. Both
