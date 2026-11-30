@@ -42,3 +42,12 @@ Full: `~/Genesis/docs/CASSETTE_ARCHITECTURE.md` + `CASSETTE_ARCHITECTURE_DESIGN_
   a guarded secondary re-ranker only.
 - **DeepNSM is silver: anchors and evaluation only.** Its text is LLM-generated and CC-BY-NC-SA 4.0, so it is never
   baked into the shipped lexicon (Rohan's decision, 2026-06-19).
+
+## The thesis and the active plan.
+
+`~/Projects/rohan-vinaik.github.io/papers/Core Documents/GSE/GSE_CORE_THESIS.md` is the authoritative statement of
+GSE's thesis, written from the founder record (`docs/program/LEXICON_FOUNDER_WORDS_2026-10-24.md`, F001–F246). Its
+`[synthesis]` passages are the writer's, not Rohan's words; his words outrank it. The active plan is the OpenSpec
+change `openspec/changes/build-lexicon-from-core-thesis/`. The change `rebuild-lexicon-symbolic-closure` was retired
+2026-11-30 (F246) and archived without its specs; its audit is
+`docs/verification/2026-11-30-openspec-plan-audit.md`.
