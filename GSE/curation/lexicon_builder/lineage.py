@@ -20,7 +20,6 @@ import numpy as np
 from .cells import _POPCOUNT, BANKS
 
 SYNONYM_HOP = -1  # the family code of a value a reading takes from its own synset
-PREMISE_HOP = -2  # the family code of a value an interpolated-only premise (a teacher's answer) puts on its node
 _WIDTH = len(BANKS)
 
 
@@ -60,15 +59,14 @@ class Lineage:
         return out[::-1]
 
 
-def trace(graph, node_masks: np.ndarray, given: np.ndarray, landed: np.ndarray, seeded=None) -> Lineage:
+def trace(graph, node_masks: np.ndarray, given: np.ndarray, landed: np.ndarray) -> Lineage:
     """Walk every decided value forward along the edges that carry it, level by level from its origin.
 
     `node_masks` are the graph's node masks, `given` what each node gives its receivers (`inheritance.emissions`),
-    and `landed` the node cells a carried default narrowed in the round. A `seeded` node cell, where an
-    interpolated-only premise is proposed, is the origin of what it decides.
+    and `landed` the node cells a carried default narrowed in the round.
     """
     n = len(graph.keys)
-    origin_cell = (_POPCOUNT[node_masks] == 1) & (~landed if seeded is None else (~landed | seeded))
+    origin_cell = (_POPCOUNT[node_masks] == 1) & ~landed
     order = np.argsort(graph.src, kind="stable")
     start = np.searchsorted(graph.src[order], np.arange(n + 1))
     u, b = np.nonzero(origin_cell)
@@ -102,21 +100,17 @@ def trace(graph, node_masks: np.ndarray, given: np.ndarray, landed: np.ndarray, 
     return Lineage(*cols, width=n)
 
 
-def origins(
-    graph, lin: Lineage, cells: np.ndarray, landed: np.ndarray, n_readings: int, seeded=None
-) -> dict[str, np.ndarray]:
+def origins(graph, lin: Lineage, cells: np.ndarray, landed: np.ndarray, n_readings: int) -> dict[str, np.ndarray]:
     """Arrays parallel to the reading cells flagged in `cells` (readings x banks), one entry per origin: the reading
     row and bank, the origin node, the parent node and family of the last hop (`SYNONYM_HOP` and the reading's own
     node when the value comes from its own synset), the first node and family after the origin, and the lineage
-    entry (-1 for a synonym's). A cell on a `seeded` node cell takes its value from the premise there:
-    `PREMISE_HOP` and its own node."""
+    entry (-1 for a synonym's)."""
     node_of_row = np.full(n_readings, -1, dtype=np.int64)
     node_of_row[graph.rows] = graph.node_of
     rows, cols = np.nonzero(cells)
     nodes = node_of_row[rows]
-    taught = seeded[nodes, cols] if seeded is not None else np.zeros(rows.size, dtype=bool)
-    own = ~landed[nodes, cols] & ~taught
-    carried = ~own & ~taught
+    own = ~landed[nodes, cols]
+    carried = ~own
     cell_keys = nodes * _WIDTH + cols
     entry_cells = lin.node * _WIDTH + lin.bank
     order = np.argsort(entry_cells, kind="stable")
@@ -125,10 +119,10 @@ def origins(
     count = hi - lo
     cell = np.repeat(np.flatnonzero(carried), count)
     entry = order[np.repeat(lo, count) + (np.arange(count.sum()) - np.repeat(np.cumsum(count) - count, count))]
-    syn, tch = np.flatnonzero(own), np.flatnonzero(taught)
-    idx = np.concatenate([cell, syn, tch])
-    here = np.concatenate([nodes[syn], nodes[tch]])
-    hop = np.concatenate([np.full(syn.size, SYNONYM_HOP), np.full(tch.size, PREMISE_HOP)])
+    syn = np.flatnonzero(own)
+    idx = np.concatenate([cell, syn])
+    here = nodes[syn]
+    hop = np.full(syn.size, SYNONYM_HOP)
     return {
         "rows": rows[idx],
         "cols": cols[idx],
@@ -137,5 +131,5 @@ def origins(
         "family": np.concatenate([lin.family[entry], hop]),
         "first": np.concatenate([lin.first[entry], here]),
         "first_family": np.concatenate([lin.first_family[entry], hop]),
-        "entry": np.concatenate([entry, np.full(syn.size + tch.size, -1)]),
+        "entry": np.concatenate([entry, np.full(syn.size, -1)]),
     }
