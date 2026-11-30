@@ -89,6 +89,13 @@
   Acceptance: an alignment exists only where exactly one candidate has a linked word's synset among its ancestors;
   zero or several candidates abstain; content crosses an alignment only as a suspendable default.
 
+- [ ] 6.3 The root table as a source: read through its existing parser `GSE/curation/external_sources/wordnet_hierarchy.py`,
+  with every row carrying a warrant status. Only a sourced or Rohan-approved row writes (F180, F235). Not
+  implemented: it waits for Rohan's rulings on the rows.
+  Acceptance: no row writes without a recorded warrant status; a row with no source and no approval is listed and
+  writes nothing; the significance weighting paper's gate (F235) is applied, neither admitting any bank regardless
+  of overruling context nor emptying banks that strong evidence resolves.
+
 ## Execution (2026-11-26)
 
 Implementation is delegated: each task goes to an implementer with a written brief, owning disjoint files, and is
@@ -142,11 +149,12 @@ receipt; senses and the runtime artifact (10.1).
 
 ### Rohan's decisions, 2026-11-27 (from the measured state: about 7% decided; hub reach top 50 = 7.2M cells)
 
-- **Hub teaching by a bounded typed teacher over the Anthropic API** (SquishOS's reader; the key never reaches a
-  sub-agent). F078 shape: one typed request per hub, its open banks as fields with their legal states, answer one
-  state or abstain. A value is given only if it holds for every kind under the hub (the default's declared
-  applicability). Answers are teaching premises with receipts at interpolated standing, carried by inheritance,
-  suspended on conflict, and audited against the NSM explications. Top 50 hubs first; measure H before going on.
+- **Hub teaching by a model: withdrawn and deleted, 2026-11-29** (F175: "Why is the *model* making decisions?";
+  F180: "If some addition doesn't have a rule behind it or a direct warrant from the underlying NLP data sources we
+  have, then it gets tossed."; F235: "Dear God yes"). Negative Specification section 9.5: "An LLM- or a-priori-authored
+  constraint is an unverified assertion and must not gate." The code (`teaching.py`, its tests, the interpolated
+  premises it fed to inheritance, and the hub-reach measure that existed for it) is removed. Hub values come from
+  the sourced root table (task 6.3) and the reviewed zero table (task 7.3).
 - **USAS contracts for prime-aligned verb categories,** with FrameNet corroboration where it exists (F115): M1 to
   MOVE, E1-E6 to FEEL with sign, L1 to ALIVE, Q2 to SAY, X3 to SEE/HEAR/TOUCH.
 - **No noun GOOD-0 law.**
@@ -157,6 +165,17 @@ receipt; senses and the runtime artifact (10.1).
   explicit absence; SILENT only with a warrant of silence; a signed value only with a positive root.
   Acceptance: the valency censor is re-derived and admitted through task 8's gate; elimination down to one sign
   without a root is reported as a missing content warrant, not written.
+
+- [x] 7.2 NSM completeness zeros (`nsm.py` rule 8; F193-F195, F118): the banks a complete explication neither mentions
+  nor reaches are 0, explicit absence, not SILENT. Only restricted or typed bindings; never UNTYPED rows or templates;
+  the 12 inexpressible banks, head-law banks and molecule content untouched; withheld when a named molecule has no
+  explication. Prime-profile authored SILENT values are unchanged.
+  Acceptance: `tests/test_lexicon_nsm_completeness.py`.
+
+- [ ] 7.3 The reviewed zero table: the orthogonal confident zeros of hub decisions, each with a reason, approved by
+  Rohan before it is installed (F194, F195). Not implemented: it waits for Rohan's row rulings.
+  Acceptance: no zero is installed without its reason and his approval; a zero with no rule or direct source
+  warrant is tossed (F180).
 
 ## 8. Coherence and admission (E5, E6)
 
@@ -186,7 +205,18 @@ receipt; senses and the runtime artifact (10.1).
   interfering pair separates with the bank named; an out-of-variance definition is kept apart; the census counts
   senses.
 
-- [ ] 10.1 `senses.py` and `store.py`: senses by equal load-bearing encodings; the artifact in the runtime's form.
+- [x] 10.0b `senses.py`: senses form by interference, not equality (F167, F235). Evidenced definitions are one sense
+  unless a load-bearing bank decided by a warrant leaves their masks sharing no state; homonyms are the fewest
+  groups with no interference inside; a sense's encoding is the intersection over the members that decide each
+  bank, and each decided bank carries its standing, "confirmed" (two or more members from source families sharing no
+  dataset) or "single". Evidence-free members receive the encoding at interpolated standing. A prime reading's
+  sense absorbs nothing.
+  Acceptance: `tests/test_lexicon_sense_collapse.py`: a "went" case with confident 0s on each other's banks splits,
+  the same case without the zeros stays one sense with each bank "single"; fasteners and hair split on
+  interference; an evidence-free definition joins; a prime's sense absorbs nothing.
+
+- [ ] 10.1 `senses.py` and `store.py`: senses by interference with a standing per cell; the artifact in the runtime's
+  form.
   Acceptance: "lock" keeps its genuine homonyms and one sense per part of speech without a frequency winner; missing
   evidence never merges; the encoder reads the artifact; the florbles sentence, chemical "He" against the pronoun,
   and ordinary prose pass through the real consumer.
@@ -200,7 +230,7 @@ receipt; senses and the runtime artifact (10.1).
 
 ## 12. Switch
 
-- [ ] 12.1 Two-sign audit against held-out NSM explications and ordinary prose; set the active pointer when the new
-  artifact is strictly better; delete the superseded copy.
-  Acceptance: the audit counts false additions, omissions, polarity errors and zero/silence errors separately; the
-  pointer moves only on a better artifact; at most three copies remain.
+- [ ] 12.1 Two-sign audit against held-out NSM explications and ordinary prose; the active pointer may follow the
+  build, set directly with no publish cycle (F201-F203); delete the superseded copy.
+  Acceptance: the audit counts false additions, omissions, polarity errors and zero/silence errors separately; at
+  most three copies remain: the live, the most complete and the one in progress (F219).

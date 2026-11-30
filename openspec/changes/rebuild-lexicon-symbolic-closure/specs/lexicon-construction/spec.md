@@ -72,6 +72,24 @@ as a missing content warrant.
 - **WHEN** censors remove every state of a bank but +1, and no positive root exists
 - **THEN** the cell is reported as missing a content warrant and is not published as +1
 
+### Requirement: A complete explication zeroes what it shows orthogonal
+For a restricted or typed binding, an NSM explication SHALL write 0 on each expressible bank that it neither mentions
+nor reaches through its molecules. It SHALL NOT write SILENT, and SHALL NOT write to an untyped row, a template, a
+bank NSM cannot express, a head-law bank, or a molecule's content.
+
+#### Scenario: An unmentioned expressible bank is 0
+- **WHEN** a typed explication never mentions FEEL and every molecule it names is explicated
+- **THEN** FEEL is 0 on that sense, and it is left open if a named molecule has no explication
+
+### Requirement: Orthogonal zeros and root rows write only with a warrant
+The root table SHALL enter through its existing parser with a warrant status on every row, and the other orthogonal
+zeros SHALL come from a reviewed table of hub decisions, each with its reason. A row SHALL write only if it is
+sourced or approved by Rohan.
+
+#### Scenario: An unapproved row writes nothing
+- **WHEN** a root-table row has no source and no approval
+- **THEN** it is listed with its status and no bank changes
+
 ### Requirement: Inheritance carries declared properties as defeasible defaults
 Inheritance edges SHALL be typed and directed and SHALL carry only the properties their family declares, as
 defaults with applicability and defeaters. Conflicting defaults SHALL be suspended and reported, and a hub's silence
@@ -82,8 +100,17 @@ SHALL NOT be inherited.
 - **THEN** both are suspended and reported, and neither is chosen by order
 
 ### Requirement: Senses form by the homonym and coherence collapse
-For each lemma and part of speech, the builder SHALL form one sense from its definitions unless they destructively
-interfere on a load-bearing bank, and SHALL separate such definitions into distinct homonyms.
+For each lemma and part of speech, the builder SHALL form one sense from its evidenced definitions unless they
+destructively interfere, a load-bearing bank where their masks share no state, and SHALL separate such definitions
+into the fewest homonyms without interference inside. Equal encodings SHALL NOT be required.
+
+#### Scenario: Members that decide different banks stay one sense
+- **WHEN** definitions of "go" decide MOVE, CAUSE and DO respectively and none states a 0 on another's bank
+- **THEN** they form one sense, and each of those banks has standing "single"
+
+#### Scenario: Confident zeros on each other's banks split the senses
+- **WHEN** each definition of "went" states a 0 on the banks the others decide
+- **THEN** they form separate senses, and the interfering banks are recorded
 
 #### Scenario: A word with many definitions keeps its real senses
 - **WHEN** the builder forms the senses of "lock"
@@ -108,11 +135,24 @@ definition with no evidence of its own SHALL join its word's core.
 
 ### Requirement: Every part of speech keeps a sense and no sense is ranked main
 Every part of speech present SHALL keep at least one sense; no sense SHALL be ranked as a main sense; and a sense's
-encoding SHALL be the combination its evidenced members support, with disagreements recorded.
+encoding on each bank SHALL be the intersection over the members that decide it, with disagreements recorded.
 
 #### Scenario: A part of speech with only evidence-free definitions
 - **WHEN** a word's verb definitions carry no evidence of their own
 - **THEN** the word still has one verb sense, holding only what the rules establish
+
+### Requirement: Every sense cell carries a standing
+A decided bank of a sense SHALL be "confirmed" when two or more members decide it from roots in source families
+sharing no dataset, and "single" when one family supports it. No count, ratio or score SHALL decide it. A prime
+reading's sense SHALL absorb no other definition.
+
+#### Scenario: Two independent families confirm a bank
+- **WHEN** one member's MOVE comes from USAS and another's from VerbNet
+- **THEN** the sense's MOVE is "confirmed"; two VerbNet lenses alone leave it "single"
+
+#### Scenario: An evidence-free definition receives the encoding as assumed
+- **WHEN** a definition with no evidence of its own joins the word's single core
+- **THEN** it holds the sense's encoding at interpolated standing
 
 ### Requirement: Every round is measured
 Each round SHALL record the specification bits H, the census of every cell by state, bank, part of speech and
@@ -124,10 +164,18 @@ source, the decided cells by warrant, the conflicts, each admitted rule's reach,
   population laws
 
 ### Requirement: The model is only a bounded, typed tail
-The ordinary build SHALL make no model calls. A tail SHALL run only when explicitly enabled after the bulk is
-measured, SHALL offer only legal states with their warrants, SHALL accept one of them or an abstention, and its
-answer SHALL become a rule candidate rather than a lexical value on its own.
+The ordinary build SHALL make no model calls, and a model SHALL NOT teach or decide a hub's value. A tail SHALL run
+only when explicitly enabled after the bulk is measured, SHALL offer only legal states with their warrants, SHALL
+accept one of them or an abstention, and its answer SHALL become a rule candidate rather than a lexical value.
 
 #### Scenario: A stale answer cannot write
 - **WHEN** a tail answer no longer matches the current closure of its cell
 - **THEN** it is refused and the cell is unchanged
+
+### Requirement: The active pointer follows the build
+The active pointer MAY be set directly to the build, with no separate publish cycle. No more than three lexicon
+copies SHALL remain: the live one, the most complete one and the one in progress.
+
+#### Scenario: The pointer is set without a publish cycle
+- **WHEN** a build is ready to test
+- **THEN** the pointer is set to it directly and the superseded copy beyond the three is deleted

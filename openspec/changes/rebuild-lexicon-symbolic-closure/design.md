@@ -39,12 +39,12 @@ sentence-side selection use the same constraint logic at their respective scales
 *He* are a runtime test of whether the system applies that logic.
 
 Definitions are observations about senses. Keep at least one sense for every attested part of speech. Within a
-part of speech, merge evidenced definitions when their warranted load-bearing encodings are equal, as specified
-in E10. Record the interfering banks where a homonym splits and preserve a lone contradictory definition as a
-typed exception. Evidence-free definitions can join an eligible unique core under E10. Multiple eligible senses
-leave a residual. The ordinary frequency of a word guides work on its evidence and rules. It supplies no
-frequency-defined main sense. The November 25 rulings on *lock*, load-bearing equality, exceptions and sentence
-selection settle these points in E10–E11.
+part of speech, evidenced definitions are one sense unless they destructively interfere on a warranted
+load-bearing bank, as specified in E10 (F167, F235). Record the interfering banks where a homonym splits and
+preserve a lone contradictory definition as a typed exception. Evidence-free definitions can join an eligible
+unique core under E10. Multiple eligible senses leave a residual. The ordinary frequency of a word guides work on
+its evidence and rules. It supplies no frequency-defined main sense. The November 25 rulings on *lock*,
+load-bearing interference, exceptions and sentence selection settle these points in E10–E11.
 
 ### How the permitted representation space contracts
 
@@ -111,10 +111,11 @@ of admissible reach at the current evidence frontier. Task 12 governs replacemen
 The October prompts proposed typed model assistance for remaining specific cells. The November 25 ruling now
 governs lexical writes: a model supplies teaching information. E12 offers legal survivors and their warrants
 only for genuine bounded choices after the bulk is measured, with abstention available. A usable answer enters
-as a candidate premise for rules. The separate November 27 decision authorizes typed hub teaching as labelled
-interpolated premises under declared applicability, subject to inherited conflicts and NSM audit. Known-layer
-confirmation still comes from stated evidence. Both routes preserve the warrant chain and must pass through
-the same closure.
+as a candidate premise for rules. It preserves the warrant chain and must pass through the same closure. The
+November 27 decision to have a model teach hubs is withdrawn and its code deleted (F175, F180, F235; Negative
+Specification section 9.5: "An LLM- or a-priori-authored constraint is an unverified assertion and must not
+gate."). A value at a hub comes from a sourced row (E8) or from Rohan, and the model only runs the analysis and
+reports (F175).
 
 ### Prompt trail and governing records
 
@@ -158,11 +159,13 @@ proposal and tasks, which are separate sources for that period.
   The [replacement proposal](proposal.md) records why the older construction path had to change, including
   thresholded rating associations, per-definition execution and missing inter-bank laws.
 - **November 25–27, later governing design.** E10–E12 and the [November 27 decisions](tasks.md#rohans-decisions-2026-11-27-from-the-measured-state-about-7-decided-hub-reach-top-50--72m-cells)
-  record rulings on sense equality, no main sense, grammatical selection, the two bounded teaching routes
-  and source scope. Older language in the [requirement delta](specs/lexicon-construction/spec.md) still
-  describes merging on compatibility and unconditional evidence-free absorption, and describes model use
-  solely as a tail. E10 and the dated November 27 hub-teaching decision govern those cases pending
-  reconciliation of that wording.
+  record rulings on sense interference, no main sense, grammatical selection, the bounded tail and source
+  scope. The November 27 ruling that senses need equal encodings and the one that a model teaches hubs were
+  both withdrawn on November 29 (F235); E10 governs the senses.
+- **November 29, rulings on four corrections (F235).** Rohan: "we need to fix all of this." The model's hub
+  teaching is deleted ("Dear God yes"). NSM completeness writes 0 (F193-F195). Senses form by interference with a
+  standing on every cell (F167, F235). The root table returns as a sourced table, read with the significance
+  weighting paper (F235). The active pointer may follow the build (F201-F203).
 - **November 29, recovery.** At 18:46:15 Rohan asked to set up the thesis from “All my prompts, across the
   entire context we have from the full multi-compact session.” At 18:47:13 he asked for the prompts to be
   retrievable by another agent. The archive preserves the operational decisions and replies as well as the
@@ -329,10 +332,17 @@ information-theoretic principle, what it looks like running, its output in cells
   sourced near-miss as its witness, and it keeps the remaining lawful states. Zero is written when explicit absence
   is warranted. SILENT is marked when the definition is shown to be silent. A signed value always needs a positive
   root; a mask that elimination leaves at one sign without a root is reported as a missing content warrant.
-- **NSM silence.** An NSM explication is a complete reductive paraphrase of its sense. For the explicated sense, a
-  bank it can express but neither mentions nor reaches through its molecules is definitionally SILENT (F118, F140).
-  This applies only to a restricted or typed binding. Zero is never written this way. The 12 banks NSM cannot
-  express are left open, and silence never carries along kind-of.
+- **NSM completeness zeros.** An NSM explication is a complete reductive paraphrase of its sense. For the explicated
+  sense, a bank it can express but neither mentions nor reaches through its molecules is shown orthogonal to the
+  word by the word's own full explication, so it is 0, explicit absence (F193-F195; F118: "0 is explicit absence;
+  empty is silence"). F194: "For the ones that are completely orthogonal to a valid definition of the word should
+  be zeros. Others should NOT be automatically filled in with zeros." This applies only to a restricted or typed
+  binding, never to an untyped row or a template, and it is withheld when a named molecule has no explication. The
+  12 banks NSM cannot express, a verb's or adjective's head-law banks, and a molecule's content are left alone, and
+  a completeness zero never carries along kind-of. This replaces the November 27 ruling that wrote SILENT.
+- **The reviewed zero table.** The other orthogonal confident zeros come from a reviewed table of hub decisions,
+  each with its reason, approved by Rohan before it is installed (F195: the assignment of confident zeros "is the
+  CORE part of this"). A zero with no rule behind it and no direct warrant from the source data is tossed (F180).
 - **Principle.** DOF- in Negative Specification's three regions. Forbidding is real information, and a valuable
   censor is often a bridge.
 - **Running.** As E4 relations over their scopes.
@@ -352,7 +362,10 @@ information-theoretic principle, what it looks like running, its output in cells
   Each edge family declares which properties it carries. Defaults flow along edges as interpolated states. A
   default that conflicts with a known state, or with another default, is suspended and reported. Declared
   defeaters name the source misfilings. Hub silence never carries.
-- **Principle.** kappa is coverage over the hub structure. One fact taught at a hub resolves its whole cover, which
+- **The root table.** The WordNet root table returns as a source through its existing parser,
+  `GSE/curation/external_sources/wordnet_hierarchy.py`, with every row carrying a warrant status. Only a sourced
+  or Rohan-approved row writes (F180, F235). It is not taught by a model.
+- **Principle.** kappa is coverage over the hub structure. One sourced fact at a hub resolves its whole cover, which
   is C(H) in the completeness equation.
 - **Running.** Sparse edge arrays. Defaults are pushed along edges, then E4's relations run, then defaults are
   checked again, until nothing changes.
@@ -410,19 +423,27 @@ information-theoretic principle, what it looks like running, its output in cells
   salience, that are definitional across the load-bearing banks". 05:30: "If a single input completely destroys the
   coherence model, then that's an out-of-variance exception". 20:20: no frequency-defined "main sense".
 - **Code.** `senses.py` takes, for each lemma and part of speech, all of its definitions with their closed states:
-  - **Evidenced definitions are one sense only when their load-bearing encodings are EQUAL** (03:28: "the same bank
-    encodings"): every bank decided in either one, by a stated, law or admitted-rule warrant in the known layer,
-    has the same value in both. A bank decided in one and open in the other is not shown equal. Compatibility is
-    not enough: six differently evidenced senses of "go" would otherwise accumulate the union of their content.
+  - **Evidenced definitions are one sense unless they destructively interfere** (F167, F235): some load-bearing
+    bank, decided in the known layer by a stated, law or admitted-rule warrant (part-of-speech-law cells
+    excluded), where their masks share no state. Equality of encodings is not asked: it was brittle and left
+    senses with a lone decided bank each ("went" split three ways on banks the others leave open). A bank one
+    definition decides and another leaves open interferes with nothing; a confident 0 on the other's bank does.
+    Homonyms are the fewest groups with no interference inside a group, found exactly, with a node budget as a
+    named guard on time. A definition that fits several groups is a residual over them.
+  - **A prime reading's sense absorbs nothing.** Its statements are confined to that reading, so prime readings
+    are grouped among themselves, and no other definition, evidenced or not, joins them.
   - **A definition with no evidence of its own joins its word's core** when the word has exactly one evidenced
-    sense (Rohan, 2026-11-26: the collapse concept covers them). With several evidenced senses it stays a residual
-    listing them, and it never joins a prime reading's sense, whose silence is confined to that reading.
-  - **One definition alone against the core** is an out-of-variance exception: it is kept apart, with its reason,
-    and never averaged in.
-  - **The sense's encoding** is the constructive combination of its members: on each bank, the states every
-    evidenced member allows. A bank where members disagree is recorded as a conflict. Load-bearing banks are those
-    the rules and evidence resolve stably across the members, as TrialLedger's analysis of which trial elements
-    are load-bearing.
+    sense other than a prime reading's and its exceptions (Rohan, 2026-11-26, F230: his homonym/coherence
+    collapse). It receives the sense's encoding at interpolated standing (TrialLedger: assumed until overruled).
+    With several evidenced senses it stays a residual listing them.
+  - **One definition alone against a core of two or more** is an out-of-variance exception: it is kept apart,
+    with its reason, and never averaged in.
+  - **The sense's encoding** is the constructive combination of its members: on each bank, the intersection over
+    the members that decide the bank. A bank where deciding members share no state is recorded as a conflict.
+  - **Every decided cell carries its standing.** "confirmed" when two or more members decide it from roots in
+    different source families (their dataset sets disjoint, the `coherence._independent` test), "single" when one
+    family supports it. A cell the laws derive over the sense is "derived"; one only the interpolated layer
+    holds is "interpolated". There is no count, ratio or score.
 - **Principle.** Constructive and destructive interference (01:53): agreement reinforces the core, and
   contradiction separates a meaning.
 - **Running.** Grouping by lemma and part of speech over the closed state, then the same closure over the senses.
@@ -469,16 +490,21 @@ pass. Nothing in this design runs per definition at build time.
 ## Settled by his words
 
 - Feeling nouns carry their inherent valence (2026-11-25 05:30, ruling (c)), "very judicious".
-- A model never decides a lexical value (05:39-05:46). Earlier manual calls he authorised keep their receipts.
+- A model never decides a lexical value (05:39-05:46; F175, F180, F235). A model does not teach a hub either: that
+  route is deleted. Earlier manual calls he authorised keep their receipts.
 - There is no main sense (20:20).
-- Publication is setting the pointer once the new artifact is strictly better (2026-11-25 21:28).
+- The active pointer may follow the build, with no separate publish cycle (F201-F203: "just set the pointer and
+  stop this nonsense publish cycle").
 - Statistical lexicons never write values (2026-11-26 17:01).
-- At most three lexicon copies: the live one, the most complete one, and the one in progress (2026-11-26 19:38).
+- At most three lexicon copies: the live one, the most complete one, and the one in progress (2026-11-26 19:38;
+  F219).
 
 ## Open points, to be decided by evidence or by Rohan
 
-- Which banks are load-bearing for a family. The build starts with rule-grounded distinctions and keeps
-  alternatives where equality is not shown.
+- Which banks are load-bearing for a family. The build starts with rule-grounded distinctions; a bank no
+  warrant decides interferes with nothing.
+- The row rulings of the root table and the zero table (each row's warrant status and reason), which Rohan
+  approves before they write.
 - The exact boundary between zero and silence for each bank. It needs a per-bank warrant.
 - The source manifest gives 401,593 readings (155,111 + 246,240 + 213 + 29), but the release counts 401,596. Task 1
   accounts for the difference.
