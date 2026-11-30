@@ -6,9 +6,8 @@ task traces to a section of `design.md` (R-numbers are the thesis's Part IX).
 
 - [ ] 0.1 Take the points still open to Rohan before building on them: how synonyms are folded into one base word
   (R4); left-to-right modifier-chain order and `not very good` against `very not good`, origin only (R6); how an
-  out-of-variance exception is handled, F173.2 "handled thus" (R9); F183's wide admission ("it results in an overly
-  BROAD set of admission rules ... That's how you know you're doing "constraint" right") against the no-threshold
-  rule, which the thesis leaves side by side (R17); the better tie-break (R8). Record each ruling, in his words, in
+  out-of-variance exception is handled, F173.2 "handled thus" (R9). F183 is not a question (design R17, the lead's
+  reading, `[synthesis]`), and the better tie-break is deferred by him until a working lexicon exists (F243.9). Record each ruling, in his words, in
   `docs/rulings.md` or the project's rulings file. Traces to: design, "Left open by the thesis".
 
 ## 1. The unit and the basis

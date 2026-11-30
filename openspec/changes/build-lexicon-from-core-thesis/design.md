@@ -184,11 +184,12 @@ reading (thesis 6.13, `[synthesis]`), not F242.7.
   default-and-veto outcome (spec R5 only narrows or records a finding). F148: "A rule is valid even if its not
   perfect. Rules have exceptions."
 - Missing: the default-with-veto outcome.
-- Open (thesis 1.4): F183, in full: "Ah, yes, *constraint* propogation. When done right, it results in an overly BROAD
-  set of admission rules. It's like, you know, how "bad" means "good"? When I speak of constraint propogation, it's
-  only natural to see wide admission of spurious matches. That's how you know you're doing "constraint" right". The
-  thesis leaves it side by side with Principle 1.5 (no threshold, no vote, no similarity); how the wide admission is
-  cut down is not in the record, and the plan does not decide it.
+- F183, in full: "Ah, yes, *constraint* propogation. When done right, it results in an overly BROAD set of admission
+  rules. It's like, you know, how "bad" means "good"? When I speak of constraint propogation, it's only natural to see
+  wide admission of spurious matches. That's how you know you're doing "constraint" right". The lead's reading: it is
+  sarcasm. Constraint propagation must not produce wide, spurious admission, and so it does not conflict with the
+  no-threshold rule (Principle 1.5). `[synthesis]`, the lead's reading and not his statement. The thesis (1.4)
+  leaves the two side by side; this plan takes the lead's reading and adds no rule from F183.
 
 ### R18. Independence by lineage (thesis 6.2; F116, F171, TLT:92-96)
 - Exists: `coherence.py` counts two encodings of one observation once. The dataset-family witness rules are
@@ -264,10 +265,13 @@ definition, is its `[synthesis]`; F184 and F204 do not say it, and it is not car
 - How synonyms are folded into one base word (R4). Homonym enumeration is the collapse of F167 and F168.1 (R9).
 - Left-to-right modifier-chain order and the `not very good` / `very not good` distinction: origin only, F210 (R6).
 - How an out-of-variance exception is handled: F173.2 says "handled thus" without saying how (R9).
-- F183's wide admission against Principle 1.5 (R17).
-- The better tie-break than the usage prior (R8, F243.9).
 - A relation between the INTENSITY bank and NUMBER beyond F125, F126, F243.6 and F244 (R1): none is stated.
 - The composition operation: part of the thesis (F243.8); the runtime bundles; which is correct is not his ruling.
+
+## Deferred by him, not open now
+
+- The better tie-break than the usage prior: F243.9, "We'll see, but I'm thinking that usage prior can be allowed to
+  stand in for now. We can work on the better version when we have a working lexicon" (R8).
 
 ## Carried over from the retired plan
 
