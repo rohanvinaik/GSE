@@ -681,17 +681,25 @@ def _close_known(
 
 
 def _culprits(graph, batch, current, known, found, forced, new_conflicts, node_of_row):
-    """The nodes whose landed defaults a joint conflict rests on, and the obligation groups it passes through.
+    """The node cells whose landed defaults a joint conflict rests on, and the obligation groups it passes through.
 
     A joint conflict is a carried state that fits the known layer but not what interpolation already made of the
     node, an empty cell the known layer does not have, or an obligation the known layer satisfies and the
-    interpolated layer does not. Interpolation reaches a reading only by a default landing on its node, or by an
-    obligation forcing it from interpolated exclusions, so the culprits are the nodes of those readings and,
-    through each forcing or located fact, the nodes of the readings of the forcing group. A group it passes
-    through that was counted by identity class is a culprit too: its class rests on proposed identities.
+    interpolated layer does not. TrialLedger: "An empty domain is a named conflict with the causes that removed its
+    values". The causes are the defaults on the cells themselves, and on the banks an obligation constrains, at the
+    nodes of the readings it ranges over. Interpolation reaches a reading only by a default landing on its node, or by
+    an obligation forcing it from interpolated exclusions, so through each forcing or located fact the obligations of
+    the forcing group count too. A default on any other bank at those nodes is not a cause and stays. A group it
+    passes through that was counted by identity class is a culprit too: its class rests on proposed identities.
+
+    Returns the culprit cells (nodes x banks), the culprit nodes, and the groups.
     """
-    nodes = set(np.flatnonzero((found & JOINT).any(axis=1)).tolist())
-    rows = set(np.flatnonzero(((current.masks == 0) & (known.masks != 0)).any(axis=1)).tolist())
+    cells = (found & JOINT) != 0
+    nodes = set(np.flatnonzero(cells.any(axis=1)).tolist())
+    empty_rows, empty_cols = np.nonzero((current.masks == 0) & (known.masks != 0))
+    rows = set(empty_rows.tolist())
+    at = node_of_row[empty_rows]
+    cells[at[at >= 0], empty_cols[at >= 0]] = True
     seen_groups = set(batch.group[list(new_conflicts)].tolist()) if new_conflicts else set()
     for i in new_conflicts:
         rows.update(batch.members(i).tolist())
@@ -705,9 +713,16 @@ def _culprits(graph, batch, current, known, found, forced, new_conflicts, node_o
         reached = set(batch.rows[members].tolist()) - rows
         rows |= reached
         frontier = reached
+    for g in seen_groups:
+        own = np.flatnonzero(batch.group == g)
+        member = np.isin(batch.owner, own)
+        at = node_of_row[batch.rows[member]]
+        cols = batch.cols[batch.owner[member]]
+        cells[at[at >= 0], cols[at >= 0]] = True
     row_nodes = node_of_row[list(rows)] if rows else np.zeros(0, dtype=np.int64)
     nodes.update(row_nodes[row_nodes >= 0].tolist())
-    return np.array(sorted(nodes), dtype=np.int64), np.array(sorted(seen_groups), dtype=np.int64)
+    nodes.update(np.flatnonzero(cells.any(axis=1)).tolist())
+    return cells, np.array(sorted(nodes), dtype=np.int64), np.array(sorted(seen_groups), dtype=np.int64)
 
 
 def settle(
@@ -812,7 +827,7 @@ def settle(
         found[removed & (_POPCOUNT[p] >= 2) & ~landed] |= JOINT
         new_conflicts = sorted(set(last.conflicts.tolist()) - known_conflicts) if last is not None else []
         culprit = np.zeros(shape[0], dtype=bool)
-        culprit_nodes, culprit_groups = _culprits(
+        culprit_cells, culprit_nodes, culprit_groups = _culprits(
             graph, batch, current, known, found, forced, new_conflicts, node_of_row
         )
         culprit[culprit_nodes] = True
@@ -822,10 +837,17 @@ def settle(
             grow_groups &= ~held_groups
             held_groups |= grow_groups
         disagree = ((found & DISAGREE) != 0) & ~held
-        grow = (disagree | ((found & JOINT) != 0) | (landed & culprit[:, None])) & ~held
-        grow_equal = equalized & culprit[:, None] & ~held_equal
+        cause = culprit_cells
+        grow = (disagree | ((found & JOINT) != 0) | (landed & cause)) & ~held
+        grow_equal = equalized & cause & ~held_equal
+        if culprit.any() and not (grow.any() or grow_equal.any() or grow_groups.any()):
+            # No default on a cell the conflict names caused it (a law carried the exclusion from another bank):
+            # the causes are the defaults landed on the nodes involved.
+            cause = np.broadcast_to(culprit[:, None], shape)
+            grow = (disagree | ((found & JOINT) != 0) | (landed & cause)) & ~held
+            grow_equal = equalized & cause & ~held_equal
         reasons |= found
-        reasons[landed & culprit[:, None]] |= JOINT
+        reasons[landed & cause] |= JOINT
         held |= grow
         held_equal |= grow_equal
         replay = bool((disagree & landed).any() or culprit.any() or grow_groups.any())

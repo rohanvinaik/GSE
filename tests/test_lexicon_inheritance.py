@@ -310,6 +310,25 @@ def test_an_obligation_forces_from_an_inherited_exclusion_and_its_conflict_suspe
     assert clash.interpolated_conflicts == []
 
 
+def test_a_joint_conflict_suspends_only_the_defaults_on_the_banks_the_obligation_constrains():
+    # The hub says MOVE 0 and FEEL +1. The lemma's readings (b, c) must have one that moves: the inherited MOVE 0
+    # breaks that obligation, so it is held and reported. The FEEL default at the same nodes is no cause: it stays.
+    s = _state(3)
+    _set(s, 0, "MOVE", 0)
+    _set(s, 0, "FEEL", +1)
+    groups = {"hub": [0], "b": [1], "c": [2]}
+    links = [("hypernym", "hub", "b"), ("hypernym", "hub", "c")]
+    out = _settle(s, groups, links, obligations=Batch.of([Obligation("t:one-moves", "MOVE", POS, [1, 2])]))
+    for row in (1, 2):
+        assert _get(out.state, row, "MOVE") == _start("MOVE")  # held
+        assert _get(out.state, row, "FEEL") == POS and out.inherited[row, B["FEEL"]]  # survives
+    for node in ("b", "c"):
+        v = out.graph.keys.index(node)
+        assert out.reasons[v, B["MOVE"]] & inh.JOINT and not out.reasons[v, B["FEEL"]]
+    assert {(x["node"], x["bank"]) for x in out.suspensions()} == {("b", "MOVE"), ("c", "MOVE")}
+    assert out.interpolated_conflicts == []
+
+
 def test_the_known_layer_closes_obligations_to_a_fixed_point():
     s = _state(3)
     _set(s, 0, "MOVE", 0)
