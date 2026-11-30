@@ -1,11 +1,11 @@
 {
  "format": "GSE.rebuild-round/1",
  "code": {
-  "head": "7cec618feafb2e237ea680a76f83da5eb16bcd65",
+  "head": "41ae95b0994b3ef9d1c6397f84890c66058f6c95",
   "uncommitted": [],
   "sha256": {
    "data/lexicon_builder/rebuild/cohort.jsonl": "67f91348627decc531d4fc6e668b70950e6b6333482df0f8c37a0a446ebf9424",
-   "GSE/curation/lexicon_builder/bank_laws.json": "1ff3bf0f05ced92eace8925d65b49b34a3a83fd421c0f45339a77b94b107772b",
+   "GSE/curation/lexicon_builder/bank_laws.json": "1c42c57bb619773747e8583e61f84fdde4c62c6d6c123fb1d35ce325b11f63da",
    "scripts/lexicon_rebuild_discovery.py": "44f278ad7a9eef16d780e1a44b0f198c7ef71e259f222d691b5473a43d7b6d5c",
    "GSE/curation/lexicon_builder/cells.py": "121a600ab4324b98e7f11135fd3fd7bc895d1ca242848b22dadf35ef23772c67",
    "GSE/curation/lexicon_builder/relations.py": "7b6500d897454919c0e7dbddb5d8ed47cac027fbaee997851de568f80f0ae0f5",
@@ -13,13 +13,13 @@
    "GSE/curation/lexicon_builder/laws.py": "bfd1cd34d883567e926890ee1d80665d0bb0222dfd0f8b96bd6289a867148f7b",
    "GSE/curation/lexicon_builder/guards.py": "1105a3e15198fd79413f0e2acf858e8f4c20e6fbcf83f6179ef298961a38a3c7",
    "GSE/curation/lexicon_builder/restrictions.py": "390036868b7c5312f80682f3773b65ee99fad08b0bcc3512fafe5c669cda7f39",
-   "GSE/curation/lexicon_builder/projection.py": "d1713c650161f236797a013ef4399e57d1e8c1f589ce34332ce3857c18df9cbd",
-   "GSE/curation/lexicon_builder/nsm.py": "bb98ffb33cf1f25258e7693e8ce4607f92236c78bf03973355c3934dfd7fd032",
+   "GSE/curation/lexicon_builder/projection.py": "8440131e7ab209665f231f8ee62bcd5cc7cc3d0bc3b87896a177dbde0dd50b60",
+   "GSE/curation/lexicon_builder/nsm.py": "e6ec825e7dfca206f809d656129435a901fb028d4023776a1a6646f4a9e9ac7a",
    "GSE/curation/lexicon_builder/nsm_frames.py": "93de6c4424e91aa707154a02438cca4e5797ef8e29bf9f2fd38d646371d7b43e",
    "GSE/curation/lexicon_builder/nsm_text.py": "2757d42636a41f2a180f5aa89f98ee63ec962ca1eb71da495f273dca4f04c0b9",
    "GSE/curation/lexicon_builder/nsm_typing.py": "e58528ccb57ef1c7fd4240afaf66dd98c289f1daba9f5e4fc5b3c70fdee969c4",
    "GSE/curation/lexicon_builder/obligations.py": "faf794b61a5898cce14237bcac70b1094840a3705c96d23504b99ad6a655651e",
-   "GSE/curation/lexicon_builder/inheritance.py": "6427f452585d95fdf4b05c4fef2ee2442a047118c9a6378f01db4145c4d0afc6",
+   "GSE/curation/lexicon_builder/inheritance.py": "a46988f8ccfd37da1b94f49dee833268e72c211849b8c86d6a9ec25fb693f5ff",
    "GSE/curation/lexicon_builder/coherence.py": "78791ebdb76456ebba610f0127e2e5e7c0c6d65c901883a8b3fd76e603d67727",
    "GSE/curation/lexicon_builder/admission.py": "8807ddd73e2b8d13766822f49b602a9ab62de064d45644b3c234394d9586f08e",
    "GSE/curation/lexicon_builder/extensions.py": "18a43fe3d210b7c6581ace3b7025fd9679581bda264e0f6c6244e30d138c20a4",
@@ -29,21 +29,21 @@
  },
  "inputs": {
   "readings": 401596,
-  "stated_premises": 2528,
+  "stated_premises": 2992,
   "profile_derivations": 405,
   "premise_conflicts": 2,
-  "stated_observations": 6489,
+  "stated_observations": 6961,
   "observation_refusals": {},
   "relations": {
-   "law": 65,
-   "lens": 11,
+   "law": 66,
+   "lens": 15,
    "nsm": 158
   },
-  "lens_restrictions": 3803,
+  "lens_restrictions": 3811,
   "nsm_restrictions": 158,
   "obligations": {
-   "single": 2650,
-   "groups": 255
+   "single": 3883,
+   "groups": 1477
   },
   "graph": {
    "nodes": 166672,
@@ -165,7 +165,12 @@
    "profile_unbound:THEN:0_aligned_boxes": 1,
    "profile_unbound:TOWARD:0_aligned_boxes": 1,
    "profile_unbound:WITH:0_aligned_boxes": 1,
-   "profile_unbound:WITHOUT:0_aligned_boxes": 1
+   "profile_unbound:WITHOUT:0_aligned_boxes": 1,
+   "root_row_synset_not_in_cohort:body_part.n.01": 1,
+   "root_row_synset_not_in_cohort:living_thing.n.01": 1,
+   "root_row_synset_not_in_cohort:natural_object.n.01": 1,
+   "root_row_synset_not_in_cohort:speech_act.n.01": 1,
+   "root_row_synset_not_in_cohort:time_unit.n.01": 1
   },
   "profile_bindings": 51
  },
@@ -310,56 +315,61 @@
   "defeated_links": 0
  },
  "opening_bits": 37978301.21846376,
- "premise_bits": 37973374.79118717,
+ "premise_bits": 37972698.20468691,
  "rounds": [
   {
    "round": 1,
-   "settle_seconds": 10.07,
+   "settle_seconds": 19.8,
    "links_in_force": 0,
    "known": {
-    "bits": 35956032.00914546,
+    "bits": 35955528.6376953,
     "census": {
-     "+1": 15602,
-     "-1": 229,
-     "0": 1253956,
-     "SILENT": 5567,
-     "residual": 21214022,
+     "+1": 15771,
+     "-1": 278,
+     "0": 1254089,
+     "SILENT": 5515,
+     "residual": 21213723,
      "conflict": 0,
      "cells": 22489376,
-     "bits": 35956032.00914546
+     "bits": 35955528.6376953
     },
     "decided_by_warrant": {
-     "stated": 2518,
-     "profile_derivation": 403,
+     "stated": 2504,
+     "profile_derivation": 393,
      "law": 1253450,
-     "lens": 3588,
+     "lens": 3589,
      "nsm": 140,
-     "stated_identity": 15255
+     "stated_identity": 15140,
+     "wordnet_root": 437
     },
     "decided_by_warrant_state": {
      "law:0": 1253450,
      "lens:+1": 3550,
-     "lens:-1": 38,
+     "lens:-1": 39,
      "nsm:+1": 129,
      "nsm:-1": 11,
      "profile_derivation:+1": 9,
-     "profile_derivation:0": 394,
+     "profile_derivation:0": 384,
      "stated:+1": 108,
      "stated:-1": 10,
-     "stated:SILENT": 2400,
-     "stated_identity:+1": 11806,
-     "stated_identity:-1": 170,
-     "stated_identity:0": 112,
-     "stated_identity:SILENT": 3167
+     "stated:SILENT": 2386,
+     "stated_identity:+1": 11730,
+     "stated_identity:-1": 195,
+     "stated_identity:0": 86,
+     "stated_identity:SILENT": 3129,
+     "wordnet_root:+1": 245,
+     "wordnet_root:-1": 23,
+     "wordnet_root:0": 169
     },
     "cells_by_warrant": {
-     "untouched": 21213962,
-     "stated": 2518,
-     "profile_derivation": 403,
+     "untouched": 21213663,
+     "stated": 2504,
+     "profile_derivation": 393,
      "law": 1253450,
-     "lens": 3588,
+     "lens": 3589,
      "nsm": 158,
-     "stated_identity": 15297
+     "stated_identity": 15182,
+     "wordnet_root": 437
     },
     "cells_by_bank": {
      "I": {
@@ -379,59 +389,59 @@
       "conflict": 0
      },
      "SOMEONE": {
-      "+1": 42,
+      "+1": 52,
       "-1": 0,
-      "0": 156746,
-      "SILENT": 2,
-      "residual": 244806,
+      "0": 156751,
+      "SILENT": 0,
+      "residual": 244793,
       "conflict": 0
      },
      "SOMETHING": {
-      "+1": 24,
+      "+1": 29,
       "-1": 0,
-      "0": 156746,
-      "SILENT": 2,
-      "residual": 244824,
+      "0": 156758,
+      "SILENT": 0,
+      "residual": 244809,
       "conflict": 0
      },
      "PEOPLE": {
-      "+1": 2,
+      "+1": 22,
       "-1": 0,
-      "0": 156745,
-      "SILENT": 2,
-      "residual": 244847,
+      "0": 156760,
+      "SILENT": 0,
+      "residual": 244814,
       "conflict": 0
      },
      "BODY": {
       "+1": 2,
       "-1": 0,
-      "0": 156745,
-      "SILENT": 2,
-      "residual": 244847,
+      "0": 156760,
+      "SILENT": 0,
+      "residual": 244834,
       "conflict": 0
      },
      "KIND": {
       "+1": 16,
       "-1": 0,
-      "0": 156739,
-      "SILENT": 2,
-      "residual": 244839,
+      "0": 156754,
+      "SILENT": 0,
+      "residual": 244826,
       "conflict": 0
      },
      "PART": {
       "+1": 8,
       "-1": 0,
-      "0": 156739,
-      "SILENT": 2,
-      "residual": 244847,
+      "0": 156751,
+      "SILENT": 0,
+      "residual": 244837,
       "conflict": 0
      },
      "SAME": {
       "+1": 1,
-      "-1": 5,
+      "-1": 6,
       "0": 0,
       "SILENT": 116,
-      "residual": 401474,
+      "residual": 401473,
       "conflict": 0
      },
      "ONE": {
@@ -459,27 +469,27 @@
       "conflict": 0
      },
      "GOOD": {
-      "+1": 1,
-      "-1": 4,
+      "+1": 4,
+      "-1": 7,
       "0": 2,
       "SILENT": 114,
-      "residual": 401475,
+      "residual": 401469,
       "conflict": 0
      },
      "BIG": {
-      "+1": 1,
-      "-1": 1,
-      "0": 2,
+      "+1": 7,
+      "-1": 6,
+      "0": 4,
       "SILENT": 114,
-      "residual": 401478,
+      "residual": 401465,
       "conflict": 0
      },
      "THINK": {
-      "+1": 17,
+      "+1": 23,
       "-1": 0,
       "0": 0,
       "SILENT": 117,
-      "residual": 401462,
+      "residual": 401456,
       "conflict": 0
      },
      "KNOW": {
@@ -499,11 +509,11 @@
       "conflict": 0
      },
      "FEEL": {
-      "+1": 387,
+      "+1": 402,
       "-1": 0,
       "0": 0,
       "SILENT": 117,
-      "residual": 401092,
+      "residual": 401077,
       "conflict": 0
      },
      "SEE": {
@@ -531,43 +541,43 @@
       "conflict": 0
      },
      "SAY": {
-      "+1": 13,
+      "+1": 30,
       "-1": 0,
       "0": 0,
       "SILENT": 117,
-      "residual": 401466,
+      "residual": 401449,
       "conflict": 0
      },
      "WORDS": {
       "+1": 12,
       "-1": 0,
-      "0": 0,
-      "SILENT": 116,
-      "residual": 401468,
+      "0": 20,
+      "SILENT": 106,
+      "residual": 401458,
       "conflict": 0
      },
      "DO": {
-      "+1": 4384,
+      "+1": 4396,
       "-1": 0,
       "0": 0,
       "SILENT": 104,
-      "residual": 397108,
+      "residual": 397096,
       "conflict": 0
      },
      "HAPPEN": {
-      "+1": 18,
+      "+1": 20,
       "-1": 0,
       "0": 0,
       "SILENT": 105,
-      "residual": 401473,
+      "residual": 401471,
       "conflict": 0
      },
      "MOVE": {
-      "+1": 2959,
+      "+1": 2971,
       "-1": 0,
-      "0": 0,
-      "SILENT": 117,
-      "residual": 398520,
+      "0": 10,
+      "SILENT": 107,
+      "residual": 398508,
       "conflict": 0
      },
      "BE": {
@@ -595,11 +605,11 @@
       "conflict": 0
      },
      "ALIVE": {
-      "+1": 15,
-      "-1": 62,
-      "0": 0,
-      "SILENT": 118,
-      "residual": 401401,
+      "+1": 21,
+      "-1": 89,
+      "0": 13,
+      "SILENT": 108,
+      "residual": 401365,
       "conflict": 0
      },
      "MOMENT": {
@@ -611,11 +621,11 @@
       "conflict": 0
      },
      "WHEN": {
-      "+1": 19,
+      "+1": 21,
       "-1": 0,
-      "0": 0,
+      "0": 2,
       "SILENT": 117,
-      "residual": 401460,
+      "residual": 401456,
       "conflict": 0
      },
      "LONG_TIME": {
@@ -651,11 +661,11 @@
       "conflict": 0
      },
      "WHERE": {
-      "+1": 16,
+      "+1": 18,
       "-1": 0,
-      "0": 0,
+      "0": 2,
       "SILENT": 117,
-      "residual": 401463,
+      "residual": 401459,
       "conflict": 0
      },
      "HERE": {
@@ -677,8 +687,8 @@
      "TOUCH": {
       "+1": 597,
       "-1": 0,
-      "0": 0,
-      "SILENT": 117,
+      "0": 10,
+      "SILENT": 107,
       "residual": 400882,
       "conflict": 0
      },
@@ -691,11 +701,11 @@
       "conflict": 0
      },
      "FAR": {
-      "+1": 1,
-      "-1": 1,
+      "+1": 3,
+      "-1": 13,
       "0": 0,
       "SILENT": 116,
-      "residual": 401478,
+      "residual": 401464,
       "conflict": 0
      },
      "OUTSIDE": {
@@ -763,11 +773,11 @@
       "conflict": 0
      },
      "CAUSE": {
-      "+1": 4365,
+      "+1": 4414,
       "-1": 0,
       "0": 0,
       "SILENT": 118,
-      "residual": 397113,
+      "residual": 397064,
       "conflict": 0
      },
      "IF": {
@@ -788,10 +798,10 @@
      },
      "TRUE": {
       "+1": 3,
-      "-1": 0,
+      "-1": 1,
       "0": 0,
       "SILENT": 115,
-      "residual": 401478,
+      "residual": 401477,
       "conflict": 0
      },
      "INTENSITY": {
@@ -812,9 +822,9 @@
      }
     },
     "obligations": {
-     "groups": 255,
+     "groups": 1477,
      "located": 0,
-     "open": 255,
+     "open": 1477,
      "conflict": 0,
      "blocked": 0,
      "changed_by_a_further_sweep": 0
@@ -823,516 +833,521 @@
     "obligation_conflicts": 0
    },
    "interpolated": {
-    "bits": 35616264.895766005,
+    "bits": 35236222.68168694,
     "census": {
-     "+1": 177735,
-     "-1": 8396,
-     "0": 1293580,
-     "SILENT": 6372,
-     "residual": 21003293,
+     "+1": 278126,
+     "-1": 8591,
+     "0": 1424367,
+     "SILENT": 5755,
+     "residual": 20772537,
      "conflict": 0,
      "cells": 22489376,
-     "bits": 35616264.895766005
+     "bits": 35236222.68168694
     },
     "decided_by_warrant": {
-     "stated": 2518,
-     "profile_derivation": 403,
+     "stated": 2504,
+     "profile_derivation": 393,
      "law": 1253450,
-     "lens": 3588,
+     "lens": 3589,
      "nsm": 140,
-     "inherited": 210492,
-     "inherited_consequence": 237,
-     "stated_identity": 15255
+     "inherited": 440863,
+     "inherited_consequence": 323,
+     "stated_identity": 15140,
+     "wordnet_root": 437
     },
     "decided_by_warrant_state": {
-     "inherited:+1": 162048,
-     "inherited:-1": 8150,
-     "inherited:0": 39609,
-     "inherited:SILENT": 685,
-     "inherited_consequence:+1": 85,
-     "inherited_consequence:-1": 17,
+     "inherited:+1": 262173,
+     "inherited:-1": 8307,
+     "inherited:0": 170263,
+     "inherited:SILENT": 120,
+     "inherited_consequence:+1": 182,
+     "inherited_consequence:-1": 6,
      "inherited_consequence:0": 15,
      "inherited_consequence:SILENT": 120,
      "law:0": 1253450,
      "lens:+1": 3550,
-     "lens:-1": 38,
+     "lens:-1": 39,
      "nsm:+1": 129,
      "nsm:-1": 11,
      "profile_derivation:+1": 9,
-     "profile_derivation:0": 394,
+     "profile_derivation:0": 384,
      "stated:+1": 108,
      "stated:-1": 10,
-     "stated:SILENT": 2400,
-     "stated_identity:+1": 11806,
-     "stated_identity:-1": 170,
-     "stated_identity:0": 112,
-     "stated_identity:SILENT": 3167
+     "stated:SILENT": 2386,
+     "stated_identity:+1": 11730,
+     "stated_identity:-1": 195,
+     "stated_identity:0": 86,
+     "stated_identity:SILENT": 3129,
+     "wordnet_root:+1": 245,
+     "wordnet_root:-1": 23,
+     "wordnet_root:0": 169
     },
     "cells_by_warrant": {
-     "untouched": 21003217,
-     "stated": 2518,
-     "profile_derivation": 403,
+     "untouched": 20772461,
+     "stated": 2504,
+     "profile_derivation": 393,
      "law": 1253450,
-     "lens": 3588,
+     "lens": 3589,
      "nsm": 158,
-     "inherited": 210500,
-     "inherited_consequence": 245,
-     "stated_identity": 15297
+     "inherited": 440871,
+     "inherited_consequence": 331,
+     "stated_identity": 15182,
+     "wordnet_root": 437
     },
     "cells_by_bank": {
      "I": {
       "+1": 1,
       "-1": 0,
-      "0": 162401,
+      "0": 156746,
       "SILENT": 2,
-      "residual": 239192,
+      "residual": 244847,
       "conflict": 0
      },
      "YOU": {
       "+1": 1,
       "-1": 0,
-      "0": 162401,
+      "0": 156746,
       "SILENT": 2,
-      "residual": 239192,
+      "residual": 244847,
       "conflict": 0
      },
      "SOMEONE": {
-      "+1": 43,
+      "+1": 13574,
       "-1": 0,
-      "0": 162401,
-      "SILENT": 2,
-      "residual": 239150,
+      "0": 173637,
+      "SILENT": 0,
+      "residual": 214385,
       "conflict": 0
      },
      "SOMETHING": {
-      "+1": 1790,
+      "+1": 26965,
       "-1": 0,
-      "0": 162401,
-      "SILENT": 2,
-      "residual": 237403,
+      "0": 170643,
+      "SILENT": 0,
+      "residual": 203988,
       "conflict": 0
      },
      "PEOPLE": {
-      "+1": 220,
+      "+1": 507,
       "-1": 0,
-      "0": 162185,
-      "SILENT": 2,
-      "residual": 239189,
+      "0": 186819,
+      "SILENT": 0,
+      "residual": 214270,
       "conflict": 0
      },
      "BODY": {
-      "+1": 30,
+      "+1": 2,
       "-1": 0,
-      "0": 162372,
-      "SILENT": 2,
-      "residual": 239192,
+      "0": 187034,
+      "SILENT": 0,
+      "residual": 214560,
       "conflict": 0
      },
      "KIND": {
-      "+1": 4398,
+      "+1": 4330,
       "-1": 0,
-      "0": 162326,
-      "SILENT": 2,
-      "residual": 234870,
+      "0": 186960,
+      "SILENT": 0,
+      "residual": 210306,
       "conflict": 0
      },
      "PART": {
-      "+1": 5391,
+      "+1": 8,
       "-1": 0,
-      "0": 157050,
-      "SILENT": 2,
-      "residual": 239153,
+      "0": 170636,
+      "SILENT": 0,
+      "residual": 230952,
       "conflict": 0
      },
      "SAME": {
-      "+1": 12,
-      "-1": 1656,
+      "+1": 1,
+      "-1": 1615,
       "0": 0,
-      "SILENT": 135,
-      "residual": 399793,
+      "SILENT": 124,
+      "residual": 399856,
       "conflict": 0
      },
      "ONE": {
-      "+1": 4326,
+      "+1": 4325,
       "-1": 0,
       "0": 0,
-      "SILENT": 135,
-      "residual": 397135,
+      "SILENT": 123,
+      "residual": 397148,
       "conflict": 0
      },
      "TWO": {
       "+1": 4325,
       "-1": 0,
       "0": 0,
-      "SILENT": 135,
-      "residual": 397136,
+      "SILENT": 123,
+      "residual": 397148,
       "conflict": 0
      },
      "QUANTITY": {
       "+1": 4330,
       "-1": 0,
       "0": 0,
-      "SILENT": 130,
-      "residual": 397136,
+      "SILENT": 118,
+      "residual": 397148,
       "conflict": 0
      },
      "GOOD": {
-      "+1": 26,
-      "-1": 1109,
+      "+1": 57,
+      "-1": 1113,
       "0": 27,
-      "SILENT": 126,
-      "residual": 400308,
+      "SILENT": 114,
+      "residual": 400285,
       "conflict": 0
      },
      "BIG": {
-      "+1": 55,
-      "-1": 18,
-      "0": 16,
-      "SILENT": 134,
-      "residual": 401373,
+      "+1": 147,
+      "-1": 76,
+      "0": 715,
+      "SILENT": 122,
+      "residual": 400536,
       "conflict": 0
      },
      "THINK": {
-      "+1": 4331,
+      "+1": 7879,
       "-1": 0,
       "0": 0,
-      "SILENT": 129,
-      "residual": 397136,
+      "SILENT": 117,
+      "residual": 393600,
       "conflict": 0
      },
      "KNOW": {
-      "+1": 4354,
+      "+1": 4329,
       "-1": 0,
       "0": 0,
-      "SILENT": 122,
-      "residual": 397120,
+      "SILENT": 111,
+      "residual": 397156,
       "conflict": 0
      },
      "WANT": {
-      "+1": 4566,
+      "+1": 4449,
       "-1": 0,
       "0": 0,
-      "SILENT": 121,
-      "residual": 396909,
+      "SILENT": 111,
+      "residual": 397036,
       "conflict": 0
      },
      "FEEL": {
-      "+1": 7497,
+      "+1": 9435,
       "-1": 0,
       "0": 0,
-      "SILENT": 129,
-      "residual": 393970,
+      "SILENT": 117,
+      "residual": 392044,
       "conflict": 0
      },
      "SEE": {
-      "+1": 775,
+      "+1": 289,
       "-1": 0,
       "0": 0,
-      "SILENT": 133,
-      "residual": 400688,
+      "SILENT": 121,
+      "residual": 401186,
       "conflict": 0
      },
      "HEAR": {
-      "+1": 1155,
+      "+1": 1107,
       "-1": 0,
       "0": 0,
-      "SILENT": 134,
-      "residual": 400307,
+      "SILENT": 122,
+      "residual": 400367,
       "conflict": 0
      },
      "INFER": {
       "+1": 0,
       "-1": 0,
       "0": 0,
-      "SILENT": 138,
-      "residual": 401458,
+      "SILENT": 126,
+      "residual": 401470,
       "conflict": 0
      },
      "SAY": {
-      "+1": 4323,
+      "+1": 6450,
       "-1": 0,
       "0": 0,
-      "SILENT": 137,
-      "residual": 397136,
+      "SILENT": 125,
+      "residual": 395021,
       "conflict": 0
      },
      "WORDS": {
-      "+1": 4538,
+      "+1": 4324,
       "-1": 0,
-      "0": 0,
-      "SILENT": 136,
-      "residual": 396922,
+      "0": 13691,
+      "SILENT": 114,
+      "residual": 383467,
       "conflict": 0
      },
      "DO": {
-      "+1": 20108,
+      "+1": 38036,
       "-1": 0,
       "0": 0,
-      "SILENT": 115,
-      "residual": 381373,
+      "SILENT": 104,
+      "residual": 363456,
       "conflict": 0
      },
      "HAPPEN": {
-      "+1": 1176,
+      "+1": 16506,
       "-1": 0,
       "0": 0,
-      "SILENT": 114,
-      "residual": 400306,
+      "SILENT": 105,
+      "residual": 384985,
       "conflict": 0
      },
      "MOVE": {
-      "+1": 17556,
+      "+1": 18167,
       "-1": 0,
-      "0": 0,
-      "SILENT": 137,
-      "residual": 383903,
+      "0": 292,
+      "SILENT": 115,
+      "residual": 383022,
       "conflict": 0
      },
      "BE": {
       "+1": 192,
       "-1": 0,
       "0": 0,
-      "SILENT": 138,
-      "residual": 401266,
+      "SILENT": 126,
+      "residual": 401278,
       "conflict": 0
      },
      "HAVE": {
       "+1": 5132,
       "-1": 0,
       "0": 0,
-      "SILENT": 138,
-      "residual": 396326,
+      "SILENT": 126,
+      "residual": 396338,
       "conflict": 0
      },
      "EXIST": {
       "+1": 10600,
       "-1": 0,
       "0": 0,
-      "SILENT": 137,
-      "residual": 390859,
+      "SILENT": 125,
+      "residual": 390871,
       "conflict": 0
      },
      "ALIVE": {
-      "+1": 4322,
-      "-1": 238,
-      "0": 0,
-      "SILENT": 138,
-      "residual": 396898,
+      "+1": 21245,
+      "-1": 359,
+      "0": 16684,
+      "SILENT": 116,
+      "residual": 363192,
       "conflict": 0
      },
      "MOMENT": {
       "+1": 1,
       "-1": 0,
       "0": 0,
-      "SILENT": 137,
-      "residual": 401458,
+      "SILENT": 125,
+      "residual": 401470,
       "conflict": 0
      },
      "WHEN": {
-      "+1": 4331,
+      "+1": 5041,
       "-1": 0,
-      "0": 0,
-      "SILENT": 129,
-      "residual": 397136,
+      "0": 2746,
+      "SILENT": 117,
+      "residual": 393692,
       "conflict": 0
      },
      "LONG_TIME": {
       "+1": 1,
       "-1": 193,
       "0": 0,
-      "SILENT": 136,
-      "residual": 401266,
+      "SILENT": 124,
+      "residual": 401278,
       "conflict": 0
      },
      "BEFORE": {
       "+1": 1,
       "-1": 1,
       "0": 0,
-      "SILENT": 136,
-      "residual": 401458,
+      "SILENT": 124,
+      "residual": 401470,
       "conflict": 0
      },
      "THEN": {
       "+1": 0,
       "-1": 181,
       "0": 0,
-      "SILENT": 129,
-      "residual": 401286,
+      "SILENT": 117,
+      "residual": 401298,
       "conflict": 0
      },
      "START": {
       "+1": 177,
       "-1": 494,
       "0": 0,
-      "SILENT": 138,
-      "residual": 400787,
+      "SILENT": 126,
+      "residual": 400799,
       "conflict": 0
      },
      "WHERE": {
-      "+1": 4323,
+      "+1": 7072,
       "-1": 0,
-      "0": 0,
-      "SILENT": 137,
-      "residual": 397136,
+      "0": 699,
+      "SILENT": 125,
+      "residual": 393700,
       "conflict": 0
      },
      "HERE": {
       "+1": 181,
       "-1": 0,
       "0": 0,
-      "SILENT": 137,
-      "residual": 401278,
+      "SILENT": 125,
+      "residual": 401290,
       "conflict": 0
      },
      "SIDE": {
       "+1": 1774,
       "-1": 0,
       "0": 0,
-      "SILENT": 137,
-      "residual": 399685,
+      "SILENT": 125,
+      "residual": 399697,
       "conflict": 0
      },
      "TOUCH": {
       "+1": 7450,
       "-1": 0,
-      "0": 0,
-      "SILENT": 137,
-      "residual": 394009,
+      "0": 292,
+      "SILENT": 115,
+      "residual": 393739,
       "conflict": 0
      },
      "ABOVE": {
       "+1": 918,
       "-1": 182,
       "0": 0,
-      "SILENT": 136,
-      "residual": 400360,
+      "SILENT": 124,
+      "residual": 400372,
       "conflict": 0
      },
      "FAR": {
-      "+1": 1,
-      "-1": 1,
+      "+1": 39,
+      "-1": 44,
       "0": 0,
-      "SILENT": 136,
-      "residual": 401458,
+      "SILENT": 124,
+      "residual": 401389,
       "conflict": 0
      },
      "OUTSIDE": {
       "+1": 0,
       "-1": 4323,
       "0": 0,
-      "SILENT": 137,
-      "residual": 397136,
+      "SILENT": 125,
+      "residual": 397148,
       "conflict": 0
      },
      "TOWARD": {
       "+1": 0,
       "-1": 0,
       "0": 0,
-      "SILENT": 138,
-      "residual": 401458,
+      "SILENT": 126,
+      "residual": 401470,
       "conflict": 0
      },
      "WITH": {
       "+1": 0,
       "-1": 0,
       "0": 0,
-      "SILENT": 138,
-      "residual": 401458,
+      "SILENT": 126,
+      "residual": 401470,
       "conflict": 0
      },
      "NOT": {
       "+1": 4333,
       "-1": 0,
       "0": 0,
-      "SILENT": 129,
-      "residual": 397134,
+      "SILENT": 117,
+      "residual": 397146,
       "conflict": 0
      },
      "MAYBE": {
       "+1": 5,
       "-1": 0,
       "0": 0,
-      "SILENT": 129,
-      "residual": 401462,
+      "SILENT": 117,
+      "residual": 401474,
       "conflict": 0
      },
      "CAN": {
       "+1": 4333,
       "-1": 0,
       "0": 0,
-      "SILENT": 129,
-      "residual": 397134,
+      "SILENT": 117,
+      "residual": 397146,
       "conflict": 0
      },
      "MUST": {
       "+1": 2,
       "-1": 0,
       "0": 0,
-      "SILENT": 130,
-      "residual": 401464,
+      "SILENT": 118,
+      "residual": 401476,
       "conflict": 0
      },
      "BECAUSE": {
       "+1": 4331,
       "-1": 0,
       "0": 0,
-      "SILENT": 129,
-      "residual": 397136,
+      "SILENT": 117,
+      "residual": 397148,
       "conflict": 0
      },
      "CAUSE": {
-      "+1": 15667,
+      "+1": 21621,
       "-1": 0,
       "0": 0,
-      "SILENT": 138,
-      "residual": 385791,
+      "SILENT": 126,
+      "residual": 379849,
       "conflict": 0
      },
      "IF": {
       "+1": 4323,
       "-1": 0,
       "0": 0,
-      "SILENT": 129,
-      "residual": 397144,
+      "SILENT": 117,
+      "residual": 397156,
       "conflict": 0
      },
      "LIKE": {
       "+1": 4331,
       "-1": 0,
       "0": 0,
-      "SILENT": 129,
-      "residual": 397136,
+      "SILENT": 117,
+      "residual": 397148,
       "conflict": 0
      },
      "TRUE": {
-      "+1": 17,
-      "-1": 0,
+      "+1": 3,
+      "-1": 10,
       "0": 0,
-      "SILENT": 134,
-      "residual": 401445,
+      "SILENT": 123,
+      "residual": 401460,
       "conflict": 0
      },
      "INTENSITY": {
-      "+1": 5662,
+      "+1": 5476,
       "-1": 0,
       "0": 0,
-      "SILENT": 113,
-      "residual": 395821,
+      "SILENT": 103,
+      "residual": 396017,
       "conflict": 0
      },
      "CERTAINTY": {
       "+1": 0,
       "-1": 0,
       "0": 0,
-      "SILENT": 138,
-      "residual": 401458,
+      "SILENT": 126,
+      "residual": 401470,
       "conflict": 0
      }
     },
     "obligations": {
-     "groups": 255,
-     "located": 27,
-     "open": 228,
+     "groups": 1477,
+     "located": 214,
+     "open": 1263,
      "conflict": 0,
      "blocked": 0,
      "changed_by_a_further_sweep": 0
@@ -1443,15 +1458,5313 @@
     "suspensions": {
      "cells_by_reason": {
       "defaults disagree": 0,
-      "contradicts known": 8,
-      "joint conflict": 0,
+      "contradicts known": 0,
+      "joint conflict": 192,
       "synonyms disagree": 0
      },
-     "held_defaults": 0,
-     "held_synonym_equalities": 0,
+     "held_defaults": 192,
+     "held_synonym_equalities": 192,
      "unattributed_conflict": false
     },
-    "interpolated_cells": 210745
+    "interpolated_cells": 441202
+   },
+   "orthogonal": {
+    "known": {
+     "cells": 0,
+     "by_bank": {},
+     "by_pos": {}
+    },
+    "interpolated": {
+     "cells": 0,
+     "by_bank": {},
+     "by_pos": {}
+    },
+    "interpolated_suspended": 0
+   },
+   "measure": {
+    "layers": {
+     "known": {
+      "H": {
+       "marginal_bits": 35955528.6376953,
+       "joint_bits": 35955528.637695305,
+       "marginal_bits_of_satisfiable": 35955528.6376953,
+       "exact": true,
+       "readings": 401596,
+       "readings_without_configuration": 0,
+       "readings_with_a_bound": 0,
+       "components": [
+        {
+         "banks": [
+          "I",
+          "YOU",
+          "SOMEONE",
+          "SOMETHING",
+          "PEOPLE",
+          "BODY",
+          "KIND",
+          "PART"
+         ],
+         "relations": [
+          "law:VERB_HEADS_NO_SUBSTANTIVE"
+         ],
+         "readings": 96023,
+         "legal_joint_states": 1,
+         "bounded": false
+        },
+        {
+         "banks": [
+          "I",
+          "YOU",
+          "SOMEONE",
+          "PEOPLE",
+          "BODY",
+          "KIND",
+          "PART"
+         ],
+         "relations": [
+          "law:MODIFIER_HEADS_NO_SUBSTANTIVE"
+         ],
+         "readings": 60669,
+         "legal_joint_states": 1,
+         "bounded": false
+        },
+        {
+         "banks": [
+          "I",
+          "YOU",
+          "SOMEONE",
+          "SOMETHING",
+          "PEOPLE",
+          "BODY",
+          "KIND",
+          "PART"
+         ],
+         "relations": [
+          "law:SUBSTANTIVE_HEAD_IS_ONE_HOT"
+         ],
+         "readings": 4,
+         "legal_joint_states": 8,
+         "bounded": false
+        }
+       ]
+      },
+      "census": {
+       "rows": 401596,
+       "cells": 22489376,
+       "by_state": {
+        "+1": 15771,
+        "-1": 278,
+        "0": 1254089,
+        "SILENT": 5515,
+        "residual": 21213723,
+        "conflict": 0
+       },
+       "by_bank": {
+        "I": {
+         "+1": 1,
+         "-1": 0,
+         "0": 156746,
+         "SILENT": 2,
+         "residual": 244847,
+         "conflict": 0
+        },
+        "YOU": {
+         "+1": 1,
+         "-1": 0,
+         "0": 156746,
+         "SILENT": 2,
+         "residual": 244847,
+         "conflict": 0
+        },
+        "SOMEONE": {
+         "+1": 52,
+         "-1": 0,
+         "0": 156751,
+         "SILENT": 0,
+         "residual": 244793,
+         "conflict": 0
+        },
+        "SOMETHING": {
+         "+1": 29,
+         "-1": 0,
+         "0": 156758,
+         "SILENT": 0,
+         "residual": 244809,
+         "conflict": 0
+        },
+        "PEOPLE": {
+         "+1": 22,
+         "-1": 0,
+         "0": 156760,
+         "SILENT": 0,
+         "residual": 244814,
+         "conflict": 0
+        },
+        "BODY": {
+         "+1": 2,
+         "-1": 0,
+         "0": 156760,
+         "SILENT": 0,
+         "residual": 244834,
+         "conflict": 0
+        },
+        "KIND": {
+         "+1": 16,
+         "-1": 0,
+         "0": 156754,
+         "SILENT": 0,
+         "residual": 244826,
+         "conflict": 0
+        },
+        "PART": {
+         "+1": 8,
+         "-1": 0,
+         "0": 156751,
+         "SILENT": 0,
+         "residual": 244837,
+         "conflict": 0
+        },
+        "SAME": {
+         "+1": 1,
+         "-1": 6,
+         "0": 0,
+         "SILENT": 116,
+         "residual": 401473,
+         "conflict": 0
+        },
+        "ONE": {
+         "+1": 21,
+         "-1": 0,
+         "0": 0,
+         "SILENT": 115,
+         "residual": 401460,
+         "conflict": 0
+        },
+        "TWO": {
+         "+1": 18,
+         "-1": 0,
+         "0": 0,
+         "SILENT": 115,
+         "residual": 401463,
+         "conflict": 0
+        },
+        "QUANTITY": {
+         "+1": 18,
+         "-1": 0,
+         "0": 0,
+         "SILENT": 118,
+         "residual": 401460,
+         "conflict": 0
+        },
+        "GOOD": {
+         "+1": 4,
+         "-1": 7,
+         "0": 2,
+         "SILENT": 114,
+         "residual": 401469,
+         "conflict": 0
+        },
+        "BIG": {
+         "+1": 7,
+         "-1": 6,
+         "0": 4,
+         "SILENT": 114,
+         "residual": 401465,
+         "conflict": 0
+        },
+        "THINK": {
+         "+1": 23,
+         "-1": 0,
+         "0": 0,
+         "SILENT": 117,
+         "residual": 401456,
+         "conflict": 0
+        },
+        "KNOW": {
+         "+1": 20,
+         "-1": 0,
+         "0": 0,
+         "SILENT": 111,
+         "residual": 401465,
+         "conflict": 0
+        },
+        "WANT": {
+         "+1": 99,
+         "-1": 0,
+         "0": 0,
+         "SILENT": 111,
+         "residual": 401386,
+         "conflict": 0
+        },
+        "FEEL": {
+         "+1": 402,
+         "-1": 0,
+         "0": 0,
+         "SILENT": 117,
+         "residual": 401077,
+         "conflict": 0
+        },
+        "SEE": {
+         "+1": 11,
+         "-1": 0,
+         "0": 0,
+         "SILENT": 113,
+         "residual": 401472,
+         "conflict": 0
+        },
+        "HEAR": {
+         "+1": 8,
+         "-1": 0,
+         "0": 0,
+         "SILENT": 114,
+         "residual": 401474,
+         "conflict": 0
+        },
+        "INFER": {
+         "+1": 0,
+         "-1": 0,
+         "0": 0,
+         "SILENT": 118,
+         "residual": 401478,
+         "conflict": 0
+        },
+        "SAY": {
+         "+1": 30,
+         "-1": 0,
+         "0": 0,
+         "SILENT": 117,
+         "residual": 401449,
+         "conflict": 0
+        },
+        "WORDS": {
+         "+1": 12,
+         "-1": 0,
+         "0": 20,
+         "SILENT": 106,
+         "residual": 401458,
+         "conflict": 0
+        },
+        "DO": {
+         "+1": 4396,
+         "-1": 0,
+         "0": 0,
+         "SILENT": 104,
+         "residual": 397096,
+         "conflict": 0
+        },
+        "HAPPEN": {
+         "+1": 20,
+         "-1": 0,
+         "0": 0,
+         "SILENT": 105,
+         "residual": 401471,
+         "conflict": 0
+        },
+        "MOVE": {
+         "+1": 2971,
+         "-1": 0,
+         "0": 10,
+         "SILENT": 107,
+         "residual": 398508,
+         "conflict": 0
+        },
+        "BE": {
+         "+1": 3,
+         "-1": 0,
+         "0": 0,
+         "SILENT": 118,
+         "residual": 401475,
+         "conflict": 0
+        },
+        "HAVE": {
+         "+1": 1227,
+         "-1": 0,
+         "0": 0,
+         "SILENT": 118,
+         "residual": 400251,
+         "conflict": 0
+        },
+        "EXIST": {
+         "+1": 1034,
+         "-1": 0,
+         "0": 0,
+         "SILENT": 117,
+         "residual": 400445,
+         "conflict": 0
+        },
+        "ALIVE": {
+         "+1": 21,
+         "-1": 89,
+         "0": 13,
+         "SILENT": 108,
+         "residual": 401365,
+         "conflict": 0
+        },
+        "MOMENT": {
+         "+1": 1,
+         "-1": 0,
+         "0": 0,
+         "SILENT": 117,
+         "residual": 401478,
+         "conflict": 0
+        },
+        "WHEN": {
+         "+1": 21,
+         "-1": 0,
+         "0": 2,
+         "SILENT": 117,
+         "residual": 401456,
+         "conflict": 0
+        },
+        "LONG_TIME": {
+         "+1": 1,
+         "-1": 4,
+         "0": 0,
+         "SILENT": 116,
+         "residual": 401475,
+         "conflict": 0
+        },
+        "BEFORE": {
+         "+1": 1,
+         "-1": 1,
+         "0": 0,
+         "SILENT": 116,
+         "residual": 401478,
+         "conflict": 0
+        },
+        "THEN": {
+         "+1": 0,
+         "-1": 3,
+         "0": 0,
+         "SILENT": 117,
+         "residual": 401476,
+         "conflict": 0
+        },
+        "START": {
+         "+1": 89,
+         "-1": 130,
+         "0": 0,
+         "SILENT": 118,
+         "residual": 401259,
+         "conflict": 0
+        },
+        "WHERE": {
+         "+1": 18,
+         "-1": 0,
+         "0": 2,
+         "SILENT": 117,
+         "residual": 401459,
+         "conflict": 0
+        },
+        "HERE": {
+         "+1": 3,
+         "-1": 0,
+         "0": 0,
+         "SILENT": 117,
+         "residual": 401476,
+         "conflict": 0
+        },
+        "SIDE": {
+         "+1": 8,
+         "-1": 0,
+         "0": 0,
+         "SILENT": 117,
+         "residual": 401471,
+         "conflict": 0
+        },
+        "TOUCH": {
+         "+1": 597,
+         "-1": 0,
+         "0": 10,
+         "SILENT": 107,
+         "residual": 400882,
+         "conflict": 0
+        },
+        "ABOVE": {
+         "+1": 3,
+         "-1": 4,
+         "0": 0,
+         "SILENT": 116,
+         "residual": 401473,
+         "conflict": 0
+        },
+        "FAR": {
+         "+1": 3,
+         "-1": 13,
+         "0": 0,
+         "SILENT": 116,
+         "residual": 401464,
+         "conflict": 0
+        },
+        "OUTSIDE": {
+         "+1": 0,
+         "-1": 14,
+         "0": 0,
+         "SILENT": 117,
+         "residual": 401465,
+         "conflict": 0
+        },
+        "TOWARD": {
+         "+1": 0,
+         "-1": 0,
+         "0": 0,
+         "SILENT": 118,
+         "residual": 401478,
+         "conflict": 0
+        },
+        "WITH": {
+         "+1": 0,
+         "-1": 0,
+         "0": 0,
+         "SILENT": 118,
+         "residual": 401478,
+         "conflict": 0
+        },
+        "NOT": {
+         "+1": 18,
+         "-1": 0,
+         "0": 0,
+         "SILENT": 117,
+         "residual": 401461,
+         "conflict": 0
+        },
+        "MAYBE": {
+         "+1": 5,
+         "-1": 0,
+         "0": 0,
+         "SILENT": 117,
+         "residual": 401474,
+         "conflict": 0
+        },
+        "CAN": {
+         "+1": 21,
+         "-1": 0,
+         "0": 0,
+         "SILENT": 117,
+         "residual": 401458,
+         "conflict": 0
+        },
+        "MUST": {
+         "+1": 2,
+         "-1": 0,
+         "0": 0,
+         "SILENT": 118,
+         "residual": 401476,
+         "conflict": 0
+        },
+        "BECAUSE": {
+         "+1": 16,
+         "-1": 0,
+         "0": 0,
+         "SILENT": 117,
+         "residual": 401463,
+         "conflict": 0
+        },
+        "CAUSE": {
+         "+1": 4414,
+         "-1": 0,
+         "0": 0,
+         "SILENT": 118,
+         "residual": 397064,
+         "conflict": 0
+        },
+        "IF": {
+         "+1": 14,
+         "-1": 0,
+         "0": 0,
+         "SILENT": 117,
+         "residual": 401465,
+         "conflict": 0
+        },
+        "LIKE": {
+         "+1": 19,
+         "-1": 0,
+         "0": 0,
+         "SILENT": 117,
+         "residual": 401460,
+         "conflict": 0
+        },
+        "TRUE": {
+         "+1": 3,
+         "-1": 1,
+         "0": 0,
+         "SILENT": 115,
+         "residual": 401477,
+         "conflict": 0
+        },
+        "INTENSITY": {
+         "+1": 37,
+         "-1": 0,
+         "0": 0,
+         "SILENT": 103,
+         "residual": 401456,
+         "conflict": 0
+        },
+        "CERTAINTY": {
+         "+1": 0,
+         "-1": 0,
+         "0": 0,
+         "SILENT": 118,
+         "residual": 401478,
+         "conflict": 0
+        }
+       },
+       "by_pos": {
+        "adj": {
+         "rows": 60669,
+         "+1": 23,
+         "-1": 24,
+         "0": 485352,
+         "SILENT": 517,
+         "residual": 2911548,
+         "conflict": 0
+        },
+        "adv": {
+         "rows": 10179,
+         "+1": 7,
+         "-1": 0,
+         "0": 16,
+         "SILENT": 94,
+         "residual": 569907,
+         "conflict": 0
+        },
+        "article": {
+         "rows": 9,
+         "+1": 0,
+         "-1": 0,
+         "0": 0,
+         "SILENT": 0,
+         "residual": 504,
+         "conflict": 0
+        },
+        "auxiliary": {
+         "rows": 31,
+         "+1": 9,
+         "-1": 0,
+         "0": 8,
+         "SILENT": 47,
+         "residual": 1672,
+         "conflict": 0
+        },
+        "character": {
+         "rows": 56,
+         "+1": 0,
+         "-1": 0,
+         "0": 0,
+         "SILENT": 0,
+         "residual": 3136,
+         "conflict": 0
+        },
+        "conj": {
+         "rows": 101,
+         "+1": 0,
+         "-1": 0,
+         "0": 0,
+         "SILENT": 0,
+         "residual": 5656,
+         "conflict": 0
+        },
+        "conjunction": {
+         "rows": 24,
+         "+1": 3,
+         "-1": 1,
+         "0": 32,
+         "SILENT": 188,
+         "residual": 1120,
+         "conflict": 0
+        },
+        "contraction": {
+         "rows": 23,
+         "+1": 0,
+         "-1": 0,
+         "0": 0,
+         "SILENT": 0,
+         "residual": 1288,
+         "conflict": 0
+        },
+        "demonstrative": {
+         "rows": 1,
+         "+1": 1,
+         "-1": 0,
+         "0": 0,
+         "SILENT": 0,
+         "residual": 55,
+         "conflict": 0
+        },
+        "det": {
+         "rows": 164,
+         "+1": 0,
+         "-1": 0,
+         "0": 0,
+         "SILENT": 0,
+         "residual": 9184,
+         "conflict": 0
+        },
+        "determiner": {
+         "rows": 25,
+         "+1": 0,
+         "-1": 0,
+         "0": 0,
+         "SILENT": 0,
+         "residual": 1400,
+         "conflict": 0
+        },
+        "infix": {
+         "rows": 1,
+         "+1": 0,
+         "-1": 0,
+         "0": 0,
+         "SILENT": 0,
+         "residual": 56,
+         "conflict": 0
+        },
+        "intj": {
+         "rows": 663,
+         "+1": 0,
+         "-1": 0,
+         "0": 0,
+         "SILENT": 0,
+         "residual": 37128,
+         "conflict": 0
+        },
+        "name": {
+         "rows": 23876,
+         "+1": 0,
+         "-1": 0,
+         "0": 0,
+         "SILENT": 0,
+         "residual": 1337056,
+         "conflict": 0
+        },
+        "noun": {
+         "rows": 208553,
+         "+1": 468,
+         "-1": 27,
+         "0": 273,
+         "SILENT": 1018,
+         "residual": 11677182,
+         "conflict": 0
+        },
+        "nsm_construction": {
+         "rows": 8,
+         "+1": 5,
+         "-1": 1,
+         "0": 32,
+         "SILENT": 186,
+         "residual": 224,
+         "conflict": 0
+        },
+        "nsm_lexical_unit": {
+         "rows": 21,
+         "+1": 17,
+         "-1": 4,
+         "0": 124,
+         "SILENT": 695,
+         "residual": 336,
+         "conflict": 0
+        },
+        "num": {
+         "rows": 107,
+         "+1": 0,
+         "-1": 0,
+         "0": 0,
+         "SILENT": 0,
+         "residual": 5992,
+         "conflict": 0
+        },
+        "particle": {
+         "rows": 43,
+         "+1": 2,
+         "-1": 0,
+         "0": 8,
+         "SILENT": 47,
+         "residual": 2351,
+         "conflict": 0
+        },
+        "phrase": {
+         "rows": 122,
+         "+1": 0,
+         "-1": 0,
+         "0": 0,
+         "SILENT": 0,
+         "residual": 6832,
+         "conflict": 0
+        },
+        "postp": {
+         "rows": 3,
+         "+1": 0,
+         "-1": 0,
+         "0": 0,
+         "SILENT": 0,
+         "residual": 168,
+         "conflict": 0
+        },
+        "prep": {
+         "rows": 356,
+         "+1": 0,
+         "-1": 0,
+         "0": 0,
+         "SILENT": 0,
+         "residual": 19936,
+         "conflict": 0
+        },
+        "prep_phrase": {
+         "rows": 10,
+         "+1": 0,
+         "-1": 0,
+         "0": 0,
+         "SILENT": 0,
+         "residual": 560,
+         "conflict": 0
+        },
+        "preposition": {
+         "rows": 42,
+         "+1": 2,
+         "-1": 3,
+         "0": 32,
+         "SILENT": 188,
+         "residual": 2127,
+         "conflict": 0
+        },
+        "pron": {
+         "rows": 344,
+         "+1": 2,
+         "-1": 0,
+         "0": 0,
+         "SILENT": 0,
+         "residual": 19262,
+         "conflict": 0
+        },
+        "pronoun": {
+         "rows": 58,
+         "+1": 58,
+         "-1": 0,
+         "0": 28,
+         "SILENT": 192,
+         "residual": 2970,
+         "conflict": 0
+        },
+        "punct": {
+         "rows": 1,
+         "+1": 0,
+         "-1": 0,
+         "0": 0,
+         "SILENT": 0,
+         "residual": 56,
+         "conflict": 0
+        },
+        "suffix": {
+         "rows": 1,
+         "+1": 0,
+         "-1": 0,
+         "0": 0,
+         "SILENT": 0,
+         "residual": 56,
+         "conflict": 0
+        },
+        "symbol": {
+         "rows": 82,
+         "+1": 0,
+         "-1": 0,
+         "0": 0,
+         "SILENT": 0,
+         "residual": 4592,
+         "conflict": 0
+        },
+        "verb": {
+         "rows": 96023,
+         "+1": 15174,
+         "-1": 218,
+         "0": 768184,
+         "SILENT": 2343,
+         "residual": 4591369,
+         "conflict": 0
+        }
+       },
+       "by_source": {
+        "gse": {
+         "rows": 2,
+         "+1": 1,
+         "-1": 0,
+         "0": 8,
+         "SILENT": 0,
+         "residual": 103,
+         "conflict": 0
+        },
+        "gse_closed_class": {
+         "rows": 213,
+         "+1": 76,
+         "-1": 4,
+         "0": 116,
+         "SILENT": 709,
+         "residual": 11023,
+         "conflict": 0
+        },
+        "nsm_chart": {
+         "rows": 29,
+         "+1": 22,
+         "-1": 5,
+         "0": 156,
+         "SILENT": 881,
+         "residual": 560,
+         "conflict": 0
+        },
+        "websters1913": {
+         "rows": 1,
+         "+1": 0,
+         "-1": 0,
+         "0": 0,
+         "SILENT": 0,
+         "residual": 56,
+         "conflict": 0
+        },
+        "wiktionary": {
+         "rows": 246240,
+         "+1": 11,
+         "-1": 0,
+         "0": 669920,
+         "SILENT": 0,
+         "residual": 13119509,
+         "conflict": 0
+        },
+        "wordnet": {
+         "rows": 155111,
+         "+1": 15661,
+         "-1": 269,
+         "0": 583889,
+         "SILENT": 3925,
+         "residual": 8082472,
+         "conflict": 0
+        }
+       }
+      },
+      "frequency": {
+       "1-500": {
+        "spellings": 500,
+        "definitions": 15028,
+        "mean_unresolved_banks": 51.84974713867447,
+        "mean_decided_banks": 4.150252861325526,
+        "mean_marginal_bits": 87.96954965968423
+       },
+       "501-1500": {
+        "spellings": 1000,
+        "definitions": 25440,
+        "mean_unresolved_banks": 52.17358490566038,
+        "mean_decided_banks": 3.8264150943396227,
+        "mean_marginal_bits": 88.4992481898788
+       },
+       "1501-5000": {
+        "spellings": 3500,
+        "definitions": 56654,
+        "mean_unresolved_banks": 52.5856426730681,
+        "mean_decided_banks": 3.4143573269319023,
+        "mean_marginal_bits": 89.15528689217182
+       },
+       "5001+": {
+        "spellings": 20402,
+        "definitions": 132300,
+        "mean_unresolved_banks": 52.62517006802721,
+        "mean_decided_banks": 3.3748299319727892,
+        "mean_marginal_bits": 89.21898639841473
+       },
+       "absent": {
+        "spellings": 41772,
+        "definitions": 172174,
+        "mean_unresolved_banks": 53.23528523470443,
+        "mean_decided_banks": 2.7647147652955733,
+        "mean_marginal_bits": 90.18449851522111
+       }
+      }
+     },
+     "interpolated": {
+      "H": {
+       "marginal_bits": 35236222.68168694,
+       "joint_bits": 35236222.68168695,
+       "marginal_bits_of_satisfiable": 35236222.68168694,
+       "exact": true,
+       "readings": 401596,
+       "readings_without_configuration": 0,
+       "readings_with_a_bound": 0,
+       "components": [
+        {
+         "banks": [
+          "I",
+          "YOU",
+          "SOMEONE",
+          "SOMETHING",
+          "PEOPLE",
+          "BODY",
+          "KIND",
+          "PART"
+         ],
+         "relations": [
+          "law:VERB_HEADS_NO_SUBSTANTIVE"
+         ],
+         "readings": 96023,
+         "legal_joint_states": 1,
+         "bounded": false
+        },
+        {
+         "banks": [
+          "I",
+          "YOU",
+          "SOMEONE",
+          "PEOPLE",
+          "BODY",
+          "KIND",
+          "PART"
+         ],
+         "relations": [
+          "law:MODIFIER_HEADS_NO_SUBSTANTIVE"
+         ],
+         "readings": 60657,
+         "legal_joint_states": 1,
+         "bounded": false
+        },
+        {
+         "banks": [
+          "GOOD",
+          "BIG"
+         ],
+         "relations": [
+          "law:SIZE_DESCRIPTOR_EXCLUDES_EVALUATION"
+         ],
+         "readings": 10,
+         "legal_joint_states": 10,
+         "bounded": false
+        },
+        {
+         "banks": [
+          "I",
+          "YOU",
+          "SOMEONE",
+          "PEOPLE",
+          "BODY",
+          "KIND",
+          "PART",
+          "FEEL"
+         ],
+         "relations": [
+          "law:FEELING_DENOTATUM_IS_NOT_A_CATEGORY",
+          "law:MODIFIER_HEADS_NO_SUBSTANTIVE"
+         ],
+         "readings": 8,
+         "legal_joint_states": 3,
+         "bounded": false
+        },
+        {
+         "banks": [
+          "GOOD",
+          "BIG"
+         ],
+         "relations": [
+          "law:EVALUATOR_EXCLUDES_SIZE"
+         ],
+         "readings": 5,
+         "legal_joint_states": 10,
+         "bounded": false
+        },
+        {
+         "banks": [
+          "I",
+          "YOU",
+          "SOMEONE",
+          "SOMETHING",
+          "PEOPLE",
+          "BODY",
+          "KIND",
+          "PART"
+         ],
+         "relations": [
+          "law:SUBSTANTIVE_HEAD_IS_ONE_HOT"
+         ],
+         "readings": 4,
+         "legal_joint_states": 8,
+         "bounded": false
+        },
+        {
+         "banks": [
+          "I",
+          "YOU",
+          "SOMEONE",
+          "PEOPLE",
+          "BODY",
+          "KIND",
+          "PART",
+          "THINK",
+          "WANT",
+          "FEEL",
+          "NOT"
+         ],
+         "relations": [
+          "law:FEELING_DENOTATUM_IS_NOT_A_CATEGORY",
+          "law:MODIFIER_HEADS_NO_SUBSTANTIVE",
+          "law:FEAR_AVERSION"
+         ],
+         "readings": 4,
+         "legal_joint_states": 73,
+         "bounded": false
+        },
+        {
+         "banks": [
+          "QUANTITY",
+          "WHEN"
+         ],
+         "relations": [
+          "law:QUANTIFIED_TIME_PORTMANTEAU"
+         ],
+         "readings": 4,
+         "legal_joint_states": 1,
+         "bounded": false
+        }
+       ]
+      },
+      "census": {
+       "rows": 401596,
+       "cells": 22489376,
+       "by_state": {
+        "+1": 278126,
+        "-1": 8591,
+        "0": 1424367,
+        "SILENT": 5755,
+        "residual": 20772537,
+        "conflict": 0
+       },
+       "by_bank": {
+        "I": {
+         "+1": 1,
+         "-1": 0,
+         "0": 156746,
+         "SILENT": 2,
+         "residual": 244847,
+         "conflict": 0
+        },
+        "YOU": {
+         "+1": 1,
+         "-1": 0,
+         "0": 156746,
+         "SILENT": 2,
+         "residual": 244847,
+         "conflict": 0
+        },
+        "SOMEONE": {
+         "+1": 13574,
+         "-1": 0,
+         "0": 173637,
+         "SILENT": 0,
+         "residual": 214385,
+         "conflict": 0
+        },
+        "SOMETHING": {
+         "+1": 26965,
+         "-1": 0,
+         "0": 170643,
+         "SILENT": 0,
+         "residual": 203988,
+         "conflict": 0
+        },
+        "PEOPLE": {
+         "+1": 507,
+         "-1": 0,
+         "0": 186819,
+         "SILENT": 0,
+         "residual": 214270,
+         "conflict": 0
+        },
+        "BODY": {
+         "+1": 2,
+         "-1": 0,
+         "0": 187034,
+         "SILENT": 0,
+         "residual": 214560,
+         "conflict": 0
+        },
+        "KIND": {
+         "+1": 4330,
+         "-1": 0,
+         "0": 186960,
+         "SILENT": 0,
+         "residual": 210306,
+         "conflict": 0
+        },
+        "PART": {
+         "+1": 8,
+         "-1": 0,
+         "0": 170636,
+         "SILENT": 0,
+         "residual": 230952,
+         "conflict": 0
+        },
+        "SAME": {
+         "+1": 1,
+         "-1": 1615,
+         "0": 0,
+         "SILENT": 124,
+         "residual": 399856,
+         "conflict": 0
+        },
+        "ONE": {
+         "+1": 4325,
+         "-1": 0,
+         "0": 0,
+         "SILENT": 123,
+         "residual": 397148,
+         "conflict": 0
+        },
+        "TWO": {
+         "+1": 4325,
+         "-1": 0,
+         "0": 0,
+         "SILENT": 123,
+         "residual": 397148,
+         "conflict": 0
+        },
+        "QUANTITY": {
+         "+1": 4330,
+         "-1": 0,
+         "0": 0,
+         "SILENT": 118,
+         "residual": 397148,
+         "conflict": 0
+        },
+        "GOOD": {
+         "+1": 57,
+         "-1": 1113,
+         "0": 27,
+         "SILENT": 114,
+         "residual": 400285,
+         "conflict": 0
+        },
+        "BIG": {
+         "+1": 147,
+         "-1": 76,
+         "0": 715,
+         "SILENT": 122,
+         "residual": 400536,
+         "conflict": 0
+        },
+        "THINK": {
+         "+1": 7879,
+         "-1": 0,
+         "0": 0,
+         "SILENT": 117,
+         "residual": 393600,
+         "conflict": 0
+        },
+        "KNOW": {
+         "+1": 4329,
+         "-1": 0,
+         "0": 0,
+         "SILENT": 111,
+         "residual": 397156,
+         "conflict": 0
+        },
+        "WANT": {
+         "+1": 4449,
+         "-1": 0,
+         "0": 0,
+         "SILENT": 111,
+         "residual": 397036,
+         "conflict": 0
+        },
+        "FEEL": {
+         "+1": 9435,
+         "-1": 0,
+         "0": 0,
+         "SILENT": 117,
+         "residual": 392044,
+         "conflict": 0
+        },
+        "SEE": {
+         "+1": 289,
+         "-1": 0,
+         "0": 0,
+         "SILENT": 121,
+         "residual": 401186,
+         "conflict": 0
+        },
+        "HEAR": {
+         "+1": 1107,
+         "-1": 0,
+         "0": 0,
+         "SILENT": 122,
+         "residual": 400367,
+         "conflict": 0
+        },
+        "INFER": {
+         "+1": 0,
+         "-1": 0,
+         "0": 0,
+         "SILENT": 126,
+         "residual": 401470,
+         "conflict": 0
+        },
+        "SAY": {
+         "+1": 6450,
+         "-1": 0,
+         "0": 0,
+         "SILENT": 125,
+         "residual": 395021,
+         "conflict": 0
+        },
+        "WORDS": {
+         "+1": 4324,
+         "-1": 0,
+         "0": 13691,
+         "SILENT": 114,
+         "residual": 383467,
+         "conflict": 0
+        },
+        "DO": {
+         "+1": 38036,
+         "-1": 0,
+         "0": 0,
+         "SILENT": 104,
+         "residual": 363456,
+         "conflict": 0
+        },
+        "HAPPEN": {
+         "+1": 16506,
+         "-1": 0,
+         "0": 0,
+         "SILENT": 105,
+         "residual": 384985,
+         "conflict": 0
+        },
+        "MOVE": {
+         "+1": 18167,
+         "-1": 0,
+         "0": 292,
+         "SILENT": 115,
+         "residual": 383022,
+         "conflict": 0
+        },
+        "BE": {
+         "+1": 192,
+         "-1": 0,
+         "0": 0,
+         "SILENT": 126,
+         "residual": 401278,
+         "conflict": 0
+        },
+        "HAVE": {
+         "+1": 5132,
+         "-1": 0,
+         "0": 0,
+         "SILENT": 126,
+         "residual": 396338,
+         "conflict": 0
+        },
+        "EXIST": {
+         "+1": 10600,
+         "-1": 0,
+         "0": 0,
+         "SILENT": 125,
+         "residual": 390871,
+         "conflict": 0
+        },
+        "ALIVE": {
+         "+1": 21245,
+         "-1": 359,
+         "0": 16684,
+         "SILENT": 116,
+         "residual": 363192,
+         "conflict": 0
+        },
+        "MOMENT": {
+         "+1": 1,
+         "-1": 0,
+         "0": 0,
+         "SILENT": 125,
+         "residual": 401470,
+         "conflict": 0
+        },
+        "WHEN": {
+         "+1": 5041,
+         "-1": 0,
+         "0": 2746,
+         "SILENT": 117,
+         "residual": 393692,
+         "conflict": 0
+        },
+        "LONG_TIME": {
+         "+1": 1,
+         "-1": 193,
+         "0": 0,
+         "SILENT": 124,
+         "residual": 401278,
+         "conflict": 0
+        },
+        "BEFORE": {
+         "+1": 1,
+         "-1": 1,
+         "0": 0,
+         "SILENT": 124,
+         "residual": 401470,
+         "conflict": 0
+        },
+        "THEN": {
+         "+1": 0,
+         "-1": 181,
+         "0": 0,
+         "SILENT": 117,
+         "residual": 401298,
+         "conflict": 0
+        },
+        "START": {
+         "+1": 177,
+         "-1": 494,
+         "0": 0,
+         "SILENT": 126,
+         "residual": 400799,
+         "conflict": 0
+        },
+        "WHERE": {
+         "+1": 7072,
+         "-1": 0,
+         "0": 699,
+         "SILENT": 125,
+         "residual": 393700,
+         "conflict": 0
+        },
+        "HERE": {
+         "+1": 181,
+         "-1": 0,
+         "0": 0,
+         "SILENT": 125,
+         "residual": 401290,
+         "conflict": 0
+        },
+        "SIDE": {
+         "+1": 1774,
+         "-1": 0,
+         "0": 0,
+         "SILENT": 125,
+         "residual": 399697,
+         "conflict": 0
+        },
+        "TOUCH": {
+         "+1": 7450,
+         "-1": 0,
+         "0": 292,
+         "SILENT": 115,
+         "residual": 393739,
+         "conflict": 0
+        },
+        "ABOVE": {
+         "+1": 918,
+         "-1": 182,
+         "0": 0,
+         "SILENT": 124,
+         "residual": 400372,
+         "conflict": 0
+        },
+        "FAR": {
+         "+1": 39,
+         "-1": 44,
+         "0": 0,
+         "SILENT": 124,
+         "residual": 401389,
+         "conflict": 0
+        },
+        "OUTSIDE": {
+         "+1": 0,
+         "-1": 4323,
+         "0": 0,
+         "SILENT": 125,
+         "residual": 397148,
+         "conflict": 0
+        },
+        "TOWARD": {
+         "+1": 0,
+         "-1": 0,
+         "0": 0,
+         "SILENT": 126,
+         "residual": 401470,
+         "conflict": 0
+        },
+        "WITH": {
+         "+1": 0,
+         "-1": 0,
+         "0": 0,
+         "SILENT": 126,
+         "residual": 401470,
+         "conflict": 0
+        },
+        "NOT": {
+         "+1": 4333,
+         "-1": 0,
+         "0": 0,
+         "SILENT": 117,
+         "residual": 397146,
+         "conflict": 0
+        },
+        "MAYBE": {
+         "+1": 5,
+         "-1": 0,
+         "0": 0,
+         "SILENT": 117,
+         "residual": 401474,
+         "conflict": 0
+        },
+        "CAN": {
+         "+1": 4333,
+         "-1": 0,
+         "0": 0,
+         "SILENT": 117,
+         "residual": 397146,
+         "conflict": 0
+        },
+        "MUST": {
+         "+1": 2,
+         "-1": 0,
+         "0": 0,
+         "SILENT": 118,
+         "residual": 401476,
+         "conflict": 0
+        },
+        "BECAUSE": {
+         "+1": 4331,
+         "-1": 0,
+         "0": 0,
+         "SILENT": 117,
+         "residual": 397148,
+         "conflict": 0
+        },
+        "CAUSE": {
+         "+1": 21621,
+         "-1": 0,
+         "0": 0,
+         "SILENT": 126,
+         "residual": 379849,
+         "conflict": 0
+        },
+        "IF": {
+         "+1": 4323,
+         "-1": 0,
+         "0": 0,
+         "SILENT": 117,
+         "residual": 397156,
+         "conflict": 0
+        },
+        "LIKE": {
+         "+1": 4331,
+         "-1": 0,
+         "0": 0,
+         "SILENT": 117,
+         "residual": 397148,
+         "conflict": 0
+        },
+        "TRUE": {
+         "+1": 3,
+         "-1": 10,
+         "0": 0,
+         "SILENT": 123,
+         "residual": 401460,
+         "conflict": 0
+        },
+        "INTENSITY": {
+         "+1": 5476,
+         "-1": 0,
+         "0": 0,
+         "SILENT": 103,
+         "residual": 396017,
+         "conflict": 0
+        },
+        "CERTAINTY": {
+         "+1": 0,
+         "-1": 0,
+         "0": 0,
+         "SILENT": 126,
+         "residual": 401470,
+         "conflict": 0
+        }
+       },
+       "by_pos": {
+        "adj": {
+         "rows": 60669,
+         "+1": 2504,
+         "-1": 1238,
+         "0": 485391,
+         "SILENT": 757,
+         "residual": 2907574,
+         "conflict": 0
+        },
+        "adv": {
+         "rows": 10179,
+         "+1": 10,
+         "-1": 0,
+         "0": 16,
+         "SILENT": 94,
+         "residual": 569904,
+         "conflict": 0
+        },
+        "article": {
+         "rows": 9,
+         "+1": 0,
+         "-1": 0,
+         "0": 0,
+         "SILENT": 0,
+         "residual": 504,
+         "conflict": 0
+        },
+        "auxiliary": {
+         "rows": 31,
+         "+1": 9,
+         "-1": 0,
+         "0": 8,
+         "SILENT": 47,
+         "residual": 1672,
+         "conflict": 0
+        },
+        "character": {
+         "rows": 56,
+         "+1": 0,
+         "-1": 0,
+         "0": 0,
+         "SILENT": 0,
+         "residual": 3136,
+         "conflict": 0
+        },
+        "conj": {
+         "rows": 101,
+         "+1": 0,
+         "-1": 0,
+         "0": 0,
+         "SILENT": 0,
+         "residual": 5656,
+         "conflict": 0
+        },
+        "conjunction": {
+         "rows": 24,
+         "+1": 3,
+         "-1": 1,
+         "0": 32,
+         "SILENT": 188,
+         "residual": 1120,
+         "conflict": 0
+        },
+        "contraction": {
+         "rows": 23,
+         "+1": 0,
+         "-1": 0,
+         "0": 0,
+         "SILENT": 0,
+         "residual": 1288,
+         "conflict": 0
+        },
+        "demonstrative": {
+         "rows": 1,
+         "+1": 1,
+         "-1": 0,
+         "0": 0,
+         "SILENT": 0,
+         "residual": 55,
+         "conflict": 0
+        },
+        "det": {
+         "rows": 164,
+         "+1": 0,
+         "-1": 0,
+         "0": 0,
+         "SILENT": 0,
+         "residual": 9184,
+         "conflict": 0
+        },
+        "determiner": {
+         "rows": 25,
+         "+1": 0,
+         "-1": 0,
+         "0": 0,
+         "SILENT": 0,
+         "residual": 1400,
+         "conflict": 0
+        },
+        "infix": {
+         "rows": 1,
+         "+1": 0,
+         "-1": 0,
+         "0": 0,
+         "SILENT": 0,
+         "residual": 56,
+         "conflict": 0
+        },
+        "intj": {
+         "rows": 663,
+         "+1": 0,
+         "-1": 0,
+         "0": 0,
+         "SILENT": 0,
+         "residual": 37128,
+         "conflict": 0
+        },
+        "name": {
+         "rows": 23876,
+         "+1": 0,
+         "-1": 0,
+         "0": 0,
+         "SILENT": 0,
+         "residual": 1337056,
+         "conflict": 0
+        },
+        "noun": {
+         "rows": 208553,
+         "+1": 196445,
+         "-1": 6527,
+         "0": 170512,
+         "SILENT": 1018,
+         "residual": 11304466,
+         "conflict": 0
+        },
+        "nsm_construction": {
+         "rows": 8,
+         "+1": 5,
+         "-1": 1,
+         "0": 32,
+         "SILENT": 186,
+         "residual": 224,
+         "conflict": 0
+        },
+        "nsm_lexical_unit": {
+         "rows": 21,
+         "+1": 17,
+         "-1": 4,
+         "0": 124,
+         "SILENT": 695,
+         "residual": 336,
+         "conflict": 0
+        },
+        "num": {
+         "rows": 107,
+         "+1": 0,
+         "-1": 0,
+         "0": 0,
+         "SILENT": 0,
+         "residual": 5992,
+         "conflict": 0
+        },
+        "particle": {
+         "rows": 43,
+         "+1": 2,
+         "-1": 0,
+         "0": 8,
+         "SILENT": 47,
+         "residual": 2351,
+         "conflict": 0
+        },
+        "phrase": {
+         "rows": 122,
+         "+1": 0,
+         "-1": 0,
+         "0": 0,
+         "SILENT": 0,
+         "residual": 6832,
+         "conflict": 0
+        },
+        "postp": {
+         "rows": 3,
+         "+1": 0,
+         "-1": 0,
+         "0": 0,
+         "SILENT": 0,
+         "residual": 168,
+         "conflict": 0
+        },
+        "prep": {
+         "rows": 356,
+         "+1": 0,
+         "-1": 0,
+         "0": 0,
+         "SILENT": 0,
+         "residual": 19936,
+         "conflict": 0
+        },
+        "prep_phrase": {
+         "rows": 10,
+         "+1": 0,
+         "-1": 0,
+         "0": 0,
+         "SILENT": 0,
+         "residual": 560,
+         "conflict": 0
+        },
+        "preposition": {
+         "rows": 42,
+         "+1": 2,
+         "-1": 3,
+         "0": 32,
+         "SILENT": 188,
+         "residual": 2127,
+         "conflict": 0
+        },
+        "pron": {
+         "rows": 344,
+         "+1": 3,
+         "-1": 0,
+         "0": 0,
+         "SILENT": 0,
+         "residual": 19261,
+         "conflict": 0
+        },
+        "pronoun": {
+         "rows": 58,
+         "+1": 58,
+         "-1": 0,
+         "0": 28,
+         "SILENT": 192,
+         "residual": 2970,
+         "conflict": 0
+        },
+        "punct": {
+         "rows": 1,
+         "+1": 0,
+         "-1": 0,
+         "0": 0,
+         "SILENT": 0,
+         "residual": 56,
+         "conflict": 0
+        },
+        "suffix": {
+         "rows": 1,
+         "+1": 0,
+         "-1": 0,
+         "0": 0,
+         "SILENT": 0,
+         "residual": 56,
+         "conflict": 0
+        },
+        "symbol": {
+         "rows": 82,
+         "+1": 0,
+         "-1": 0,
+         "0": 0,
+         "SILENT": 0,
+         "residual": 4592,
+         "conflict": 0
+        },
+        "verb": {
+         "rows": 96023,
+         "+1": 79067,
+         "-1": 817,
+         "0": 768184,
+         "SILENT": 2343,
+         "residual": 4526877,
+         "conflict": 0
+        }
+       },
+       "by_source": {
+        "gse": {
+         "rows": 2,
+         "+1": 1,
+         "-1": 0,
+         "0": 8,
+         "SILENT": 0,
+         "residual": 103,
+         "conflict": 0
+        },
+        "gse_closed_class": {
+         "rows": 213,
+         "+1": 76,
+         "-1": 4,
+         "0": 116,
+         "SILENT": 709,
+         "residual": 11023,
+         "conflict": 0
+        },
+        "nsm_chart": {
+         "rows": 29,
+         "+1": 22,
+         "-1": 5,
+         "0": 156,
+         "SILENT": 881,
+         "residual": 560,
+         "conflict": 0
+        },
+        "websters1913": {
+         "rows": 1,
+         "+1": 2,
+         "-1": 0,
+         "0": 0,
+         "SILENT": 0,
+         "residual": 54,
+         "conflict": 0
+        },
+        "wiktionary": {
+         "rows": 246240,
+         "+1": 87099,
+         "-1": 3479,
+         "0": 719897,
+         "SILENT": 60,
+         "residual": 12978905,
+         "conflict": 0
+        },
+        "wordnet": {
+         "rows": 155111,
+         "+1": 190926,
+         "-1": 5103,
+         "0": 704190,
+         "SILENT": 4105,
+         "residual": 7781892,
+         "conflict": 0
+        }
+       }
+      },
+      "frequency": {
+       "1-500": {
+        "spellings": 500,
+        "definitions": 15028,
+        "mean_unresolved_banks": 51.304764439712535,
+        "mean_decided_banks": 4.695235560287464,
+        "mean_marginal_bits": 87.08522501366548
+       },
+       "501-1500": {
+        "spellings": 1000,
+        "definitions": 25440,
+        "mean_unresolved_banks": 51.44795597484277,
+        "mean_decided_banks": 4.552044025157232,
+        "mean_marginal_bits": 87.3202311276918
+       },
+       "1501-5000": {
+        "spellings": 3500,
+        "definitions": 56654,
+        "mean_unresolved_banks": 51.74953224838493,
+        "mean_decided_banks": 4.250467751615067,
+        "mean_marginal_bits": 87.79461121493493
+       },
+       "5001+": {
+        "spellings": 20402,
+        "definitions": 132300,
+        "mean_unresolved_banks": 51.616621315192745,
+        "mean_decided_banks": 4.383378684807257,
+        "mean_marginal_bits": 87.57539939804913
+       },
+       "absent": {
+        "spellings": 41772,
+        "definitions": 172174,
+        "mean_unresolved_banks": 51.87772834458164,
+        "mean_decided_banks": 4.122271655418356,
+        "mean_marginal_bits": 87.96878736719991
+       }
+      }
+     }
+    },
+    "rules": {
+     "rules": [
+      {
+       "rule": "lens:VN_EVENT_MOTION",
+       "banks": [
+        "MOVE"
+       ],
+       "scope_readings": 796,
+       "cells_narrowed": 0,
+       "cells_decided": 0,
+       "decided_states": {},
+       "marginal_bits": 0.0,
+       "kappa_joint_bits": 0.0,
+       "readings_it_leaves_without_configuration": 0
+      },
+      {
+       "rule": "lens:VN_EVENT_CONTACT",
+       "banks": [
+        "TOUCH"
+       ],
+       "scope_readings": 143,
+       "cells_narrowed": 142,
+       "cells_decided": 142,
+       "decided_states": {
+        "+1": 142
+       },
+       "marginal_bits": 225.06467510240327,
+       "kappa_joint_bits": 225.06467510240398,
+       "readings_it_leaves_without_configuration": 0
+      },
+      {
+       "rule": "lens:VN_AFFECTIVE_STATE",
+       "banks": [
+        "FEEL"
+       ],
+       "scope_readings": 88,
+       "cells_narrowed": 88,
+       "cells_decided": 88,
+       "decided_states": {
+        "+1": 88
+       },
+       "marginal_bits": 139.47670006346016,
+       "kappa_joint_bits": 139.4767000634622,
+       "readings_it_leaves_without_configuration": 0
+      },
+      {
+       "rule": "lens:VN_DESIRE",
+       "banks": [
+        "WANT"
+       ],
+       "scope_readings": 23,
+       "cells_narrowed": 21,
+       "cells_decided": 21,
+       "decided_states": {
+        "+1": 21
+       },
+       "marginal_bits": 33.284212515144645,
+       "kappa_joint_bits": 33.28421251514439,
+       "readings_it_leaves_without_configuration": 0
+      },
+      {
+       "rule": "lens:VN_VITALITY",
+       "banks": [
+        "ALIVE"
+       ],
+       "scope_readings": 16,
+       "cells_narrowed": 16,
+       "cells_decided": 16,
+       "decided_states": {
+        "-1": 16
+       },
+       "marginal_bits": 31.999999999999773,
+       "kappa_joint_bits": 32.0,
+       "readings_it_leaves_without_configuration": 0
+      },
+      {
+       "rule": "lens:VN_EXISTENCE",
+       "banks": [
+        "EXIST"
+       ],
+       "scope_readings": 177,
+       "cells_narrowed": 177,
+       "cells_decided": 177,
+       "decided_states": {
+        "+1": 177
+       },
+       "marginal_bits": 280.53836262764344,
+       "kappa_joint_bits": 280.53836262764395,
+       "readings_it_leaves_without_configuration": 0
+      },
+      {
+       "rule": "lens:VN_POSSESSION",
+       "banks": [
+        "HAVE"
+       ],
+       "scope_readings": 259,
+       "cells_narrowed": 259,
+       "cells_decided": 259,
+       "decided_states": {
+        "+1": 259
+       },
+       "marginal_bits": 410.50528768678123,
+       "kappa_joint_bits": 410.5052876867807,
+       "readings_it_leaves_without_configuration": 0
+      },
+      {
+       "rule": "lens:VN_BEGIN",
+       "banks": [
+        "START"
+       ],
+       "scope_readings": 17,
+       "cells_narrowed": 17,
+       "cells_decided": 17,
+       "decided_states": {
+        "+1": 17
+       },
+       "marginal_bits": 34.0,
+       "kappa_joint_bits": 34.0,
+       "readings_it_leaves_without_configuration": 0
+      },
+      {
+       "rule": "lens:VN_END",
+       "banks": [
+        "START"
+       ],
+       "scope_readings": 22,
+       "cells_narrowed": 22,
+       "cells_decided": 22,
+       "decided_states": {
+        "-1": 22
+       },
+       "marginal_bits": 44.0,
+       "kappa_joint_bits": 44.0,
+       "readings_it_leaves_without_configuration": 0
+      },
+      {
+       "rule": "lens:VN_CAUSATION",
+       "banks": [
+        "DO"
+       ],
+       "scope_readings": 1023,
+       "cells_narrowed": 1023,
+       "cells_decided": 1023,
+       "decided_states": {
+        "+1": 1023
+       },
+       "marginal_bits": 1621.4166382377443,
+       "kappa_joint_bits": 1621.4166382377457,
+       "readings_it_leaves_without_configuration": 0
+      },
+      {
+       "rule": "lens:VN_CAUSATION",
+       "banks": [
+        "CAUSE"
+       ],
+       "scope_readings": 1025,
+       "cells_narrowed": 1025,
+       "cells_decided": 1025,
+       "decided_states": {
+        "+1": 1025
+       },
+       "marginal_bits": 1624.5865632391797,
+       "kappa_joint_bits": 1624.5865632391883,
+       "readings_it_leaves_without_configuration": 0
+      },
+      {
+       "rule": "lens:USAS_VERB_MOVING",
+       "banks": [
+        "MOVE"
+       ],
+       "scope_readings": 1,
+       "cells_narrowed": 1,
+       "cells_decided": 1,
+       "decided_states": {
+        "+1": 1
+       },
+       "marginal_bits": 1.5849625007211614,
+       "kappa_joint_bits": 1.5849625007211614,
+       "readings_it_leaves_without_configuration": 0
+      },
+      {
+       "rule": "lens:USAS_VERB_FEELING",
+       "banks": [
+        "FEEL"
+       ],
+       "scope_readings": 3,
+       "cells_narrowed": 3,
+       "cells_decided": 3,
+       "decided_states": {
+        "+1": 3
+       },
+       "marginal_bits": 4.754887502163484,
+       "kappa_joint_bits": 4.754887502163484,
+       "readings_it_leaves_without_configuration": 0
+      },
+      {
+       "rule": "lens:USAS_VERB_LIFE_POLE",
+       "banks": [
+        "ALIVE"
+       ],
+       "scope_readings": 1,
+       "cells_narrowed": 1,
+       "cells_decided": 1,
+       "decided_states": {
+        "-1": 1
+       },
+       "marginal_bits": 2.0,
+       "kappa_joint_bits": 2.0,
+       "readings_it_leaves_without_configuration": 0
+      },
+      {
+       "rule": "lens:USAS_VERB_SPEECH",
+       "banks": [
+        "SAY"
+       ],
+       "scope_readings": 3,
+       "cells_narrowed": 3,
+       "cells_decided": 3,
+       "decided_states": {
+        "+1": 3
+       },
+       "marginal_bits": 4.754887502163456,
+       "kappa_joint_bits": 4.754887502163484,
+       "readings_it_leaves_without_configuration": 0
+      },
+      {
+       "rule": "nsm:G18:224-273",
+       "banks": [
+        "SOMETHING"
+       ],
+       "scope_readings": 1,
+       "cells_narrowed": 1,
+       "cells_decided": 1,
+       "decided_states": {
+        "+1": 1
+       },
+       "marginal_bits": 1.5849625007211614,
+       "kappa_joint_bits": 1.5849625007211614,
+       "readings_it_leaves_without_configuration": 0
+      },
+      {
+       "rule": "nsm:G18:224-273",
+       "banks": [
+        "SAME"
+       ],
+       "scope_readings": 1,
+       "cells_narrowed": 1,
+       "cells_decided": 1,
+       "decided_states": {
+        "-1": 1
+       },
+       "marginal_bits": 2.0,
+       "kappa_joint_bits": 2.0,
+       "readings_it_leaves_without_configuration": 0
+      },
+      {
+       "rule": "nsm:G18:224-273",
+       "banks": [
+        "ONE"
+       ],
+       "scope_readings": 1,
+       "cells_narrowed": 1,
+       "cells_decided": 1,
+       "decided_states": {
+        "+1": 1
+       },
+       "marginal_bits": 1.5849625007211614,
+       "kappa_joint_bits": 1.5849625007211614,
+       "readings_it_leaves_without_configuration": 0
+      },
+      {
+       "rule": "nsm:G18:224-273",
+       "banks": [
+        "TWO"
+       ],
+       "scope_readings": 1,
+       "cells_narrowed": 1,
+       "cells_decided": 1,
+       "decided_states": {
+        "+1": 1
+       },
+       "marginal_bits": 1.5849625007211614,
+       "kappa_joint_bits": 1.5849625007211614,
+       "readings_it_leaves_without_configuration": 0
+      },
+      {
+       "rule": "nsm:G18:224-273",
+       "banks": [
+        "QUANTITY"
+       ],
+       "scope_readings": 1,
+       "cells_narrowed": 1,
+       "cells_decided": 1,
+       "decided_states": {
+        "+1": 1
+       },
+       "marginal_bits": 1.5849625007211614,
+       "kappa_joint_bits": 1.5849625007211614,
+       "readings_it_leaves_without_configuration": 0
+      },
+      {
+       "rule": "nsm:G18:224-273",
+       "banks": [
+        "BIG"
+       ],
+       "scope_readings": 1,
+       "cells_narrowed": 1,
+       "cells_decided": 0,
+       "decided_states": {},
+       "marginal_bits": 1.0,
+       "kappa_joint_bits": 1.0,
+       "readings_it_leaves_without_configuration": 0
+      },
+      {
+       "rule": "nsm:G18:224-273",
+       "banks": [
+        "THINK"
+       ],
+       "scope_readings": 1,
+       "cells_narrowed": 1,
+       "cells_decided": 1,
+       "decided_states": {
+        "+1": 1
+       },
+       "marginal_bits": 1.5849625007211614,
+       "kappa_joint_bits": 1.5849625007211614,
+       "readings_it_leaves_without_configuration": 0
+      },
+      {
+       "rule": "nsm:G18:224-273",
+       "banks": [
+        "KNOW"
+       ],
+       "scope_readings": 1,
+       "cells_narrowed": 1,
+       "cells_decided": 1,
+       "decided_states": {
+        "+1": 1
+       },
+       "marginal_bits": 1.5849625007211614,
+       "kappa_joint_bits": 1.5849625007211614,
+       "readings_it_leaves_without_configuration": 0
+      },
+      {
+       "rule": "nsm:G18:224-273",
+       "banks": [
+        "WANT"
+       ],
+       "scope_readings": 1,
+       "cells_narrowed": 1,
+       "cells_decided": 1,
+       "decided_states": {
+        "+1": 1
+       },
+       "marginal_bits": 1.5849625007211614,
+       "kappa_joint_bits": 1.5849625007211614,
+       "readings_it_leaves_without_configuration": 0
+      },
+      {
+       "rule": "nsm:G18:224-273",
+       "banks": [
+        "FEEL"
+       ],
+       "scope_readings": 1,
+       "cells_narrowed": 1,
+       "cells_decided": 1,
+       "decided_states": {
+        "+1": 1
+       },
+       "marginal_bits": 1.5849625007211614,
+       "kappa_joint_bits": 1.5849625007211614,
+       "readings_it_leaves_without_configuration": 0
+      },
+      {
+       "rule": "nsm:G18:224-273",
+       "banks": [
+        "HEAR"
+       ],
+       "scope_readings": 1,
+       "cells_narrowed": 1,
+       "cells_decided": 1,
+       "decided_states": {
+        "+1": 1
+       },
+       "marginal_bits": 1.5849625007211614,
+       "kappa_joint_bits": 1.5849625007211614,
+       "readings_it_leaves_without_configuration": 0
+      },
+      {
+       "rule": "nsm:G18:224-273",
+       "banks": [
+        "SAY"
+       ],
+       "scope_readings": 1,
+       "cells_narrowed": 1,
+       "cells_decided": 1,
+       "decided_states": {
+        "+1": 1
+       },
+       "marginal_bits": 1.5849625007211614,
+       "kappa_joint_bits": 1.5849625007211614,
+       "readings_it_leaves_without_configuration": 0
+      },
+      {
+       "rule": "nsm:G18:224-273",
+       "banks": [
+        "DO"
+       ],
+       "scope_readings": 1,
+       "cells_narrowed": 1,
+       "cells_decided": 1,
+       "decided_states": {
+        "+1": 1
+       },
+       "marginal_bits": 1.5849625007211614,
+       "kappa_joint_bits": 1.5849625007211614,
+       "readings_it_leaves_without_configuration": 0
+      },
+      {
+       "rule": "nsm:G18:224-273",
+       "banks": [
+        "MOVE"
+       ],
+       "scope_readings": 1,
+       "cells_narrowed": 1,
+       "cells_decided": 1,
+       "decided_states": {
+        "+1": 1
+       },
+       "marginal_bits": 1.5849625007211614,
+       "kappa_joint_bits": 1.5849625007211614,
+       "readings_it_leaves_without_configuration": 0
+      },
+      {
+       "rule": "nsm:G18:224-273",
+       "banks": [
+        "EXIST"
+       ],
+       "scope_readings": 1,
+       "cells_narrowed": 1,
+       "cells_decided": 1,
+       "decided_states": {
+        "+1": 1
+       },
+       "marginal_bits": 1.5849625007211614,
+       "kappa_joint_bits": 1.5849625007211614,
+       "readings_it_leaves_without_configuration": 0
+      },
+      {
+       "rule": "nsm:G18:224-273",
+       "banks": [
+        "ALIVE"
+       ],
+       "scope_readings": 1,
+       "cells_narrowed": 1,
+       "cells_decided": 1,
+       "decided_states": {
+        "+1": 1
+       },
+       "marginal_bits": 2.0,
+       "kappa_joint_bits": 2.0,
+       "readings_it_leaves_without_configuration": 0
+      },
+      {
+       "rule": "nsm:G18:224-273",
+       "banks": [
+        "WHEN"
+       ],
+       "scope_readings": 1,
+       "cells_narrowed": 1,
+       "cells_decided": 1,
+       "decided_states": {
+        "+1": 1
+       },
+       "marginal_bits": 1.5849625007211614,
+       "kappa_joint_bits": 1.5849625007211614,
+       "readings_it_leaves_without_configuration": 0
+      },
+      {
+       "rule": "nsm:G18:224-273",
+       "banks": [
+        "WHERE"
+       ],
+       "scope_readings": 1,
+       "cells_narrowed": 1,
+       "cells_decided": 1,
+       "decided_states": {
+        "+1": 1
+       },
+       "marginal_bits": 1.5849625007211614,
+       "kappa_joint_bits": 1.5849625007211614,
+       "readings_it_leaves_without_configuration": 0
+      },
+      {
+       "rule": "nsm:G18:224-273",
+       "banks": [
+        "SIDE"
+       ],
+       "scope_readings": 1,
+       "cells_narrowed": 1,
+       "cells_decided": 1,
+       "decided_states": {
+        "+1": 1
+       },
+       "marginal_bits": 1.5849625007211614,
+       "kappa_joint_bits": 1.5849625007211614,
+       "readings_it_leaves_without_configuration": 0
+      },
+      {
+       "rule": "nsm:G18:224-273",
+       "banks": [
+        "ABOVE"
+       ],
+       "scope_readings": 1,
+       "cells_narrowed": 1,
+       "cells_decided": 1,
+       "decided_states": {
+        "+1": 1
+       },
+       "marginal_bits": 2.0,
+       "kappa_joint_bits": 2.0,
+       "readings_it_leaves_without_configuration": 0
+      },
+      {
+       "rule": "nsm:G18:224-273",
+       "banks": [
+        "OUTSIDE"
+       ],
+       "scope_readings": 1,
+       "cells_narrowed": 1,
+       "cells_decided": 1,
+       "decided_states": {
+        "-1": 1
+       },
+       "marginal_bits": 2.0,
+       "kappa_joint_bits": 2.0,
+       "readings_it_leaves_without_configuration": 0
+      },
+      {
+       "rule": "nsm:G18:224-273",
+       "banks": [
+        "NOT"
+       ],
+       "scope_readings": 1,
+       "cells_narrowed": 1,
+       "cells_decided": 1,
+       "decided_states": {
+        "+1": 1
+       },
+       "marginal_bits": 1.5849625007211614,
+       "kappa_joint_bits": 1.5849625007211614,
+       "readings_it_leaves_without_configuration": 0
+      },
+      {
+       "rule": "nsm:G18:224-273",
+       "banks": [
+        "CAN"
+       ],
+       "scope_readings": 1,
+       "cells_narrowed": 1,
+       "cells_decided": 1,
+       "decided_states": {
+        "+1": 1
+       },
+       "marginal_bits": 1.5849625007211614,
+       "kappa_joint_bits": 1.5849625007211614,
+       "readings_it_leaves_without_configuration": 0
+      },
+      {
+       "rule": "nsm:G18:224-273",
+       "banks": [
+        "BECAUSE"
+       ],
+       "scope_readings": 1,
+       "cells_narrowed": 1,
+       "cells_decided": 1,
+       "decided_states": {
+        "+1": 1
+       },
+       "marginal_bits": 1.5849625007211614,
+       "kappa_joint_bits": 1.5849625007211614,
+       "readings_it_leaves_without_configuration": 0
+      },
+      {
+       "rule": "nsm:G18:224-273",
+       "banks": [
+        "LIKE"
+       ],
+       "scope_readings": 1,
+       "cells_narrowed": 1,
+       "cells_decided": 1,
+       "decided_states": {
+        "+1": 1
+       },
+       "marginal_bits": 1.5849625007211614,
+       "kappa_joint_bits": 1.5849625007211614,
+       "readings_it_leaves_without_configuration": 0
+      },
+      {
+       "rule": "nsm:G18:224-273",
+       "banks": [
+        "INTENSITY"
+       ],
+       "scope_readings": 1,
+       "cells_narrowed": 1,
+       "cells_decided": 1,
+       "decided_states": {
+        "+1": 1
+       },
+       "marginal_bits": 1.5849625007211614,
+       "kappa_joint_bits": 1.5849625007211614,
+       "readings_it_leaves_without_configuration": 0
+      },
+      {
+       "rule": "nsm:G18:289-328",
+       "banks": [
+        "SOMETHING"
+       ],
+       "scope_readings": 1,
+       "cells_narrowed": 1,
+       "cells_decided": 1,
+       "decided_states": {
+        "+1": 1
+       },
+       "marginal_bits": 1.5849625007211614,
+       "kappa_joint_bits": 1.5849625007211614,
+       "readings_it_leaves_without_configuration": 0
+      },
+      {
+       "rule": "nsm:G18:289-328",
+       "banks": [
+        "SAME"
+       ],
+       "scope_readings": 1,
+       "cells_narrowed": 1,
+       "cells_decided": 1,
+       "decided_states": {
+        "-1": 1
+       },
+       "marginal_bits": 2.0,
+       "kappa_joint_bits": 2.0,
+       "readings_it_leaves_without_configuration": 0
+      },
+      {
+       "rule": "nsm:G18:289-328",
+       "banks": [
+        "ONE"
+       ],
+       "scope_readings": 1,
+       "cells_narrowed": 1,
+       "cells_decided": 1,
+       "decided_states": {
+        "+1": 1
+       },
+       "marginal_bits": 1.5849625007211614,
+       "kappa_joint_bits": 1.5849625007211614,
+       "readings_it_leaves_without_configuration": 0
+      },
+      {
+       "rule": "nsm:G18:289-328",
+       "banks": [
+        "TWO"
+       ],
+       "scope_readings": 1,
+       "cells_narrowed": 1,
+       "cells_decided": 1,
+       "decided_states": {
+        "+1": 1
+       },
+       "marginal_bits": 1.5849625007211614,
+       "kappa_joint_bits": 1.5849625007211614,
+       "readings_it_leaves_without_configuration": 0
+      },
+      {
+       "rule": "nsm:G18:289-328",
+       "banks": [
+        "QUANTITY"
+       ],
+       "scope_readings": 1,
+       "cells_narrowed": 1,
+       "cells_decided": 1,
+       "decided_states": {
+        "+1": 1
+       },
+       "marginal_bits": 1.5849625007211614,
+       "kappa_joint_bits": 1.5849625007211614,
+       "readings_it_leaves_without_configuration": 0
+      },
+      {
+       "rule": "nsm:G18:289-328",
+       "banks": [
+        "BIG"
+       ],
+       "scope_readings": 1,
+       "cells_narrowed": 1,
+       "cells_decided": 0,
+       "decided_states": {},
+       "marginal_bits": 1.0,
+       "kappa_joint_bits": 1.0,
+       "readings_it_leaves_without_configuration": 0
+      },
+      {
+       "rule": "nsm:G18:289-328",
+       "banks": [
+        "WANT"
+       ],
+       "scope_readings": 1,
+       "cells_narrowed": 1,
+       "cells_decided": 1,
+       "decided_states": {
+        "+1": 1
+       },
+       "marginal_bits": 1.5849625007211614,
+       "kappa_joint_bits": 1.5849625007211614,
+       "readings_it_leaves_without_configuration": 0
+      },
+      {
+       "rule": "nsm:G18:289-328",
+       "banks": [
+        "FEEL"
+       ],
+       "scope_readings": 1,
+       "cells_narrowed": 1,
+       "cells_decided": 1,
+       "decided_states": {
+        "+1": 1
+       },
+       "marginal_bits": 1.5849625007211614,
+       "kappa_joint_bits": 1.5849625007211614,
+       "readings_it_leaves_without_configuration": 0
+      },
+      {
+       "rule": "nsm:G18:289-328",
+       "banks": [
+        "DO"
+       ],
+       "scope_readings": 1,
+       "cells_narrowed": 1,
+       "cells_decided": 1,
+       "decided_states": {
+        "+1": 1
+       },
+       "marginal_bits": 1.5849625007211614,
+       "kappa_joint_bits": 1.5849625007211614,
+       "readings_it_leaves_without_configuration": 0
+      },
+      {
+       "rule": "nsm:G18:289-328",
+       "banks": [
+        "HAPPEN"
+       ],
+       "scope_readings": 1,
+       "cells_narrowed": 1,
+       "cells_decided": 1,
+       "decided_states": {
+        "+1": 1
+       },
+       "marginal_bits": 1.5849625007211614,
+       "kappa_joint_bits": 1.5849625007211614,
+       "readings_it_leaves_without_configuration": 0
+      },
+      {
+       "rule": "nsm:G18:289-328",
+       "banks": [
+        "MOVE"
+       ],
+       "scope_readings": 1,
+       "cells_narrowed": 1,
+       "cells_decided": 1,
+       "decided_states": {
+        "+1": 1
+       },
+       "marginal_bits": 1.5849625007211614,
+       "kappa_joint_bits": 1.5849625007211614,
+       "readings_it_leaves_without_configuration": 0
+      },
+      {
+       "rule": "nsm:G18:289-328",
+       "banks": [
+        "EXIST"
+       ],
+       "scope_readings": 1,
+       "cells_narrowed": 1,
+       "cells_decided": 1,
+       "decided_states": {
+        "+1": 1
+       },
+       "marginal_bits": 1.5849625007211614,
+       "kappa_joint_bits": 1.5849625007211614,
+       "readings_it_leaves_without_configuration": 0
+      },
+      {
+       "rule": "nsm:G18:289-328",
+       "banks": [
+        "ALIVE"
+       ],
+       "scope_readings": 1,
+       "cells_narrowed": 1,
+       "cells_decided": 1,
+       "decided_states": {
+        "+1": 1
+       },
+       "marginal_bits": 2.0,
+       "kappa_joint_bits": 2.0,
+       "readings_it_leaves_without_configuration": 0
+      },
+      {
+       "rule": "nsm:G18:289-328",
+       "banks": [
+        "WHEN"
+       ],
+       "scope_readings": 1,
+       "cells_narrowed": 1,
+       "cells_decided": 1,
+       "decided_states": {
+        "+1": 1
+       },
+       "marginal_bits": 1.5849625007211614,
+       "kappa_joint_bits": 1.5849625007211614,
+       "readings_it_leaves_without_configuration": 0
+      },
+      {
+       "rule": "nsm:G18:289-328",
+       "banks": [
+        "WHERE"
+       ],
+       "scope_readings": 1,
+       "cells_narrowed": 1,
+       "cells_decided": 1,
+       "decided_states": {
+        "+1": 1
+       },
+       "marginal_bits": 1.5849625007211614,
+       "kappa_joint_bits": 1.5849625007211614,
+       "readings_it_leaves_without_configuration": 0
+      },
+      {
+       "rule": "nsm:G18:289-328",
+       "banks": [
+        "SIDE"
+       ],
+       "scope_readings": 1,
+       "cells_narrowed": 1,
+       "cells_decided": 1,
+       "decided_states": {
+        "+1": 1
+       },
+       "marginal_bits": 1.5849625007211614,
+       "kappa_joint_bits": 1.5849625007211614,
+       "readings_it_leaves_without_configuration": 0
+      },
+      {
+       "rule": "nsm:G18:289-328",
+       "banks": [
+        "OUTSIDE"
+       ],
+       "scope_readings": 1,
+       "cells_narrowed": 1,
+       "cells_decided": 1,
+       "decided_states": {
+        "-1": 1
+       },
+       "marginal_bits": 2.0,
+       "kappa_joint_bits": 2.0,
+       "readings_it_leaves_without_configuration": 0
+      },
+      {
+       "rule": "nsm:G18:289-328",
+       "banks": [
+        "NOT"
+       ],
+       "scope_readings": 1,
+       "cells_narrowed": 1,
+       "cells_decided": 1,
+       "decided_states": {
+        "+1": 1
+       },
+       "marginal_bits": 1.5849625007211614,
+       "kappa_joint_bits": 1.5849625007211614,
+       "readings_it_leaves_without_configuration": 0
+      },
+      {
+       "rule": "nsm:G18:289-328",
+       "banks": [
+        "CAN"
+       ],
+       "scope_readings": 1,
+       "cells_narrowed": 1,
+       "cells_decided": 1,
+       "decided_states": {
+        "+1": 1
+       },
+       "marginal_bits": 1.5849625007211614,
+       "kappa_joint_bits": 1.5849625007211614,
+       "readings_it_leaves_without_configuration": 0
+      },
+      {
+       "rule": "nsm:G18:289-328",
+       "banks": [
+        "BECAUSE"
+       ],
+       "scope_readings": 1,
+       "cells_narrowed": 1,
+       "cells_decided": 1,
+       "decided_states": {
+        "+1": 1
+       },
+       "marginal_bits": 1.5849625007211614,
+       "kappa_joint_bits": 1.5849625007211614,
+       "readings_it_leaves_without_configuration": 0
+      },
+      {
+       "rule": "nsm:G18:289-328",
+       "banks": [
+        "IF"
+       ],
+       "scope_readings": 1,
+       "cells_narrowed": 1,
+       "cells_decided": 1,
+       "decided_states": {
+        "+1": 1
+       },
+       "marginal_bits": 1.5849625007211614,
+       "kappa_joint_bits": 1.5849625007211614,
+       "readings_it_leaves_without_configuration": 0
+      },
+      {
+       "rule": "nsm:G18:289-328",
+       "banks": [
+        "LIKE"
+       ],
+       "scope_readings": 1,
+       "cells_narrowed": 1,
+       "cells_decided": 1,
+       "decided_states": {
+        "+1": 1
+       },
+       "marginal_bits": 1.5849625007211614,
+       "kappa_joint_bits": 1.5849625007211614,
+       "readings_it_leaves_without_configuration": 0
+      },
+      {
+       "rule": "nsm:G18:289-328",
+       "banks": [
+        "INTENSITY"
+       ],
+       "scope_readings": 1,
+       "cells_narrowed": 1,
+       "cells_decided": 1,
+       "decided_states": {
+        "+1": 1
+       },
+       "marginal_bits": 1.5849625007211614,
+       "kappa_joint_bits": 1.5849625007211614,
+       "readings_it_leaves_without_configuration": 0
+      },
+      {
+       "rule": "nsm:G18:347-359",
+       "banks": [
+        "ONE"
+       ],
+       "scope_readings": 1,
+       "cells_narrowed": 1,
+       "cells_decided": 1,
+       "decided_states": {
+        "+1": 1
+       },
+       "marginal_bits": 1.5849625007211614,
+       "kappa_joint_bits": 1.5849625007211614,
+       "readings_it_leaves_without_configuration": 0
+      },
+      {
+       "rule": "nsm:G18:347-359",
+       "banks": [
+        "QUANTITY"
+       ],
+       "scope_readings": 1,
+       "cells_narrowed": 1,
+       "cells_decided": 1,
+       "decided_states": {
+        "+1": 1
+       },
+       "marginal_bits": 1.5849625007211614,
+       "kappa_joint_bits": 1.5849625007211614,
+       "readings_it_leaves_without_configuration": 0
+      },
+      {
+       "rule": "nsm:G18:347-359",
+       "banks": [
+        "GOOD"
+       ],
+       "scope_readings": 1,
+       "cells_narrowed": 1,
+       "cells_decided": 1,
+       "decided_states": {
+        "-1": 1
+       },
+       "marginal_bits": 2.0,
+       "kappa_joint_bits": 2.0,
+       "readings_it_leaves_without_configuration": 0
+      },
+      {
+       "rule": "nsm:G18:347-359",
+       "banks": [
+        "THINK"
+       ],
+       "scope_readings": 1,
+       "cells_narrowed": 1,
+       "cells_decided": 1,
+       "decided_states": {
+        "+1": 1
+       },
+       "marginal_bits": 1.5849625007211614,
+       "kappa_joint_bits": 1.5849625007211614,
+       "readings_it_leaves_without_configuration": 0
+      },
+      {
+       "rule": "nsm:G18:347-359",
+       "banks": [
+        "SEE"
+       ],
+       "scope_readings": 1,
+       "cells_narrowed": 1,
+       "cells_decided": 1,
+       "decided_states": {
+        "+1": 1
+       },
+       "marginal_bits": 1.5849625007211614,
+       "kappa_joint_bits": 1.5849625007211614,
+       "readings_it_leaves_without_configuration": 0
+      },
+      {
+       "rule": "nsm:G18:347-359",
+       "banks": [
+        "DO"
+       ],
+       "scope_readings": 1,
+       "cells_narrowed": 1,
+       "cells_decided": 1,
+       "decided_states": {
+        "+1": 1
+       },
+       "marginal_bits": 1.5849625007211614,
+       "kappa_joint_bits": 1.5849625007211614,
+       "readings_it_leaves_without_configuration": 0
+      },
+      {
+       "rule": "nsm:G18:347-359",
+       "banks": [
+        "EXIST"
+       ],
+       "scope_readings": 1,
+       "cells_narrowed": 1,
+       "cells_decided": 1,
+       "decided_states": {
+        "+1": 1
+       },
+       "marginal_bits": 1.5849625007211614,
+       "kappa_joint_bits": 1.5849625007211614,
+       "readings_it_leaves_without_configuration": 0
+      },
+      {
+       "rule": "nsm:G18:347-359",
+       "banks": [
+        "WHEN"
+       ],
+       "scope_readings": 1,
+       "cells_narrowed": 1,
+       "cells_decided": 1,
+       "decided_states": {
+        "+1": 1
+       },
+       "marginal_bits": 1.5849625007211614,
+       "kappa_joint_bits": 1.5849625007211614,
+       "readings_it_leaves_without_configuration": 0
+      },
+      {
+       "rule": "nsm:G18:347-359",
+       "banks": [
+        "TOUCH"
+       ],
+       "scope_readings": 1,
+       "cells_narrowed": 1,
+       "cells_decided": 1,
+       "decided_states": {
+        "+1": 1
+       },
+       "marginal_bits": 1.5849625007211614,
+       "kappa_joint_bits": 1.5849625007211614,
+       "readings_it_leaves_without_configuration": 0
+      },
+      {
+       "rule": "nsm:G18:347-359",
+       "banks": [
+        "CAN"
+       ],
+       "scope_readings": 1,
+       "cells_narrowed": 1,
+       "cells_decided": 1,
+       "decided_states": {
+        "+1": 1
+       },
+       "marginal_bits": 1.5849625007211614,
+       "kappa_joint_bits": 1.5849625007211614,
+       "readings_it_leaves_without_configuration": 0
+      },
+      {
+       "rule": "nsm:G18:347-359",
+       "banks": [
+        "LIKE"
+       ],
+       "scope_readings": 1,
+       "cells_narrowed": 1,
+       "cells_decided": 1,
+       "decided_states": {
+        "+1": 1
+       },
+       "marginal_bits": 1.5849625007211614,
+       "kappa_joint_bits": 1.5849625007211614,
+       "readings_it_leaves_without_configuration": 0
+      },
+      {
+       "rule": "nsm:G18:347-359",
+       "banks": [
+        "INTENSITY"
+       ],
+       "scope_readings": 1,
+       "cells_narrowed": 1,
+       "cells_decided": 1,
+       "decided_states": {
+        "+1": 1
+       },
+       "marginal_bits": 1.5849625007211614,
+       "kappa_joint_bits": 1.5849625007211614,
+       "readings_it_leaves_without_configuration": 0
+      },
+      {
+       "rule": "nsm:G18:411-472",
+       "banks": [
+        "KIND"
+       ],
+       "scope_readings": 1,
+       "cells_narrowed": 1,
+       "cells_decided": 1,
+       "decided_states": {
+        "+1": 1
+       },
+       "marginal_bits": 1.5849625007211543,
+       "kappa_joint_bits": 1.5849625007211543,
+       "readings_it_leaves_without_configuration": 0
+      },
+      {
+       "rule": "nsm:G18:411-472",
+       "banks": [
+        "SAME"
+       ],
+       "scope_readings": 1,
+       "cells_narrowed": 1,
+       "cells_decided": 0,
+       "decided_states": {},
+       "marginal_bits": 1.0,
+       "kappa_joint_bits": 1.0,
+       "readings_it_leaves_without_configuration": 0
+      },
+      {
+       "rule": "nsm:G18:411-472",
+       "banks": [
+        "ONE"
+       ],
+       "scope_readings": 1,
+       "cells_narrowed": 1,
+       "cells_decided": 1,
+       "decided_states": {
+        "+1": 1
+       },
+       "marginal_bits": 1.5849625007211543,
+       "kappa_joint_bits": 1.5849625007211543,
+       "readings_it_leaves_without_configuration": 0
+      },
+      {
+       "rule": "nsm:G18:411-472",
+       "banks": [
+        "TWO"
+       ],
+       "scope_readings": 1,
+       "cells_narrowed": 1,
+       "cells_decided": 1,
+       "decided_states": {
+        "+1": 1
+       },
+       "marginal_bits": 1.5849625007211543,
+       "kappa_joint_bits": 1.5849625007211543,
+       "readings_it_leaves_without_configuration": 0
+      },
+      {
+       "rule": "nsm:G18:411-472",
+       "banks": [
+        "QUANTITY"
+       ],
+       "scope_readings": 1,
+       "cells_narrowed": 1,
+       "cells_decided": 1,
+       "decided_states": {
+        "+1": 1
+       },
+       "marginal_bits": 1.5849625007211543,
+       "kappa_joint_bits": 1.5849625007211543,
+       "readings_it_leaves_without_configuration": 0
+      },
+      {
+       "rule": "nsm:G18:411-472",
+       "banks": [
+        "GOOD"
+       ],
+       "scope_readings": 1,
+       "cells_narrowed": 1,
+       "cells_decided": 0,
+       "decided_states": {},
+       "marginal_bits": 1.0,
+       "kappa_joint_bits": 1.0,
+       "readings_it_leaves_without_configuration": 0
+      },
+      {
+       "rule": "nsm:G18:411-472",
+       "banks": [
+        "BIG"
+       ],
+       "scope_readings": 1,
+       "cells_narrowed": 1,
+       "cells_decided": 0,
+       "decided_states": {},
+       "marginal_bits": 1.0,
+       "kappa_joint_bits": 1.0,
+       "readings_it_leaves_without_configuration": 0
+      },
+      {
+       "rule": "nsm:G18:411-472",
+       "banks": [
+        "THINK"
+       ],
+       "scope_readings": 1,
+       "cells_narrowed": 1,
+       "cells_decided": 1,
+       "decided_states": {
+        "+1": 1
+       },
+       "marginal_bits": 1.5849625007211543,
+       "kappa_joint_bits": 1.5849625007211543,
+       "readings_it_leaves_without_configuration": 0
+      },
+      {
+       "rule": "nsm:G18:411-472",
+       "banks": [
+        "KNOW"
+       ],
+       "scope_readings": 1,
+       "cells_narrowed": 1,
+       "cells_decided": 1,
+       "decided_states": {
+        "+1": 1
+       },
+       "marginal_bits": 1.5849625007211543,
+       "kappa_joint_bits": 1.5849625007211543,
+       "readings_it_leaves_without_configuration": 0
+      },
+      {
+       "rule": "nsm:G18:411-472",
+       "banks": [
+        "WANT"
+       ],
+       "scope_readings": 1,
+       "cells_narrowed": 1,
+       "cells_decided": 1,
+       "decided_states": {
+        "+1": 1
+       },
+       "marginal_bits": 1.5849625007211543,
+       "kappa_joint_bits": 1.5849625007211543,
+       "readings_it_leaves_without_configuration": 0
+      },
+      {
+       "rule": "nsm:G18:411-472",
+       "banks": [
+        "FEEL"
+       ],
+       "scope_readings": 1,
+       "cells_narrowed": 1,
+       "cells_decided": 1,
+       "decided_states": {
+        "+1": 1
+       },
+       "marginal_bits": 1.5849625007211543,
+       "kappa_joint_bits": 1.5849625007211543,
+       "readings_it_leaves_without_configuration": 0
+      },
+      {
+       "rule": "nsm:G18:411-472",
+       "banks": [
+        "SAY"
+       ],
+       "scope_readings": 1,
+       "cells_narrowed": 1,
+       "cells_decided": 1,
+       "decided_states": {
+        "+1": 1
+       },
+       "marginal_bits": 1.5849625007211543,
+       "kappa_joint_bits": 1.5849625007211543,
+       "readings_it_leaves_without_configuration": 0
+      },
+      {
+       "rule": "nsm:G18:411-472",
+       "banks": [
+        "WORDS"
+       ],
+       "scope_readings": 1,
+       "cells_narrowed": 1,
+       "cells_decided": 1,
+       "decided_states": {
+        "+1": 1
+       },
+       "marginal_bits": 1.5849625007211543,
+       "kappa_joint_bits": 1.5849625007211543,
+       "readings_it_leaves_without_configuration": 0
+      },
+      {
+       "rule": "nsm:G18:411-472",
+       "banks": [
+        "DO"
+       ],
+       "scope_readings": 1,
+       "cells_narrowed": 1,
+       "cells_decided": 1,
+       "decided_states": {
+        "+1": 1
+       },
+       "marginal_bits": 1.5849625007211543,
+       "kappa_joint_bits": 1.5849625007211543,
+       "readings_it_leaves_without_configuration": 0
+      },
+      {
+       "rule": "nsm:G18:411-472",
+       "banks": [
+        "MOVE"
+       ],
+       "scope_readings": 1,
+       "cells_narrowed": 1,
+       "cells_decided": 1,
+       "decided_states": {
+        "+1": 1
+       },
+       "marginal_bits": 1.5849625007211543,
+       "kappa_joint_bits": 1.5849625007211543,
+       "readings_it_leaves_without_configuration": 0
+      },
+      {
+       "rule": "nsm:G18:411-472",
+       "banks": [
+        "EXIST"
+       ],
+       "scope_readings": 1,
+       "cells_narrowed": 1,
+       "cells_decided": 1,
+       "decided_states": {
+        "+1": 1
+       },
+       "marginal_bits": 1.5849625007211543,
+       "kappa_joint_bits": 1.5849625007211543,
+       "readings_it_leaves_without_configuration": 0
+      },
+      {
+       "rule": "nsm:G18:411-472",
+       "banks": [
+        "ALIVE"
+       ],
+       "scope_readings": 1,
+       "cells_narrowed": 1,
+       "cells_decided": 1,
+       "decided_states": {
+        "+1": 1
+       },
+       "marginal_bits": 2.0,
+       "kappa_joint_bits": 2.0,
+       "readings_it_leaves_without_configuration": 0
+      },
+      {
+       "rule": "nsm:G18:411-472",
+       "banks": [
+        "WHEN"
+       ],
+       "scope_readings": 1,
+       "cells_narrowed": 1,
+       "cells_decided": 1,
+       "decided_states": {
+        "+1": 1
+       },
+       "marginal_bits": 1.5849625007211543,
+       "kappa_joint_bits": 1.5849625007211543,
+       "readings_it_leaves_without_configuration": 0
+      },
+      {
+       "rule": "nsm:G18:411-472",
+       "banks": [
+        "BEFORE"
+       ],
+       "scope_readings": 1,
+       "cells_narrowed": 1,
+       "cells_decided": 0,
+       "decided_states": {},
+       "marginal_bits": 1.0,
+       "kappa_joint_bits": 1.0,
+       "readings_it_leaves_without_configuration": 0
+      },
+      {
+       "rule": "nsm:G18:411-472",
+       "banks": [
+        "WHERE"
+       ],
+       "scope_readings": 1,
+       "cells_narrowed": 1,
+       "cells_decided": 1,
+       "decided_states": {
+        "+1": 1
+       },
+       "marginal_bits": 1.5849625007211543,
+       "kappa_joint_bits": 1.5849625007211543,
+       "readings_it_leaves_without_configuration": 0
+      },
+      {
+       "rule": "nsm:G18:411-472",
+       "banks": [
+        "TOUCH"
+       ],
+       "scope_readings": 1,
+       "cells_narrowed": 1,
+       "cells_decided": 1,
+       "decided_states": {
+        "+1": 1
+       },
+       "marginal_bits": 1.5849625007211543,
+       "kappa_joint_bits": 1.5849625007211543,
+       "readings_it_leaves_without_configuration": 0
+      },
+      {
+       "rule": "nsm:G18:411-472",
+       "banks": [
+        "FAR"
+       ],
+       "scope_readings": 1,
+       "cells_narrowed": 1,
+       "cells_decided": 0,
+       "decided_states": {},
+       "marginal_bits": 1.0,
+       "kappa_joint_bits": 1.0,
+       "readings_it_leaves_without_configuration": 0
+      },
+      {
+       "rule": "nsm:G18:411-472",
+       "banks": [
+        "OUTSIDE"
+       ],
+       "scope_readings": 1,
+       "cells_narrowed": 1,
+       "cells_decided": 1,
+       "decided_states": {
+        "-1": 1
+       },
+       "marginal_bits": 2.0,
+       "kappa_joint_bits": 2.0,
+       "readings_it_leaves_without_configuration": 0
+      },
+      {
+       "rule": "nsm:G18:411-472",
+       "banks": [
+        "NOT"
+       ],
+       "scope_readings": 1,
+       "cells_narrowed": 1,
+       "cells_decided": 1,
+       "decided_states": {
+        "+1": 1
+       },
+       "marginal_bits": 1.5849625007211543,
+       "kappa_joint_bits": 1.5849625007211543,
+       "readings_it_leaves_without_configuration": 0
+      },
+      {
+       "rule": "nsm:G18:411-472",
+       "banks": [
+        "CAN"
+       ],
+       "scope_readings": 1,
+       "cells_narrowed": 1,
+       "cells_decided": 1,
+       "decided_states": {
+        "+1": 1
+       },
+       "marginal_bits": 1.5849625007211543,
+       "kappa_joint_bits": 1.5849625007211543,
+       "readings_it_leaves_without_configuration": 0
+      },
+      {
+       "rule": "nsm:G18:411-472",
+       "banks": [
+        "BECAUSE"
+       ],
+       "scope_readings": 1,
+       "cells_narrowed": 1,
+       "cells_decided": 1,
+       "decided_states": {
+        "+1": 1
+       },
+       "marginal_bits": 1.5849625007211543,
+       "kappa_joint_bits": 1.5849625007211543,
+       "readings_it_leaves_without_configuration": 0
+      },
+      {
+       "rule": "nsm:G18:411-472",
+       "banks": [
+        "IF"
+       ],
+       "scope_readings": 1,
+       "cells_narrowed": 1,
+       "cells_decided": 1,
+       "decided_states": {
+        "+1": 1
+       },
+       "marginal_bits": 1.5849625007211543,
+       "kappa_joint_bits": 1.5849625007211543,
+       "readings_it_leaves_without_configuration": 0
+      },
+      {
+       "rule": "nsm:G18:411-472",
+       "banks": [
+        "LIKE"
+       ],
+       "scope_readings": 1,
+       "cells_narrowed": 1,
+       "cells_decided": 1,
+       "decided_states": {
+        "+1": 1
+       },
+       "marginal_bits": 1.5849625007211543,
+       "kappa_joint_bits": 1.5849625007211543,
+       "readings_it_leaves_without_configuration": 0
+      },
+      {
+       "rule": "nsm:G18:411-472",
+       "banks": [
+        "INTENSITY"
+       ],
+       "scope_readings": 1,
+       "cells_narrowed": 1,
+       "cells_decided": 1,
+       "decided_states": {
+        "+1": 1
+       },
+       "marginal_bits": 1.5849625007211543,
+       "kappa_joint_bits": 1.5849625007211543,
+       "readings_it_leaves_without_configuration": 0
+      },
+      {
+       "rule": "nsm:G18:537-625",
+       "banks": [
+        "SOMETHING"
+       ],
+       "scope_readings": 1,
+       "cells_narrowed": 1,
+       "cells_decided": 1,
+       "decided_states": {
+        "+1": 1
+       },
+       "marginal_bits": 1.5849625007211614,
+       "kappa_joint_bits": 1.5849625007211614,
+       "readings_it_leaves_without_configuration": 0
+      },
+      {
+       "rule": "nsm:G18:537-625",
+       "banks": [
+        "SAME"
+       ],
+       "scope_readings": 1,
+       "cells_narrowed": 1,
+       "cells_decided": 0,
+       "decided_states": {},
+       "marginal_bits": 1.0,
+       "kappa_joint_bits": 1.0,
+       "readings_it_leaves_without_configuration": 0
+      },
+      {
+       "rule": "nsm:G18:537-625",
+       "banks": [
+        "ONE"
+       ],
+       "scope_readings": 1,
+       "cells_narrowed": 1,
+       "cells_decided": 1,
+       "decided_states": {
+        "+1": 1
+       },
+       "marginal_bits": 1.5849625007211614,
+       "kappa_joint_bits": 1.5849625007211614,
+       "readings_it_leaves_without_configuration": 0
+      },
+      {
+       "rule": "nsm:G18:537-625",
+       "banks": [
+        "TWO"
+       ],
+       "scope_readings": 1,
+       "cells_narrowed": 1,
+       "cells_decided": 1,
+       "decided_states": {
+        "+1": 1
+       },
+       "marginal_bits": 1.5849625007211614,
+       "kappa_joint_bits": 1.5849625007211614,
+       "readings_it_leaves_without_configuration": 0
+      },
+      {
+       "rule": "nsm:G18:537-625",
+       "banks": [
+        "QUANTITY"
+       ],
+       "scope_readings": 1,
+       "cells_narrowed": 1,
+       "cells_decided": 1,
+       "decided_states": {
+        "+1": 1
+       },
+       "marginal_bits": 1.5849625007211614,
+       "kappa_joint_bits": 1.5849625007211614,
+       "readings_it_leaves_without_configuration": 0
+      },
+      {
+       "rule": "nsm:G18:537-625",
+       "banks": [
+        "GOOD"
+       ],
+       "scope_readings": 1,
+       "cells_narrowed": 1,
+       "cells_decided": 0,
+       "decided_states": {},
+       "marginal_bits": 1.0,
+       "kappa_joint_bits": 1.0,
+       "readings_it_leaves_without_configuration": 0
+      },
+      {
+       "rule": "nsm:G18:537-625",
+       "banks": [
+        "BIG"
+       ],
+       "scope_readings": 1,
+       "cells_narrowed": 1,
+       "cells_decided": 0,
+       "decided_states": {},
+       "marginal_bits": 1.0,
+       "kappa_joint_bits": 1.0,
+       "readings_it_leaves_without_configuration": 0
+      },
+      {
+       "rule": "nsm:G18:537-625",
+       "banks": [
+        "THINK"
+       ],
+       "scope_readings": 1,
+       "cells_narrowed": 1,
+       "cells_decided": 1,
+       "decided_states": {
+        "+1": 1
+       },
+       "marginal_bits": 1.5849625007211614,
+       "kappa_joint_bits": 1.5849625007211614,
+       "readings_it_leaves_without_configuration": 0
+      },
+      {
+       "rule": "nsm:G18:537-625",
+       "banks": [
+        "KNOW"
+       ],
+       "scope_readings": 1,
+       "cells_narrowed": 1,
+       "cells_decided": 1,
+       "decided_states": {
+        "+1": 1
+       },
+       "marginal_bits": 1.5849625007211614,
+       "kappa_joint_bits": 1.5849625007211614,
+       "readings_it_leaves_without_configuration": 0
+      },
+      {
+       "rule": "nsm:G18:537-625",
+       "banks": [
+        "WANT"
+       ],
+       "scope_readings": 1,
+       "cells_narrowed": 1,
+       "cells_decided": 1,
+       "decided_states": {
+        "+1": 1
+       },
+       "marginal_bits": 1.5849625007211614,
+       "kappa_joint_bits": 1.5849625007211614,
+       "readings_it_leaves_without_configuration": 0
+      },
+      {
+       "rule": "nsm:G18:537-625",
+       "banks": [
+        "FEEL"
+       ],
+       "scope_readings": 1,
+       "cells_narrowed": 1,
+       "cells_decided": 1,
+       "decided_states": {
+        "+1": 1
+       },
+       "marginal_bits": 1.5849625007211614,
+       "kappa_joint_bits": 1.5849625007211614,
+       "readings_it_leaves_without_configuration": 0
+      },
+      {
+       "rule": "nsm:G18:537-625",
+       "banks": [
+        "SEE"
+       ],
+       "scope_readings": 1,
+       "cells_narrowed": 1,
+       "cells_decided": 1,
+       "decided_states": {
+        "+1": 1
+       },
+       "marginal_bits": 1.5849625007211614,
+       "kappa_joint_bits": 1.5849625007211614,
+       "readings_it_leaves_without_configuration": 0
+      },
+      {
+       "rule": "nsm:G18:537-625",
+       "banks": [
+        "HEAR"
+       ],
+       "scope_readings": 1,
+       "cells_narrowed": 1,
+       "cells_decided": 1,
+       "decided_states": {
+        "+1": 1
+       },
+       "marginal_bits": 1.5849625007211614,
+       "kappa_joint_bits": 1.5849625007211614,
+       "readings_it_leaves_without_configuration": 0
+      },
+      {
+       "rule": "nsm:G18:537-625",
+       "banks": [
+        "SAY"
+       ],
+       "scope_readings": 1,
+       "cells_narrowed": 1,
+       "cells_decided": 1,
+       "decided_states": {
+        "+1": 1
+       },
+       "marginal_bits": 1.5849625007211614,
+       "kappa_joint_bits": 1.5849625007211614,
+       "readings_it_leaves_without_configuration": 0
+      },
+      {
+       "rule": "nsm:G18:537-625",
+       "banks": [
+        "WORDS"
+       ],
+       "scope_readings": 1,
+       "cells_narrowed": 1,
+       "cells_decided": 1,
+       "decided_states": {
+        "+1": 1
+       },
+       "marginal_bits": 1.5849625007211614,
+       "kappa_joint_bits": 1.5849625007211614,
+       "readings_it_leaves_without_configuration": 0
+      },
+      {
+       "rule": "nsm:G18:537-625",
+       "banks": [
+        "DO"
+       ],
+       "scope_readings": 1,
+       "cells_narrowed": 1,
+       "cells_decided": 1,
+       "decided_states": {
+        "+1": 1
+       },
+       "marginal_bits": 1.5849625007211614,
+       "kappa_joint_bits": 1.5849625007211614,
+       "readings_it_leaves_without_configuration": 0
+      },
+      {
+       "rule": "nsm:G18:537-625",
+       "banks": [
+        "HAPPEN"
+       ],
+       "scope_readings": 1,
+       "cells_narrowed": 1,
+       "cells_decided": 1,
+       "decided_states": {
+        "+1": 1
+       },
+       "marginal_bits": 1.5849625007211614,
+       "kappa_joint_bits": 1.5849625007211614,
+       "readings_it_leaves_without_configuration": 0
+      },
+      {
+       "rule": "nsm:G18:537-625",
+       "banks": [
+        "MOVE"
+       ],
+       "scope_readings": 1,
+       "cells_narrowed": 1,
+       "cells_decided": 1,
+       "decided_states": {
+        "+1": 1
+       },
+       "marginal_bits": 1.5849625007211614,
+       "kappa_joint_bits": 1.5849625007211614,
+       "readings_it_leaves_without_configuration": 0
+      },
+      {
+       "rule": "nsm:G18:537-625",
+       "banks": [
+        "BE"
+       ],
+       "scope_readings": 1,
+       "cells_narrowed": 1,
+       "cells_decided": 1,
+       "decided_states": {
+        "+1": 1
+       },
+       "marginal_bits": 1.5849625007211614,
+       "kappa_joint_bits": 1.5849625007211614,
+       "readings_it_leaves_without_configuration": 0
+      },
+      {
+       "rule": "nsm:G18:537-625",
+       "banks": [
+        "ALIVE"
+       ],
+       "scope_readings": 1,
+       "cells_narrowed": 1,
+       "cells_decided": 1,
+       "decided_states": {
+        "+1": 1
+       },
+       "marginal_bits": 2.0,
+       "kappa_joint_bits": 2.0,
+       "readings_it_leaves_without_configuration": 0
+      },
+      {
+       "rule": "nsm:G18:537-625",
+       "banks": [
+        "WHEN"
+       ],
+       "scope_readings": 1,
+       "cells_narrowed": 1,
+       "cells_decided": 1,
+       "decided_states": {
+        "+1": 1
+       },
+       "marginal_bits": 1.5849625007211614,
+       "kappa_joint_bits": 1.5849625007211614,
+       "readings_it_leaves_without_configuration": 0
+      },
+      {
+       "rule": "nsm:G18:537-625",
+       "banks": [
+        "LONG_TIME"
+       ],
+       "scope_readings": 1,
+       "cells_narrowed": 1,
+       "cells_decided": 1,
+       "decided_states": {
+        "-1": 1
+       },
+       "marginal_bits": 2.0,
+       "kappa_joint_bits": 2.0,
+       "readings_it_leaves_without_configuration": 0
+      },
+      {
+       "rule": "nsm:G18:537-625",
+       "banks": [
+        "BEFORE"
+       ],
+       "scope_readings": 1,
+       "cells_narrowed": 1,
+       "cells_decided": 0,
+       "decided_states": {},
+       "marginal_bits": 1.0,
+       "kappa_joint_bits": 1.0,
+       "readings_it_leaves_without_configuration": 0
+      },
+      {
+       "rule": "nsm:G18:537-625",
+       "banks": [
+        "THEN"
+       ],
+       "scope_readings": 1,
+       "cells_narrowed": 1,
+       "cells_decided": 1,
+       "decided_states": {
+        "-1": 1
+       },
+       "marginal_bits": 2.0,
+       "kappa_joint_bits": 2.0,
+       "readings_it_leaves_without_configuration": 0
+      },
+      {
+       "rule": "nsm:G18:537-625",
+       "banks": [
+        "WHERE"
+       ],
+       "scope_readings": 1,
+       "cells_narrowed": 1,
+       "cells_decided": 1,
+       "decided_states": {
+        "+1": 1
+       },
+       "marginal_bits": 1.5849625007211614,
+       "kappa_joint_bits": 1.5849625007211614,
+       "readings_it_leaves_without_configuration": 0
+      },
+      {
+       "rule": "nsm:G18:537-625",
+       "banks": [
+        "HERE"
+       ],
+       "scope_readings": 1,
+       "cells_narrowed": 1,
+       "cells_decided": 1,
+       "decided_states": {
+        "+1": 1
+       },
+       "marginal_bits": 1.5849625007211614,
+       "kappa_joint_bits": 1.5849625007211614,
+       "readings_it_leaves_without_configuration": 0
+      },
+      {
+       "rule": "nsm:G18:537-625",
+       "banks": [
+        "SIDE"
+       ],
+       "scope_readings": 1,
+       "cells_narrowed": 1,
+       "cells_decided": 1,
+       "decided_states": {
+        "+1": 1
+       },
+       "marginal_bits": 1.5849625007211614,
+       "kappa_joint_bits": 1.5849625007211614,
+       "readings_it_leaves_without_configuration": 0
+      },
+      {
+       "rule": "nsm:G18:537-625",
+       "banks": [
+        "ABOVE"
+       ],
+       "scope_readings": 1,
+       "cells_narrowed": 1,
+       "cells_decided": 1,
+       "decided_states": {
+        "-1": 1
+       },
+       "marginal_bits": 2.0,
+       "kappa_joint_bits": 2.0,
+       "readings_it_leaves_without_configuration": 0
+      },
+      {
+       "rule": "nsm:G18:537-625",
+       "banks": [
+        "FAR"
+       ],
+       "scope_readings": 1,
+       "cells_narrowed": 1,
+       "cells_decided": 0,
+       "decided_states": {},
+       "marginal_bits": 1.0,
+       "kappa_joint_bits": 1.0,
+       "readings_it_leaves_without_configuration": 0
+      },
+      {
+       "rule": "nsm:G18:537-625",
+       "banks": [
+        "NOT"
+       ],
+       "scope_readings": 1,
+       "cells_narrowed": 1,
+       "cells_decided": 1,
+       "decided_states": {
+        "+1": 1
+       },
+       "marginal_bits": 1.5849625007211614,
+       "kappa_joint_bits": 1.5849625007211614,
+       "readings_it_leaves_without_configuration": 0
+      },
+      {
+       "rule": "nsm:G18:537-625",
+       "banks": [
+        "CAN"
+       ],
+       "scope_readings": 1,
+       "cells_narrowed": 1,
+       "cells_decided": 1,
+       "decided_states": {
+        "+1": 1
+       },
+       "marginal_bits": 1.5849625007211614,
+       "kappa_joint_bits": 1.5849625007211614,
+       "readings_it_leaves_without_configuration": 0
+      },
+      {
+       "rule": "nsm:G18:537-625",
+       "banks": [
+        "BECAUSE"
+       ],
+       "scope_readings": 1,
+       "cells_narrowed": 1,
+       "cells_decided": 1,
+       "decided_states": {
+        "+1": 1
+       },
+       "marginal_bits": 1.5849625007211614,
+       "kappa_joint_bits": 1.5849625007211614,
+       "readings_it_leaves_without_configuration": 0
+      },
+      {
+       "rule": "nsm:G18:537-625",
+       "banks": [
+        "IF"
+       ],
+       "scope_readings": 1,
+       "cells_narrowed": 1,
+       "cells_decided": 1,
+       "decided_states": {
+        "+1": 1
+       },
+       "marginal_bits": 1.5849625007211614,
+       "kappa_joint_bits": 1.5849625007211614,
+       "readings_it_leaves_without_configuration": 0
+      },
+      {
+       "rule": "nsm:G18:537-625",
+       "banks": [
+        "LIKE"
+       ],
+       "scope_readings": 1,
+       "cells_narrowed": 1,
+       "cells_decided": 1,
+       "decided_states": {
+        "+1": 1
+       },
+       "marginal_bits": 1.5849625007211614,
+       "kappa_joint_bits": 1.5849625007211614,
+       "readings_it_leaves_without_configuration": 0
+      },
+      {
+       "rule": "nsm:G18:537-625",
+       "banks": [
+        "INTENSITY"
+       ],
+       "scope_readings": 1,
+       "cells_narrowed": 1,
+       "cells_decided": 1,
+       "decided_states": {
+        "+1": 1
+       },
+       "marginal_bits": 1.5849625007211614,
+       "kappa_joint_bits": 1.5849625007211614,
+       "readings_it_leaves_without_configuration": 0
+      },
+      {
+       "rule": "nsm:G18:763-835",
+       "banks": [
+        "SOMETHING"
+       ],
+       "scope_readings": 1,
+       "cells_narrowed": 1,
+       "cells_decided": 1,
+       "decided_states": {
+        "+1": 1
+       },
+       "marginal_bits": 1.5849625007211543,
+       "kappa_joint_bits": 1.5849625007211543,
+       "readings_it_leaves_without_configuration": 0
+      },
+      {
+       "rule": "nsm:G18:763-835",
+       "banks": [
+        "SAME"
+       ],
+       "scope_readings": 1,
+       "cells_narrowed": 1,
+       "cells_decided": 0,
+       "decided_states": {},
+       "marginal_bits": 1.0,
+       "kappa_joint_bits": 1.0,
+       "readings_it_leaves_without_configuration": 0
+      },
+      {
+       "rule": "nsm:G18:763-835",
+       "banks": [
+        "ONE"
+       ],
+       "scope_readings": 1,
+       "cells_narrowed": 1,
+       "cells_decided": 1,
+       "decided_states": {
+        "+1": 1
+       },
+       "marginal_bits": 1.5849625007211543,
+       "kappa_joint_bits": 1.5849625007211543,
+       "readings_it_leaves_without_configuration": 0
+      },
+      {
+       "rule": "nsm:G18:763-835",
+       "banks": [
+        "TWO"
+       ],
+       "scope_readings": 1,
+       "cells_narrowed": 1,
+       "cells_decided": 1,
+       "decided_states": {
+        "+1": 1
+       },
+       "marginal_bits": 1.5849625007211543,
+       "kappa_joint_bits": 1.5849625007211543,
+       "readings_it_leaves_without_configuration": 0
+      },
+      {
+       "rule": "nsm:G18:763-835",
+       "banks": [
+        "QUANTITY"
+       ],
+       "scope_readings": 1,
+       "cells_narrowed": 1,
+       "cells_decided": 1,
+       "decided_states": {
+        "+1": 1
+       },
+       "marginal_bits": 1.5849625007211543,
+       "kappa_joint_bits": 1.5849625007211543,
+       "readings_it_leaves_without_configuration": 0
+      },
+      {
+       "rule": "nsm:G18:763-835",
+       "banks": [
+        "GOOD"
+       ],
+       "scope_readings": 1,
+       "cells_narrowed": 1,
+       "cells_decided": 0,
+       "decided_states": {},
+       "marginal_bits": 1.0,
+       "kappa_joint_bits": 1.0,
+       "readings_it_leaves_without_configuration": 0
+      },
+      {
+       "rule": "nsm:G18:763-835",
+       "banks": [
+        "BIG"
+       ],
+       "scope_readings": 1,
+       "cells_narrowed": 1,
+       "cells_decided": 0,
+       "decided_states": {},
+       "marginal_bits": 1.0,
+       "kappa_joint_bits": 1.0,
+       "readings_it_leaves_without_configuration": 0
+      },
+      {
+       "rule": "nsm:G18:763-835",
+       "banks": [
+        "THINK"
+       ],
+       "scope_readings": 1,
+       "cells_narrowed": 1,
+       "cells_decided": 1,
+       "decided_states": {
+        "+1": 1
+       },
+       "marginal_bits": 1.5849625007211543,
+       "kappa_joint_bits": 1.5849625007211543,
+       "readings_it_leaves_without_configuration": 0
+      },
+      {
+       "rule": "nsm:G18:763-835",
+       "banks": [
+        "KNOW"
+       ],
+       "scope_readings": 1,
+       "cells_narrowed": 1,
+       "cells_decided": 1,
+       "decided_states": {
+        "+1": 1
+       },
+       "marginal_bits": 1.5849625007211543,
+       "kappa_joint_bits": 1.5849625007211543,
+       "readings_it_leaves_without_configuration": 0
+      },
+      {
+       "rule": "nsm:G18:763-835",
+       "banks": [
+        "WANT"
+       ],
+       "scope_readings": 1,
+       "cells_narrowed": 1,
+       "cells_decided": 1,
+       "decided_states": {
+        "+1": 1
+       },
+       "marginal_bits": 1.5849625007211543,
+       "kappa_joint_bits": 1.5849625007211543,
+       "readings_it_leaves_without_configuration": 0
+      },
+      {
+       "rule": "nsm:G18:763-835",
+       "banks": [
+        "FEEL"
+       ],
+       "scope_readings": 1,
+       "cells_narrowed": 1,
+       "cells_decided": 1,
+       "decided_states": {
+        "+1": 1
+       },
+       "marginal_bits": 1.5849625007211543,
+       "kappa_joint_bits": 1.5849625007211543,
+       "readings_it_leaves_without_configuration": 0
+      },
+      {
+       "rule": "nsm:G18:763-835",
+       "banks": [
+        "SEE"
+       ],
+       "scope_readings": 1,
+       "cells_narrowed": 1,
+       "cells_decided": 1,
+       "decided_states": {
+        "+1": 1
+       },
+       "marginal_bits": 1.5849625007211543,
+       "kappa_joint_bits": 1.5849625007211543,
+       "readings_it_leaves_without_configuration": 0
+      },
+      {
+       "rule": "nsm:G18:763-835",
+       "banks": [
+        "DO"
+       ],
+       "scope_readings": 1,
+       "cells_narrowed": 1,
+       "cells_decided": 1,
+       "decided_states": {
+        "+1": 1
+       },
+       "marginal_bits": 1.5849625007211543,
+       "kappa_joint_bits": 1.5849625007211543,
+       "readings_it_leaves_without_configuration": 0
+      },
+      {
+       "rule": "nsm:G18:763-835",
+       "banks": [
+        "HAPPEN"
+       ],
+       "scope_readings": 1,
+       "cells_narrowed": 1,
+       "cells_decided": 1,
+       "decided_states": {
+        "+1": 1
+       },
+       "marginal_bits": 1.5849625007211543,
+       "kappa_joint_bits": 1.5849625007211543,
+       "readings_it_leaves_without_configuration": 0
+      },
+      {
+       "rule": "nsm:G18:763-835",
+       "banks": [
+        "MOVE"
+       ],
+       "scope_readings": 1,
+       "cells_narrowed": 1,
+       "cells_decided": 1,
+       "decided_states": {
+        "+1": 1
+       },
+       "marginal_bits": 1.5849625007211543,
+       "kappa_joint_bits": 1.5849625007211543,
+       "readings_it_leaves_without_configuration": 0
+      },
+      {
+       "rule": "nsm:G18:763-835",
+       "banks": [
+        "BE"
+       ],
+       "scope_readings": 1,
+       "cells_narrowed": 1,
+       "cells_decided": 1,
+       "decided_states": {
+        "+1": 1
+       },
+       "marginal_bits": 1.5849625007211543,
+       "kappa_joint_bits": 1.5849625007211543,
+       "readings_it_leaves_without_configuration": 0
+      },
+      {
+       "rule": "nsm:G18:763-835",
+       "banks": [
+        "EXIST"
+       ],
+       "scope_readings": 1,
+       "cells_narrowed": 1,
+       "cells_decided": 1,
+       "decided_states": {
+        "+1": 1
+       },
+       "marginal_bits": 1.5849625007211543,
+       "kappa_joint_bits": 1.5849625007211543,
+       "readings_it_leaves_without_configuration": 0
+      },
+      {
+       "rule": "nsm:G18:763-835",
+       "banks": [
+        "ALIVE"
+       ],
+       "scope_readings": 1,
+       "cells_narrowed": 1,
+       "cells_decided": 1,
+       "decided_states": {
+        "+1": 1
+       },
+       "marginal_bits": 2.0,
+       "kappa_joint_bits": 2.0,
+       "readings_it_leaves_without_configuration": 0
+      },
+      {
+       "rule": "nsm:G18:763-835",
+       "banks": [
+        "WHEN"
+       ],
+       "scope_readings": 1,
+       "cells_narrowed": 1,
+       "cells_decided": 1,
+       "decided_states": {
+        "+1": 1
+       },
+       "marginal_bits": 1.5849625007211543,
+       "kappa_joint_bits": 1.5849625007211543,
+       "readings_it_leaves_without_configuration": 0
+      },
+      {
+       "rule": "nsm:G18:763-835",
+       "banks": [
+        "LONG_TIME"
+       ],
+       "scope_readings": 1,
+       "cells_narrowed": 1,
+       "cells_decided": 1,
+       "decided_states": {
+        "-1": 1
+       },
+       "marginal_bits": 2.0,
+       "kappa_joint_bits": 2.0,
+       "readings_it_leaves_without_configuration": 0
+      },
+      {
+       "rule": "nsm:G18:763-835",
+       "banks": [
+        "BEFORE"
+       ],
+       "scope_readings": 1,
+       "cells_narrowed": 1,
+       "cells_decided": 0,
+       "decided_states": {},
+       "marginal_bits": 1.0,
+       "kappa_joint_bits": 1.0,
+       "readings_it_leaves_without_configuration": 0
+      },
+      {
+       "rule": "nsm:G18:763-835",
+       "banks": [
+        "WHERE"
+       ],
+       "scope_readings": 1,
+       "cells_narrowed": 1,
+       "cells_decided": 1,
+       "decided_states": {
+        "+1": 1
+       },
+       "marginal_bits": 1.5849625007211543,
+       "kappa_joint_bits": 1.5849625007211543,
+       "readings_it_leaves_without_configuration": 0
+      },
+      {
+       "rule": "nsm:G18:763-835",
+       "banks": [
+        "SIDE"
+       ],
+       "scope_readings": 1,
+       "cells_narrowed": 1,
+       "cells_decided": 1,
+       "decided_states": {
+        "+1": 1
+       },
+       "marginal_bits": 1.5849625007211543,
+       "kappa_joint_bits": 1.5849625007211543,
+       "readings_it_leaves_without_configuration": 0
+      },
+      {
+       "rule": "nsm:G18:763-835",
+       "banks": [
+        "TOUCH"
+       ],
+       "scope_readings": 1,
+       "cells_narrowed": 1,
+       "cells_decided": 1,
+       "decided_states": {
+        "+1": 1
+       },
+       "marginal_bits": 1.5849625007211543,
+       "kappa_joint_bits": 1.5849625007211543,
+       "readings_it_leaves_without_configuration": 0
+      },
+      {
+       "rule": "nsm:G18:763-835",
+       "banks": [
+        "ABOVE"
+       ],
+       "scope_readings": 1,
+       "cells_narrowed": 1,
+       "cells_decided": 0,
+       "decided_states": {},
+       "marginal_bits": 1.0,
+       "kappa_joint_bits": 1.0,
+       "readings_it_leaves_without_configuration": 0
+      },
+      {
+       "rule": "nsm:G18:763-835",
+       "banks": [
+        "FAR"
+       ],
+       "scope_readings": 1,
+       "cells_narrowed": 1,
+       "cells_decided": 0,
+       "decided_states": {},
+       "marginal_bits": 1.0,
+       "kappa_joint_bits": 1.0,
+       "readings_it_leaves_without_configuration": 0
+      },
+      {
+       "rule": "nsm:G18:763-835",
+       "banks": [
+        "OUTSIDE"
+       ],
+       "scope_readings": 1,
+       "cells_narrowed": 1,
+       "cells_decided": 1,
+       "decided_states": {
+        "-1": 1
+       },
+       "marginal_bits": 2.0,
+       "kappa_joint_bits": 2.0,
+       "readings_it_leaves_without_configuration": 0
+      },
+      {
+       "rule": "nsm:G18:763-835",
+       "banks": [
+        "NOT"
+       ],
+       "scope_readings": 1,
+       "cells_narrowed": 1,
+       "cells_decided": 1,
+       "decided_states": {
+        "+1": 1
+       },
+       "marginal_bits": 1.5849625007211543,
+       "kappa_joint_bits": 1.5849625007211543,
+       "readings_it_leaves_without_configuration": 0
+      },
+      {
+       "rule": "nsm:G18:763-835",
+       "banks": [
+        "CAN"
+       ],
+       "scope_readings": 1,
+       "cells_narrowed": 1,
+       "cells_decided": 1,
+       "decided_states": {
+        "+1": 1
+       },
+       "marginal_bits": 1.5849625007211543,
+       "kappa_joint_bits": 1.5849625007211543,
+       "readings_it_leaves_without_configuration": 0
+      },
+      {
+       "rule": "nsm:G18:763-835",
+       "banks": [
+        "BECAUSE"
+       ],
+       "scope_readings": 1,
+       "cells_narrowed": 1,
+       "cells_decided": 1,
+       "decided_states": {
+        "+1": 1
+       },
+       "marginal_bits": 1.5849625007211543,
+       "kappa_joint_bits": 1.5849625007211543,
+       "readings_it_leaves_without_configuration": 0
+      },
+      {
+       "rule": "nsm:G18:763-835",
+       "banks": [
+        "IF"
+       ],
+       "scope_readings": 1,
+       "cells_narrowed": 1,
+       "cells_decided": 1,
+       "decided_states": {
+        "+1": 1
+       },
+       "marginal_bits": 1.5849625007211543,
+       "kappa_joint_bits": 1.5849625007211543,
+       "readings_it_leaves_without_configuration": 0
+      },
+      {
+       "rule": "nsm:G18:763-835",
+       "banks": [
+        "LIKE"
+       ],
+       "scope_readings": 1,
+       "cells_narrowed": 1,
+       "cells_decided": 1,
+       "decided_states": {
+        "+1": 1
+       },
+       "marginal_bits": 1.5849625007211543,
+       "kappa_joint_bits": 1.5849625007211543,
+       "readings_it_leaves_without_configuration": 0
+      },
+      {
+       "rule": "nsm:G18:763-835",
+       "banks": [
+        "INTENSITY"
+       ],
+       "scope_readings": 1,
+       "cells_narrowed": 1,
+       "cells_decided": 1,
+       "decided_states": {
+        "+1": 1
+       },
+       "marginal_bits": 1.5849625007211543,
+       "kappa_joint_bits": 1.5849625007211543,
+       "readings_it_leaves_without_configuration": 0
+      },
+      {
+       "rule": "law:OWN_AFFECTIVE_FEELING",
+       "banks": [
+        "FEEL"
+       ],
+       "scope_readings": 0,
+       "cells_narrowed": 0,
+       "cells_decided": 0,
+       "decided_states": {},
+       "marginal_bits": 0.0,
+       "kappa_joint_bits": 0.0
+      },
+      {
+       "rule": "law:OWN_PHYSICAL_CHANGE_OF_PLACE",
+       "banks": [
+        "MOVE"
+       ],
+       "scope_readings": 796,
+       "cells_narrowed": 0,
+       "cells_decided": 0,
+       "decided_states": {},
+       "marginal_bits": 0.0,
+       "kappa_joint_bits": 0.0,
+       "readings_it_leaves_without_configuration": 0
+      },
+      {
+       "rule": "law:MODIFIER_LACKS_INDEPENDENT_OBJECTNESS",
+       "banks": [
+        "SOMETHING"
+       ],
+       "scope_readings": 60669,
+       "cells_narrowed": 60664,
+       "cells_decided": 60664,
+       "decided_states": {
+        "0": 60664
+       },
+       "marginal_bits": 96150.16514374875,
+       "kappa_joint_bits": 96150.16514374767,
+       "readings_it_leaves_without_configuration": 0
+      },
+      {
+       "rule": "law:FEELING_DENOTATUM_IS_NOT_A_CATEGORY",
+       "banks": [
+        "FEEL",
+        "KIND"
+       ],
+       "scope_readings": 0,
+       "cells_narrowed": 0,
+       "cells_decided": 0,
+       "decided_states": {},
+       "marginal_bits": 0.0,
+       "kappa_joint_bits": 0.0
+      },
+      {
+       "rule": "law:OWN_DEGREE_BEARING_CONTENT",
+       "banks": [
+        "INTENSITY"
+       ],
+       "scope_readings": 0,
+       "cells_narrowed": 0,
+       "cells_decided": 0,
+       "decided_states": {},
+       "marginal_bits": 0.0,
+       "kappa_joint_bits": 0.0
+      },
+      {
+       "rule": "law:MODIFIER_HEADS_NO_SUBSTANTIVE",
+       "banks": [
+        "I",
+        "YOU",
+        "SOMEONE",
+        "PEOPLE",
+        "BODY",
+        "KIND",
+        "PART"
+       ],
+       "scope_readings": 60669,
+       "cells_narrowed": 424648,
+       "cells_decided": 424648,
+       "decided_states": {
+        "0": 424648
+       },
+       "marginal_bits": 673051.1560062375,
+       "kappa_joint_bits": 673051.1560062363,
+       "readings_it_leaves_without_configuration": 0
+      },
+      {
+       "rule": "law:VERB_HEADS_NO_SUBSTANTIVE",
+       "banks": [
+        "I",
+        "YOU",
+        "SOMEONE",
+        "SOMETHING",
+        "PEOPLE",
+        "BODY",
+        "KIND",
+        "PART"
+       ],
+       "scope_readings": 96023,
+       "cells_narrowed": 768136,
+       "cells_decided": 768136,
+       "decided_states": {
+        "0": 768136
+       },
+       "marginal_bits": 1217466.755453948,
+       "kappa_joint_bits": 1217466.7554539447,
+       "readings_it_leaves_without_configuration": 0
+      },
+      {
+       "rule": "law:OPERATOR_HEADS_NO_SUBSTANTIVE",
+       "banks": [
+        "I",
+        "YOU",
+        "SOMEONE",
+        "SOMETHING",
+        "PEOPLE",
+        "BODY",
+        "KIND",
+        "PART"
+       ],
+       "scope_readings": 0,
+       "cells_narrowed": 0,
+       "cells_decided": 0,
+       "decided_states": {},
+       "marginal_bits": 0.0,
+       "kappa_joint_bits": 0.0
+      },
+      {
+       "rule": "law:TIME_PLACE_HEADS_NO_SUBSTANTIVE",
+       "banks": [
+        "I",
+        "YOU",
+        "SOMEONE",
+        "SOMETHING",
+        "PEOPLE",
+        "BODY",
+        "KIND",
+        "PART"
+       ],
+       "scope_readings": 0,
+       "cells_narrowed": 0,
+       "cells_decided": 0,
+       "decided_states": {},
+       "marginal_bits": 0.0,
+       "kappa_joint_bits": 0.0
+      },
+      {
+       "rule": "law:SUBSTANTIVE_HEAD_IS_ONE_HOT",
+       "banks": [
+        "I",
+        "YOU",
+        "SOMEONE",
+        "SOMETHING",
+        "PEOPLE",
+        "BODY",
+        "KIND",
+        "PART"
+       ],
+       "scope_readings": 4,
+       "cells_narrowed": 2,
+       "cells_decided": 2,
+       "decided_states": {
+        "0": 2
+       },
+       "marginal_bits": 3.169925001442312,
+       "kappa_joint_bits": 3.169925001442312,
+       "readings_it_leaves_without_configuration": 0
+      },
+      {
+       "rule": "law:EVALUATOR_EXCLUDES_SIZE",
+       "banks": [
+        "GOOD",
+        "BIG"
+       ],
+       "scope_readings": 0,
+       "cells_narrowed": 0,
+       "cells_decided": 0,
+       "decided_states": {},
+       "marginal_bits": 0.0,
+       "kappa_joint_bits": 0.0
+      },
+      {
+       "rule": "law:SIZE_DESCRIPTOR_EXCLUDES_EVALUATION",
+       "banks": [
+        "BIG",
+        "GOOD"
+       ],
+       "scope_readings": 0,
+       "cells_narrowed": 0,
+       "cells_decided": 0,
+       "decided_states": {},
+       "marginal_bits": 0.0,
+       "kappa_joint_bits": 0.0
+      },
+      {
+       "rule": "law:FEAR_AVERSION",
+       "banks": [
+        "FEEL",
+        "THINK",
+        "WANT",
+        "NOT"
+       ],
+       "scope_readings": 0,
+       "cells_narrowed": 0,
+       "cells_decided": 0,
+       "decided_states": {},
+       "marginal_bits": 0.0,
+       "kappa_joint_bits": 0.0
+      },
+      {
+       "rule": "law:FEELING_NOUN_HEAD",
+       "banks": [
+        "I",
+        "YOU",
+        "SOMEONE",
+        "SOMETHING",
+        "PEOPLE",
+        "BODY",
+        "KIND",
+        "PART"
+       ],
+       "scope_readings": 0,
+       "cells_narrowed": 0,
+       "cells_decided": 0,
+       "decided_states": {},
+       "marginal_bits": 0.0,
+       "kappa_joint_bits": 0.0
+      },
+      {
+       "rule": "law:SIGNED_FELT_VALENCE_DOMAIN",
+       "banks": [
+        "GOOD"
+       ],
+       "scope_readings": 0,
+       "cells_narrowed": 0,
+       "cells_decided": 0,
+       "decided_states": {},
+       "marginal_bits": 0.0,
+       "kappa_joint_bits": 0.0
+      },
+      {
+       "rule": "law:QUANTIFIED_TIME_PORTMANTEAU",
+       "banks": [
+        "QUANTITY",
+        "WHEN"
+       ],
+       "scope_readings": 0,
+       "cells_narrowed": 0,
+       "cells_decided": 0,
+       "decided_states": {},
+       "marginal_bits": 0.0,
+       "kappa_joint_bits": 0.0
+      },
+      {
+       "rule": "boundary:GSE_FEAR_ADJ_BOUNDARY_V1:SAME",
+       "banks": [
+        "SAME"
+       ],
+       "scope_readings": 0,
+       "cells_narrowed": 0,
+       "cells_decided": 0,
+       "decided_states": {},
+       "marginal_bits": 0.0,
+       "kappa_joint_bits": 0.0
+      },
+      {
+       "rule": "boundary:GSE_FEAR_ADJ_BOUNDARY_V1:ONE",
+       "banks": [
+        "ONE"
+       ],
+       "scope_readings": 0,
+       "cells_narrowed": 0,
+       "cells_decided": 0,
+       "decided_states": {},
+       "marginal_bits": 0.0,
+       "kappa_joint_bits": 0.0
+      },
+      {
+       "rule": "boundary:GSE_FEAR_ADJ_BOUNDARY_V1:TWO",
+       "banks": [
+        "TWO"
+       ],
+       "scope_readings": 0,
+       "cells_narrowed": 0,
+       "cells_decided": 0,
+       "decided_states": {},
+       "marginal_bits": 0.0,
+       "kappa_joint_bits": 0.0
+      },
+      {
+       "rule": "boundary:GSE_FEAR_ADJ_BOUNDARY_V1:BIG",
+       "banks": [
+        "BIG"
+       ],
+       "scope_readings": 0,
+       "cells_narrowed": 0,
+       "cells_decided": 0,
+       "decided_states": {},
+       "marginal_bits": 0.0,
+       "kappa_joint_bits": 0.0
+      },
+      {
+       "rule": "boundary:GSE_FEAR_ADJ_BOUNDARY_V1:KNOW",
+       "banks": [
+        "KNOW"
+       ],
+       "scope_readings": 0,
+       "cells_narrowed": 0,
+       "cells_decided": 0,
+       "decided_states": {},
+       "marginal_bits": 0.0,
+       "kappa_joint_bits": 0.0
+      },
+      {
+       "rule": "boundary:GSE_FEAR_ADJ_BOUNDARY_V1:SEE",
+       "banks": [
+        "SEE"
+       ],
+       "scope_readings": 0,
+       "cells_narrowed": 0,
+       "cells_decided": 0,
+       "decided_states": {},
+       "marginal_bits": 0.0,
+       "kappa_joint_bits": 0.0
+      },
+      {
+       "rule": "boundary:GSE_FEAR_ADJ_BOUNDARY_V1:HEAR",
+       "banks": [
+        "HEAR"
+       ],
+       "scope_readings": 0,
+       "cells_narrowed": 0,
+       "cells_decided": 0,
+       "decided_states": {},
+       "marginal_bits": 0.0,
+       "kappa_joint_bits": 0.0
+      },
+      {
+       "rule": "boundary:GSE_FEAR_ADJ_BOUNDARY_V1:INFER",
+       "banks": [
+        "INFER"
+       ],
+       "scope_readings": 0,
+       "cells_narrowed": 0,
+       "cells_decided": 0,
+       "decided_states": {},
+       "marginal_bits": 0.0,
+       "kappa_joint_bits": 0.0
+      },
+      {
+       "rule": "boundary:GSE_FEAR_ADJ_BOUNDARY_V1:SAY",
+       "banks": [
+        "SAY"
+       ],
+       "scope_readings": 0,
+       "cells_narrowed": 0,
+       "cells_decided": 0,
+       "decided_states": {},
+       "marginal_bits": 0.0,
+       "kappa_joint_bits": 0.0
+      },
+      {
+       "rule": "boundary:GSE_FEAR_ADJ_BOUNDARY_V1:WORDS",
+       "banks": [
+        "WORDS"
+       ],
+       "scope_readings": 0,
+       "cells_narrowed": 0,
+       "cells_decided": 0,
+       "decided_states": {},
+       "marginal_bits": 0.0,
+       "kappa_joint_bits": 0.0
+      },
+      {
+       "rule": "boundary:GSE_FEAR_ADJ_BOUNDARY_V1:DO",
+       "banks": [
+        "DO"
+       ],
+       "scope_readings": 0,
+       "cells_narrowed": 0,
+       "cells_decided": 0,
+       "decided_states": {},
+       "marginal_bits": 0.0,
+       "kappa_joint_bits": 0.0
+      },
+      {
+       "rule": "boundary:GSE_FEAR_ADJ_BOUNDARY_V1:MOVE",
+       "banks": [
+        "MOVE"
+       ],
+       "scope_readings": 0,
+       "cells_narrowed": 0,
+       "cells_decided": 0,
+       "decided_states": {},
+       "marginal_bits": 0.0,
+       "kappa_joint_bits": 0.0
+      },
+      {
+       "rule": "boundary:GSE_FEAR_ADJ_BOUNDARY_V1:BE",
+       "banks": [
+        "BE"
+       ],
+       "scope_readings": 0,
+       "cells_narrowed": 0,
+       "cells_decided": 0,
+       "decided_states": {},
+       "marginal_bits": 0.0,
+       "kappa_joint_bits": 0.0
+      },
+      {
+       "rule": "boundary:GSE_FEAR_ADJ_BOUNDARY_V1:HAVE",
+       "banks": [
+        "HAVE"
+       ],
+       "scope_readings": 0,
+       "cells_narrowed": 0,
+       "cells_decided": 0,
+       "decided_states": {},
+       "marginal_bits": 0.0,
+       "kappa_joint_bits": 0.0
+      },
+      {
+       "rule": "boundary:GSE_FEAR_ADJ_BOUNDARY_V1:EXIST",
+       "banks": [
+        "EXIST"
+       ],
+       "scope_readings": 0,
+       "cells_narrowed": 0,
+       "cells_decided": 0,
+       "decided_states": {},
+       "marginal_bits": 0.0,
+       "kappa_joint_bits": 0.0
+      },
+      {
+       "rule": "boundary:GSE_FEAR_ADJ_BOUNDARY_V1:ALIVE",
+       "banks": [
+        "ALIVE"
+       ],
+       "scope_readings": 0,
+       "cells_narrowed": 0,
+       "cells_decided": 0,
+       "decided_states": {},
+       "marginal_bits": 0.0,
+       "kappa_joint_bits": 0.0
+      },
+      {
+       "rule": "boundary:GSE_FEAR_ADJ_BOUNDARY_V1:MOMENT",
+       "banks": [
+        "MOMENT"
+       ],
+       "scope_readings": 0,
+       "cells_narrowed": 0,
+       "cells_decided": 0,
+       "decided_states": {},
+       "marginal_bits": 0.0,
+       "kappa_joint_bits": 0.0
+      },
+      {
+       "rule": "boundary:GSE_FEAR_ADJ_BOUNDARY_V1:LONG_TIME",
+       "banks": [
+        "LONG_TIME"
+       ],
+       "scope_readings": 0,
+       "cells_narrowed": 0,
+       "cells_decided": 0,
+       "decided_states": {},
+       "marginal_bits": 0.0,
+       "kappa_joint_bits": 0.0
+      },
+      {
+       "rule": "boundary:GSE_FEAR_ADJ_BOUNDARY_V1:BEFORE",
+       "banks": [
+        "BEFORE"
+       ],
+       "scope_readings": 0,
+       "cells_narrowed": 0,
+       "cells_decided": 0,
+       "decided_states": {},
+       "marginal_bits": 0.0,
+       "kappa_joint_bits": 0.0
+      },
+      {
+       "rule": "boundary:GSE_FEAR_ADJ_BOUNDARY_V1:THEN",
+       "banks": [
+        "THEN"
+       ],
+       "scope_readings": 0,
+       "cells_narrowed": 0,
+       "cells_decided": 0,
+       "decided_states": {},
+       "marginal_bits": 0.0,
+       "kappa_joint_bits": 0.0
+      },
+      {
+       "rule": "boundary:GSE_FEAR_ADJ_BOUNDARY_V1:START",
+       "banks": [
+        "START"
+       ],
+       "scope_readings": 0,
+       "cells_narrowed": 0,
+       "cells_decided": 0,
+       "decided_states": {},
+       "marginal_bits": 0.0,
+       "kappa_joint_bits": 0.0
+      },
+      {
+       "rule": "boundary:GSE_FEAR_ADJ_BOUNDARY_V1:WHERE",
+       "banks": [
+        "WHERE"
+       ],
+       "scope_readings": 0,
+       "cells_narrowed": 0,
+       "cells_decided": 0,
+       "decided_states": {},
+       "marginal_bits": 0.0,
+       "kappa_joint_bits": 0.0
+      },
+      {
+       "rule": "boundary:GSE_FEAR_ADJ_BOUNDARY_V1:HERE",
+       "banks": [
+        "HERE"
+       ],
+       "scope_readings": 0,
+       "cells_narrowed": 0,
+       "cells_decided": 0,
+       "decided_states": {},
+       "marginal_bits": 0.0,
+       "kappa_joint_bits": 0.0
+      },
+      {
+       "rule": "boundary:GSE_FEAR_ADJ_BOUNDARY_V1:SIDE",
+       "banks": [
+        "SIDE"
+       ],
+       "scope_readings": 0,
+       "cells_narrowed": 0,
+       "cells_decided": 0,
+       "decided_states": {},
+       "marginal_bits": 0.0,
+       "kappa_joint_bits": 0.0
+      },
+      {
+       "rule": "boundary:GSE_FEAR_ADJ_BOUNDARY_V1:TOUCH",
+       "banks": [
+        "TOUCH"
+       ],
+       "scope_readings": 0,
+       "cells_narrowed": 0,
+       "cells_decided": 0,
+       "decided_states": {},
+       "marginal_bits": 0.0,
+       "kappa_joint_bits": 0.0
+      },
+      {
+       "rule": "boundary:GSE_FEAR_ADJ_BOUNDARY_V1:ABOVE",
+       "banks": [
+        "ABOVE"
+       ],
+       "scope_readings": 0,
+       "cells_narrowed": 0,
+       "cells_decided": 0,
+       "decided_states": {},
+       "marginal_bits": 0.0,
+       "kappa_joint_bits": 0.0
+      },
+      {
+       "rule": "boundary:GSE_FEAR_ADJ_BOUNDARY_V1:FAR",
+       "banks": [
+        "FAR"
+       ],
+       "scope_readings": 0,
+       "cells_narrowed": 0,
+       "cells_decided": 0,
+       "decided_states": {},
+       "marginal_bits": 0.0,
+       "kappa_joint_bits": 0.0
+      },
+      {
+       "rule": "boundary:GSE_FEAR_ADJ_BOUNDARY_V1:OUTSIDE",
+       "banks": [
+        "OUTSIDE"
+       ],
+       "scope_readings": 0,
+       "cells_narrowed": 0,
+       "cells_decided": 0,
+       "decided_states": {},
+       "marginal_bits": 0.0,
+       "kappa_joint_bits": 0.0
+      },
+      {
+       "rule": "boundary:GSE_FEAR_ADJ_BOUNDARY_V1:TOWARD",
+       "banks": [
+        "TOWARD"
+       ],
+       "scope_readings": 0,
+       "cells_narrowed": 0,
+       "cells_decided": 0,
+       "decided_states": {},
+       "marginal_bits": 0.0,
+       "kappa_joint_bits": 0.0
+      },
+      {
+       "rule": "boundary:GSE_FEAR_ADJ_BOUNDARY_V1:WITH",
+       "banks": [
+        "WITH"
+       ],
+       "scope_readings": 0,
+       "cells_narrowed": 0,
+       "cells_decided": 0,
+       "decided_states": {},
+       "marginal_bits": 0.0,
+       "kappa_joint_bits": 0.0
+      },
+      {
+       "rule": "boundary:GSE_FEAR_ADJ_BOUNDARY_V1:MAYBE",
+       "banks": [
+        "MAYBE"
+       ],
+       "scope_readings": 0,
+       "cells_narrowed": 0,
+       "cells_decided": 0,
+       "decided_states": {},
+       "marginal_bits": 0.0,
+       "kappa_joint_bits": 0.0
+      },
+      {
+       "rule": "boundary:GSE_FEAR_ADJ_BOUNDARY_V1:MUST",
+       "banks": [
+        "MUST"
+       ],
+       "scope_readings": 0,
+       "cells_narrowed": 0,
+       "cells_decided": 0,
+       "decided_states": {},
+       "marginal_bits": 0.0,
+       "kappa_joint_bits": 0.0
+      },
+      {
+       "rule": "boundary:GSE_FEAR_ADJ_BOUNDARY_V1:CAUSE",
+       "banks": [
+        "CAUSE"
+       ],
+       "scope_readings": 0,
+       "cells_narrowed": 0,
+       "cells_decided": 0,
+       "decided_states": {},
+       "marginal_bits": 0.0,
+       "kappa_joint_bits": 0.0
+      },
+      {
+       "rule": "boundary:GSE_FEAR_ADJ_BOUNDARY_V1:IF",
+       "banks": [
+        "IF"
+       ],
+       "scope_readings": 0,
+       "cells_narrowed": 0,
+       "cells_decided": 0,
+       "decided_states": {},
+       "marginal_bits": 0.0,
+       "kappa_joint_bits": 0.0
+      },
+      {
+       "rule": "boundary:GSE_FEAR_ADJ_BOUNDARY_V1:TRUE",
+       "banks": [
+        "TRUE"
+       ],
+       "scope_readings": 0,
+       "cells_narrowed": 0,
+       "cells_decided": 0,
+       "decided_states": {},
+       "marginal_bits": 0.0,
+       "kappa_joint_bits": 0.0
+      },
+      {
+       "rule": "boundary:GSE_FEAR_ADJ_BOUNDARY_V1:CERTAINTY",
+       "banks": [
+        "CERTAINTY"
+       ],
+       "scope_readings": 0,
+       "cells_narrowed": 0,
+       "cells_decided": 0,
+       "decided_states": {},
+       "marginal_bits": 0.0,
+       "kappa_joint_bits": 0.0
+      },
+      {
+       "rule": "law:USAS_OWN_HAPPY_SAD_STATE:companions",
+       "banks": [
+        "FEEL"
+       ],
+       "scope_readings": 0,
+       "cells_narrowed": 0,
+       "cells_decided": 0,
+       "decided_states": {},
+       "marginal_bits": 0.0,
+       "kappa_joint_bits": 0.0
+      },
+      {
+       "rule": "law:EMOTION_FEAR_ADJ:companions",
+       "banks": [
+        "THINK"
+       ],
+       "scope_readings": 0,
+       "cells_narrowed": 0,
+       "cells_decided": 0,
+       "decided_states": {},
+       "marginal_bits": 0.0,
+       "kappa_joint_bits": 0.0
+      },
+      {
+       "rule": "law:EMOTION_FEAR_ADJ:companions",
+       "banks": [
+        "LIKE"
+       ],
+       "scope_readings": 0,
+       "cells_narrowed": 0,
+       "cells_decided": 0,
+       "decided_states": {},
+       "marginal_bits": 0.0,
+       "kappa_joint_bits": 0.0
+      },
+      {
+       "rule": "law:EMOTION_FEAR_ADJ:companions",
+       "banks": [
+        "WHEN"
+       ],
+       "scope_readings": 0,
+       "cells_narrowed": 0,
+       "cells_decided": 0,
+       "decided_states": {},
+       "marginal_bits": 0.0,
+       "kappa_joint_bits": 0.0
+      },
+      {
+       "rule": "law:EMOTION_FEAR_ADJ:companions",
+       "banks": [
+        "BECAUSE"
+       ],
+       "scope_readings": 0,
+       "cells_narrowed": 0,
+       "cells_decided": 0,
+       "decided_states": {},
+       "marginal_bits": 0.0,
+       "kappa_joint_bits": 0.0
+      },
+      {
+       "rule": "law:EMOTION_FEAR_ADJ:companions",
+       "banks": [
+        "CAN"
+       ],
+       "scope_readings": 0,
+       "cells_narrowed": 0,
+       "cells_decided": 0,
+       "decided_states": {},
+       "marginal_bits": 0.0,
+       "kappa_joint_bits": 0.0
+      },
+      {
+       "rule": "law:EMOTION_FEAR_ADJ:companions",
+       "banks": [
+        "HAPPEN"
+       ],
+       "scope_readings": 0,
+       "cells_narrowed": 0,
+       "cells_decided": 0,
+       "decided_states": {},
+       "marginal_bits": 0.0,
+       "kappa_joint_bits": 0.0
+      },
+      {
+       "rule": "law:EMOTION_FEAR_NOUN:companions",
+       "banks": [
+        "THINK"
+       ],
+       "scope_readings": 0,
+       "cells_narrowed": 0,
+       "cells_decided": 0,
+       "decided_states": {},
+       "marginal_bits": 0.0,
+       "kappa_joint_bits": 0.0
+      },
+      {
+       "rule": "law:EMOTION_FEAR_NOUN:companions",
+       "banks": [
+        "LIKE"
+       ],
+       "scope_readings": 0,
+       "cells_narrowed": 0,
+       "cells_decided": 0,
+       "decided_states": {},
+       "marginal_bits": 0.0,
+       "kappa_joint_bits": 0.0
+      },
+      {
+       "rule": "law:EMOTION_FEAR_NOUN:companions",
+       "banks": [
+        "WHEN"
+       ],
+       "scope_readings": 0,
+       "cells_narrowed": 0,
+       "cells_decided": 0,
+       "decided_states": {},
+       "marginal_bits": 0.0,
+       "kappa_joint_bits": 0.0
+      },
+      {
+       "rule": "law:EMOTION_FEAR_NOUN:companions",
+       "banks": [
+        "BECAUSE"
+       ],
+       "scope_readings": 0,
+       "cells_narrowed": 0,
+       "cells_decided": 0,
+       "decided_states": {},
+       "marginal_bits": 0.0,
+       "kappa_joint_bits": 0.0
+      },
+      {
+       "rule": "law:EMOTION_FEAR_NOUN:companions",
+       "banks": [
+        "CAN"
+       ],
+       "scope_readings": 0,
+       "cells_narrowed": 0,
+       "cells_decided": 0,
+       "decided_states": {},
+       "marginal_bits": 0.0,
+       "kappa_joint_bits": 0.0
+      },
+      {
+       "rule": "law:EMOTION_FEAR_NOUN:companions",
+       "banks": [
+        "HAPPEN"
+       ],
+       "scope_readings": 0,
+       "cells_narrowed": 0,
+       "cells_decided": 0,
+       "decided_states": {},
+       "marginal_bits": 0.0,
+       "kappa_joint_bits": 0.0
+      },
+      {
+       "rule": "law:USAS_VERB_HAPPY_SAD_POLE:companions",
+       "banks": [
+        "FEEL"
+       ],
+       "scope_readings": 0,
+       "cells_narrowed": 0,
+       "cells_decided": 0,
+       "decided_states": {},
+       "marginal_bits": 0.0,
+       "kappa_joint_bits": 0.0
+      }
+     ],
+     "bits_removed_by_all": 1992629.8694315702,
+     "bits_credited_to_single_rules": 1991376.1640935016,
+     "bits_in_overlap": 1253.7053380685393
+    }
    },
    "discovery": {
     "located_obligation_observations": 0,
@@ -1459,7 +6772,7 @@
     "located_observations_by_family_state": {},
     "located_groups_by_family": {},
     "stated_cells_excluded_as_conflicts": 2,
-    "types": 19117,
+    "types": 19121,
     "inner_rounds": [
      {
       "candidates": 0,
@@ -1477,7 +6790,7 @@
     ],
     "admitted": [],
     "admitted_and_narrowed_evidence": [],
-    "seconds": 28.98
+    "seconds": 28.69
    },
    "identities": {
     "resolver": true,
@@ -1490,29 +6803,29 @@
     "links_added_by_standing": {}
    },
    "admitted_relations_in_force": 0,
-   "seconds": 42.06,
-   "peak_memory_mb": 9886.8
+   "seconds": 59.82,
+   "peak_memory_mb": 10132.7
   }
  ],
  "final_state": {
   "path": "/Users/rohanvinaik/Projects/GSE/data/lexicon_builder/rebuild/round-final.npz",
-  "sha256": "b1d146ad769059a81c7f9c79295f4149f492a6504ac15df4d817f777940496e1",
-  "bytes": 16511088,
-  "rules": 2067
+  "sha256": "ee0bcb0529645bafff767d8c4e06d6f57cf5a96cef00b18947b0285c9628a7d8",
+  "bytes": 16992530,
+  "rules": 2343
  },
  "seconds": {
   "load": {
    "sources": {
-    "verbnet": 0.47,
-    "usas": 0.21,
-    "framenet": 3.07,
-    "ratings": 4.31
+    "verbnet": 0.76,
+    "usas": 0.07,
+    "framenet": 6.71,
+    "ratings": 6.83
    },
-   "load": 10.67,
-   "wordnet": 1.13,
-   "compose": 90.91
+   "load": 17.91,
+   "wordnet": 2.24,
+   "compose": 100.91
   },
-  "total": 147.63
+  "total": 659.38
  },
- "peak_memory_mb": 10030.3
+ "peak_memory_mb": 10132.7
 }

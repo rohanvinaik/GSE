@@ -34,7 +34,7 @@
    "symbol": 43,
    "verb": 20091
   },
-  "senses": 101958,
+  "senses": 100866,
   "senses_by_pos": {
    "adj": 18849,
    "adv": 4005,
@@ -65,107 +65,2500 @@
    "punct": 1,
    "suffix": 1,
    "symbol": 43,
-   "verb": 21233
+   "verb": 20141
   },
   "exceptions": 4,
-  "words_with_several_senses": 902,
+  "words_with_several_senses": 81,
   "prime_senses": 118,
-  "evidence_free_senses": 96263,
-  "splits_by_unequal_bank": {
-   "ABOVE": 112,
-   "ALIVE": 154,
-   "BE": 112,
-   "BECAUSE": 112,
-   "BEFORE": 112,
-   "BIG": 112,
-   "CAN": 112,
-   "CAUSE": 1766,
-   "CERTAINTY": 112,
-   "DO": 1756,
-   "EXIST": 838,
-   "FAR": 112,
-   "FEEL": 230,
-   "GOOD": 112,
-   "HAPPEN": 112,
-   "HAVE": 896,
-   "HEAR": 112,
-   "HERE": 112,
-   "IF": 112,
-   "INFER": 112,
-   "INTENSITY": 112,
-   "KNOW": 112,
-   "LIKE": 112,
-   "LONG_TIME": 112,
-   "MAYBE": 112,
-   "MOMENT": 112,
-   "MOVE": 1570,
-   "MUST": 112,
-   "NOT": 112,
-   "ONE": 112,
-   "OUTSIDE": 112,
-   "QUANTITY": 112,
-   "SAME": 112,
-   "SAY": 112,
-   "SEE": 112,
-   "SIDE": 112,
-   "START": 286,
-   "THEN": 112,
-   "THINK": 112,
-   "TOUCH": 682,
-   "TOWARD": 112,
-   "TRUE": 112,
-   "TWO": 112,
-   "WANT": 122,
-   "WHEN": 112,
-   "WHERE": 112,
-   "WITH": 112,
-   "WORDS": 112
-  },
+  "evidence_free_senses": 96099,
   "splits_by_interfering_bank": {
-   "ALIVE": 8,
-   "CAUSE": 60,
-   "DO": 40,
-   "EXIST": 32,
-   "HAVE": 24,
-   "MOVE": 34,
-   "START": 16,
+   "ALIVE": 16,
+   "CAUSE": 36,
+   "DO": 16,
+   "EXIST": 20,
+   "HAVE": 8,
+   "MOVE": 18,
+   "START": 8,
    "TOUCH": 8
   },
-  "residual_definitions": 10309,
-  "residuals_by_reason": {
-   "NO_EVIDENCE_SEVERAL_SENSES": 10309
+  "residual_definitions": 0,
+  "search": {
+   "exact": 4,
+   "trivial": 100781
   },
-  "readings_in_a_sense": 391287,
+  "residuals_by_reason": {},
+  "readings_in_a_sense": 401596,
   "readings": 401596,
   "senses_with_conflicts": {
    "known": 0,
-   "interpolated": 73
+   "interpolated": 1550
   },
   "known": {
-   "+1": 11269,
-   "-1": 168,
-   "0": 321108,
-   "SILENT": 5567,
-   "residual": 5371760,
+   "+1": 10259,
+   "-1": 202,
+   "0": 312505,
+   "SILENT": 5515,
+   "residual": 5320239,
    "conflict": 0,
-   "cells": 5709872,
-   "bits": 9105657.281995794
+   "cells": 5648720,
+   "bits": 9017631.753757203
   },
   "interpolated": {
-   "+1": 91492,
-   "-1": 4417,
-   "0": 343945,
-   "SILENT": 6138,
-   "residual": 5263785,
-   "conflict": 95,
-   "cells": 5709872,
-   "bits": 8931506.104035657
+   "+1": 135239,
+   "-1": 4465,
+   "0": 397427,
+   "SILENT": 5665,
+   "residual": 5102179,
+   "conflict": 3745,
+   "cells": 5648720,
+   "bits": 8662118.081242248
   },
-  "seconds": 332.2
+  "stability": {
+   "single": {
+    "senses": 2759,
+    "absorbed_members": 15088,
+    "cells": 5837,
+    "by_bank": {
+     "DO": 1593,
+     "CAUSE": 1585,
+     "MOVE": 959,
+     "HAVE": 374,
+     "EXIST": 270,
+     "TOUCH": 208,
+     "FEEL": 199,
+     "ALIVE": 57,
+     "WANT": 46,
+     "PEOPLE": 33,
+     "BIG": 28,
+     "THINK": 22,
+     "WHEN": 22,
+     "SOMETHING": 22,
+     "KIND": 21,
+     "SAY": 21,
+     "INTENSITY": 21,
+     "GOOD": 20,
+     "WORDS": 20,
+     "WHERE": 19,
+     "FAR": 19,
+     "ONE": 18,
+     "QUANTITY": 18,
+     "CAN": 18,
+     "LIKE": 18,
+     "START": 18,
+     "SAME": 16,
+     "TWO": 15,
+     "NOT": 15,
+     "BECAUSE": 15,
+     "KNOW": 13,
+     "OUTSIDE": 13,
+     "IF": 13,
+     "SOMEONE": 13,
+     "BODY": 13,
+     "BEFORE": 11,
+     "PART": 10,
+     "SIDE": 7,
+     "HAPPEN": 7,
+     "SEE": 6,
+     "ABOVE": 5,
+     "HEAR": 4,
+     "BE": 3,
+     "LONG_TIME": 3,
+     "THEN": 2,
+     "HERE": 2,
+     "TRUE": 1,
+     "MAYBE": 1
+    },
+    "examples": [
+     {
+      "word": "see/verb",
+      "sense": "sense:see:verb:1",
+      "evidenced": "wordnet:see:see.v.22",
+      "absorbed": 42,
+      "values": {
+       "MOVE": "+1"
+      },
+      "roots": {
+       "MOVE": [
+        "identity:stated"
+       ]
+      }
+     },
+     {
+      "word": "good/adj",
+      "sense": "sense:good:adj:1",
+      "evidenced": "wordnet:good:good.a.01",
+      "absorbed": 50,
+      "values": {
+       "GOOD": "+1"
+      },
+      "roots": {
+       "GOOD": [
+        "stated:wordnet_root:good.a.01:GOOD"
+       ]
+      }
+     },
+     {
+      "word": "keep/verb",
+      "sense": "sense:keep:verb:1",
+      "evidenced": "wordnet:keep:keep_open.v.01",
+      "absorbed": 48,
+      "values": {
+       "HAVE": "+1"
+      },
+      "roots": {
+       "HAVE": [
+        "identity:stated"
+       ]
+      }
+     },
+     {
+      "word": "check/verb",
+      "sense": "sense:check:verb:1",
+      "evidenced": "wordnet:check:check.v.18",
+      "absorbed": 46,
+      "values": {
+       "START": "-1"
+      },
+      "roots": {
+       "START": [
+        "identity:stated"
+       ]
+      }
+     },
+     {
+      "word": "dead/adj",
+      "sense": "sense:dead:adj:1",
+      "evidenced": "wordnet:dead:dead.a.01",
+      "absorbed": 46,
+      "values": {
+       "ALIVE": "-1"
+      },
+      "roots": {
+       "ALIVE": [
+        "stated:wordnet_root:dead.a.01:ALIVE"
+       ]
+      }
+     },
+     {
+      "word": "beat/verb",
+      "sense": "sense:beat:verb:1",
+      "evidenced": "wordnet:beat:beat.v.10",
+      "absorbed": 43,
+      "values": {
+       "DO": "+1",
+       "CAUSE": "+1"
+      },
+      "roots": {
+       "DO": [
+        "identity:stated"
+       ],
+       "CAUSE": [
+        "identity:stated"
+       ]
+      }
+     },
+     {
+      "word": "tap/verb",
+      "sense": "sense:tap:verb:1",
+      "evidenced": "wordnet:tap:tapdance.v.01",
+      "absorbed": 42,
+      "values": {
+       "MOVE": "+1"
+      },
+      "roots": {
+       "MOVE": [
+        "identity:stated"
+       ]
+      }
+     },
+     {
+      "word": "bad/adj",
+      "sense": "sense:bad:adj:1",
+      "evidenced": "wordnet:bad:bad.a.01",
+      "absorbed": 40,
+      "values": {
+       "GOOD": "-1"
+      },
+      "roots": {
+       "GOOD": [
+        "stated:wordnet_root:bad.a.01:GOOD"
+       ]
+      }
+     },
+     {
+      "word": "reduce/verb",
+      "sense": "sense:reduce:verb:1",
+      "evidenced": "wordnet:reduce:reduce.v.01",
+      "absorbed": 38,
+      "values": {
+       "DO": "+1",
+       "CAUSE": "+1"
+      },
+      "roots": {
+       "DO": [
+        "identity:stated"
+       ],
+       "CAUSE": [
+        "identity:stated"
+       ]
+      }
+     },
+     {
+      "word": "house/noun",
+      "sense": "sense:house:noun:1",
+      "evidenced": "wordnet:house:family.n.01",
+      "absorbed": 37,
+      "values": {
+       "PEOPLE": "+1"
+      },
+      "roots": {
+       "PEOPLE": [
+        "stated:wordnet_root:family.n.01:PEOPLE"
+       ]
+      }
+     },
+     {
+      "word": "be/verb",
+      "sense": "sense:be:verb:1",
+      "evidenced": "wordnet:be:exist.v.01",
+      "absorbed": 36,
+      "values": {
+       "EXIST": "+1"
+      },
+      "roots": {
+       "EXIST": [
+        "identity:stated"
+       ]
+      }
+     },
+     {
+      "word": "stand/verb",
+      "sense": "sense:stand:verb:1",
+      "evidenced": "wordnet:stand:digest.v.03",
+      "absorbed": 36,
+      "values": {
+       "FEEL": "+1"
+      },
+      "roots": {
+       "FEEL": [
+        "identity:stated"
+       ]
+      }
+     },
+     {
+      "word": "die/verb",
+      "sense": "sense:die:verb:1",
+      "evidenced": "wordnet:die:die.v.01",
+      "absorbed": 35,
+      "values": {
+       "ALIVE": "-1"
+      },
+      "roots": {
+       "ALIVE": [
+        "identity:stated"
+       ]
+      }
+     },
+     {
+      "word": "fire/verb",
+      "sense": "sense:fire:verb:1",
+      "evidenced": "wordnet:fire:displace.v.03",
+      "absorbed": 32,
+      "values": {
+       "DO": "+1",
+       "CAUSE": "+1"
+      },
+      "roots": {
+       "DO": [
+        "identity:stated"
+       ],
+       "CAUSE": [
+        "identity:stated"
+       ]
+      }
+     },
+     {
+      "word": "live/adj",
+      "sense": "sense:live:adj:1",
+      "evidenced": "wordnet:live:alive.a.01",
+      "absorbed": 32,
+      "values": {
+       "ALIVE": "+1"
+      },
+      "roots": {
+       "ALIVE": [
+        "stated:wordnet_root:alive.a.01:ALIVE"
+       ]
+      }
+     },
+     {
+      "word": "dog/noun",
+      "sense": "sense:dog:noun:1",
+      "evidenced": "wordnet:dog:dog.n.01",
+      "absorbed": 31,
+      "values": {
+       "SOMETHING": "+1",
+       "SAME": "+1|-1",
+       "ONE": "+1",
+       "TWO": "+1",
+       "QUANTITY": "+1",
+       "GOOD": "+1|-1",
+       "BIG": "+1|-1",
+       "THINK": "+1",
+       "KNOW": "+1",
+       "WANT": "+1",
+       "FEEL": "+1",
+       "SEE": "+1",
+       "HEAR": "+1",
+       "SAY": "+1",
+       "WORDS": "+1",
+       "DO": "+1",
+       "HAPPEN": "+1",
+       "MOVE": "+1",
+       "BE": "+1",
+       "ALIVE": "+1",
+       "WHEN": "+1",
+       "LONG_TIME": "-1",
+       "BEFORE": "+1|-1",
+       "THEN": "-1",
+       "WHERE": "+1",
+       "HERE": "+1",
+       "SIDE": "+1",
+       "ABOVE": "-1",
+       "FAR": "+1|-1",
+       "NOT": "+1",
+       "CAN": "+1",
+       "BECAUSE": "+1",
+       "IF": "+1",
+       "LIKE": "+1",
+       "INTENSITY": "+1"
+      },
+      "roots": {
+       "SOMETHING": [
+        "nsm:G18:537-625"
+       ],
+       "SAME": [
+        "nsm:G18:537-625"
+       ],
+       "ONE": [
+        "nsm:G18:537-625"
+       ],
+       "TWO": [
+        "nsm:G18:537-625"
+       ],
+       "QUANTITY": [
+        "nsm:G18:537-625"
+       ],
+       "GOOD": [
+        "nsm:G18:537-625"
+       ],
+       "BIG": [
+        "nsm:G18:537-625"
+       ],
+       "THINK": [
+        "nsm:G18:537-625"
+       ],
+       "KNOW": [
+        "nsm:G18:537-625"
+       ],
+       "WANT": [
+        "nsm:G18:537-625"
+       ],
+       "FEEL": [
+        "nsm:G18:537-625"
+       ],
+       "SEE": [
+        "nsm:G18:537-625"
+       ],
+       "HEAR": [
+        "nsm:G18:537-625"
+       ],
+       "SAY": [
+        "nsm:G18:537-625"
+       ],
+       "WORDS": [
+        "nsm:G18:537-625"
+       ],
+       "DO": [
+        "nsm:G18:537-625"
+       ],
+       "HAPPEN": [
+        "nsm:G18:537-625"
+       ],
+       "MOVE": [
+        "nsm:G18:537-625"
+       ],
+       "BE": [
+        "nsm:G18:537-625"
+       ],
+       "ALIVE": [
+        "nsm:G18:537-625"
+       ],
+       "WHEN": [
+        "nsm:G18:537-625"
+       ],
+       "LONG_TIME": [
+        "nsm:G18:537-625"
+       ],
+       "BEFORE": [
+        "nsm:G18:537-625"
+       ],
+       "THEN": [
+        "nsm:G18:537-625"
+       ],
+       "WHERE": [
+        "nsm:G18:537-625"
+       ],
+       "HERE": [
+        "nsm:G18:537-625"
+       ],
+       "SIDE": [
+        "nsm:G18:537-625"
+       ],
+       "ABOVE": [
+        "nsm:G18:537-625"
+       ],
+       "FAR": [
+        "nsm:G18:537-625"
+       ],
+       "NOT": [
+        "nsm:G18:537-625"
+       ],
+       "CAN": [
+        "nsm:G18:537-625"
+       ],
+       "BECAUSE": [
+        "nsm:G18:537-625"
+       ],
+       "IF": [
+        "nsm:G18:537-625"
+       ],
+       "LIKE": [
+        "nsm:G18:537-625"
+       ],
+       "INTENSITY": [
+        "nsm:G18:537-625"
+       ]
+      }
+     },
+     {
+      "word": "show/verb",
+      "sense": "sense:show:verb:1",
+      "evidenced": "wordnet:show:show.v.01",
+      "absorbed": 31,
+      "values": {
+       "DO": "+1",
+       "HAVE": "+1",
+       "CAUSE": "+1"
+      },
+      "roots": {
+       "DO": [
+        "identity:stated"
+       ],
+       "HAVE": [
+        "identity:stated"
+       ],
+       "CAUSE": [
+        "identity:stated"
+       ]
+      }
+     },
+     {
+      "word": "better/adj",
+      "sense": "sense:better:adj:1",
+      "evidenced": "wordnet:better:good.a.01",
+      "absorbed": 30,
+      "values": {
+       "GOOD": "+1"
+      },
+      "roots": {
+       "GOOD": [
+        "stated:wordnet_root:good.a.01:GOOD"
+       ]
+      }
+     },
+     {
+      "word": "flash/verb",
+      "sense": "sense:flash:verb:1",
+      "evidenced": "wordnet:flash:dart.v.02",
+      "absorbed": 30,
+      "values": {
+       "MOVE": "+1"
+      },
+      "roots": {
+       "MOVE": [
+        "identity:stated"
+       ]
+      }
+     },
+     {
+      "word": "represent/verb",
+      "sense": "sense:represent:verb:1",
+      "evidenced": "wordnet:represent:present.v.02",
+      "absorbed": 30,
+      "values": {
+       "DO": "+1",
+       "HAVE": "+1",
+       "CAUSE": "+1"
+      },
+      "roots": {
+       "DO": [
+        "identity:stated"
+       ],
+       "HAVE": [
+        "identity:stated"
+       ],
+       "CAUSE": [
+        "identity:stated"
+       ]
+      }
+     }
+    ]
+   },
+   "standing": {
+    "senses": 4771,
+    "by_confirmation": {
+     "all": 1,
+     "none": 4765,
+     "some": 5
+    },
+    "cells_confirmed": 6,
+    "cells_single": 16671,
+    "confirmed_by_bank": {
+     "MOVE": 4,
+     "CAUSE": 1,
+     "TOUCH": 1
+    },
+    "single_by_bank": {
+     "DO": 2914,
+     "CAUSE": 2909,
+     "MOVE": 1956,
+     "HAVE": 868,
+     "EXIST": 757,
+     "TOUCH": 575,
+     "FEEL": 430,
+     "START": 224,
+     "ALIVE": 214,
+     "WANT": 189,
+     "SAY": 147,
+     "BIG": 146,
+     "THINK": 140,
+     "WHEN": 140,
+     "FAR": 140,
+     "INTENSITY": 140,
+     "GOOD": 138,
+     "WORDS": 138,
+     "CAN": 138,
+     "WHERE": 137,
+     "ONE": 136,
+     "QUANTITY": 136,
+     "LIKE": 136,
+     "NOT": 135,
+     "SAME": 134,
+     "TWO": 133,
+     "BECAUSE": 133,
+     "KNOW": 131,
+     "OUTSIDE": 131,
+     "IF": 131,
+     "BEFORE": 129,
+     "HAPPEN": 125,
+     "SIDE": 125,
+     "SEE": 124,
+     "ABOVE": 124,
+     "HEAR": 122,
+     "MAYBE": 122,
+     "SOMEONE": 122,
+     "BE": 121,
+     "LONG_TIME": 121,
+     "THEN": 120,
+     "HERE": 120,
+     "MUST": 120,
+     "TRUE": 119,
+     "INFER": 118,
+     "MOMENT": 118,
+     "TOWARD": 118,
+     "WITH": 118,
+     "CERTAINTY": 118,
+     "SOMETHING": 106,
+     "PEOPLE": 101,
+     "KIND": 89,
+     "BODY": 81,
+     "PART": 78,
+     "I": 68,
+     "YOU": 68
+    }
+   }
+  },
+  "seconds": 465.87
+ },
+ "measure": {
+  "known": {
+   "census": {
+    "rows": 100870,
+    "cells": 5648720,
+    "by_state": {
+     "+1": 10259,
+     "-1": 202,
+     "0": 312505,
+     "SILENT": 5515,
+     "residual": 5320239,
+     "conflict": 0
+    },
+    "by_bank": {
+     "I": {
+      "+1": 1,
+      "-1": 0,
+      "0": 39048,
+      "SILENT": 2,
+      "residual": 61819,
+      "conflict": 0
+     },
+     "YOU": {
+      "+1": 1,
+      "-1": 0,
+      "0": 39048,
+      "SILENT": 2,
+      "residual": 61819,
+      "conflict": 0
+     },
+     "SOMEONE": {
+      "+1": 52,
+      "-1": 0,
+      "0": 39053,
+      "SILENT": 0,
+      "residual": 61765,
+      "conflict": 0
+     },
+     "SOMETHING": {
+      "+1": 29,
+      "-1": 0,
+      "0": 39060,
+      "SILENT": 0,
+      "residual": 61781,
+      "conflict": 0
+     },
+     "PEOPLE": {
+      "+1": 22,
+      "-1": 0,
+      "0": 39062,
+      "SILENT": 0,
+      "residual": 61786,
+      "conflict": 0
+     },
+     "BODY": {
+      "+1": 2,
+      "-1": 0,
+      "0": 39062,
+      "SILENT": 0,
+      "residual": 61806,
+      "conflict": 0
+     },
+     "KIND": {
+      "+1": 16,
+      "-1": 0,
+      "0": 39056,
+      "SILENT": 0,
+      "residual": 61798,
+      "conflict": 0
+     },
+     "PART": {
+      "+1": 8,
+      "-1": 0,
+      "0": 39053,
+      "SILENT": 0,
+      "residual": 61809,
+      "conflict": 0
+     },
+     "SAME": {
+      "+1": 1,
+      "-1": 6,
+      "0": 0,
+      "SILENT": 116,
+      "residual": 100747,
+      "conflict": 0
+     },
+     "ONE": {
+      "+1": 21,
+      "-1": 0,
+      "0": 0,
+      "SILENT": 115,
+      "residual": 100734,
+      "conflict": 0
+     },
+     "TWO": {
+      "+1": 18,
+      "-1": 0,
+      "0": 0,
+      "SILENT": 115,
+      "residual": 100737,
+      "conflict": 0
+     },
+     "QUANTITY": {
+      "+1": 18,
+      "-1": 0,
+      "0": 0,
+      "SILENT": 118,
+      "residual": 100734,
+      "conflict": 0
+     },
+     "GOOD": {
+      "+1": 4,
+      "-1": 7,
+      "0": 2,
+      "SILENT": 114,
+      "residual": 100743,
+      "conflict": 0
+     },
+     "BIG": {
+      "+1": 7,
+      "-1": 6,
+      "0": 4,
+      "SILENT": 114,
+      "residual": 100739,
+      "conflict": 0
+     },
+     "THINK": {
+      "+1": 23,
+      "-1": 0,
+      "0": 0,
+      "SILENT": 117,
+      "residual": 100730,
+      "conflict": 0
+     },
+     "KNOW": {
+      "+1": 20,
+      "-1": 0,
+      "0": 0,
+      "SILENT": 111,
+      "residual": 100739,
+      "conflict": 0
+     },
+     "WANT": {
+      "+1": 78,
+      "-1": 0,
+      "0": 0,
+      "SILENT": 111,
+      "residual": 100681,
+      "conflict": 0
+     },
+     "FEEL": {
+      "+1": 313,
+      "-1": 0,
+      "0": 0,
+      "SILENT": 117,
+      "residual": 100440,
+      "conflict": 0
+     },
+     "SEE": {
+      "+1": 11,
+      "-1": 0,
+      "0": 0,
+      "SILENT": 113,
+      "residual": 100746,
+      "conflict": 0
+     },
+     "HEAR": {
+      "+1": 8,
+      "-1": 0,
+      "0": 0,
+      "SILENT": 114,
+      "residual": 100748,
+      "conflict": 0
+     },
+     "INFER": {
+      "+1": 0,
+      "-1": 0,
+      "0": 0,
+      "SILENT": 118,
+      "residual": 100752,
+      "conflict": 0
+     },
+     "SAY": {
+      "+1": 30,
+      "-1": 0,
+      "0": 0,
+      "SILENT": 117,
+      "residual": 100723,
+      "conflict": 0
+     },
+     "WORDS": {
+      "+1": 12,
+      "-1": 0,
+      "0": 20,
+      "SILENT": 106,
+      "residual": 100732,
+      "conflict": 0
+     },
+     "DO": {
+      "+1": 2810,
+      "-1": 0,
+      "0": 0,
+      "SILENT": 104,
+      "residual": 97956,
+      "conflict": 0
+     },
+     "HAPPEN": {
+      "+1": 20,
+      "-1": 0,
+      "0": 0,
+      "SILENT": 105,
+      "residual": 100745,
+      "conflict": 0
+     },
+     "MOVE": {
+      "+1": 1843,
+      "-1": 0,
+      "0": 10,
+      "SILENT": 107,
+      "residual": 98910,
+      "conflict": 0
+     },
+     "BE": {
+      "+1": 3,
+      "-1": 0,
+      "0": 0,
+      "SILENT": 118,
+      "residual": 100749,
+      "conflict": 0
+     },
+     "HAVE": {
+      "+1": 750,
+      "-1": 0,
+      "0": 0,
+      "SILENT": 118,
+      "residual": 100002,
+      "conflict": 0
+     },
+     "EXIST": {
+      "+1": 640,
+      "-1": 0,
+      "0": 0,
+      "SILENT": 117,
+      "residual": 100113,
+      "conflict": 0
+     },
+     "ALIVE": {
+      "+1": 21,
+      "-1": 72,
+      "0": 13,
+      "SILENT": 108,
+      "residual": 100656,
+      "conflict": 0
+     },
+     "MOMENT": {
+      "+1": 1,
+      "-1": 0,
+      "0": 0,
+      "SILENT": 117,
+      "residual": 100752,
+      "conflict": 0
+     },
+     "WHEN": {
+      "+1": 21,
+      "-1": 0,
+      "0": 2,
+      "SILENT": 117,
+      "residual": 100730,
+      "conflict": 0
+     },
+     "LONG_TIME": {
+      "+1": 1,
+      "-1": 4,
+      "0": 0,
+      "SILENT": 116,
+      "residual": 100749,
+      "conflict": 0
+     },
+     "BEFORE": {
+      "+1": 1,
+      "-1": 1,
+      "0": 0,
+      "SILENT": 116,
+      "residual": 100752,
+      "conflict": 0
+     },
+     "THEN": {
+      "+1": 0,
+      "-1": 3,
+      "0": 0,
+      "SILENT": 117,
+      "residual": 100750,
+      "conflict": 0
+     },
+     "START": {
+      "+1": 32,
+      "-1": 74,
+      "0": 0,
+      "SILENT": 118,
+      "residual": 100646,
+      "conflict": 0
+     },
+     "WHERE": {
+      "+1": 18,
+      "-1": 0,
+      "0": 2,
+      "SILENT": 117,
+      "residual": 100733,
+      "conflict": 0
+     },
+     "HERE": {
+      "+1": 3,
+      "-1": 0,
+      "0": 0,
+      "SILENT": 117,
+      "residual": 100750,
+      "conflict": 0
+     },
+     "SIDE": {
+      "+1": 8,
+      "-1": 0,
+      "0": 0,
+      "SILENT": 117,
+      "residual": 100745,
+      "conflict": 0
+     },
+     "TOUCH": {
+      "+1": 459,
+      "-1": 0,
+      "0": 10,
+      "SILENT": 107,
+      "residual": 100294,
+      "conflict": 0
+     },
+     "ABOVE": {
+      "+1": 3,
+      "-1": 4,
+      "0": 0,
+      "SILENT": 116,
+      "residual": 100747,
+      "conflict": 0
+     },
+     "FAR": {
+      "+1": 3,
+      "-1": 10,
+      "0": 0,
+      "SILENT": 116,
+      "residual": 100741,
+      "conflict": 0
+     },
+     "OUTSIDE": {
+      "+1": 0,
+      "-1": 14,
+      "0": 0,
+      "SILENT": 117,
+      "residual": 100739,
+      "conflict": 0
+     },
+     "TOWARD": {
+      "+1": 0,
+      "-1": 0,
+      "0": 0,
+      "SILENT": 118,
+      "residual": 100752,
+      "conflict": 0
+     },
+     "WITH": {
+      "+1": 0,
+      "-1": 0,
+      "0": 0,
+      "SILENT": 118,
+      "residual": 100752,
+      "conflict": 0
+     },
+     "NOT": {
+      "+1": 18,
+      "-1": 0,
+      "0": 0,
+      "SILENT": 117,
+      "residual": 100735,
+      "conflict": 0
+     },
+     "MAYBE": {
+      "+1": 5,
+      "-1": 0,
+      "0": 0,
+      "SILENT": 117,
+      "residual": 100748,
+      "conflict": 0
+     },
+     "CAN": {
+      "+1": 21,
+      "-1": 0,
+      "0": 0,
+      "SILENT": 117,
+      "residual": 100732,
+      "conflict": 0
+     },
+     "MUST": {
+      "+1": 2,
+      "-1": 0,
+      "0": 0,
+      "SILENT": 118,
+      "residual": 100750,
+      "conflict": 0
+     },
+     "BECAUSE": {
+      "+1": 16,
+      "-1": 0,
+      "0": 0,
+      "SILENT": 117,
+      "residual": 100737,
+      "conflict": 0
+     },
+     "CAUSE": {
+      "+1": 2792,
+      "-1": 0,
+      "0": 0,
+      "SILENT": 118,
+      "residual": 97960,
+      "conflict": 0
+     },
+     "IF": {
+      "+1": 14,
+      "-1": 0,
+      "0": 0,
+      "SILENT": 117,
+      "residual": 100739,
+      "conflict": 0
+     },
+     "LIKE": {
+      "+1": 19,
+      "-1": 0,
+      "0": 0,
+      "SILENT": 117,
+      "residual": 100734,
+      "conflict": 0
+     },
+     "TRUE": {
+      "+1": 3,
+      "-1": 1,
+      "0": 0,
+      "SILENT": 115,
+      "residual": 100751,
+      "conflict": 0
+     },
+     "INTENSITY": {
+      "+1": 37,
+      "-1": 0,
+      "0": 0,
+      "SILENT": 103,
+      "residual": 100730,
+      "conflict": 0
+     },
+     "CERTAINTY": {
+      "+1": 0,
+      "-1": 0,
+      "0": 0,
+      "SILENT": 118,
+      "residual": 100752,
+      "conflict": 0
+     }
+    },
+    "by_pos": {
+     "adj": {
+      "rows": 18849,
+      "+1": 23,
+      "-1": 21,
+      "0": 150792,
+      "SILENT": 517,
+      "residual": 904191,
+      "conflict": 0
+     },
+     "adv": {
+      "rows": 4005,
+      "+1": 7,
+      "-1": 0,
+      "0": 16,
+      "SILENT": 94,
+      "residual": 224163,
+      "conflict": 0
+     },
+     "article": {
+      "rows": 9,
+      "+1": 0,
+      "-1": 0,
+      "0": 0,
+      "SILENT": 0,
+      "residual": 504,
+      "conflict": 0
+     },
+     "auxiliary": {
+      "rows": 31,
+      "+1": 9,
+      "-1": 0,
+      "0": 8,
+      "SILENT": 47,
+      "residual": 1672,
+      "conflict": 0
+     },
+     "character": {
+      "rows": 25,
+      "+1": 0,
+      "-1": 0,
+      "0": 0,
+      "SILENT": 0,
+      "residual": 1400,
+      "conflict": 0
+     },
+     "conj": {
+      "rows": 54,
+      "+1": 0,
+      "-1": 0,
+      "0": 0,
+      "SILENT": 0,
+      "residual": 3024,
+      "conflict": 0
+     },
+     "conjunction": {
+      "rows": 24,
+      "+1": 3,
+      "-1": 1,
+      "0": 32,
+      "SILENT": 188,
+      "residual": 1120,
+      "conflict": 0
+     },
+     "contraction": {
+      "rows": 23,
+      "+1": 0,
+      "-1": 0,
+      "0": 0,
+      "SILENT": 0,
+      "residual": 1288,
+      "conflict": 0
+     },
+     "demonstrative": {
+      "rows": 1,
+      "+1": 1,
+      "-1": 0,
+      "0": 0,
+      "SILENT": 0,
+      "residual": 55,
+      "conflict": 0
+     },
+     "det": {
+      "rows": 80,
+      "+1": 0,
+      "-1": 0,
+      "0": 0,
+      "SILENT": 0,
+      "residual": 4480,
+      "conflict": 0
+     },
+     "determiner": {
+      "rows": 25,
+      "+1": 0,
+      "-1": 0,
+      "0": 0,
+      "SILENT": 0,
+      "residual": 1400,
+      "conflict": 0
+     },
+     "infix": {
+      "rows": 1,
+      "+1": 0,
+      "-1": 0,
+      "0": 0,
+      "SILENT": 0,
+      "residual": 56,
+      "conflict": 0
+     },
+     "intj": {
+      "rows": 497,
+      "+1": 0,
+      "-1": 0,
+      "0": 0,
+      "SILENT": 0,
+      "residual": 27832,
+      "conflict": 0
+     },
+     "name": {
+      "rows": 7389,
+      "+1": 0,
+      "-1": 0,
+      "0": 0,
+      "SILENT": 0,
+      "residual": 413784,
+      "conflict": 0
+     },
+     "noun": {
+      "rows": 49066,
+      "+1": 468,
+      "-1": 27,
+      "0": 273,
+      "SILENT": 1018,
+      "residual": 2745910,
+      "conflict": 0
+     },
+     "nsm_construction": {
+      "rows": 8,
+      "+1": 5,
+      "-1": 1,
+      "0": 32,
+      "SILENT": 186,
+      "residual": 224,
+      "conflict": 0
+     },
+     "nsm_lexical_unit": {
+      "rows": 21,
+      "+1": 17,
+      "-1": 4,
+      "0": 124,
+      "SILENT": 695,
+      "residual": 336,
+      "conflict": 0
+     },
+     "num": {
+      "rows": 74,
+      "+1": 0,
+      "-1": 0,
+      "0": 0,
+      "SILENT": 0,
+      "residual": 4144,
+      "conflict": 0
+     },
+     "particle": {
+      "rows": 23,
+      "+1": 2,
+      "-1": 0,
+      "0": 8,
+      "SILENT": 47,
+      "residual": 1231,
+      "conflict": 0
+     },
+     "phrase": {
+      "rows": 87,
+      "+1": 0,
+      "-1": 0,
+      "0": 0,
+      "SILENT": 0,
+      "residual": 4872,
+      "conflict": 0
+     },
+     "postp": {
+      "rows": 3,
+      "+1": 0,
+      "-1": 0,
+      "0": 0,
+      "SILENT": 0,
+      "residual": 168,
+      "conflict": 0
+     },
+     "prep": {
+      "rows": 148,
+      "+1": 0,
+      "-1": 0,
+      "0": 0,
+      "SILENT": 0,
+      "residual": 8288,
+      "conflict": 0
+     },
+     "prep_phrase": {
+      "rows": 8,
+      "+1": 0,
+      "-1": 0,
+      "0": 0,
+      "SILENT": 0,
+      "residual": 448,
+      "conflict": 0
+     },
+     "preposition": {
+      "rows": 42,
+      "+1": 2,
+      "-1": 3,
+      "0": 32,
+      "SILENT": 188,
+      "residual": 2127,
+      "conflict": 0
+     },
+     "pron": {
+      "rows": 129,
+      "+1": 2,
+      "-1": 0,
+      "0": 0,
+      "SILENT": 0,
+      "residual": 7222,
+      "conflict": 0
+     },
+     "pronoun": {
+      "rows": 58,
+      "+1": 58,
+      "-1": 0,
+      "0": 28,
+      "SILENT": 192,
+      "residual": 2970,
+      "conflict": 0
+     },
+     "punct": {
+      "rows": 1,
+      "+1": 0,
+      "-1": 0,
+      "0": 0,
+      "SILENT": 0,
+      "residual": 56,
+      "conflict": 0
+     },
+     "suffix": {
+      "rows": 1,
+      "+1": 0,
+      "-1": 0,
+      "0": 0,
+      "SILENT": 0,
+      "residual": 56,
+      "conflict": 0
+     },
+     "symbol": {
+      "rows": 43,
+      "+1": 0,
+      "-1": 0,
+      "0": 0,
+      "SILENT": 0,
+      "residual": 2408,
+      "conflict": 0
+     },
+     "verb": {
+      "rows": 20145,
+      "+1": 9662,
+      "-1": 145,
+      "0": 161160,
+      "SILENT": 2343,
+      "residual": 954810,
+      "conflict": 0
+     }
+    },
+    "by_source": {
+     "gse": {
+      "rows": 2,
+      "+1": 1,
+      "-1": 0,
+      "0": 8,
+      "SILENT": 0,
+      "residual": 103,
+      "conflict": 0
+     },
+     "gse_closed_class": {
+      "rows": 183,
+      "+1": 75,
+      "-1": 4,
+      "0": 116,
+      "SILENT": 709,
+      "residual": 9344,
+      "conflict": 0
+     },
+     "gse_closed_class+wiktionary+wordnet": {
+      "rows": 30,
+      "+1": 1,
+      "-1": 0,
+      "0": 0,
+      "SILENT": 0,
+      "residual": 1679,
+      "conflict": 0
+     },
+     "nsm_chart": {
+      "rows": 29,
+      "+1": 22,
+      "-1": 5,
+      "0": 156,
+      "SILENT": 881,
+      "residual": 560,
+      "conflict": 0
+     },
+     "websters1913": {
+      "rows": 1,
+      "+1": 0,
+      "-1": 0,
+      "0": 0,
+      "SILENT": 0,
+      "residual": 56,
+      "conflict": 0
+     },
+     "wiktionary": {
+      "rows": 22060,
+      "+1": 10,
+      "-1": 0,
+      "0": 64896,
+      "SILENT": 0,
+      "residual": 1170454,
+      "conflict": 0
+     },
+     "wiktionary+wordnet": {
+      "rows": 76445,
+      "+1": 10005,
+      "-1": 186,
+      "0": 236721,
+      "SILENT": 0,
+      "residual": 4034008,
+      "conflict": 0
+     },
+     "wordnet": {
+      "rows": 2120,
+      "+1": 145,
+      "-1": 7,
+      "0": 10608,
+      "SILENT": 3925,
+      "residual": 104035,
+      "conflict": 0
+     }
+    },
+    "by_kind": {
+     "exception": {
+      "rows": 4,
+      "+1": 8,
+      "-1": 4,
+      "0": 32,
+      "SILENT": 0,
+      "residual": 180,
+      "conflict": 0
+     },
+     "sense": {
+      "rows": 100866,
+      "+1": 10251,
+      "-1": 198,
+      "0": 312473,
+      "SILENT": 5515,
+      "residual": 5320059,
+      "conflict": 0
+     }
+    }
+   },
+   "frequency": {
+    "1-500": {
+     "spellings": 500,
+     "definitions": 1785,
+     "mean_unresolved_banks": 51.7406162464986,
+     "mean_decided_banks": 4.2593837535014005,
+     "mean_marginal_bits": 87.64539018857543
+    },
+    "501-1500": {
+     "spellings": 1000,
+     "definitions": 2717,
+     "mean_unresolved_banks": 52.01067353698932,
+     "mean_decided_banks": 3.9893264630106735,
+     "mean_marginal_bits": 88.20884407421038
+    },
+    "1501-5000": {
+     "spellings": 3500,
+     "definitions": 7931,
+     "mean_unresolved_banks": 52.153070230740134,
+     "mean_decided_banks": 3.8469297692598663,
+     "mean_marginal_bits": 88.46139476810413
+    },
+    "5001+": {
+     "spellings": 20402,
+     "definitions": 32089,
+     "mean_unresolved_banks": 52.42709339649101,
+     "mean_decided_banks": 3.5729066035089905,
+     "mean_marginal_bits": 88.90369710303597
+    },
+    "absent": {
+     "spellings": 41772,
+     "definitions": 56348,
+     "mean_unresolved_banks": 53.07393341378576,
+     "mean_decided_banks": 2.92606658621424,
+     "mean_marginal_bits": 89.92516583864222
+    }
+   },
+   "H": {
+    "marginal_bits": 9017631.753757203,
+    "joint_bits": 9017631.753757205,
+    "marginal_bits_of_satisfiable": 9017631.753757203,
+    "exact": true,
+    "readings": 100870,
+    "readings_without_configuration": 0,
+    "readings_with_a_bound": 0,
+    "components": [
+     {
+      "banks": [
+       "I",
+       "YOU",
+       "SOMEONE",
+       "SOMETHING",
+       "PEOPLE",
+       "BODY",
+       "KIND",
+       "PART"
+      ],
+      "relations": [
+       "law:VERB_HEADS_NO_SUBSTANTIVE"
+      ],
+      "readings": 20145,
+      "legal_joint_states": 1,
+      "bounded": false
+     },
+     {
+      "banks": [
+       "I",
+       "YOU",
+       "SOMEONE",
+       "PEOPLE",
+       "BODY",
+       "KIND",
+       "PART"
+      ],
+      "relations": [
+       "law:MODIFIER_HEADS_NO_SUBSTANTIVE"
+      ],
+      "readings": 18849,
+      "legal_joint_states": 1,
+      "bounded": false
+     },
+     {
+      "banks": [
+       "I",
+       "YOU",
+       "SOMEONE",
+       "SOMETHING",
+       "PEOPLE",
+       "BODY",
+       "KIND",
+       "PART"
+      ],
+      "relations": [
+       "law:SUBSTANTIVE_HEAD_IS_ONE_HOT"
+      ],
+      "readings": 4,
+      "legal_joint_states": 8,
+      "bounded": false
+     }
+    ]
+   }
+  },
+  "interpolated": {
+   "census": {
+    "rows": 100870,
+    "cells": 5648720,
+    "by_state": {
+     "+1": 135239,
+     "-1": 4465,
+     "0": 397427,
+     "SILENT": 5665,
+     "residual": 5102179,
+     "conflict": 3745
+    },
+    "by_bank": {
+     "I": {
+      "+1": 1,
+      "-1": 0,
+      "0": 39048,
+      "SILENT": 2,
+      "residual": 61819,
+      "conflict": 0
+     },
+     "YOU": {
+      "+1": 1,
+      "-1": 0,
+      "0": 39048,
+      "SILENT": 2,
+      "residual": 61819,
+      "conflict": 0
+     },
+     "SOMEONE": {
+      "+1": 7027,
+      "-1": 0,
+      "0": 46504,
+      "SILENT": 0,
+      "residual": 46540,
+      "conflict": 799
+     },
+     "SOMETHING": {
+      "+1": 12175,
+      "-1": 0,
+      "0": 46006,
+      "SILENT": 0,
+      "residual": 41608,
+      "conflict": 1081
+     },
+     "PEOPLE": {
+      "+1": 242,
+      "-1": 0,
+      "0": 54017,
+      "SILENT": 0,
+      "residual": 46509,
+      "conflict": 102
+     },
+     "BODY": {
+      "+1": 2,
+      "-1": 0,
+      "0": 54246,
+      "SILENT": 0,
+      "residual": 46622,
+      "conflict": 0
+     },
+     "KIND": {
+      "+1": 1831,
+      "-1": 0,
+      "0": 53804,
+      "SILENT": 0,
+      "residual": 44829,
+      "conflict": 406
+     },
+     "PART": {
+      "+1": 8,
+      "-1": 0,
+      "0": 47080,
+      "SILENT": 0,
+      "residual": 53782,
+      "conflict": 0
+     },
+     "SAME": {
+      "+1": 1,
+      "-1": 852,
+      "0": 0,
+      "SILENT": 121,
+      "residual": 99896,
+      "conflict": 0
+     },
+     "ONE": {
+      "+1": 2232,
+      "-1": 0,
+      "0": 0,
+      "SILENT": 120,
+      "residual": 98518,
+      "conflict": 0
+     },
+     "TWO": {
+      "+1": 2232,
+      "-1": 0,
+      "0": 0,
+      "SILENT": 120,
+      "residual": 98518,
+      "conflict": 0
+     },
+     "QUANTITY": {
+      "+1": 2234,
+      "-1": 0,
+      "0": 0,
+      "SILENT": 118,
+      "residual": 98518,
+      "conflict": 0
+     },
+     "GOOD": {
+      "+1": 38,
+      "-1": 637,
+      "0": 17,
+      "SILENT": 114,
+      "residual": 100063,
+      "conflict": 1
+     },
+     "BIG": {
+      "+1": 87,
+      "-1": 45,
+      "0": 424,
+      "SILENT": 119,
+      "residual": 100195,
+      "conflict": 0
+     },
+     "THINK": {
+      "+1": 3963,
+      "-1": 0,
+      "0": 0,
+      "SILENT": 117,
+      "residual": 96790,
+      "conflict": 0
+     },
+     "KNOW": {
+      "+1": 2236,
+      "-1": 0,
+      "0": 0,
+      "SILENT": 111,
+      "residual": 98523,
+      "conflict": 0
+     },
+     "WANT": {
+      "+1": 2299,
+      "-1": 0,
+      "0": 0,
+      "SILENT": 111,
+      "residual": 98460,
+      "conflict": 0
+     },
+     "FEEL": {
+      "+1": 5137,
+      "-1": 0,
+      "0": 0,
+      "SILENT": 117,
+      "residual": 95616,
+      "conflict": 0
+     },
+     "SEE": {
+      "+1": 140,
+      "-1": 0,
+      "0": 0,
+      "SILENT": 118,
+      "residual": 100612,
+      "conflict": 0
+     },
+     "HEAR": {
+      "+1": 562,
+      "-1": 0,
+      "0": 0,
+      "SILENT": 119,
+      "residual": 100189,
+      "conflict": 0
+     },
+     "INFER": {
+      "+1": 0,
+      "-1": 0,
+      "0": 0,
+      "SILENT": 123,
+      "residual": 100747,
+      "conflict": 0
+     },
+     "SAY": {
+      "+1": 3307,
+      "-1": 0,
+      "0": 0,
+      "SILENT": 122,
+      "residual": 97441,
+      "conflict": 0
+     },
+     "WORDS": {
+      "+1": 1935,
+      "-1": 0,
+      "0": 7632,
+      "SILENT": 111,
+      "residual": 90896,
+      "conflict": 296
+     },
+     "DO": {
+      "+1": 17968,
+      "-1": 0,
+      "0": 0,
+      "SILENT": 104,
+      "residual": 82798,
+      "conflict": 0
+     },
+     "HAPPEN": {
+      "+1": 8690,
+      "-1": 0,
+      "0": 0,
+      "SILENT": 105,
+      "residual": 92075,
+      "conflict": 0
+     },
+     "MOVE": {
+      "+1": 7946,
+      "-1": 0,
+      "0": 190,
+      "SILENT": 112,
+      "residual": 92620,
+      "conflict": 2
+     },
+     "BE": {
+      "+1": 91,
+      "-1": 0,
+      "0": 0,
+      "SILENT": 123,
+      "residual": 100656,
+      "conflict": 0
+     },
+     "HAVE": {
+      "+1": 2350,
+      "-1": 0,
+      "0": 0,
+      "SILENT": 123,
+      "residual": 98397,
+      "conflict": 0
+     },
+     "EXIST": {
+      "+1": 5180,
+      "-1": 0,
+      "0": 0,
+      "SILENT": 122,
+      "residual": 95568,
+      "conflict": 0
+     },
+     "ALIVE": {
+      "+1": 10515,
+      "-1": 194,
+      "0": 7154,
+      "SILENT": 113,
+      "residual": 81939,
+      "conflict": 955
+     },
+     "MOMENT": {
+      "+1": 1,
+      "-1": 0,
+      "0": 0,
+      "SILENT": 122,
+      "residual": 100747,
+      "conflict": 0
+     },
+     "WHEN": {
+      "+1": 2590,
+      "-1": 0,
+      "0": 1685,
+      "SILENT": 117,
+      "residual": 96411,
+      "conflict": 67
+     },
+     "LONG_TIME": {
+      "+1": 1,
+      "-1": 92,
+      "0": 0,
+      "SILENT": 121,
+      "residual": 100656,
+      "conflict": 0
+     },
+     "BEFORE": {
+      "+1": 1,
+      "-1": 1,
+      "0": 0,
+      "SILENT": 121,
+      "residual": 100747,
+      "conflict": 0
+     },
+     "THEN": {
+      "+1": 0,
+      "-1": 87,
+      "0": 0,
+      "SILENT": 117,
+      "residual": 100666,
+      "conflict": 0
+     },
+     "START": {
+      "+1": 68,
+      "-1": 201,
+      "0": 0,
+      "SILENT": 123,
+      "residual": 100478,
+      "conflict": 0
+     },
+     "WHERE": {
+      "+1": 3913,
+      "-1": 0,
+      "0": 382,
+      "SILENT": 122,
+      "residual": 96421,
+      "conflict": 32
+     },
+     "HERE": {
+      "+1": 87,
+      "-1": 0,
+      "0": 0,
+      "SILENT": 122,
+      "residual": 100661,
+      "conflict": 0
+     },
+     "SIDE": {
+      "+1": 922,
+      "-1": 0,
+      "0": 0,
+      "SILENT": 122,
+      "residual": 99826,
+      "conflict": 0
+     },
+     "TOUCH": {
+      "+1": 3770,
+      "-1": 0,
+      "0": 190,
+      "SILENT": 112,
+      "residual": 96796,
+      "conflict": 2
+     },
+     "ABOVE": {
+      "+1": 472,
+      "-1": 86,
+      "0": 0,
+      "SILENT": 121,
+      "residual": 100189,
+      "conflict": 2
+     },
+     "FAR": {
+      "+1": 23,
+      "-1": 33,
+      "0": 0,
+      "SILENT": 121,
+      "residual": 100693,
+      "conflict": 0
+     },
+     "OUTSIDE": {
+      "+1": 0,
+      "-1": 2230,
+      "0": 0,
+      "SILENT": 122,
+      "residual": 98518,
+      "conflict": 0
+     },
+     "TOWARD": {
+      "+1": 0,
+      "-1": 0,
+      "0": 0,
+      "SILENT": 123,
+      "residual": 100747,
+      "conflict": 0
+     },
+     "WITH": {
+      "+1": 0,
+      "-1": 0,
+      "0": 0,
+      "SILENT": 123,
+      "residual": 100747,
+      "conflict": 0
+     },
+     "NOT": {
+      "+1": 2237,
+      "-1": 0,
+      "0": 0,
+      "SILENT": 117,
+      "residual": 98516,
+      "conflict": 0
+     },
+     "MAYBE": {
+      "+1": 5,
+      "-1": 0,
+      "0": 0,
+      "SILENT": 117,
+      "residual": 100748,
+      "conflict": 0
+     },
+     "CAN": {
+      "+1": 2237,
+      "-1": 0,
+      "0": 0,
+      "SILENT": 117,
+      "residual": 98516,
+      "conflict": 0
+     },
+     "MUST": {
+      "+1": 2,
+      "-1": 0,
+      "0": 0,
+      "SILENT": 118,
+      "residual": 100750,
+      "conflict": 0
+     },
+     "BECAUSE": {
+      "+1": 2235,
+      "-1": 0,
+      "0": 0,
+      "SILENT": 117,
+      "residual": 98518,
+      "conflict": 0
+     },
+     "CAUSE": {
+      "+1": 8872,
+      "-1": 0,
+      "0": 0,
+      "SILENT": 123,
+      "residual": 91875,
+      "conflict": 0
+     },
+     "IF": {
+      "+1": 2230,
+      "-1": 0,
+      "0": 0,
+      "SILENT": 117,
+      "residual": 98523,
+      "conflict": 0
+     },
+     "LIKE": {
+      "+1": 2235,
+      "-1": 0,
+      "0": 0,
+      "SILENT": 117,
+      "residual": 98518,
+      "conflict": 0
+     },
+     "TRUE": {
+      "+1": 3,
+      "-1": 7,
+      "0": 0,
+      "SILENT": 120,
+      "residual": 100740,
+      "conflict": 0
+     },
+     "INTENSITY": {
+      "+1": 2905,
+      "-1": 0,
+      "0": 0,
+      "SILENT": 103,
+      "residual": 97862,
+      "conflict": 0
+     },
+     "CERTAINTY": {
+      "+1": 0,
+      "-1": 0,
+      "0": 0,
+      "SILENT": 123,
+      "residual": 100747,
+      "conflict": 0
+     }
+    },
+    "by_pos": {
+     "adj": {
+      "rows": 18849,
+      "+1": 1469,
+      "-1": 731,
+      "0": 150815,
+      "SILENT": 667,
+      "residual": 901861,
+      "conflict": 1
+     },
+     "adv": {
+      "rows": 4005,
+      "+1": 7,
+      "-1": 0,
+      "0": 16,
+      "SILENT": 94,
+      "residual": 224163,
+      "conflict": 0
+     },
+     "article": {
+      "rows": 9,
+      "+1": 0,
+      "-1": 0,
+      "0": 0,
+      "SILENT": 0,
+      "residual": 504,
+      "conflict": 0
+     },
+     "auxiliary": {
+      "rows": 31,
+      "+1": 9,
+      "-1": 0,
+      "0": 8,
+      "SILENT": 47,
+      "residual": 1672,
+      "conflict": 0
+     },
+     "character": {
+      "rows": 25,
+      "+1": 0,
+      "-1": 0,
+      "0": 0,
+      "SILENT": 0,
+      "residual": 1400,
+      "conflict": 0
+     },
+     "conj": {
+      "rows": 54,
+      "+1": 0,
+      "-1": 0,
+      "0": 0,
+      "SILENT": 0,
+      "residual": 3024,
+      "conflict": 0
+     },
+     "conjunction": {
+      "rows": 24,
+      "+1": 3,
+      "-1": 1,
+      "0": 32,
+      "SILENT": 188,
+      "residual": 1120,
+      "conflict": 0
+     },
+     "contraction": {
+      "rows": 23,
+      "+1": 0,
+      "-1": 0,
+      "0": 0,
+      "SILENT": 0,
+      "residual": 1288,
+      "conflict": 0
+     },
+     "demonstrative": {
+      "rows": 1,
+      "+1": 1,
+      "-1": 0,
+      "0": 0,
+      "SILENT": 0,
+      "residual": 55,
+      "conflict": 0
+     },
+     "det": {
+      "rows": 80,
+      "+1": 0,
+      "-1": 0,
+      "0": 0,
+      "SILENT": 0,
+      "residual": 4480,
+      "conflict": 0
+     },
+     "determiner": {
+      "rows": 25,
+      "+1": 0,
+      "-1": 0,
+      "0": 0,
+      "SILENT": 0,
+      "residual": 1400,
+      "conflict": 0
+     },
+     "infix": {
+      "rows": 1,
+      "+1": 0,
+      "-1": 0,
+      "0": 0,
+      "SILENT": 0,
+      "residual": 56,
+      "conflict": 0
+     },
+     "intj": {
+      "rows": 497,
+      "+1": 0,
+      "-1": 0,
+      "0": 0,
+      "SILENT": 0,
+      "residual": 27832,
+      "conflict": 0
+     },
+     "name": {
+      "rows": 7389,
+      "+1": 0,
+      "-1": 0,
+      "0": 0,
+      "SILENT": 0,
+      "residual": 413784,
+      "conflict": 0
+     },
+     "noun": {
+      "rows": 49066,
+      "+1": 99597,
+      "-1": 3354,
+      "0": 85172,
+      "SILENT": 1018,
+      "residual": 2554811,
+      "conflict": 3744
+     },
+     "nsm_construction": {
+      "rows": 8,
+      "+1": 5,
+      "-1": 1,
+      "0": 32,
+      "SILENT": 186,
+      "residual": 224,
+      "conflict": 0
+     },
+     "nsm_lexical_unit": {
+      "rows": 21,
+      "+1": 17,
+      "-1": 4,
+      "0": 124,
+      "SILENT": 695,
+      "residual": 336,
+      "conflict": 0
+     },
+     "num": {
+      "rows": 74,
+      "+1": 0,
+      "-1": 0,
+      "0": 0,
+      "SILENT": 0,
+      "residual": 4144,
+      "conflict": 0
+     },
+     "particle": {
+      "rows": 23,
+      "+1": 2,
+      "-1": 0,
+      "0": 8,
+      "SILENT": 47,
+      "residual": 1231,
+      "conflict": 0
+     },
+     "phrase": {
+      "rows": 87,
+      "+1": 0,
+      "-1": 0,
+      "0": 0,
+      "SILENT": 0,
+      "residual": 4872,
+      "conflict": 0
+     },
+     "postp": {
+      "rows": 3,
+      "+1": 0,
+      "-1": 0,
+      "0": 0,
+      "SILENT": 0,
+      "residual": 168,
+      "conflict": 0
+     },
+     "prep": {
+      "rows": 148,
+      "+1": 0,
+      "-1": 0,
+      "0": 0,
+      "SILENT": 0,
+      "residual": 8288,
+      "conflict": 0
+     },
+     "prep_phrase": {
+      "rows": 8,
+      "+1": 0,
+      "-1": 0,
+      "0": 0,
+      "SILENT": 0,
+      "residual": 448,
+      "conflict": 0
+     },
+     "preposition": {
+      "rows": 42,
+      "+1": 2,
+      "-1": 3,
+      "0": 32,
+      "SILENT": 188,
+      "residual": 2127,
+      "conflict": 0
+     },
+     "pron": {
+      "rows": 129,
+      "+1": 3,
+      "-1": 0,
+      "0": 0,
+      "SILENT": 0,
+      "residual": 7221,
+      "conflict": 0
+     },
+     "pronoun": {
+      "rows": 58,
+      "+1": 58,
+      "-1": 0,
+      "0": 28,
+      "SILENT": 192,
+      "residual": 2970,
+      "conflict": 0
+     },
+     "punct": {
+      "rows": 1,
+      "+1": 0,
+      "-1": 0,
+      "0": 0,
+      "SILENT": 0,
+      "residual": 56,
+      "conflict": 0
+     },
+     "suffix": {
+      "rows": 1,
+      "+1": 0,
+      "-1": 0,
+      "0": 0,
+      "SILENT": 0,
+      "residual": 56,
+      "conflict": 0
+     },
+     "symbol": {
+      "rows": 43,
+      "+1": 0,
+      "-1": 0,
+      "0": 0,
+      "SILENT": 0,
+      "residual": 2408,
+      "conflict": 0
+     },
+     "verb": {
+      "rows": 20145,
+      "+1": 34066,
+      "-1": 371,
+      "0": 161160,
+      "SILENT": 2343,
+      "residual": 930180,
+      "conflict": 0
+     }
+    },
+    "by_source": {
+     "gse": {
+      "rows": 2,
+      "+1": 1,
+      "-1": 0,
+      "0": 8,
+      "SILENT": 0,
+      "residual": 103,
+      "conflict": 0
+     },
+     "gse_closed_class": {
+      "rows": 183,
+      "+1": 75,
+      "-1": 4,
+      "0": 116,
+      "SILENT": 709,
+      "residual": 9344,
+      "conflict": 0
+     },
+     "gse_closed_class+wiktionary+wordnet": {
+      "rows": 30,
+      "+1": 1,
+      "-1": 0,
+      "0": 0,
+      "SILENT": 0,
+      "residual": 1679,
+      "conflict": 0
+     },
+     "nsm_chart": {
+      "rows": 29,
+      "+1": 22,
+      "-1": 5,
+      "0": 156,
+      "SILENT": 881,
+      "residual": 560,
+      "conflict": 0
+     },
+     "websters1913": {
+      "rows": 1,
+      "+1": 2,
+      "-1": 0,
+      "0": 0,
+      "SILENT": 0,
+      "residual": 54,
+      "conflict": 0
+     },
+     "wiktionary": {
+      "rows": 22060,
+      "+1": 515,
+      "-1": 53,
+      "0": 64923,
+      "SILENT": 0,
+      "residual": 1169869,
+      "conflict": 0
+     },
+     "wiktionary+wordnet": {
+      "rows": 76445,
+      "+1": 133151,
+      "-1": 4357,
+      "0": 319983,
+      "SILENT": 150,
+      "residual": 3819545,
+      "conflict": 3734
+     },
+     "wordnet": {
+      "rows": 2120,
+      "+1": 1472,
+      "-1": 46,
+      "0": 12241,
+      "SILENT": 3925,
+      "residual": 101025,
+      "conflict": 11
+     }
+    },
+    "by_kind": {
+     "exception": {
+      "rows": 4,
+      "+1": 12,
+      "-1": 4,
+      "0": 32,
+      "SILENT": 0,
+      "residual": 176,
+      "conflict": 0
+     },
+     "sense": {
+      "rows": 100866,
+      "+1": 135227,
+      "-1": 4461,
+      "0": 397395,
+      "SILENT": 5665,
+      "residual": 5102003,
+      "conflict": 3745
+     }
+    }
+   },
+   "frequency": {
+    "1-500": {
+     "spellings": 500,
+     "definitions": 1785,
+     "mean_unresolved_banks": 50.5187675070028,
+     "mean_decided_banks": 5.419047619047619,
+     "mean_marginal_bits": 85.66045379422575
+    },
+    "501-1500": {
+     "spellings": 1000,
+     "definitions": 2717,
+     "mean_unresolved_banks": 49.97276407802723,
+     "mean_decided_banks": 5.929333824070667,
+     "mean_marginal_bits": 84.89877668238327
+    },
+    "1501-5000": {
+     "spellings": 3500,
+     "definitions": 7931,
+     "mean_unresolved_banks": 49.87101248266297,
+     "mean_decided_banks": 6.038708863951582,
+     "mean_marginal_bits": 84.74949523157318
+    },
+    "5001+": {
+     "spellings": 20402,
+     "definitions": 32089,
+     "mean_unresolved_banks": 50.36632490884727,
+     "mean_decided_banks": 5.595219545638693,
+     "mean_marginal_bits": 85.54611096666314
+    },
+    "absent": {
+     "spellings": 41772,
+     "definitions": 56348,
+     "mean_unresolved_banks": 50.835788315468164,
+     "mean_decided_banks": 5.139046638744942,
+     "mean_marginal_bits": 86.27292527654326
+    }
+   },
+   "H": {
+    "marginal_bits": 8662118.081242248,
+    "joint_bits": 8551887.14163474,
+    "marginal_bits_of_satisfiable": 8551887.14163474,
+    "exact": true,
+    "readings": 100870,
+    "readings_without_configuration": 1550,
+    "readings_with_a_bound": 0,
+    "components": [
+     {
+      "banks": [
+       "I",
+       "YOU",
+       "SOMEONE",
+       "SOMETHING",
+       "PEOPLE",
+       "BODY",
+       "KIND",
+       "PART"
+      ],
+      "relations": [
+       "law:VERB_HEADS_NO_SUBSTANTIVE"
+      ],
+      "readings": 20145,
+      "legal_joint_states": 1,
+      "bounded": false
+     },
+     {
+      "banks": [
+       "I",
+       "YOU",
+       "SOMEONE",
+       "PEOPLE",
+       "BODY",
+       "KIND",
+       "PART"
+      ],
+      "relations": [
+       "law:MODIFIER_HEADS_NO_SUBSTANTIVE"
+      ],
+      "readings": 18849,
+      "legal_joint_states": 1,
+      "bounded": false
+     },
+     {
+      "banks": [
+       "I",
+       "YOU",
+       "SOMEONE",
+       "SOMETHING",
+       "PEOPLE",
+       "BODY",
+       "KIND",
+       "PART"
+      ],
+      "relations": [
+       "law:SUBSTANTIVE_HEAD_IS_ONE_HOT"
+      ],
+      "readings": 4,
+      "legal_joint_states": 8,
+      "bounded": false
+     }
+    ]
+   }
+  }
  },
  "persisted": {
   "path": "/Users/rohanvinaik/Projects/GSE/data/lexicon_builder/rebuild/senses.npz",
   "records": "/Users/rohanvinaik/Projects/GSE/data/lexicon_builder/rebuild/senses.jsonl",
-  "senses": 101962
- }
+  "senses": 100870
+ },
+ "seconds": 473.97
 }

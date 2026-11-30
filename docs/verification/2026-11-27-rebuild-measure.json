@@ -2,9 +2,9 @@
  "layers": {
   "known": {
    "H": {
-    "marginal_bits": 35956032.00914546,
-    "joint_bits": 35956032.00914547,
-    "marginal_bits_of_satisfiable": 35956032.00914546,
+    "marginal_bits": 35955528.6376953,
+    "joint_bits": 35955528.637695305,
+    "marginal_bits_of_satisfiable": 35955528.6376953,
     "exact": true,
     "readings": 401596,
     "readings_without_configuration": 0,
@@ -69,11 +69,11 @@
     "rows": 401596,
     "cells": 22489376,
     "by_state": {
-     "+1": 15602,
-     "-1": 229,
-     "0": 1253956,
-     "SILENT": 5567,
-     "residual": 21214022,
+     "+1": 15771,
+     "-1": 278,
+     "0": 1254089,
+     "SILENT": 5515,
+     "residual": 21213723,
      "conflict": 0
     },
     "by_bank": {
@@ -94,59 +94,59 @@
       "conflict": 0
      },
      "SOMEONE": {
-      "+1": 42,
+      "+1": 52,
       "-1": 0,
-      "0": 156746,
-      "SILENT": 2,
-      "residual": 244806,
+      "0": 156751,
+      "SILENT": 0,
+      "residual": 244793,
       "conflict": 0
      },
      "SOMETHING": {
-      "+1": 24,
+      "+1": 29,
       "-1": 0,
-      "0": 156746,
-      "SILENT": 2,
-      "residual": 244824,
+      "0": 156758,
+      "SILENT": 0,
+      "residual": 244809,
       "conflict": 0
      },
      "PEOPLE": {
-      "+1": 2,
+      "+1": 22,
       "-1": 0,
-      "0": 156745,
-      "SILENT": 2,
-      "residual": 244847,
+      "0": 156760,
+      "SILENT": 0,
+      "residual": 244814,
       "conflict": 0
      },
      "BODY": {
       "+1": 2,
       "-1": 0,
-      "0": 156745,
-      "SILENT": 2,
-      "residual": 244847,
+      "0": 156760,
+      "SILENT": 0,
+      "residual": 244834,
       "conflict": 0
      },
      "KIND": {
       "+1": 16,
       "-1": 0,
-      "0": 156739,
-      "SILENT": 2,
-      "residual": 244839,
+      "0": 156754,
+      "SILENT": 0,
+      "residual": 244826,
       "conflict": 0
      },
      "PART": {
       "+1": 8,
       "-1": 0,
-      "0": 156739,
-      "SILENT": 2,
-      "residual": 244847,
+      "0": 156751,
+      "SILENT": 0,
+      "residual": 244837,
       "conflict": 0
      },
      "SAME": {
       "+1": 1,
-      "-1": 5,
+      "-1": 6,
       "0": 0,
       "SILENT": 116,
-      "residual": 401474,
+      "residual": 401473,
       "conflict": 0
      },
      "ONE": {
@@ -174,27 +174,27 @@
       "conflict": 0
      },
      "GOOD": {
-      "+1": 1,
-      "-1": 4,
+      "+1": 4,
+      "-1": 7,
       "0": 2,
       "SILENT": 114,
-      "residual": 401475,
+      "residual": 401469,
       "conflict": 0
      },
      "BIG": {
-      "+1": 1,
-      "-1": 1,
-      "0": 2,
+      "+1": 7,
+      "-1": 6,
+      "0": 4,
       "SILENT": 114,
-      "residual": 401478,
+      "residual": 401465,
       "conflict": 0
      },
      "THINK": {
-      "+1": 17,
+      "+1": 23,
       "-1": 0,
       "0": 0,
       "SILENT": 117,
-      "residual": 401462,
+      "residual": 401456,
       "conflict": 0
      },
      "KNOW": {
@@ -214,11 +214,11 @@
       "conflict": 0
      },
      "FEEL": {
-      "+1": 387,
+      "+1": 402,
       "-1": 0,
       "0": 0,
       "SILENT": 117,
-      "residual": 401092,
+      "residual": 401077,
       "conflict": 0
      },
      "SEE": {
@@ -246,43 +246,43 @@
       "conflict": 0
      },
      "SAY": {
-      "+1": 13,
+      "+1": 30,
       "-1": 0,
       "0": 0,
       "SILENT": 117,
-      "residual": 401466,
+      "residual": 401449,
       "conflict": 0
      },
      "WORDS": {
       "+1": 12,
       "-1": 0,
-      "0": 0,
-      "SILENT": 116,
-      "residual": 401468,
+      "0": 20,
+      "SILENT": 106,
+      "residual": 401458,
       "conflict": 0
      },
      "DO": {
-      "+1": 4384,
+      "+1": 4396,
       "-1": 0,
       "0": 0,
       "SILENT": 104,
-      "residual": 397108,
+      "residual": 397096,
       "conflict": 0
      },
      "HAPPEN": {
-      "+1": 18,
+      "+1": 20,
       "-1": 0,
       "0": 0,
       "SILENT": 105,
-      "residual": 401473,
+      "residual": 401471,
       "conflict": 0
      },
      "MOVE": {
-      "+1": 2959,
+      "+1": 2971,
       "-1": 0,
-      "0": 0,
-      "SILENT": 117,
-      "residual": 398520,
+      "0": 10,
+      "SILENT": 107,
+      "residual": 398508,
       "conflict": 0
      },
      "BE": {
@@ -310,11 +310,11 @@
       "conflict": 0
      },
      "ALIVE": {
-      "+1": 15,
-      "-1": 62,
-      "0": 0,
-      "SILENT": 118,
-      "residual": 401401,
+      "+1": 21,
+      "-1": 89,
+      "0": 13,
+      "SILENT": 108,
+      "residual": 401365,
       "conflict": 0
      },
      "MOMENT": {
@@ -326,11 +326,11 @@
       "conflict": 0
      },
      "WHEN": {
-      "+1": 19,
+      "+1": 21,
       "-1": 0,
-      "0": 0,
+      "0": 2,
       "SILENT": 117,
-      "residual": 401460,
+      "residual": 401456,
       "conflict": 0
      },
      "LONG_TIME": {
@@ -366,11 +366,11 @@
       "conflict": 0
      },
      "WHERE": {
-      "+1": 16,
+      "+1": 18,
       "-1": 0,
-      "0": 0,
+      "0": 2,
       "SILENT": 117,
-      "residual": 401463,
+      "residual": 401459,
       "conflict": 0
      },
      "HERE": {
@@ -392,8 +392,8 @@
      "TOUCH": {
       "+1": 597,
       "-1": 0,
-      "0": 0,
-      "SILENT": 117,
+      "0": 10,
+      "SILENT": 107,
       "residual": 400882,
       "conflict": 0
      },
@@ -406,11 +406,11 @@
       "conflict": 0
      },
      "FAR": {
-      "+1": 1,
-      "-1": 1,
+      "+1": 3,
+      "-1": 13,
       "0": 0,
       "SILENT": 116,
-      "residual": 401478,
+      "residual": 401464,
       "conflict": 0
      },
      "OUTSIDE": {
@@ -478,11 +478,11 @@
       "conflict": 0
      },
      "CAUSE": {
-      "+1": 4365,
+      "+1": 4414,
       "-1": 0,
       "0": 0,
       "SILENT": 118,
-      "residual": 397113,
+      "residual": 397064,
       "conflict": 0
      },
      "IF": {
@@ -503,10 +503,10 @@
      },
      "TRUE": {
       "+1": 3,
-      "-1": 0,
+      "-1": 1,
       "0": 0,
       "SILENT": 115,
-      "residual": 401478,
+      "residual": 401477,
       "conflict": 0
      },
      "INTENSITY": {
@@ -529,11 +529,11 @@
     "by_pos": {
      "adj": {
       "rows": 60669,
-      "+1": 10,
-      "-1": 1,
+      "+1": 23,
+      "-1": 24,
       "0": 485352,
       "SILENT": 517,
-      "residual": 2911584,
+      "residual": 2911548,
       "conflict": 0
      },
      "adv": {
@@ -655,11 +655,11 @@
      },
      "noun": {
       "rows": 208553,
-      "+1": 404,
+      "+1": 468,
       "-1": 27,
-      "0": 140,
-      "SILENT": 1070,
-      "residual": 11677327,
+      "0": 273,
+      "SILENT": 1018,
+      "residual": 11677182,
       "conflict": 0
      },
      "nsm_construction": {
@@ -790,11 +790,11 @@
      },
      "verb": {
       "rows": 96023,
-      "+1": 15082,
-      "-1": 192,
+      "+1": 15174,
+      "-1": 218,
       "0": 768184,
       "SILENT": 2343,
-      "residual": 4591487,
+      "residual": 4591369,
       "conflict": 0
      }
     },
@@ -837,20 +837,20 @@
      },
      "wiktionary": {
       "rows": 246240,
-      "+1": 2,
+      "+1": 11,
       "-1": 0,
       "0": 669920,
       "SILENT": 0,
-      "residual": 13119518,
+      "residual": 13119509,
       "conflict": 0
      },
      "wordnet": {
       "rows": 155111,
-      "+1": 15501,
-      "-1": 220,
-      "0": 583756,
-      "SILENT": 3977,
-      "residual": 8082762,
+      "+1": 15661,
+      "-1": 269,
+      "0": 583889,
+      "SILENT": 3925,
+      "residual": 8082472,
       "conflict": 0
      }
     }
@@ -859,45 +859,45 @@
     "1-500": {
      "spellings": 500,
      "definitions": 15028,
-     "mean_unresolved_banks": 51.85493745009316,
-     "mean_decided_banks": 4.14506254990684,
-     "mean_marginal_bits": 87.9783284609247
+     "mean_unresolved_banks": 51.84974713867447,
+     "mean_decided_banks": 4.150252861325526,
+     "mean_marginal_bits": 87.96954965968423
     },
     "501-1500": {
      "spellings": 1000,
      "definitions": 25440,
-     "mean_unresolved_banks": 52.1747248427673,
-     "mean_decided_banks": 3.8252751572327046,
-     "mean_marginal_bits": 88.50123440548467
+     "mean_unresolved_banks": 52.17358490566038,
+     "mean_decided_banks": 3.8264150943396227,
+     "mean_marginal_bits": 88.4992481898788
     },
     "1501-5000": {
      "spellings": 3500,
      "definitions": 56654,
-     "mean_unresolved_banks": 52.58641931725915,
-     "mean_decided_banks": 3.413580682740848,
-     "mean_marginal_bits": 89.15659110237804
+     "mean_unresolved_banks": 52.5856426730681,
+     "mean_decided_banks": 3.4143573269319023,
+     "mean_marginal_bits": 89.15528689217182
     },
     "5001+": {
      "spellings": 20402,
      "definitions": 132300,
-     "mean_unresolved_banks": 52.62538170823885,
-     "mean_decided_banks": 3.374618291761149,
-     "mean_marginal_bits": 89.21934693696357
+     "mean_unresolved_banks": 52.62517006802721,
+     "mean_decided_banks": 3.3748299319727892,
+     "mean_marginal_bits": 89.21898639841473
     },
     "absent": {
      "spellings": 41772,
      "definitions": 172174,
-     "mean_unresolved_banks": 53.23598220404939,
-     "mean_decided_banks": 2.764017795950608,
-     "mean_marginal_bits": 90.18565621803961
+     "mean_unresolved_banks": 53.23528523470443,
+     "mean_decided_banks": 2.7647147652955733,
+     "mean_marginal_bits": 90.18449851522111
     }
    }
   },
   "interpolated": {
    "H": {
-    "marginal_bits": 35616264.895766005,
-    "joint_bits": 35616264.895766005,
-    "marginal_bits_of_satisfiable": 35616264.895766005,
+    "marginal_bits": 35236222.68168694,
+    "joint_bits": 35236222.68168695,
+    "marginal_bits_of_satisfiable": 35236222.68168694,
     "exact": true,
     "readings": 401596,
     "readings_without_configuration": 0,
@@ -1040,471 +1040,471 @@
     "rows": 401596,
     "cells": 22489376,
     "by_state": {
-     "+1": 177735,
-     "-1": 8396,
-     "0": 1293580,
-     "SILENT": 6372,
-     "residual": 21003293,
+     "+1": 278126,
+     "-1": 8591,
+     "0": 1424367,
+     "SILENT": 5755,
+     "residual": 20772537,
      "conflict": 0
     },
     "by_bank": {
      "I": {
       "+1": 1,
       "-1": 0,
-      "0": 162401,
+      "0": 156746,
       "SILENT": 2,
-      "residual": 239192,
+      "residual": 244847,
       "conflict": 0
      },
      "YOU": {
       "+1": 1,
       "-1": 0,
-      "0": 162401,
+      "0": 156746,
       "SILENT": 2,
-      "residual": 239192,
+      "residual": 244847,
       "conflict": 0
      },
      "SOMEONE": {
-      "+1": 43,
+      "+1": 13574,
       "-1": 0,
-      "0": 162401,
-      "SILENT": 2,
-      "residual": 239150,
+      "0": 173637,
+      "SILENT": 0,
+      "residual": 214385,
       "conflict": 0
      },
      "SOMETHING": {
-      "+1": 1790,
+      "+1": 26965,
       "-1": 0,
-      "0": 162401,
-      "SILENT": 2,
-      "residual": 237403,
+      "0": 170643,
+      "SILENT": 0,
+      "residual": 203988,
       "conflict": 0
      },
      "PEOPLE": {
-      "+1": 220,
+      "+1": 507,
       "-1": 0,
-      "0": 162185,
-      "SILENT": 2,
-      "residual": 239189,
+      "0": 186819,
+      "SILENT": 0,
+      "residual": 214270,
       "conflict": 0
      },
      "BODY": {
-      "+1": 30,
+      "+1": 2,
       "-1": 0,
-      "0": 162372,
-      "SILENT": 2,
-      "residual": 239192,
+      "0": 187034,
+      "SILENT": 0,
+      "residual": 214560,
       "conflict": 0
      },
      "KIND": {
-      "+1": 4398,
+      "+1": 4330,
       "-1": 0,
-      "0": 162326,
-      "SILENT": 2,
-      "residual": 234870,
+      "0": 186960,
+      "SILENT": 0,
+      "residual": 210306,
       "conflict": 0
      },
      "PART": {
-      "+1": 5391,
+      "+1": 8,
       "-1": 0,
-      "0": 157050,
-      "SILENT": 2,
-      "residual": 239153,
+      "0": 170636,
+      "SILENT": 0,
+      "residual": 230952,
       "conflict": 0
      },
      "SAME": {
-      "+1": 12,
-      "-1": 1656,
+      "+1": 1,
+      "-1": 1615,
       "0": 0,
-      "SILENT": 135,
-      "residual": 399793,
+      "SILENT": 124,
+      "residual": 399856,
       "conflict": 0
      },
      "ONE": {
-      "+1": 4326,
+      "+1": 4325,
       "-1": 0,
       "0": 0,
-      "SILENT": 135,
-      "residual": 397135,
+      "SILENT": 123,
+      "residual": 397148,
       "conflict": 0
      },
      "TWO": {
       "+1": 4325,
       "-1": 0,
       "0": 0,
-      "SILENT": 135,
-      "residual": 397136,
+      "SILENT": 123,
+      "residual": 397148,
       "conflict": 0
      },
      "QUANTITY": {
       "+1": 4330,
       "-1": 0,
       "0": 0,
-      "SILENT": 130,
-      "residual": 397136,
+      "SILENT": 118,
+      "residual": 397148,
       "conflict": 0
      },
      "GOOD": {
-      "+1": 26,
-      "-1": 1109,
+      "+1": 57,
+      "-1": 1113,
       "0": 27,
-      "SILENT": 126,
-      "residual": 400308,
+      "SILENT": 114,
+      "residual": 400285,
       "conflict": 0
      },
      "BIG": {
-      "+1": 55,
-      "-1": 18,
-      "0": 16,
-      "SILENT": 134,
-      "residual": 401373,
+      "+1": 147,
+      "-1": 76,
+      "0": 715,
+      "SILENT": 122,
+      "residual": 400536,
       "conflict": 0
      },
      "THINK": {
-      "+1": 4331,
+      "+1": 7879,
       "-1": 0,
       "0": 0,
-      "SILENT": 129,
-      "residual": 397136,
+      "SILENT": 117,
+      "residual": 393600,
       "conflict": 0
      },
      "KNOW": {
-      "+1": 4354,
+      "+1": 4329,
       "-1": 0,
       "0": 0,
-      "SILENT": 122,
-      "residual": 397120,
+      "SILENT": 111,
+      "residual": 397156,
       "conflict": 0
      },
      "WANT": {
-      "+1": 4566,
+      "+1": 4449,
       "-1": 0,
       "0": 0,
-      "SILENT": 121,
-      "residual": 396909,
+      "SILENT": 111,
+      "residual": 397036,
       "conflict": 0
      },
      "FEEL": {
-      "+1": 7497,
+      "+1": 9435,
       "-1": 0,
       "0": 0,
-      "SILENT": 129,
-      "residual": 393970,
+      "SILENT": 117,
+      "residual": 392044,
       "conflict": 0
      },
      "SEE": {
-      "+1": 775,
+      "+1": 289,
       "-1": 0,
       "0": 0,
-      "SILENT": 133,
-      "residual": 400688,
+      "SILENT": 121,
+      "residual": 401186,
       "conflict": 0
      },
      "HEAR": {
-      "+1": 1155,
+      "+1": 1107,
       "-1": 0,
       "0": 0,
-      "SILENT": 134,
-      "residual": 400307,
+      "SILENT": 122,
+      "residual": 400367,
       "conflict": 0
      },
      "INFER": {
       "+1": 0,
       "-1": 0,
       "0": 0,
-      "SILENT": 138,
-      "residual": 401458,
+      "SILENT": 126,
+      "residual": 401470,
       "conflict": 0
      },
      "SAY": {
-      "+1": 4323,
+      "+1": 6450,
       "-1": 0,
       "0": 0,
-      "SILENT": 137,
-      "residual": 397136,
+      "SILENT": 125,
+      "residual": 395021,
       "conflict": 0
      },
      "WORDS": {
-      "+1": 4538,
+      "+1": 4324,
       "-1": 0,
-      "0": 0,
-      "SILENT": 136,
-      "residual": 396922,
+      "0": 13691,
+      "SILENT": 114,
+      "residual": 383467,
       "conflict": 0
      },
      "DO": {
-      "+1": 20108,
+      "+1": 38036,
       "-1": 0,
       "0": 0,
-      "SILENT": 115,
-      "residual": 381373,
+      "SILENT": 104,
+      "residual": 363456,
       "conflict": 0
      },
      "HAPPEN": {
-      "+1": 1176,
+      "+1": 16506,
       "-1": 0,
       "0": 0,
-      "SILENT": 114,
-      "residual": 400306,
+      "SILENT": 105,
+      "residual": 384985,
       "conflict": 0
      },
      "MOVE": {
-      "+1": 17556,
+      "+1": 18167,
       "-1": 0,
-      "0": 0,
-      "SILENT": 137,
-      "residual": 383903,
+      "0": 292,
+      "SILENT": 115,
+      "residual": 383022,
       "conflict": 0
      },
      "BE": {
       "+1": 192,
       "-1": 0,
       "0": 0,
-      "SILENT": 138,
-      "residual": 401266,
+      "SILENT": 126,
+      "residual": 401278,
       "conflict": 0
      },
      "HAVE": {
       "+1": 5132,
       "-1": 0,
       "0": 0,
-      "SILENT": 138,
-      "residual": 396326,
+      "SILENT": 126,
+      "residual": 396338,
       "conflict": 0
      },
      "EXIST": {
       "+1": 10600,
       "-1": 0,
       "0": 0,
-      "SILENT": 137,
-      "residual": 390859,
+      "SILENT": 125,
+      "residual": 390871,
       "conflict": 0
      },
      "ALIVE": {
-      "+1": 4322,
-      "-1": 238,
-      "0": 0,
-      "SILENT": 138,
-      "residual": 396898,
+      "+1": 21245,
+      "-1": 359,
+      "0": 16684,
+      "SILENT": 116,
+      "residual": 363192,
       "conflict": 0
      },
      "MOMENT": {
       "+1": 1,
       "-1": 0,
       "0": 0,
-      "SILENT": 137,
-      "residual": 401458,
+      "SILENT": 125,
+      "residual": 401470,
       "conflict": 0
      },
      "WHEN": {
-      "+1": 4331,
+      "+1": 5041,
       "-1": 0,
-      "0": 0,
-      "SILENT": 129,
-      "residual": 397136,
+      "0": 2746,
+      "SILENT": 117,
+      "residual": 393692,
       "conflict": 0
      },
      "LONG_TIME": {
       "+1": 1,
       "-1": 193,
       "0": 0,
-      "SILENT": 136,
-      "residual": 401266,
+      "SILENT": 124,
+      "residual": 401278,
       "conflict": 0
      },
      "BEFORE": {
       "+1": 1,
       "-1": 1,
       "0": 0,
-      "SILENT": 136,
-      "residual": 401458,
+      "SILENT": 124,
+      "residual": 401470,
       "conflict": 0
      },
      "THEN": {
       "+1": 0,
       "-1": 181,
       "0": 0,
-      "SILENT": 129,
-      "residual": 401286,
+      "SILENT": 117,
+      "residual": 401298,
       "conflict": 0
      },
      "START": {
       "+1": 177,
       "-1": 494,
       "0": 0,
-      "SILENT": 138,
-      "residual": 400787,
+      "SILENT": 126,
+      "residual": 400799,
       "conflict": 0
      },
      "WHERE": {
-      "+1": 4323,
+      "+1": 7072,
       "-1": 0,
-      "0": 0,
-      "SILENT": 137,
-      "residual": 397136,
+      "0": 699,
+      "SILENT": 125,
+      "residual": 393700,
       "conflict": 0
      },
      "HERE": {
       "+1": 181,
       "-1": 0,
       "0": 0,
-      "SILENT": 137,
-      "residual": 401278,
+      "SILENT": 125,
+      "residual": 401290,
       "conflict": 0
      },
      "SIDE": {
       "+1": 1774,
       "-1": 0,
       "0": 0,
-      "SILENT": 137,
-      "residual": 399685,
+      "SILENT": 125,
+      "residual": 399697,
       "conflict": 0
      },
      "TOUCH": {
       "+1": 7450,
       "-1": 0,
-      "0": 0,
-      "SILENT": 137,
-      "residual": 394009,
+      "0": 292,
+      "SILENT": 115,
+      "residual": 393739,
       "conflict": 0
      },
      "ABOVE": {
       "+1": 918,
       "-1": 182,
       "0": 0,
-      "SILENT": 136,
-      "residual": 400360,
+      "SILENT": 124,
+      "residual": 400372,
       "conflict": 0
      },
      "FAR": {
-      "+1": 1,
-      "-1": 1,
+      "+1": 39,
+      "-1": 44,
       "0": 0,
-      "SILENT": 136,
-      "residual": 401458,
+      "SILENT": 124,
+      "residual": 401389,
       "conflict": 0
      },
      "OUTSIDE": {
       "+1": 0,
       "-1": 4323,
       "0": 0,
-      "SILENT": 137,
-      "residual": 397136,
+      "SILENT": 125,
+      "residual": 397148,
       "conflict": 0
      },
      "TOWARD": {
       "+1": 0,
       "-1": 0,
       "0": 0,
-      "SILENT": 138,
-      "residual": 401458,
+      "SILENT": 126,
+      "residual": 401470,
       "conflict": 0
      },
      "WITH": {
       "+1": 0,
       "-1": 0,
       "0": 0,
-      "SILENT": 138,
-      "residual": 401458,
+      "SILENT": 126,
+      "residual": 401470,
       "conflict": 0
      },
      "NOT": {
       "+1": 4333,
       "-1": 0,
       "0": 0,
-      "SILENT": 129,
-      "residual": 397134,
+      "SILENT": 117,
+      "residual": 397146,
       "conflict": 0
      },
      "MAYBE": {
       "+1": 5,
       "-1": 0,
       "0": 0,
-      "SILENT": 129,
-      "residual": 401462,
+      "SILENT": 117,
+      "residual": 401474,
       "conflict": 0
      },
      "CAN": {
       "+1": 4333,
       "-1": 0,
       "0": 0,
-      "SILENT": 129,
-      "residual": 397134,
+      "SILENT": 117,
+      "residual": 397146,
       "conflict": 0
      },
      "MUST": {
       "+1": 2,
       "-1": 0,
       "0": 0,
-      "SILENT": 130,
-      "residual": 401464,
+      "SILENT": 118,
+      "residual": 401476,
       "conflict": 0
      },
      "BECAUSE": {
       "+1": 4331,
       "-1": 0,
       "0": 0,
-      "SILENT": 129,
-      "residual": 397136,
+      "SILENT": 117,
+      "residual": 397148,
       "conflict": 0
      },
      "CAUSE": {
-      "+1": 15667,
+      "+1": 21621,
       "-1": 0,
       "0": 0,
-      "SILENT": 138,
-      "residual": 385791,
+      "SILENT": 126,
+      "residual": 379849,
       "conflict": 0
      },
      "IF": {
       "+1": 4323,
       "-1": 0,
       "0": 0,
-      "SILENT": 129,
-      "residual": 397144,
+      "SILENT": 117,
+      "residual": 397156,
       "conflict": 0
      },
      "LIKE": {
       "+1": 4331,
       "-1": 0,
       "0": 0,
-      "SILENT": 129,
-      "residual": 397136,
+      "SILENT": 117,
+      "residual": 397148,
       "conflict": 0
      },
      "TRUE": {
-      "+1": 17,
-      "-1": 0,
+      "+1": 3,
+      "-1": 10,
       "0": 0,
-      "SILENT": 134,
-      "residual": 401445,
+      "SILENT": 123,
+      "residual": 401460,
       "conflict": 0
      },
      "INTENSITY": {
-      "+1": 5662,
+      "+1": 5476,
       "-1": 0,
       "0": 0,
-      "SILENT": 113,
-      "residual": 395821,
+      "SILENT": 103,
+      "residual": 396017,
       "conflict": 0
      },
      "CERTAINTY": {
       "+1": 0,
       "-1": 0,
       "0": 0,
-      "SILENT": 138,
-      "residual": 401458,
+      "SILENT": 126,
+      "residual": 401470,
       "conflict": 0
      }
     },
     "by_pos": {
      "adj": {
       "rows": 60669,
-      "+1": 2362,
-      "-1": 1128,
+      "+1": 2504,
+      "-1": 1238,
       "0": 485391,
-      "SILENT": 851,
-      "residual": 2907732,
+      "SILENT": 757,
+      "residual": 2907574,
       "conflict": 0
      },
      "adv": {
@@ -1626,11 +1626,11 @@
      },
      "noun": {
       "rows": 208553,
-      "+1": 112391,
+      "+1": 196445,
       "-1": 6527,
-      "0": 39725,
-      "SILENT": 1214,
-      "residual": 11519111,
+      "0": 170512,
+      "SILENT": 1018,
+      "residual": 11304466,
       "conflict": 0
      },
      "nsm_construction": {
@@ -1761,11 +1761,11 @@
      },
      "verb": {
       "rows": 96023,
-      "+1": 62872,
-      "-1": 732,
+      "+1": 79067,
+      "-1": 817,
       "0": 768184,
-      "SILENT": 2670,
-      "residual": 4542830,
+      "SILENT": 2343,
+      "residual": 4526877,
       "conflict": 0
      }
     },
@@ -1799,29 +1799,29 @@
      },
      "websters1913": {
       "rows": 1,
-      "+1": 0,
+      "+1": 2,
       "-1": 0,
       "0": 0,
       "SILENT": 0,
-      "residual": 56,
+      "residual": 54,
       "conflict": 0
      },
      "wiktionary": {
       "rows": 246240,
-      "+1": 60481,
-      "-1": 3440,
-      "0": 685098,
-      "SILENT": 625,
-      "residual": 13039796,
+      "+1": 87099,
+      "-1": 3479,
+      "0": 719897,
+      "SILENT": 60,
+      "residual": 12978905,
       "conflict": 0
      },
      "wordnet": {
       "rows": 155111,
-      "+1": 117155,
-      "-1": 4947,
-      "0": 608202,
-      "SILENT": 4157,
-      "residual": 7951755,
+      "+1": 190926,
+      "-1": 5103,
+      "0": 704190,
+      "SILENT": 4105,
+      "residual": 7781892,
       "conflict": 0
      }
     }
@@ -1830,37 +1830,37 @@
     "1-500": {
      "spellings": 500,
      "definitions": 15028,
-     "mean_unresolved_banks": 51.5944902848017,
-     "mean_decided_banks": 4.4055097151982965,
-     "mean_marginal_bits": 87.55870791992494
+     "mean_unresolved_banks": 51.304764439712535,
+     "mean_decided_banks": 4.695235560287464,
+     "mean_marginal_bits": 87.08522501366548
     },
     "501-1500": {
      "spellings": 1000,
      "definitions": 25440,
-     "mean_unresolved_banks": 51.89697327044025,
-     "mean_decided_banks": 4.1030267295597485,
-     "mean_marginal_bits": 88.05492627538126
+     "mean_unresolved_banks": 51.44795597484277,
+     "mean_decided_banks": 4.552044025157232,
+     "mean_marginal_bits": 87.3202311276918
     },
     "1501-5000": {
      "spellings": 3500,
      "definitions": 56654,
-     "mean_unresolved_banks": 52.24210117555689,
-     "mean_decided_banks": 3.7578988244431106,
-     "mean_marginal_bits": 88.6025079696645
+     "mean_unresolved_banks": 51.74953224838493,
+     "mean_decided_banks": 4.250467751615067,
+     "mean_marginal_bits": 87.79461121493493
     },
     "5001+": {
      "spellings": 20402,
      "definitions": 132300,
-     "mean_unresolved_banks": 52.21102796674225,
-     "mean_decided_banks": 3.7889720332577475,
-     "mean_marginal_bits": 88.55129815030875
+     "mean_unresolved_banks": 51.616621315192745,
+     "mean_decided_banks": 4.383378684807257,
+     "mean_marginal_bits": 87.57539939804913
     },
     "absent": {
      "spellings": 41772,
      "definitions": 172174,
-     "mean_unresolved_banks": 52.507515652769875,
-     "mean_decided_banks": 3.4924843472301275,
-     "mean_marginal_bits": 89.01048983528555
+     "mean_unresolved_banks": 51.87772834458164,
+     "mean_decided_banks": 4.122271655418356,
+     "mean_marginal_bits": 87.96878736719991
     }
    }
   }
@@ -1886,13 +1886,13 @@
      "TOUCH"
     ],
     "scope_readings": 143,
-    "cells_narrowed": 143,
-    "cells_decided": 143,
+    "cells_narrowed": 142,
+    "cells_decided": 142,
     "decided_states": {
-     "+1": 143
+     "+1": 142
     },
-    "marginal_bits": 226.64963760312457,
-    "kappa_joint_bits": 226.64963760312514,
+    "marginal_bits": 225.06467510240327,
+    "kappa_joint_bits": 225.06467510240398,
     "readings_it_leaves_without_configuration": 0
    },
    {
@@ -1916,13 +1916,13 @@
      "WANT"
     ],
     "scope_readings": 23,
-    "cells_narrowed": 22,
-    "cells_decided": 22,
+    "cells_narrowed": 21,
+    "cells_decided": 21,
     "decided_states": {
-     "+1": 22
+     "+1": 21
     },
-    "marginal_bits": 34.86917501586572,
-    "kappa_joint_bits": 34.86917501586555,
+    "marginal_bits": 33.284212515144645,
+    "kappa_joint_bits": 33.28421251514439,
     "readings_it_leaves_without_configuration": 0
    },
    {
@@ -2028,6 +2028,66 @@
     },
     "marginal_bits": 1624.5865632391797,
     "kappa_joint_bits": 1624.5865632391883,
+    "readings_it_leaves_without_configuration": 0
+   },
+   {
+    "rule": "lens:USAS_VERB_MOVING",
+    "banks": [
+     "MOVE"
+    ],
+    "scope_readings": 1,
+    "cells_narrowed": 1,
+    "cells_decided": 1,
+    "decided_states": {
+     "+1": 1
+    },
+    "marginal_bits": 1.5849625007211614,
+    "kappa_joint_bits": 1.5849625007211614,
+    "readings_it_leaves_without_configuration": 0
+   },
+   {
+    "rule": "lens:USAS_VERB_FEELING",
+    "banks": [
+     "FEEL"
+    ],
+    "scope_readings": 3,
+    "cells_narrowed": 3,
+    "cells_decided": 3,
+    "decided_states": {
+     "+1": 3
+    },
+    "marginal_bits": 4.754887502163484,
+    "kappa_joint_bits": 4.754887502163484,
+    "readings_it_leaves_without_configuration": 0
+   },
+   {
+    "rule": "lens:USAS_VERB_LIFE_POLE",
+    "banks": [
+     "ALIVE"
+    ],
+    "scope_readings": 1,
+    "cells_narrowed": 1,
+    "cells_decided": 1,
+    "decided_states": {
+     "-1": 1
+    },
+    "marginal_bits": 2.0,
+    "kappa_joint_bits": 2.0,
+    "readings_it_leaves_without_configuration": 0
+   },
+   {
+    "rule": "lens:USAS_VERB_SPEECH",
+    "banks": [
+     "SAY"
+    ],
+    "scope_readings": 3,
+    "cells_narrowed": 3,
+    "cells_decided": 3,
+    "decided_states": {
+     "+1": 3
+    },
+    "marginal_bits": 4.754887502163456,
+    "kappa_joint_bits": 4.754887502163484,
     "readings_it_leaves_without_configuration": 0
    },
    {
@@ -4468,7 +4528,7 @@
     "decided_states": {
      "0": 768136
     },
-    "marginal_bits": 1217466.755453946,
+    "marginal_bits": 1217466.755453948,
     "kappa_joint_bits": 1217466.7554539447,
     "readings_it_leaves_without_configuration": 0
    },
@@ -5204,10 +5264,22 @@
     "decided_states": {},
     "marginal_bits": 0.0,
     "kappa_joint_bits": 0.0
+   },
+   {
+    "rule": "law:USAS_VERB_HAPPY_SAD_POLE:companions",
+    "banks": [
+     "FEEL"
+    ],
+    "scope_readings": 0,
+    "cells_narrowed": 0,
+    "cells_decided": 0,
+    "decided_states": {},
+    "marginal_bits": 0.0,
+    "kappa_joint_bits": 0.0
    }
   ],
-  "bits_removed_by_all": 1992627.8694315627,
-  "bits_credited_to_single_rules": 1991366.2392809961,
-  "bits_in_overlap": 1261.630150566576
+  "bits_removed_by_all": 1992629.8694315702,
+  "bits_credited_to_single_rules": 1991376.1640935016,
+  "bits_in_overlap": 1253.7053380685393
  }
 }
