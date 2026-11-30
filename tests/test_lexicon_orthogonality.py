@@ -79,7 +79,7 @@ def test_a_zero_written_wakes_the_laws():
 def test_silence_warrants_come_from_authored_domains_and_silent_obligations():
     domain = Relation("t:domain", ("TOUCH",), ((ZERO,), (SILENT,)), "test", scope="some")
     open_domain = Relation("t:open", ("TOUCH",), ((POS,), (ZERO,), (SILENT,)), "test")
-    batch = Batch.of([Obligation("t:nsm-silence", "WANT", SILENT, [2, 3])])
+    batch = Batch.of([Obligation("t:silent-obligation", "WANT", SILENT, [2, 3])])
     scopes = {"some": np.array([True, False, False, False])}
     out = orthogonality.silence_warrants(4, [domain, open_domain, NO_SEEING], scopes, batch)
     assert np.argwhere(out).tolist() == [[0, B["TOUCH"]], [2, B["WANT"]], [3, B["WANT"]]]

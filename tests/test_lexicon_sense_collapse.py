@@ -252,16 +252,16 @@ def test_the_senses_persist_for_the_artifact_writer(tmp_path):
     assert next(x for x in lines if x["type"] == "word")["senses"] == ["sense:bank:noun:1", "sense:bank:noun:2"]
 
 
-def test_the_encoding_is_the_shared_decided_values_and_the_part_of_speech_law_is_no_difference():
+def test_the_encoding_is_the_intersection_over_the_members_that_narrow_and_the_part_of_speech_law_is_no_difference():
     w = World()
     a = w.add("hop", "verb", {"MOVE": POS}, pos_law={"SOMEONE": ZERO})
-    b = w.add("hop", "verb", {"MOVE": POS, "GOOD": POS | NEG})  # GOOD narrowed, not decided: no difference
+    b = w.add("hop", "verb", {"MOVE": POS, "GOOD": POS | NEG})  # GOOD narrowed, not decided: nothing to interfere with
     result = w.collapse()
     (sense_id,) = _word(result, "hop", "verb").senses
     sense = _sense(result, sense_id)
     assert set(sense.evidenced) == {a, b}  # the part-of-speech law's zero is not a load-bearing difference
     assert sense.known[BANK_INDEX["MOVE"]] == POS
-    assert sense.known[BANK_INDEX["GOOD"]] == START[BANK_INDEX["GOOD"]]  # not shared: open, not intersected
+    assert sense.known[BANK_INDEX["GOOD"]] == POS | NEG  # the one member that narrows it; the other leaves it open
 
 
 def test_a_prime_readings_sense_absorbs_nothing_even_a_compatible_definition():
@@ -289,3 +289,27 @@ def test_stability_reports_single_members_and_the_standing_of_each_decided_cell(
     standing = measured["standing"]
     assert standing["by_confirmation"] == {"all": 1, "none": 2}  # run: two families; see, dash: one (a copy is no root)
     assert standing["confirmed_by_bank"] == {"MOVE": 1} and standing["single_by_bank"] == {"MOVE": 2}
+
+
+def test_two_masks_that_share_no_state_interfere_even_when_neither_is_decided():
+    w = World()
+    wide = [w.add("pale", "adj", {"GOOD": POS | NEG}) for _ in range(2)]
+    none = [w.add("pale", "adj", {"GOOD": ZERO}) for _ in range(2)]
+    result = w.collapse()
+    word = _word(result, "pale", "adj")
+    assert len(word.senses) == 2  # {+1,-1} against {0}
+    assert {frozenset(_sense(result, s).members) for s in word.senses} == {frozenset(wide), frozenset(none)}
+    first, second = word.senses
+    assert _sense(result, first).splits[second] == {"interfering": ["GOOD"]}
+
+
+def test_derivations_forced_obligations_and_copies_never_confirm_and_one_dataset_stays_single():
+    w = World()
+    w.add("a", "verb", {"MOVE": POS}, root="stated:usas:A"), w.add("a", "verb", {"MOVE": POS}, root="law:SOME_LAW")
+    w.add("b", "verb", {"MOVE": POS}, root="stated:usas:A"), w.add("b", "verb", {"MOVE": POS}, root="forced:G1")
+    w.add("c", "verb", {"MOVE": POS}, root="stated:usas:A"), w.add("c", "verb", {"MOVE": POS}, root="stated:verbnet:B")
+    w.add("d", "verb", {"MOVE": POS}, root="stated:wordnet_root:x:MOVE")
+    w.add("d", "verb", {"MOVE": POS}, root="stated:wordnet:y")  # two stated rules of one dataset
+    result = w.collapse()
+    stand = {s.lemma: s.standing["MOVE"] for s in result.senses}
+    assert stand == {"a": "single", "b": "single", "c": "confirmed", "d": "single"}

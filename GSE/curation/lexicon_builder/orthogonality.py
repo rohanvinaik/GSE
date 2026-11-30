@@ -8,8 +8,8 @@ automatically filled in with zeros." TrialLedger: "Explicit premises can elimina
 
 The lead's reading of it (2026-11-27). A cell is orthogonal when the constraints have eliminated every content state
 (+1 and -1), so no valid encoding of the reading has content there: its mask is exactly {0, SILENT}. Such a cell is 0,
-explicit absence (F118: "0 is explicit absence; empty is silence"), unless a silence warrant covers it (NSM
-completeness, an authored SILENT). A cell whose content states are still legal is not touched, which includes an
+explicit absence (F118: "0 is explicit absence; empty is silence"), unless a silence warrant covers it (an
+authored SILENT; NSM completeness now writes 0 itself). A cell whose content states are still legal is not touched, which includes an
 unpaired bank at its starting mask {+1, 0, SILENT}: "Others should NOT be automatically filled in with zeros." A
 decided cell is not touched either.
 
@@ -104,7 +104,7 @@ def apply_settlement(settlement, relations=(), silence_warranted=None, record: D
 def silence_warrants(n: int, relations=(), scopes=None, batch=None) -> np.ndarray:
     """Cells a silence warrant covers: the scope of every one-bank relation that eliminates content but keeps SILENT
     (an authored domain that permits silence), and the candidate readings of every obligation whose states are
-    SILENT alone (an NSM explication's silence on its sense, not yet located on one reading)."""
+    SILENT alone (a silence stated for a sense and not yet located on one reading)."""
     out = np.zeros((n, len(BANKS)), dtype=bool)
     scopes = dict(scopes or {})
     every = np.ones(n, dtype=bool)

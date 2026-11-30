@@ -27,13 +27,15 @@ For each lemma and part of speech, over the round's closed state:
    sense, or no evidence at all), the evidence-free definitions form one sense of their own.
 5. One evidenced definition alone against a core of two or more is an out-of-variance exception: kept apart as its
    own record, with its interfering banks named, never averaged in.
-6. A sense's encoding, per bank, is the intersection over the members that decide the bank (the constructive
-   combination); a bank no member decides stays open. Each decided bank carries its STANDING: "confirmed" when two
-   or more members decide it from roots in different source families (datasets sharing nothing, the test of
-   `coherence._independent`), "single" when one family supports it. A bank where deciding members share no state
+6. A sense's encoding, per bank, is the intersection over the members that narrow the bank by a load-bearing warrant
+   (the constructive combination); a bank no member narrows stays open. Each such bank carries its STANDING:
+   "confirmed" when two or more members state it from roots in datasets sharing nothing (the test of
+   `coherence._independent`), "single" otherwise. Only stated observations are a dataset: a law's derivation, a
+   forced obligation, an admitted rule, an identity copy and an inherited default never confirm. A bank where deciding members share no state
    is a recorded conflict, written as the empty mask (possible in the interpolated layer). There is no count, ratio
    or score.
-7. Load-bearing banks: the banks decided in the known layer, on a definition, by a stated warrant (stated premises,
+7. Load-bearing banks: the banks narrowed in the known layer, on a definition (decided or not: two masks that share
+   no state interfere, {+1,-1} against {0}), by a stated warrant (stated premises,
    profile derivations, lenses, NSM, located obligations, stated identities), a law beyond the part-of-speech laws,
    or an admitted rule. Confined statements count (the lead's ruling of 2026-11-27): the prime profile's confinement
    forbids generalizing to other words, and homonymy is about the word's own readings. Inherited values never
@@ -63,8 +65,11 @@ from .inventory import Reading
 POS_SCOPES = frozenset({"own_role=lexical_predicate", "own_role=modifier_property_only"})
 # Known-layer warrants, as the round runner names them (`scripts/rebuild_lexicon.py`, CLASSES).
 STATED_WARRANTS = frozenset(
-    {"stated", "profile_derivation", "lens", "nsm", "forced_obligation", "stated_identity", "admitted"}
+    {"stated", "wordnet_root", "profile_derivation", "lens", "nsm", "forced_obligation", "stated_identity", "admitted"}
 )
+# The classes whose cells rest on a stated observation of a dataset. A law's derivation, a forced obligation, an
+# admitted rule, a profile derivation, an identity copy and an inherited default are not a source family.
+SOURCE_CLASSES = frozenset({"stated", "wordnet_root", "lens", "nsm"})
 LOAD_BEARING_WARRANTS = STATED_WARRANTS | {"law"}
 SEARCH_BUDGET = 200_000  # nodes of the exact partition search per word: a guard on time, reported when reached
 PRIME_ROOT = "stated:prime_profile:"  # the rule of a cell a prime profile states (`lexicon_rebuild_discovery`)
@@ -235,17 +240,16 @@ def _conflicts(masks: np.ndarray, decides: np.ndarray, rows, readings) -> dict[s
 
 
 def root_family(rule_id: str) -> str | None:
-    """The source family a known cell's rule stands on, from its rule id: the dataset of a `stated:` rule, VerbNet for
-    a `VN_` lens, else the kind of rule (nsm, law, boundary). None for a value a stated identity copied, which is not
-    a root of its own."""
-    if rule_id == IDENTITY_COPY:
-        return None
+    """The dataset a cell's rule states through, from its rule id: the dataset of a `stated:` rule (a WordNet root
+    row is the `wordnet` dataset), VerbNet for a `VN_` lens, `nsm` for an explication. None for anything that is not a
+    stated observation: a law or its derivation, a forced obligation, an admitted rule, an identity copy."""
     kind, _, rest = rule_id.partition(":")
     if kind == "stated":
-        return rest.partition(":")[0]
+        dataset = rest.partition(":")[0]
+        return "wordnet" if dataset == "wordnet_root" else dataset
     if kind == "lens" and rest.startswith("VN_"):
         return "verbnet"
-    return "law" if kind == "derived" else kind
+    return "nsm" if kind == "nsm" else None
 
 
 def _confirmed(families: list[str]) -> bool:
@@ -423,7 +427,9 @@ def prime_readings(rnd: Round) -> np.ndarray:
 
 
 def evidence_masks(rnd: Round) -> tuple[np.ndarray, np.ndarray]:
-    """Per reading, whether it has evidence of its own (known); per cell, whether it is load-bearing."""
+    """Per reading, whether it has evidence of its own (known); per cell, whether it is load-bearing: narrowed in the
+    known layer by a load-bearing warrant, decided or not (a narrowed mask still interferes with a mask that shares no
+    state with it)."""
     code = {name: i for i, name in enumerate(rnd.class_names)}
     cls = rnd.known_class
     pos_law = _pos_law_rules(rnd.rule_ids)
@@ -435,8 +441,7 @@ def evidence_masks(rnd: Round) -> tuple[np.ndarray, np.ndarray]:
     stated = np.isin(cls, [code[n] for n in STATED_WARRANTS if n in code])
     lawful = cls == code.get("law", -1)
     evidence = (narrowed & (stated | (lawful & ~by_pos_law))).any(axis=1)
-    decided = _POPCOUNT[rnd.known] == 1
-    bearing = decided & np.isin(cls, [code[n] for n in LOAD_BEARING_WARRANTS if n in code]) & ~by_pos_law
+    bearing = narrowed & np.isin(cls, [code[n] for n in LOAD_BEARING_WARRANTS if n in code]) & ~by_pos_law
     return evidence, bearing
 
 
@@ -529,7 +534,9 @@ def collapse(rnd: Round, budget: int = SEARCH_BUDGET) -> Senses:
                         [
                             f
                             for r in evid
-                            if bearing[r, b] and (f := root_family(rnd.rule_ids[int(rnd.known_rule[r, b])])) is not None
+                            if bearing[r, b]
+                            and rnd.class_names[int(rnd.known_class[r, b])] in SOURCE_CLASSES
+                            and (f := root_family(rnd.rule_ids[int(rnd.known_rule[r, b])])) is not None
                         ]
                     )
                     else "single"
