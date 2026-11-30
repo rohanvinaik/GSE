@@ -1898,3 +1898,7 @@ Record it properly, and we probably need to completely retire and rewrite the op
 
 1. Yes
 2, Set aside as noise
+
+## F249 · 2026-11-30 UTC−05:00 · session 4f6c61ee
+
+No, don't worry about publication. Add the refinements made since that was written to the thesis properly. Note I'm saying PROPERLY; you have this habit of simply appending a note to a superseeded element of a document. That's crazy to me. You literally let a reader come to the incorrect position, then add a note at the end saying "jk, that's all wrong". When I say "add", I mean "add and replace/rewrite", not append a postscript here and there
