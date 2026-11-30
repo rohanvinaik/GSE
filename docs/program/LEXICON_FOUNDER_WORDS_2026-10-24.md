@@ -1902,3 +1902,9 @@ Record it properly, and we probably need to completely retire and rewrite the op
 ## F249 · 2026-11-30 UTC−05:00 · session 4f6c61ee
 
 No, don't worry about publication. Add the refinements made since that was written to the thesis properly. Note I'm saying PROPERLY; you have this habit of simply appending a note to a superseeded element of a document. That's crazy to me. You literally let a reader come to the incorrect position, then add a note at the end saying "jk, that's all wrong". When I say "add", I mean "add and replace/rewrite", not append a postscript here and there
+
+## F250 · 2026-11-30 UTC−05:00 · session 4f6c61ee
+
+*Context (the assistant's answer to "is the plan CONCRETE?"): no. It lists seven gaps: stale against the code (task 3.6 waits for row rulings already given in F236/F237 and built), no acceptance criteria per task, no data contracts, unsourced inventories (base-word enumeration, the inflection set, derivational affixes and the cells each writes), vague hand-offs (4.3, 4.4), no measured milestones, and AGENTS.md citing F001–F246. Proposal: a worker rewrites every task against the actual code, with contracts, acceptance scenarios, test commands and milestones, reviewed against the thesis and the code. The inventories come to Rohan as sourced tables to rule on, as the root table did.*
+
+Sounds good to me. Let's do it
