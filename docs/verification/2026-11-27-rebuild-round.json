@@ -1,7 +1,7 @@
 {
  "format": "GSE.rebuild-round/1",
  "code": {
-  "head": "41ae95b0994b3ef9d1c6397f84890c66058f6c95",
+  "head": "0a1fcbbe523378228c8d8fa834ddd5e0e591a8bf",
   "uncommitted": [],
   "sha256": {
    "data/lexicon_builder/rebuild/cohort.jsonl": "67f91348627decc531d4fc6e668b70950e6b6333482df0f8c37a0a446ebf9424",
@@ -19,7 +19,7 @@
    "GSE/curation/lexicon_builder/nsm_text.py": "2757d42636a41f2a180f5aa89f98ee63ec962ca1eb71da495f273dca4f04c0b9",
    "GSE/curation/lexicon_builder/nsm_typing.py": "e58528ccb57ef1c7fd4240afaf66dd98c289f1daba9f5e4fc5b3c70fdee969c4",
    "GSE/curation/lexicon_builder/obligations.py": "faf794b61a5898cce14237bcac70b1094840a3705c96d23504b99ad6a655651e",
-   "GSE/curation/lexicon_builder/inheritance.py": "a46988f8ccfd37da1b94f49dee833268e72c211849b8c86d6a9ec25fb693f5ff",
+   "GSE/curation/lexicon_builder/inheritance.py": "bfabc33c912a5ef5fc0befb6027da72b84ee125c7e1c716a5808d6f92666ca24",
    "GSE/curation/lexicon_builder/coherence.py": "78791ebdb76456ebba610f0127e2e5e7c0c6d65c901883a8b3fd76e603d67727",
    "GSE/curation/lexicon_builder/admission.py": "8807ddd73e2b8d13766822f49b602a9ab62de064d45644b3c234394d9586f08e",
    "GSE/curation/lexicon_builder/extensions.py": "18a43fe3d210b7c6581ace3b7025fd9679581bda264e0f6c6244e30d138c20a4",
@@ -319,7 +319,7 @@
  "rounds": [
   {
    "round": 1,
-   "settle_seconds": 19.8,
+   "settle_seconds": 19.77,
    "links_in_force": 0,
    "known": {
     "bits": 35955528.6376953,
@@ -833,16 +833,16 @@
     "obligation_conflicts": 0
    },
    "interpolated": {
-    "bits": 35236222.68168694,
+    "bits": 35235535.07563667,
     "census": {
-     "+1": 278126,
+     "+1": 278257,
      "-1": 8591,
-     "0": 1424367,
+     "0": 1424657,
      "SILENT": 5755,
-     "residual": 20772537,
+     "residual": 20772116,
      "conflict": 0,
      "cells": 22489376,
-     "bits": 35236222.68168694
+     "bits": 35235535.07563667
     },
     "decided_by_warrant": {
      "stated": 2504,
@@ -850,15 +850,15 @@
      "law": 1253450,
      "lens": 3589,
      "nsm": 140,
-     "inherited": 440863,
+     "inherited": 441284,
      "inherited_consequence": 323,
      "stated_identity": 15140,
      "wordnet_root": 437
     },
     "decided_by_warrant_state": {
-     "inherited:+1": 262173,
+     "inherited:+1": 262304,
      "inherited:-1": 8307,
-     "inherited:0": 170263,
+     "inherited:0": 170553,
      "inherited:SILENT": 120,
      "inherited_consequence:+1": 182,
      "inherited_consequence:-1": 6,
@@ -883,13 +883,13 @@
      "wordnet_root:0": 169
     },
     "cells_by_warrant": {
-     "untouched": 20772461,
+     "untouched": 20772040,
      "stated": 2504,
      "profile_derivation": 393,
      "law": 1253450,
      "lens": 3589,
      "nsm": 158,
-     "inherited": 440871,
+     "inherited": 441292,
      "inherited_consequence": 331,
      "stated_identity": 15182,
      "wordnet_root": 437
@@ -912,19 +912,19 @@
       "conflict": 0
      },
      "SOMEONE": {
-      "+1": 13574,
+      "+1": 13656,
       "-1": 0,
       "0": 173637,
       "SILENT": 0,
-      "residual": 214385,
+      "residual": 214303,
       "conflict": 0
      },
      "SOMETHING": {
       "+1": 26965,
       "-1": 0,
-      "0": 170643,
+      "0": 170725,
       "SILENT": 0,
-      "residual": 203988,
+      "residual": 203906,
       "conflict": 0
      },
      "PEOPLE": {
@@ -938,25 +938,25 @@
      "BODY": {
       "+1": 2,
       "-1": 0,
-      "0": 187034,
+      "0": 187116,
       "SILENT": 0,
-      "residual": 214560,
+      "residual": 214478,
       "conflict": 0
      },
      "KIND": {
       "+1": 4330,
       "-1": 0,
-      "0": 186960,
+      "0": 187042,
       "SILENT": 0,
-      "residual": 210306,
+      "residual": 210224,
       "conflict": 0
      },
      "PART": {
       "+1": 8,
       "-1": 0,
-      "0": 170636,
+      "0": 170680,
       "SILENT": 0,
-      "residual": 230952,
+      "residual": 230908,
       "conflict": 0
      },
      "SAME": {
@@ -1128,11 +1128,11 @@
       "conflict": 0
      },
      "ALIVE": {
-      "+1": 21245,
+      "+1": 21294,
       "-1": 359,
       "0": 16684,
       "SILENT": 116,
-      "residual": 363192,
+      "residual": 363143,
       "conflict": 0
      },
      "MOMENT": {
@@ -1459,14 +1459,14 @@
      "cells_by_reason": {
       "defaults disagree": 0,
       "contradicts known": 0,
-      "joint conflict": 192,
+      "joint conflict": 63,
       "synonyms disagree": 0
      },
-     "held_defaults": 192,
-     "held_synonym_equalities": 192,
+     "held_defaults": 63,
+     "held_synonym_equalities": 63,
      "unattributed_conflict": false
     },
-    "interpolated_cells": 441202
+    "interpolated_cells": 441623
    },
    "orthogonal": {
     "known": {
@@ -2378,9 +2378,9 @@
      },
      "interpolated": {
       "H": {
-       "marginal_bits": 35236222.68168694,
-       "joint_bits": 35236222.68168695,
-       "marginal_bits_of_satisfiable": 35236222.68168694,
+       "marginal_bits": 35235535.07563667,
+       "joint_bits": 35235535.07563668,
+       "marginal_bits_of_satisfiable": 35235535.07563667,
        "exact": true,
        "readings": 401596,
        "readings_without_configuration": 0,
@@ -2523,11 +2523,11 @@
        "rows": 401596,
        "cells": 22489376,
        "by_state": {
-        "+1": 278126,
+        "+1": 278257,
         "-1": 8591,
-        "0": 1424367,
+        "0": 1424657,
         "SILENT": 5755,
-        "residual": 20772537,
+        "residual": 20772116,
         "conflict": 0
        },
        "by_bank": {
@@ -2548,19 +2548,19 @@
          "conflict": 0
         },
         "SOMEONE": {
-         "+1": 13574,
+         "+1": 13656,
          "-1": 0,
          "0": 173637,
          "SILENT": 0,
-         "residual": 214385,
+         "residual": 214303,
          "conflict": 0
         },
         "SOMETHING": {
          "+1": 26965,
          "-1": 0,
-         "0": 170643,
+         "0": 170725,
          "SILENT": 0,
-         "residual": 203988,
+         "residual": 203906,
          "conflict": 0
         },
         "PEOPLE": {
@@ -2574,25 +2574,25 @@
         "BODY": {
          "+1": 2,
          "-1": 0,
-         "0": 187034,
+         "0": 187116,
          "SILENT": 0,
-         "residual": 214560,
+         "residual": 214478,
          "conflict": 0
         },
         "KIND": {
          "+1": 4330,
          "-1": 0,
-         "0": 186960,
+         "0": 187042,
          "SILENT": 0,
-         "residual": 210306,
+         "residual": 210224,
          "conflict": 0
         },
         "PART": {
          "+1": 8,
          "-1": 0,
-         "0": 170636,
+         "0": 170680,
          "SILENT": 0,
-         "residual": 230952,
+         "residual": 230908,
          "conflict": 0
         },
         "SAME": {
@@ -2764,11 +2764,11 @@
          "conflict": 0
         },
         "ALIVE": {
-         "+1": 21245,
+         "+1": 21294,
          "-1": 359,
          "0": 16684,
          "SILENT": 116,
-         "residual": 363192,
+         "residual": 363143,
          "conflict": 0
         },
         "MOMENT": {
@@ -3109,11 +3109,11 @@
         },
         "noun": {
          "rows": 208553,
-         "+1": 196445,
+         "+1": 196576,
          "-1": 6527,
-         "0": 170512,
+         "0": 170802,
          "SILENT": 1018,
-         "residual": 11304466,
+         "residual": 11304045,
          "conflict": 0
         },
         "nsm_construction": {
@@ -3300,11 +3300,11 @@
         },
         "wordnet": {
          "rows": 155111,
-         "+1": 190926,
+         "+1": 191057,
          "-1": 5103,
-         "0": 704190,
+         "0": 704480,
          "SILENT": 4105,
-         "residual": 7781892,
+         "residual": 7781471,
          "conflict": 0
         }
        }
@@ -3313,37 +3313,37 @@
        "1-500": {
         "spellings": 500,
         "definitions": 15028,
-        "mean_unresolved_banks": 51.304764439712535,
-        "mean_decided_banks": 4.695235560287464,
-        "mean_marginal_bits": 87.08522501366548
+        "mean_unresolved_banks": 51.28979238754325,
+        "mean_decided_banks": 4.710207612456747,
+        "mean_marginal_bits": 87.06074919684737
        },
        "501-1500": {
         "spellings": 1000,
         "definitions": 25440,
-        "mean_unresolved_banks": 51.44795597484277,
-        "mean_decided_banks": 4.552044025157232,
-        "mean_marginal_bits": 87.3202311276918
+        "mean_unresolved_banks": 51.44728773584906,
+        "mean_decided_banks": 4.552712264150943,
+        "mean_marginal_bits": 87.31912305084391
        },
        "1501-5000": {
         "spellings": 3500,
         "definitions": 56654,
-        "mean_unresolved_banks": 51.74953224838493,
-        "mean_decided_banks": 4.250467751615067,
-        "mean_marginal_bits": 87.79461121493493
+        "mean_unresolved_banks": 51.74917922829809,
+        "mean_decided_banks": 4.2508207717019095,
+        "mean_marginal_bits": 87.79403703967789
        },
        "5001+": {
         "spellings": 20402,
         "definitions": 132300,
-        "mean_unresolved_banks": 51.616621315192745,
-        "mean_decided_banks": 4.383378684807257,
-        "mean_marginal_bits": 87.57539939804913
+        "mean_unresolved_banks": 51.61644746787604,
+        "mean_decided_banks": 4.383552532123961,
+        "mean_marginal_bits": 87.57511758238387
        },
        "absent": {
         "spellings": 41772,
         "definitions": 172174,
-        "mean_unresolved_banks": 51.87772834458164,
-        "mean_decided_banks": 4.122271655418356,
-        "mean_marginal_bits": 87.96878736719991
+        "mean_unresolved_banks": 51.87693844599068,
+        "mean_decided_banks": 4.1230615540093165,
+        "mean_marginal_bits": 87.9674992490021
        }
       }
      }
@@ -6790,7 +6790,7 @@
     ],
     "admitted": [],
     "admitted_and_narrowed_evidence": [],
-    "seconds": 28.69
+    "seconds": 28.51
    },
    "identities": {
     "resolver": true,
@@ -6803,29 +6803,29 @@
     "links_added_by_standing": {}
    },
    "admitted_relations_in_force": 0,
-   "seconds": 59.82,
-   "peak_memory_mb": 10132.7
+   "seconds": 58.75,
+   "peak_memory_mb": 10043.8
   }
  ],
  "final_state": {
   "path": "/Users/rohanvinaik/Projects/GSE/data/lexicon_builder/rebuild/round-final.npz",
-  "sha256": "ee0bcb0529645bafff767d8c4e06d6f57cf5a96cef00b18947b0285c9628a7d8",
-  "bytes": 16992530,
+  "sha256": "6afe9efba1c511b5fe61330552be4248749e7a0a5eb8f63223bbfd63b0e4e8d9",
+  "bytes": 16993224,
   "rules": 2343
  },
  "seconds": {
   "load": {
    "sources": {
-    "verbnet": 0.76,
-    "usas": 0.07,
-    "framenet": 6.71,
-    "ratings": 6.83
+    "verbnet": 0.55,
+    "usas": 0.06,
+    "framenet": 4.42,
+    "ratings": 5.64
    },
-   "load": 17.91,
-   "wordnet": 2.24,
-   "compose": 100.91
+   "load": 13.79,
+   "wordnet": 1.96,
+   "compose": 92.76
   },
-  "total": 659.38
+  "total": 624.83
  },
- "peak_memory_mb": 10132.7
+ "peak_memory_mb": 10043.8
 }

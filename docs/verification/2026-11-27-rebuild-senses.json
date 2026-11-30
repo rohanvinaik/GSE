@@ -91,7 +91,7 @@
   "readings": 401596,
   "senses_with_conflicts": {
    "known": 0,
-   "interpolated": 1550
+   "interpolated": 1554
   },
   "known": {
    "+1": 10259,
@@ -104,14 +104,14 @@
    "bits": 9017631.753757203
   },
   "interpolated": {
-   "+1": 135239,
+   "+1": 135254,
    "-1": 4465,
-   "0": 397427,
+   "0": 397464,
    "SILENT": 5665,
-   "residual": 5102179,
-   "conflict": 3745,
+   "residual": 5102120,
+   "conflict": 3752,
    "cells": 5648720,
-   "bits": 8662118.081242248
+   "bits": 8662021.663192209
   },
   "stability": {
    "single": {
@@ -689,7 +689,7 @@
     }
    }
   },
-  "seconds": 465.87
+  "seconds": 444.65
  },
  "measure": {
   "known": {
@@ -1628,12 +1628,12 @@
     "rows": 100870,
     "cells": 5648720,
     "by_state": {
-     "+1": 135239,
+     "+1": 135254,
      "-1": 4465,
-     "0": 397427,
+     "0": 397464,
      "SILENT": 5665,
-     "residual": 5102179,
-     "conflict": 3745
+     "residual": 5102120,
+     "conflict": 3752
     },
     "by_bank": {
      "I": {
@@ -1653,20 +1653,20 @@
       "conflict": 0
      },
      "SOMEONE": {
-      "+1": 7027,
+      "+1": 7039,
       "-1": 0,
-      "0": 46504,
+      "0": 46501,
       "SILENT": 0,
-      "residual": 46540,
-      "conflict": 799
+      "residual": 46528,
+      "conflict": 802
      },
      "SOMETHING": {
-      "+1": 12175,
+      "+1": 12173,
       "-1": 0,
-      "0": 46006,
+      "0": 46017,
       "SILENT": 0,
-      "residual": 41608,
-      "conflict": 1081
+      "residual": 41597,
+      "conflict": 1083
      },
      "PEOPLE": {
       "+1": 242,
@@ -1679,25 +1679,25 @@
      "BODY": {
       "+1": 2,
       "-1": 0,
-      "0": 54246,
+      "0": 54258,
       "SILENT": 0,
-      "residual": 46622,
+      "residual": 46610,
       "conflict": 0
      },
      "KIND": {
-      "+1": 1831,
+      "+1": 1829,
       "-1": 0,
-      "0": 53804,
+      "0": 53814,
       "SILENT": 0,
-      "residual": 44829,
-      "conflict": 406
+      "residual": 44819,
+      "conflict": 408
      },
      "PART": {
       "+1": 8,
       "-1": 0,
-      "0": 47080,
+      "0": 47087,
       "SILENT": 0,
-      "residual": 53782,
+      "residual": 53775,
       "conflict": 0
      },
      "SAME": {
@@ -1869,11 +1869,11 @@
       "conflict": 0
      },
      "ALIVE": {
-      "+1": 10515,
+      "+1": 10522,
       "-1": 194,
       "0": 7154,
       "SILENT": 113,
-      "residual": 81939,
+      "residual": 81932,
       "conflict": 955
      },
      "MOMENT": {
@@ -2214,12 +2214,12 @@
      },
      "noun": {
       "rows": 49066,
-      "+1": 99597,
+      "+1": 99612,
       "-1": 3354,
-      "0": 85172,
+      "0": 85209,
       "SILENT": 1018,
-      "residual": 2554811,
-      "conflict": 3744
+      "residual": 2554752,
+      "conflict": 3751
      },
      "nsm_construction": {
       "rows": 8,
@@ -2414,12 +2414,12 @@
      },
      "wiktionary+wordnet": {
       "rows": 76445,
-      "+1": 133151,
+      "+1": 133166,
       "-1": 4357,
-      "0": 319983,
+      "0": 320020,
       "SILENT": 150,
-      "residual": 3819545,
-      "conflict": 3734
+      "residual": 3819486,
+      "conflict": 3741
      },
      "wordnet": {
       "rows": 2120,
@@ -2443,12 +2443,12 @@
      },
      "sense": {
       "rows": 100866,
-      "+1": 135227,
+      "+1": 135242,
       "-1": 4461,
-      "0": 397395,
+      "0": 397432,
       "SILENT": 5665,
-      "residual": 5102003,
-      "conflict": 3745
+      "residual": 5101944,
+      "conflict": 3752
      }
     }
    },
@@ -2456,9 +2456,9 @@
     "1-500": {
      "spellings": 500,
      "definitions": 1785,
-     "mean_unresolved_banks": 50.5187675070028,
-     "mean_decided_banks": 5.419047619047619,
-     "mean_marginal_bits": 85.66045379422575
+     "mean_unresolved_banks": 50.515966386554624,
+     "mean_decided_banks": 5.420168067226891,
+     "mean_marginal_bits": 85.65601412335539
     },
     "501-1500": {
      "spellings": 1000,
@@ -2470,32 +2470,32 @@
     "1501-5000": {
      "spellings": 3500,
      "definitions": 7931,
-     "mean_unresolved_banks": 49.87101248266297,
-     "mean_decided_banks": 6.038708863951582,
-     "mean_marginal_bits": 84.74949523157318
+     "mean_unresolved_banks": 49.869499432606226,
+     "mean_decided_banks": 6.040221914008322,
+     "mean_marginal_bits": 84.74699244188623
     },
     "5001+": {
      "spellings": 20402,
      "definitions": 32089,
-     "mean_unresolved_banks": 50.36632490884727,
-     "mean_decided_banks": 5.595219545638693,
-     "mean_marginal_bits": 85.54611096666314
+     "mean_unresolved_banks": 50.3659821122503,
+     "mean_decided_banks": 5.595562342235657,
+     "mean_marginal_bits": 85.54554177901296
     },
     "absent": {
      "spellings": 41772,
      "definitions": 56348,
-     "mean_unresolved_banks": 50.835788315468164,
-     "mean_decided_banks": 5.139046638744942,
-     "mean_marginal_bits": 86.27292527654326
+     "mean_unresolved_banks": 50.83523816284518,
+     "mean_decided_banks": 5.139525803932704,
+     "mean_marginal_bits": 86.27203120843045
     }
    },
    "H": {
-    "marginal_bits": 8662118.081242248,
-    "joint_bits": 8551887.14163474,
-    "marginal_bits_of_satisfiable": 8551887.14163474,
+    "marginal_bits": 8662021.663192209,
+    "joint_bits": 8551525.472447129,
+    "marginal_bits_of_satisfiable": 8551525.472447127,
     "exact": true,
     "readings": 100870,
-    "readings_without_configuration": 1550,
+    "readings_without_configuration": 1554,
     "readings_with_a_bound": 0,
     "components": [
      {
@@ -2560,5 +2560,5 @@
   "records": "/Users/rohanvinaik/Projects/GSE/data/lexicon_builder/rebuild/senses.jsonl",
   "senses": 100870
  },
- "seconds": 473.97
+ "seconds": 452.89
 }

@@ -895,9 +895,9 @@
   },
   "interpolated": {
    "H": {
-    "marginal_bits": 35236222.68168694,
-    "joint_bits": 35236222.68168695,
-    "marginal_bits_of_satisfiable": 35236222.68168694,
+    "marginal_bits": 35235535.07563667,
+    "joint_bits": 35235535.07563668,
+    "marginal_bits_of_satisfiable": 35235535.07563667,
     "exact": true,
     "readings": 401596,
     "readings_without_configuration": 0,
@@ -1040,11 +1040,11 @@
     "rows": 401596,
     "cells": 22489376,
     "by_state": {
-     "+1": 278126,
+     "+1": 278257,
      "-1": 8591,
-     "0": 1424367,
+     "0": 1424657,
      "SILENT": 5755,
-     "residual": 20772537,
+     "residual": 20772116,
      "conflict": 0
     },
     "by_bank": {
@@ -1065,19 +1065,19 @@
       "conflict": 0
      },
      "SOMEONE": {
-      "+1": 13574,
+      "+1": 13656,
       "-1": 0,
       "0": 173637,
       "SILENT": 0,
-      "residual": 214385,
+      "residual": 214303,
       "conflict": 0
      },
      "SOMETHING": {
       "+1": 26965,
       "-1": 0,
-      "0": 170643,
+      "0": 170725,
       "SILENT": 0,
-      "residual": 203988,
+      "residual": 203906,
       "conflict": 0
      },
      "PEOPLE": {
@@ -1091,25 +1091,25 @@
      "BODY": {
       "+1": 2,
       "-1": 0,
-      "0": 187034,
+      "0": 187116,
       "SILENT": 0,
-      "residual": 214560,
+      "residual": 214478,
       "conflict": 0
      },
      "KIND": {
       "+1": 4330,
       "-1": 0,
-      "0": 186960,
+      "0": 187042,
       "SILENT": 0,
-      "residual": 210306,
+      "residual": 210224,
       "conflict": 0
      },
      "PART": {
       "+1": 8,
       "-1": 0,
-      "0": 170636,
+      "0": 170680,
       "SILENT": 0,
-      "residual": 230952,
+      "residual": 230908,
       "conflict": 0
      },
      "SAME": {
@@ -1281,11 +1281,11 @@
       "conflict": 0
      },
      "ALIVE": {
-      "+1": 21245,
+      "+1": 21294,
       "-1": 359,
       "0": 16684,
       "SILENT": 116,
-      "residual": 363192,
+      "residual": 363143,
       "conflict": 0
      },
      "MOMENT": {
@@ -1626,11 +1626,11 @@
      },
      "noun": {
       "rows": 208553,
-      "+1": 196445,
+      "+1": 196576,
       "-1": 6527,
-      "0": 170512,
+      "0": 170802,
       "SILENT": 1018,
-      "residual": 11304466,
+      "residual": 11304045,
       "conflict": 0
      },
      "nsm_construction": {
@@ -1817,11 +1817,11 @@
      },
      "wordnet": {
       "rows": 155111,
-      "+1": 190926,
+      "+1": 191057,
       "-1": 5103,
-      "0": 704190,
+      "0": 704480,
       "SILENT": 4105,
-      "residual": 7781892,
+      "residual": 7781471,
       "conflict": 0
      }
     }
@@ -1830,37 +1830,37 @@
     "1-500": {
      "spellings": 500,
      "definitions": 15028,
-     "mean_unresolved_banks": 51.304764439712535,
-     "mean_decided_banks": 4.695235560287464,
-     "mean_marginal_bits": 87.08522501366548
+     "mean_unresolved_banks": 51.28979238754325,
+     "mean_decided_banks": 4.710207612456747,
+     "mean_marginal_bits": 87.06074919684737
     },
     "501-1500": {
      "spellings": 1000,
      "definitions": 25440,
-     "mean_unresolved_banks": 51.44795597484277,
-     "mean_decided_banks": 4.552044025157232,
-     "mean_marginal_bits": 87.3202311276918
+     "mean_unresolved_banks": 51.44728773584906,
+     "mean_decided_banks": 4.552712264150943,
+     "mean_marginal_bits": 87.31912305084391
     },
     "1501-5000": {
      "spellings": 3500,
      "definitions": 56654,
-     "mean_unresolved_banks": 51.74953224838493,
-     "mean_decided_banks": 4.250467751615067,
-     "mean_marginal_bits": 87.79461121493493
+     "mean_unresolved_banks": 51.74917922829809,
+     "mean_decided_banks": 4.2508207717019095,
+     "mean_marginal_bits": 87.79403703967789
     },
     "5001+": {
      "spellings": 20402,
      "definitions": 132300,
-     "mean_unresolved_banks": 51.616621315192745,
-     "mean_decided_banks": 4.383378684807257,
-     "mean_marginal_bits": 87.57539939804913
+     "mean_unresolved_banks": 51.61644746787604,
+     "mean_decided_banks": 4.383552532123961,
+     "mean_marginal_bits": 87.57511758238387
     },
     "absent": {
      "spellings": 41772,
      "definitions": 172174,
-     "mean_unresolved_banks": 51.87772834458164,
-     "mean_decided_banks": 4.122271655418356,
-     "mean_marginal_bits": 87.96878736719991
+     "mean_unresolved_banks": 51.87693844599068,
+     "mean_decided_banks": 4.1230615540093165,
+     "mean_marginal_bits": 87.9674992490021
     }
    }
   }
