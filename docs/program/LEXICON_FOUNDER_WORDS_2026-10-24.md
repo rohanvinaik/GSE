@@ -1791,3 +1791,9 @@ Okay, yeah, we need to fix all of this. Update all the build plan/records/docume
 2. Dear God yes
 3. Yes, I believe so, but really check, properly. This thesis shouldn't be super ambiguous. Read the SSL thesis as needed, or anything else that's required to do this properly
 4. Yes, but you should read the "significance weighting" paper before you decide on this. You have a habit of being too messy (allow any bank to be folded in regardless of any other context that would make it obviously incorrect/overruled), causing mass hallucination, or too brittle (forcing overly brittle rules that require *perfect* presentation of the rules, meaning over 99% of the banks are rendered empty even if we have a STONG set of avaialble information to resolve them. "significance weighting" has the answer, as does TrialLedger, you haven't been following them properly
+
+## F236 · 2026-11-29 (evening) UTC−05:00 · session 4f6c61ee
+
+*Context (the assistant's two asks): 1. Approve or strike the A′ and B rows of the WordNet root table (the assistant recommended striking entity.n.01 and physical_entity.n.01 → SOMETHING, because they put SOMETHING on every person). 2. Draft the full zero table (each hub row with its NSM reason) for Rohan to rule on in one pass?*
+
+Yes to both. Look in on the thesis, spread out over all the relevant source documents and projects  whenever thinking through how stuff should be build. When it comes to constraint propogation, the TrialLedger project is an example of constraint propogation in a working project
