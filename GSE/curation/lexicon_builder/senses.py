@@ -10,28 +10,35 @@ completely destroys the coherence model, then that's an out-of-variance exceptio
 
 For each lemma and part of speech, over the round's closed state:
 
-1. Evidenced definitions are one sense only when their load-bearing encodings are EQUAL (03:28: "the same bank
-   encodings"; the lead's revision of E10, 2026-11-27): every load-bearing bank decided in either one has the same
-   value in both. A bank decided in one and open in the other is not shown equal. Compatibility is not enough:
-   differently evidenced senses of "go" would otherwise accumulate the union of their content.
-2. A prime reading's sense (a reading bound to a prime profile, and the readings of its synset) is its own: its
-   silence is confined to that reading, so nothing joins it but readings equal to it.
-3. A definition with no evidence of its own (every cell at its starting mask, or narrowed only by a law that its
+1. Coherence is the default (F167, F235). Evidenced definitions are one sense unless they destructively interfere: a
+   load-bearing bank where their known states share no state. Equality is not asked of them (03:28's "same bank
+   encodings" read as equality was the brittle failure F235 names, and it splintered "went" and "lock" into
+   hundreds of senses); compatibility is, and a bank one leaves open interferes with nothing.
+2. Homonyms are the fewest groups such that no group's members interfere (the exact search of the earlier
+   collapse, with its node budget as a named guard on time). A member that could stand in more than one group is a
+   residual over the groups it could join: no member's placement is a choice.
+3. A prime reading's sense (a reading bound to a prime profile, and the readings of its synset) is its own: its
+   statements are confined to that reading, so it absorbs nothing. The prime readings are grouped among themselves,
+   the others among themselves.
+4. A definition with no evidence of its own (every cell at its starting mask, or narrowed only by a law that its
    part of speech alone selects) joins its word's core when the word has exactly one evidenced sense other than a
-   prime reading's and its exceptions. With several, it stays a residual listing them. With none (only a prime
-   reading's sense, or no evidence at all), the evidence-free definitions form one sense of their own.
-4. One evidenced definition alone against the core (the one ordinary sense of two or more equal definitions) is an
-   out-of-variance exception when it destructively interferes with the core, a load-bearing bank where their states
-   have nothing in common: kept apart as its own record, with its interfering banks named, never averaged in.
-5. A sense's encoding, in each layer, is its evidenced members' shared decided values (identical in the known layer
-   by construction), plus what the laws derive. A bank any member leaves open stays open; a bank where decided
-   members disagree (possible in the interpolated layer) is a recorded conflict, written as the empty mask.
-6. Load-bearing banks: the banks decided in the known layer, on a definition, by a stated warrant (stated premises,
+   prime reading's and its exceptions, and receives the sense's encoding at interpolated standing (TrialLedger:
+   assumed until overruled). With several, it stays a residual listing them. With none (only a prime reading's
+   sense, or no evidence at all), the evidence-free definitions form one sense of their own.
+5. One evidenced definition alone against a core of two or more is an out-of-variance exception: kept apart as its
+   own record, with its interfering banks named, never averaged in.
+6. A sense's encoding, per bank, is the intersection over the members that decide the bank (the constructive
+   combination); a bank no member decides stays open. Each decided bank carries its STANDING: "confirmed" when two
+   or more members decide it from roots in different source families (datasets sharing nothing, the test of
+   `coherence._independent`), "single" when one family supports it. A bank where deciding members share no state
+   is a recorded conflict, written as the empty mask (possible in the interpolated layer). There is no count, ratio
+   or score.
+7. Load-bearing banks: the banks decided in the known layer, on a definition, by a stated warrant (stated premises,
    profile derivations, lenses, NSM, located obligations, stated identities), a law beyond the part-of-speech laws,
    or an admitted rule. Confined statements count (the lead's ruling of 2026-11-27): the prime profile's confinement
    forbids generalizing to other words, and homonymy is about the word's own readings. Inherited values never
    separate senses, because they are interpolated: the grouping reads the known layer only.
-7. Every part of speech present keeps at least one sense. Senses are numbered by their least member reading id:
+8. Every part of speech present keeps at least one sense. Senses are numbered by their least member reading id:
    there is no main sense and no frequency.
 
 The sense encodings are then closed under the authored laws, over the facts every evidenced member holds.
@@ -49,6 +56,7 @@ import numpy as np
 from . import guards, laws
 from .cells import BANKS, BIT_NAMES, NEG, POS, SILENT, START, ZERO, State
 from .closure import close
+from .coherence import datasets
 from .inventory import Reading
 
 # The scopes `guards` derives from the part of speech alone: a law over one of them is a part-of-speech consequence.
@@ -58,6 +66,7 @@ STATED_WARRANTS = frozenset(
     {"stated", "profile_derivation", "lens", "nsm", "forced_obligation", "stated_identity", "admitted"}
 )
 LOAD_BEARING_WARRANTS = STATED_WARRANTS | {"law"}
+SEARCH_BUDGET = 200_000  # nodes of the exact partition search per word: a guard on time, reported when reached
 PRIME_ROOT = "stated:prime_profile:"  # the rule of a cell a prime profile states (`lexicon_rebuild_discovery`)
 _STATES = (POS, NEG, ZERO, SILENT)
 _POPCOUNT = np.array([bin(i).count("1") for i in range(16)], dtype=np.uint8)
@@ -120,8 +129,9 @@ class Sense:
     interpolated: np.ndarray
     prime: bool = False  # a prime reading's sense
     roots: dict[str, list[str]] = field(default_factory=dict)  # load-bearing bank -> the rules that decided it
+    standing: dict[str, str] = field(default_factory=dict)  # cell -> confirmed, single, derived or interpolated
     conflicts: dict[str, dict[str, list[str]]] = field(default_factory=dict)
-    splits: dict[str, dict[str, list[str]]] = field(default_factory=dict)  # other sense -> unequal, interfering
+    splits: dict[str, dict[str, list[str]]] = field(default_factory=dict)  # other sense -> interfering banks
     against_core: list[str] = field(default_factory=list)  # an exception's banks incompatible with the core
 
     def record(self, readings) -> dict:
@@ -138,6 +148,9 @@ class Sense:
             "evidenced": [readings[r].reading_id for r in self.evidenced],
             "load_bearing": list(self.load_bearing),
             "roots": self.roots,
+            "standing": self.standing,
+            "absorbed": [readings[r].reading_id for r in self.members if r not in self.evidenced],
+            "absorbed_standing": "interpolated",
             "known": encoding(self.known),
             "interpolated": encoding(self.interpolated),
             "conflicts": self.conflicts,
@@ -155,6 +168,7 @@ class Word:
     senses: list[str]
     exceptions: list[str]
     residuals: list[dict]
+    search: str = "trivial"  # the partition search: "trivial", "exact" or "budget"
 
 
 @dataclass
@@ -190,34 +204,53 @@ def _pos_law_rules(rule_ids) -> np.ndarray:
     return np.array([r in pos_laws for r in rule_ids], dtype=bool)
 
 
-def _fits(acc: np.ndarray, mask: np.ndarray) -> bool:
-    return bool(((acc & mask) != 0).all())
-
-
-def _shared(masks: np.ndarray) -> tuple[np.ndarray, np.ndarray]:
-    """The members' shared decided values: on each bank the value every member decides identically, open (the
-    starting mask) where any member leaves it open, and empty where decided members disagree (a recorded conflict).
-    Returns the encoding and the conflicting banks."""
-    if not masks.shape[0]:
-        return START.copy(), np.zeros(len(START), dtype=bool)
-    decided = _POPCOUNT[masks] == 1
-    values = np.bitwise_or.reduce(np.where(decided, masks, 0), axis=0)
-    disagree = _POPCOUNT[values] >= 2
-    out = np.where(decided.all(axis=0), values, START).astype(np.uint8)
-    out[disagree] = 0
-    return out, disagree
-
-
 def _combine(masks: np.ndarray) -> np.ndarray:
     return np.bitwise_and.reduce(masks, axis=0) if masks.shape[0] else START.copy()
 
 
-def _conflicts(masks: np.ndarray, rows, readings) -> dict[str, list[str]]:
-    _, disagree = _shared(masks)
+def _decides(masks: np.ndarray) -> np.ndarray:
+    """The cells a member decides in a layer: one state left."""
+    return _POPCOUNT[masks] == 1
+
+
+def _constructive(masks: np.ndarray, decides: np.ndarray) -> tuple[np.ndarray, np.ndarray]:
+    """The members' constructive combination: on each bank the intersection over the members that decide it, open (the
+    starting mask) where none does, and empty where the deciders share no state (a recorded conflict). Returns the
+    encoding and the conflicting banks."""
+    if not masks.shape[0]:
+        return START.copy(), np.zeros(len(START), dtype=bool)
+    shared = np.bitwise_and.reduce(np.where(decides, masks, np.uint8(15)), axis=0)
+    out = np.where(decides.any(axis=0), shared, START).astype(np.uint8)
+    return out, out == 0
+
+
+def _conflicts(masks: np.ndarray, decides: np.ndarray, rows, readings) -> dict[str, list[str]]:
+    _, disagree = _constructive(masks, decides)
     out = {}
     for b in np.flatnonzero(disagree).tolist():
-        out[BANKS[b]] = sorted({f"{readings[r].reading_id}:{label(m)}" for r, m in zip(rows, masks[:, b].tolist())})
+        out[BANKS[b]] = sorted(
+            {f"{readings[r].reading_id}:{label(m)}" for r, m, d in zip(rows, masks[:, b].tolist(), decides[:, b]) if d}
+        )
     return out
+
+
+def root_family(rule_id: str) -> str | None:
+    """The source family a known cell's rule stands on, from its rule id: the dataset of a `stated:` rule, VerbNet for
+    a `VN_` lens, else the kind of rule (nsm, law, boundary). None for a value a stated identity copied, which is not
+    a root of its own."""
+    if rule_id == IDENTITY_COPY:
+        return None
+    kind, _, rest = rule_id.partition(":")
+    if kind == "stated":
+        return rest.partition(":")[0]
+    if kind == "lens" and rest.startswith("VN_"):
+        return "verbnet"
+    return "law" if kind == "derived" else kind
+
+
+def _confirmed(families: list[str]) -> bool:
+    """Two of the supporting families share no dataset (`coherence._independent`)."""
+    return any(not datasets(a) & datasets(b) for i, a in enumerate(families) for b in families[i + 1 :])
 
 
 @dataclass
@@ -226,43 +259,151 @@ class _Group:
     evidenced: list[int]
 
 
-def collapse_word(rows: np.ndarray, rnd: Round, evidence: np.ndarray, bearing: np.ndarray, prime: np.ndarray):
+def _fits(acc: np.ndarray, mask: np.ndarray) -> bool:
+    return bool(((acc & mask) != 0).all())
+
+
+def _minimum_partition(masks: np.ndarray, budget: int) -> tuple[list[list[int]], bool]:
+    """The fewest groups of the rows of `masks` (classes x banks) whose intersection is non-empty on every bank.
+
+    Exact branch and bound over a canonical order (most constrained first, then the masks themselves); returns the
+    groups and whether the search finished within `budget` nodes."""
+    k = masks.shape[0]
+    conflicts = np.array([[not _fits(masks[i], masks[j]) for j in range(k)] for i in range(k)])
+    order = sorted(range(k), key=lambda i: (-int(conflicts[i].sum()), masks[i].tolist()))
+    groups: list[list[int]] = []
+    inters: list[np.ndarray] = []
+    nodes = 0
+    for i in order:  # a first solution, greedy in the same order, bounds the search
+        for g, acc in enumerate(inters):
+            if _fits(acc, masks[i]):
+                groups[g].append(i)
+                inters[g] = acc & masks[i]
+                break
+        else:
+            groups.append([i])
+            inters.append(masks[i].copy())
+    best = [list(g) for g in groups]
+    groups, inters = [], []
+
+    def search(pos: int) -> None:
+        nonlocal best, nodes
+        nodes += 1
+        if nodes > budget or len(groups) >= len(best):
+            return
+        if pos == k:
+            best = [list(g) for g in groups]
+            return
+        i = order[pos]
+        for g in range(len(groups)):
+            if _fits(inters[g], masks[i]):
+                saved = inters[g]
+                groups[g].append(i)
+                inters[g] = saved & masks[i]
+                search(pos + 1)
+                groups[g].pop()
+                inters[g] = saved
+        groups.append([i])
+        inters.append(masks[i].copy())
+        search(pos + 1)
+        groups.pop()
+        inters.pop()
+
+    search(0)
+    return best, nodes <= budget
+
+
+def _homonyms(sub: np.ndarray, budget: int) -> tuple[list[list[int]], list[tuple[int, list[int]]], str]:
+    """The homonym groups of definitions whose load-bearing masks are the rows of `sub` (a bank a definition does not
+    decide by a load-bearing warrant is open there): groups of row indices, the rows that could stand in several
+    groups with the groups they fit, and the search status."""
+    n = sub.shape[0]
+    clash = (sub[:, None, :] & sub[None, :, :]) == 0
+    interfere = clash.any(axis=2)
+    if not interfere.any():
+        return [list(range(n))], [], "trivial"
+    involved = np.flatnonzero(interfere.any(axis=1))
+    split_banks = np.flatnonzero(clash.any(axis=(0, 1)))
+    keys, key_of = np.unique(sub[involved][:, split_banks], axis=0, return_inverse=True)
+    parts, finished = _minimum_partition(keys, budget)
+    key_of = key_of.ravel()
+    groups = [[int(i) for k in part for i in involved[key_of == k]] for part in parts]
+    # Placement must be forced: a member that also fits another group is a residual over the groups it fits.
+    residual: dict[int, list[int]] = {}
+    for g, members in enumerate(groups):
+        for i in members:
+            also = [h for h, other in enumerate(groups) if h != g and _fits(_combine(sub[other]), sub[i])]
+            if also:
+                residual[i] = sorted([g, *also])
+    firm = [[i for i in g if i not in residual] for g in groups]
+    for i in (i for i in range(n) if i not in set(involved.tolist())):
+        fits = [h for h, g in enumerate(firm) if g and _fits(_combine(sub[g]), sub[i])]
+        if len(fits) == 1:
+            firm[fits[0]].append(i)
+        elif fits:
+            residual[i] = fits
+        else:
+            firm.append([i])
+    kept = [h for h, g in enumerate(firm) if g]
+    new_index = {h: k for k, h in enumerate(kept)}
+    firm = [firm[h] for h in kept]
+    residuals = []
+    for i, candidates in sorted(residual.items()):
+        mapped = sorted({new_index[h] for h in candidates if h in new_index})
+        if len(mapped) == 1:
+            firm[mapped[0]].append(i)
+        elif not mapped:
+            firm.append([i])
+        else:
+            residuals.append((i, mapped))
+    return firm, residuals, "exact" if finished else "budget"
+
+
+def collapse_word(
+    rows: np.ndarray, rnd: Round, evidence: np.ndarray, bearing: np.ndarray, prime: np.ndarray, budget: int
+):
     """The groups of one lemma and part of speech: (groups, exception indices, residuals, load-bearing banks, the
-    indices of prime readings' groups). Residual candidates are group indices."""
+    indices of prime readings' groups, the search status). Residual candidates are group indices."""
     has = evidence[rows]
     load = np.flatnonzero(bearing[rows].any(axis=0))
     evidenced, free = rows[has], rows[~has]
     if not evidenced.size:
-        return [_Group(rows.tolist(), [])], [], [], load, set()
-    # The load-bearing signature: each load bank's decided value where a load-bearing warrant decided it, else 0.
-    signature = np.where(bearing[evidenced][:, load], rnd.known[evidenced][:, load], 0)
-    _, inverse = np.unique(signature, axis=0, return_inverse=True)
-    inverse = inverse.ravel()
-    groups = [
-        _Group(evidenced[inverse == k].tolist(), evidenced[inverse == k].tolist()) for k in range(inverse.max() + 1)
-    ]
-    primes = {g for g, group in enumerate(groups) if prime[group.evidenced].any()}
+        return [_Group(rows.tolist(), [])], [], [], load, set(), "trivial"
+    groups: list[_Group] = []
+    primes: set[int] = set()
+    residuals: list[dict] = []
+    searched = {"trivial"}
+    for is_prime in (True, False):  # a prime reading's sense absorbs nothing: the two kinds are grouped apart
+        part = evidenced[prime[evidenced] == is_prime]
+        if not part.size:
+            continue
+        sub = np.where(bearing[part][:, load], rnd.known[part][:, load], START[load])
+        firm, loose, status = _homonyms(sub, budget)
+        searched.add(status)
+        base = len(groups)
+        for k, g in enumerate(firm):
+            groups.append(_Group([int(part[i]) for i in g], [int(part[i]) for i in g]))
+            if is_prime:
+                primes.add(base + k)
+        residuals += [
+            {"row": int(part[i]), "candidates": [base + c for c in cands], "reason": "FITS_SEVERAL_HOMONYMS"}
+            for i, cands in loose
+        ]
     ordinary = [g for g in range(len(groups)) if g not in primes]
     cores = [g for g in ordinary if len(groups[g].evidenced) >= 2]
-    exceptions = []
-    if len(cores) == 1:
-        core = _combine(rnd.known[groups[cores[0]].evidenced][:, load])
-        for g in ordinary:
-            alone = groups[g].evidenced
-            if g != cores[0] and len(alone) == 1 and not _fits(core, rnd.known[alone[0]][load]):
-                exceptions.append(g)
+    exceptions = [g for g in ordinary if len(groups[g].evidenced) == 1] if len(cores) == 1 else []
     joinable = [g for g in ordinary if g not in exceptions]
-    residuals = []
     if free.size:
         if len(joinable) == 1:
             groups[joinable[0]].members.extend(free.tolist())
         elif not joinable:
             groups.append(_Group(free.tolist(), []))
         else:
-            residuals = [
+            residuals += [
                 {"row": int(r), "candidates": joinable, "reason": "NO_EVIDENCE_SEVERAL_SENSES"} for r in free.tolist()
             ]
-    return groups, exceptions, residuals, load, primes
+    status = "budget" if "budget" in searched else "exact" if "exact" in searched else "trivial"
+    return groups, exceptions, residuals, load, primes, status
 
 
 # --- The whole cohort ---------------------------------------------------------------------------------------------
@@ -337,7 +478,7 @@ def _close(senses: list[Sense], masks: np.ndarray, scopes: dict[str, np.ndarray]
     return state
 
 
-def collapse(rnd: Round) -> Senses:
+def collapse(rnd: Round, budget: int = SEARCH_BUDGET) -> Senses:
     """Every lemma and part of speech of the round collapsed into its senses, closed under the laws."""
     started = time.perf_counter()
     readings = rnd.readings
@@ -352,7 +493,7 @@ def collapse(rnd: Round) -> Senses:
     known_rows, interpolated_rows = [], []
     for (lemma, pos), word_rows in sorted(by_word.items()):
         rows = np.array(sorted(word_rows, key=lambda r: readings[r].reading_id), dtype=np.int64)
-        groups, exceptions, residuals, load, primes = collapse_word(rows, rnd, evidence, bearing, prime)
+        groups, exceptions, residuals, load, primes, search = collapse_word(rows, rnd, evidence, bearing, prime, budget)
         order = sorted(range(len(groups)), key=lambda g: min(readings[r].reading_id for r in groups[g].members))
         first = len(senses)
         number = {g: first + n for n, g in enumerate(order)}
@@ -363,6 +504,8 @@ def collapse(rnd: Round) -> Senses:
             evid = tuple(sorted(group.evidenced, key=lambda r: readings[r].reading_id))
             basis = list(evid) or list(members)
             k_masks, i_masks = rnd.known[basis], rnd.interpolated[basis]
+            k_decides = bearing[basis] if evid else _decides(k_masks)
+            i_decides = _decides(i_masks)
             roots = {
                 BANKS[b]: sorted({rnd.rule_ids[int(rnd.known_rule[r, b])] for r in evid if bearing[r, b]})
                 for b in load.tolist()
@@ -377,14 +520,27 @@ def collapse(rnd: Round) -> Senses:
                 members=members,
                 evidenced=evid,
                 load_bearing=load_names,
-                known=_shared(k_masks)[0],
-                interpolated=_shared(i_masks)[0],
+                known=_constructive(k_masks, k_decides)[0],
+                interpolated=_constructive(i_masks, i_decides)[0],
                 roots=roots,
+                standing={
+                    BANKS[b]: "confirmed"
+                    if _confirmed(
+                        [
+                            f
+                            for r in evid
+                            if bearing[r, b] and (f := root_family(rnd.rule_ids[int(rnd.known_rule[r, b])])) is not None
+                        ]
+                    )
+                    else "single"
+                    for b in load.tolist()
+                    if bearing[list(evid), b].any()
+                },
                 conflicts={
                     k: v
                     for k, v in (
-                        ("known", _conflicts(k_masks, basis, readings)),
-                        ("interpolated", _conflicts(i_masks, basis, readings)),
+                        ("known", _conflicts(k_masks, k_decides, basis, readings)),
+                        ("interpolated", _conflicts(i_masks, i_decides, basis, readings)),
                     )
                     if v
                 },
@@ -397,14 +553,9 @@ def collapse(rnd: Round) -> Senses:
         for a in word_senses:
             for b in word_senses:
                 if a is not b and a.evidenced and b.evidenced:
-                    unequal = [
-                        BANKS[x]
-                        for x in load.tolist()
-                        if a.known[x] != b.known[x] and (_POPCOUNT[a.known[x]] == 1 or _POPCOUNT[b.known[x]] == 1)
-                    ]
-                    if unequal:
-                        interfering = [BANKS[x] for x in load.tolist() if not (a.known[x] & b.known[x])]
-                        a.splits[b.sense_id] = {"unequal": unequal, "interfering": interfering}
+                    a.splits[b.sense_id] = {
+                        "interfering": [BANKS[x] for x in load.tolist() if not (a.known[x] & b.known[x])]
+                    }
         cores = [s for s in word_senses if s.kind == "sense" and not s.prime and len(s.evidenced) >= 2]
         for s in word_senses:
             if s.kind == "exception" and len(cores) == 1:
@@ -423,6 +574,7 @@ def collapse(rnd: Round) -> Senses:
                     }
                     for x in residuals
                 ],
+                search,
             )
         )
     known = np.array(known_rows, dtype=np.uint8).reshape(-1, len(BANKS))
@@ -431,6 +583,11 @@ def collapse(rnd: Round) -> Senses:
     known_state, interpolated_state = _close(senses, known, scopes), _close(senses, interpolated, scopes)
     for i, s in enumerate(senses):
         s.known, s.interpolated = known_state.masks[i], interpolated_state.masks[i]
+        for b, bank in enumerate(BANKS):  # a cell no member decided is the law's, or the interpolated layer's alone
+            if bank not in s.standing and s.known[b] != START[b]:
+                s.standing[bank] = "derived"
+            elif bank not in s.standing and s.interpolated[b] != START[b]:
+                s.standing[bank] = "interpolated"
     out = Senses(senses, words, sense_of, known_state, interpolated_state, {}, scopes)
     out.receipt = census(out, readings) | {"seconds": round(time.perf_counter() - started, 2)}
     return out
@@ -443,22 +600,20 @@ def stability(result: Senses, readings, examples: int = 20) -> dict:
     """Which encodings are stable across their instantiations (03:28; TrialLedger's load-bearing question).
 
     `single`: senses whose load-bearing values come from one evidenced member while they also hold evidence-free
-    members. `multi`: senses with two or more evidenced members, and for each load-bearing bank whether it rests on
-    independent roots: two or more distinct rules decided it, a value copied by a stated identity not counting as a
-    root of its own. A root is the rule that decided the cell, so two records of one lens rule count as one."""
+    members. `standing`: for every cell a member decides, whether it is "confirmed" (two or more members decide it from
+    roots in different source families) or "single" (one family supports it), by bank, and the senses whose cells are
+    all, some or none confirmed. A root is the rule that decided the cell; a value copied by a stated identity is not
+    a root of its own."""
     single = [s for s in result.senses if s.kind == "sense" and len(s.evidenced) == 1 and len(s.members) > 1]
-    multi = [s for s in result.senses if len(s.evidenced) >= 2]
-
-    def independent(sense, bank) -> bool:
-        return len({r for r in sense.roots[bank] if r != IDENTITY_COPY}) >= 2
-
+    held = [s for s in result.senses if any(v in ("confirmed", "single") for v in s.standing.values())]
+    cells = {"confirmed": Counter(), "single": Counter()}
     kinds = Counter()
-    independent_cells, dependent_cells = Counter(), Counter()
-    for sense in multi:
-        flags = [independent(sense, bank) for bank in sense.roots]
-        kinds["all" if flags and all(flags) else "some" if any(flags) else "none"] += 1
-        for bank, flag in zip(sense.roots, flags):
-            (independent_cells if flag else dependent_cells)[bank] += 1
+    for sense in held:
+        flags = [v == "confirmed" for v in sense.standing.values() if v in ("confirmed", "single")]
+        kinds["all" if all(flags) else "some" if any(flags) else "none"] += 1
+        for bank, v in sense.standing.items():
+            if v in cells:
+                cells[v][bank] += 1
     shown = sorted(single, key=lambda x: (x.lemma != "see", -len(x.members), x.lemma, x.pos))[:examples]
     return {
         "single": {
@@ -478,13 +633,13 @@ def stability(result: Senses, readings, examples: int = 20) -> dict:
                 for x in shown
             ],
         },
-        "multi": {
-            "senses": len(multi),
-            "by_independence": dict(sorted(kinds.items())),
-            "cells_with_independent_roots": sum(independent_cells.values()),
-            "cells_without": sum(dependent_cells.values()),
-            "independent_by_bank": dict(independent_cells.most_common()),
-            "dependent_by_bank": dict(dependent_cells.most_common()),
+        "standing": {
+            "senses": len(held),
+            "by_confirmation": dict(sorted(kinds.items())),
+            "cells_confirmed": sum(cells["confirmed"].values()),
+            "cells_single": sum(cells["single"].values()),
+            "confirmed_by_bank": dict(cells["confirmed"].most_common()),
+            "single_by_bank": dict(cells["single"].most_common()),
         },
     }
 
@@ -503,15 +658,13 @@ def census(result: Senses, readings) -> dict:
         "words_with_several_senses": len(split_words),
         "prime_senses": sum(1 for s in result.senses if s.prime),
         "evidence_free_senses": sum(1 for s in result.senses if not s.evidenced),
-        "splits_by_unequal_bank": dict(
-            sorted(Counter(b for s in result.senses for split in s.splits.values() for b in split["unequal"]).items())
-        ),
         "splits_by_interfering_bank": dict(
             sorted(
                 Counter(b for s in result.senses for split in s.splits.values() for b in split["interfering"]).items()
             )
         ),
         "residual_definitions": sum(len(w.residuals) for w in result.words),
+        "search": dict(sorted(Counter(w.search for w in result.words).items())),
         "residuals_by_reason": dict(sorted(Counter(x["reason"] for w in result.words for x in w.residuals).items())),
         "readings_in_a_sense": int((result.sense_of >= 0).sum()),
         "readings": len(readings),
@@ -559,7 +712,7 @@ def persist(result: Senses, readings, path: Path = OUT, records: Path = RECORDS)
         for word in result.words:
             if word.residuals or word.exceptions or len(word.senses) > 1:
                 line = {"type": "word", "lemma": word.lemma, "pos": word.pos, "senses": word.senses}
-                line |= {"exceptions": word.exceptions, "residuals": word.residuals}
+                line |= {"exceptions": word.exceptions, "residuals": word.residuals, "search": word.search}
                 out.write(json.dumps(line, ensure_ascii=False) + "\n")
     return {"path": str(path), "records": str(records), "senses": len(result.senses)}
 

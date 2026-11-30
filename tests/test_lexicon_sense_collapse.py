@@ -75,38 +75,82 @@ def _members(result, sense_id, world):
     return {world.readings[r].reading_id for r in _sense(result, sense_id).members}
 
 
-def test_a_word_with_many_definitions_collapses_to_its_senses_of_equal_encoding():
+def test_fasteners_and_hair_split_on_interference_and_compatible_definitions_stay_one_sense():
     w = World()
     hair = [w.add("lock", "noun", {"BODY": POS}) for _ in range(2)]
     fastener = [w.add("lock", "noun", {"BODY": ZERO, "TOUCH": POS}) for _ in range(2)]
-    canal = w.add("lock", "noun", {"BODY": ZERO, "WHERE": POS})  # compatible with the fastener, not equal to it
+    canal = w.add("lock", "noun", {"BODY": ZERO, "WHERE": POS})  # compatible with the fasteners: not equal, one sense
     verbs = [w.add("lock", "verb", pos_law={"SOMEONE": ZERO}) for _ in range(3)]
     result = w.collapse()
     noun = _word(result, "lock", "noun")
-    assert len(noun.senses) == 3 and not noun.exceptions and not noun.residuals
+    assert len(noun.senses) == 2 and not noun.exceptions and not noun.residuals
     groups = {frozenset(_sense(result, s).members) for s in noun.senses}
-    assert groups == {frozenset(hair), frozenset(fastener), frozenset([canal])}
+    assert groups == {frozenset(hair), frozenset([*fastener, canal])}
     hair_id = next(s for s in noun.senses if set(_sense(result, s).members) == set(hair))
-    fastener_id = next(s for s in noun.senses if set(_sense(result, s).members) == set(fastener))
-    assert _sense(result, hair_id).splits[fastener_id] == {"unequal": ["BODY", "TOUCH"], "interfering": ["BODY"]}
+    fastener_id = next(s for s in noun.senses if canal in _sense(result, s).members)
+    assert _sense(result, hair_id).splits[fastener_id] == {"interfering": ["BODY"]}
+    joined = _sense(result, fastener_id)
+    assert joined.known[BANK_INDEX["TOUCH"]] == POS and joined.known[BANK_INDEX["WHERE"]] == POS  # constructive
     verb = _word(result, "lock", "verb")
     assert len(verb.senses) == 1 and set(_sense(result, verb.senses[0]).members) == set(verbs)
 
 
-def test_differently_evidenced_definitions_do_not_accumulate_into_one_sense():
+def test_members_deciding_different_banks_with_confident_zeros_on_each_others_banks_split():
+    w = World()
+    moving = w.add("went", "verb", {"MOVE": POS, "CAUSE": ZERO, "DO": ZERO})
+    causing = w.add("went", "verb", {"MOVE": ZERO, "CAUSE": POS, "DO": ZERO})
+    doing = w.add("went", "verb", {"MOVE": ZERO, "CAUSE": ZERO, "DO": POS})
+    free = w.add("went", "verb")
+    result = w.collapse()
+    word = _word(result, "went", "verb")
+    assert len(word.senses) == 3  # each destructively interferes with the others on a confident 0
+    for row, bank in ((moving, "MOVE"), (causing, "CAUSE"), (doing, "DO")):
+        sense = result.senses[result.sense_of[row]]
+        assert sense.members == (row,) and sense.known[BANK_INDEX[bank]] == POS
+        assert len(sense.splits) == 2 and all(x["interfering"] for x in sense.splits.values())
+    (residual,) = word.residuals
+    assert residual["reason"] == "NO_EVIDENCE_SEVERAL_SENSES" and residual["candidates"] == word.senses
+    assert result.sense_of[free] == -1
+
+
+def test_the_same_members_without_those_zeros_stay_one_sense_each_bank_single():
     w = World()
     moving, causing, doing = (w.add("go", "verb", {bank: POS}) for bank in ("MOVE", "CAUSE", "DO"))
     free = w.add("go", "verb")
     result = w.collapse()
     word = _word(result, "go", "verb")
-    assert len(word.senses) == 3  # compatible, but not equal: three senses, no union of their content
-    for row, bank in ((moving, "MOVE"), (causing, "CAUSE"), (doing, "DO")):
-        sense = result.senses[result.sense_of[row]]
-        assert sense.members == (row,) and sense.known[BANK_INDEX[bank]] == POS
-        assert all(sense.known[BANK_INDEX[b]] != POS for b in ("MOVE", "CAUSE", "DO") if b != bank)
-    (residual,) = word.residuals
-    assert residual["reason"] == "NO_EVIDENCE_SEVERAL_SENSES" and residual["candidates"] == word.senses
-    assert result.sense_of[free] == -1
+    assert len(word.senses) == 1 and not word.residuals
+    sense = _sense(result, word.senses[0])
+    assert set(sense.members) == {moving, causing, doing, free} and set(sense.evidenced) == {moving, causing, doing}
+    for bank in ("MOVE", "CAUSE", "DO"):
+        assert sense.known[BANK_INDEX[bank]] == POS  # the constructive combination of the deciders
+        assert sense.standing[bank] == "single"  # one member, one family each
+    assert sense.record(w.readings)["absorbed_standing"] == "interpolated"
+    assert [w.readings[r].reading_id for r in (free,)] == sense.record(w.readings)["absorbed"]
+
+
+def test_a_bank_decided_from_roots_in_disjoint_source_families_is_confirmed():
+    w = World()
+    w.add("run", "verb", {"MOVE": POS}, root="stated:usas:A"), w.add("run", "verb", {"MOVE": POS}, root="lens:VN_A")
+    w.add("dash", "verb", {"MOVE": POS}, root="lens:VN_A"), w.add("dash", "verb", {"MOVE": POS}, root="lens:VN_B")
+    w.add("hop", "verb", {"MOVE": POS}, root="stated:usas+framenet:A")
+    w.add("hop", "verb", {"MOVE": POS}, root="stated:usas:B")  # usas+framenet shares USAS with usas
+    result = w.collapse()
+    move = BANK_INDEX["MOVE"]
+    assert _sense(result, "sense:run:verb:1").standing["MOVE"] == "confirmed"
+    assert _sense(result, "sense:dash:verb:1").standing["MOVE"] == "single"  # two VerbNet lenses: one family
+    assert _sense(result, "sense:hop:verb:1").standing["MOVE"] == "single"
+    assert _sense(result, "sense:run:verb:1").known[move] == POS
+
+
+def test_a_cell_no_member_decided_carries_the_laws_or_interpolated_standing():
+    w = World()
+    w.add("hop", "verb", {"MOVE": POS}, inherited={"GOOD": POS})
+    result = w.collapse()
+    sense = result.senses[0]
+    assert sense.standing["MOVE"] == "single"
+    assert sense.standing["SOMETHING"] == "derived"  # the verb head law, closed over the sense
+    assert sense.standing["GOOD"] == "interpolated"
 
 
 def test_an_evidence_free_definition_never_joins_a_prime_readings_sense():
@@ -152,7 +196,7 @@ def test_an_interfering_pair_separates_with_the_bank_named():
     word = _word(result, "bank", "noun")
     assert len(word.senses) == 2 and not word.exceptions  # two definitions, neither a core: two homonyms
     first, second = word.senses
-    assert _sense(result, first).splits == {second: {"unequal": ["GOOD"], "interfering": ["GOOD"]}}
+    assert _sense(result, first).splits == {second: {"interfering": ["GOOD"]}}
     assert {_sense(result, s).members for s in word.senses} == {(a,), (b,)}
 
 
@@ -160,15 +204,15 @@ def test_an_out_of_variance_definition_is_kept_apart_and_not_averaged_in():
     w = World()
     core = [w.add("fob", "noun", {"SAME": POS, "TOUCH": POS}) for _ in range(3)]
     odd = w.add("fob", "noun", {"SAME": NEG})
-    unequal = w.add("fob", "noun", {"SAME": POS, "TOUCH": POS, "MOVE": POS})  # compatible: a sense, no exception
+    wider = w.add("fob", "noun", {"SAME": POS, "TOUCH": POS, "MOVE": POS})  # compatible: joins the core
     result = w.collapse()
     word = _word(result, "fob", "noun")
-    assert len(word.senses) == 2 and len(word.exceptions) == 1
-    assert result.senses[result.sense_of[unequal]].members == (unequal,)
+    assert len(word.senses) == 1 and len(word.exceptions) == 1
+    assert wider in result.senses[result.sense_of[wider]].members and result.sense_of[wider] != result.sense_of[odd]
     exception = _sense(result, word.exceptions[0])
     assert exception.members == (odd,) and exception.kind == "exception" and exception.against_core == ["SAME"]
     kept = _sense(result, word.senses[0])
-    assert set(kept.members) == set(core)
+    assert set(kept.members) == {*core, wider}
     assert kept.known[BANK_INDEX["SAME"]] == POS  # the core keeps its state; nothing is averaged
 
 
@@ -220,18 +264,28 @@ def test_the_encoding_is_the_shared_decided_values_and_the_part_of_speech_law_is
     assert sense.known[BANK_INDEX["GOOD"]] == START[BANK_INDEX["GOOD"]]  # not shared: open, not intersected
 
 
-def test_stability_counts_single_member_cores_and_independent_roots():
+def test_a_prime_readings_sense_absorbs_nothing_even_a_compatible_definition():
     w = World()
-    w.add("see", "verb", {"MOVE": POS}, root="lens:ESCORT")
+    prime = w.add("see", "verb", {"SEE": POS}, prime=True)
+    ordinary = [w.add("see", "verb", {"SEE": POS}), w.add("see", "verb", {"SEE": POS, "TOUCH": POS})]
+    result = w.collapse()
+    word = _word(result, "see", "verb")
+    assert len(word.senses) == 2
+    assert result.senses[result.sense_of[prime]].members == (prime,) and result.senses[result.sense_of[prime]].prime
+    assert set(result.senses[result.sense_of[ordinary[0]]].members) == set(ordinary)
+
+
+def test_stability_reports_single_members_and_the_standing_of_each_decided_cell():
+    w = World()
+    w.add("see", "verb", {"MOVE": POS}, root="lens:VN_ESCORT")
     w.add("see", "verb"), w.add("see", "verb")
-    w.add("run", "verb", {"MOVE": POS}, root="lens:A"), w.add("run", "verb", {"MOVE": POS}, root="lens:B")
-    w.add("dash", "verb", {"MOVE": POS}, root="lens:A"), w.add("dash", "verb", {"MOVE": POS}, root="identity:stated")
+    w.add("run", "verb", {"MOVE": POS}, root="stated:usas:A"), w.add("run", "verb", {"MOVE": POS}, root="lens:VN_B")
+    w.add("dash", "verb", {"MOVE": POS}, root="lens:VN_A"), w.add("dash", "verb", {"MOVE": POS}, root="identity:stated")
     result = w.collapse()
     measured = result.receipt["stability"]
     assert measured["single"]["senses"] == 1 and measured["single"]["absorbed_members"] == 2
     (example,) = measured["single"]["examples"]
     assert example["word"] == "see/verb" and example["values"] == {"MOVE": "+1"}
-    assert measured["multi"]["by_independence"] == {"all": 1, "none": 1}  # run: two rules; dash: one, and a copy
-    assert measured["multi"]["independent_by_bank"] == {"MOVE": 1} and measured["multi"]["dependent_by_bank"] == {
-        "MOVE": 1
-    }
+    standing = measured["standing"]
+    assert standing["by_confirmation"] == {"all": 1, "none": 2}  # run: two families; see, dash: one (a copy is no root)
+    assert standing["confirmed_by_bank"] == {"MOVE": 1} and standing["single_by_bank"] == {"MOVE": 2}
