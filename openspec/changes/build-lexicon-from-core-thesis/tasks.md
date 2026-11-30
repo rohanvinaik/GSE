@@ -16,7 +16,7 @@ task traces to a section of `design.md` (R-numbers are the thesis's Part IX).
 - [ ] 1.2 The base word as the unit: a record of one definition over the 56 banks plus a NUMBER scale position, with
   spellings related to base words and not keyed as entries. Disposition: `senses.py` and `store.py` changed; the
   lemma-and-part-of-speech sense key removed from them. Traces to: R4, R10.
-- [ ] 1.3 Modifiers: inflection as a modifier active at the sentence scale, and derivation as a modifier that can
+- [ ] 1.3 Modifiers: inflection as a modifier of the base word (F242.3; how the sentence scale carries it is not a requirement), and derivation as a modifier that can
   write cells (`runner`: -er writes SOMEONE as the head). Modifier chain resolution is idea-dump material and is
   not planned as a requirement (F247.2). Disposition: new module; `wiktionary_binding.py` `form_of` of an inflected form changed from an interpolated edge to a
   fold into its base word; synonyms stay distinct base words (F247.1). Traces to: R4, R5, R6.
@@ -24,7 +24,7 @@ task traces to a section of `design.md` (R-numbers are the thesis's Part IX).
 ## 2. The four values, the informational zero, intensity
 
 - [ ] 2.1 Null. Rename SILENT to Null throughout and state its criterion (asserting would overstate warrant). State
-  that Null is a value. Implement F243.3 (GOOD for dog) and F243.10 as scenarios. Disposition:
+  that Null is a value. Implement F243.3 (asked 0 or Null for GOOD of dog: "none, not 0", read as Null) and F243.10 as scenarios. Disposition:
   `cells.py` changed (bit name and comments; "0 is explicit absence" wording removed). Traces to: R2, R14.
 - [ ] 2.2 The informational-zero rule of F243.5 (sign carries no information, flipping it gives none or a wrong one),
   written as the only zero warrant, each zero carrying its recorded warrant. Remove NSM completeness zeros
@@ -79,7 +79,7 @@ task traces to a section of `design.md` (R-numbers are the thesis's Part IX).
   with a typed constraint set (the florbles). Disposition: new, composed with the existing sentence-scale harness.
   Traces to: R7.
 - [ ] 4.4 Sentence-side selection among base words as part of propagation, with a per-sense usage prior that orders
-  the check and never admits, standing in for a tie for now, and zero-attested readings allowed and audited.
+  the check and never admits, allowed to stand in for now (F243.9), and zero-attested readings allowed and audited.
   Disposition: new. Traces to: R8.
 - [ ] 4.5 The runtime artifact in base-word form, with the NUMBER position; composition of the scales is part of
   the thesis and the runtime bundles. Disposition: `store.py`, `native_records.py` changed; the runtime consumer

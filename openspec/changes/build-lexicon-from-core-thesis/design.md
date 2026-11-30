@@ -30,7 +30,7 @@ is a real bank among the 56.
   are rankable by hierarchy."
 - F244, asked whether INTENSITY is a real bank or only the multiplier stored somewhere: "On your opern question--the
   former". The count is 56.
-- F243.2: HIER is "a way to keep it in balanced ternary while also encoding the actual meaning, preserving scale and
+- F243.2, asked whether HIER_PLUS and HIER_MINUS leave the 56 banks because they are operator metadata ("Yup"): HIER is "a way to keep it in balanced ternary while also encoding the actual meaning, preserving scale and
   scope". Reverse-polish encoding of the lexicon is "not now".
 - No relation between the INTENSITY bank and the scalar is stated beyond these quotations, and the plan adds none.
 - Exists: `cells.py` `BANKS` (56) and its bipolar set (`START` at cells.py:29); `prime_profiles.json`.
@@ -46,9 +46,10 @@ Null. Not 0." F140: a bank confirmed silent "is not uncertain or an unresolved d
 - Must change: the code names the fourth value SILENT and describes 0 as "explicit absence" (F118's gloss); the value
   is Null, and 0 is "definitionally NOT relevant" (F242.7).
 
-### R3. No -1 on a unipolar bank (thesis 2.2; F040)
-F040: "Use only 0/+1 for unpaired primes (recommended)". F242.7 defines -1 as "the exact OPPOSITE of this word", which
-exists only where an opposite pole does; that the two agree is the thesis's reading `[synthesis]`.
+### R3. Legal values of a bank (thesis 2.2; F040, F242.7)
+A bank with an opposite pole has +1, -1, 0 and Null. A bank without one has +1 or 0 (F040: "Use only 0/+1 for unpaired
+primes (recommended)") and Null, which F242.7 defines for every bank. -1 is "the exact OPPOSITE of this word" (F242.7)
+and exists only where an opposite pole does; that F040 and F242.7 agree on this is the thesis's reading `[synthesis]`.
 - Exists: `cells.py:29` starts unpaired banks at {+1, 0, SILENT}.
 
 ## Part B. The unit and its modifiers
@@ -66,10 +67,10 @@ base word plus modifiers (F238, R5, R6).
   form is an interpolated edge between readings and becomes a fold into its base word.
 - Missing: the base-word record and its relation to spellings.
 
-### R5. Inflection is a modifier on a base word (thesis 3.3, 3.4; F238, F242.3, F247.1; sentence_architecture.md:52, 58)
-F242.3: "Conjugation doesn't exist, it's just the base word plus a few modifiers." That tense matters only at the
-sentence scale is the text of sentence_architecture.md:52, 58 (idea dump, F210). The pre-instantiated
-informational-zero dimensions (Definition 3.4, sentence_architecture.md:66) are idea-dump material and are not a
+### R5. Inflection is a modifier on a base word (thesis 3.3, 3.4; F238, F242.3, F247.1)
+F242.3: "Conjugation doesn't exist, it's just the base word plus a few modifiers." Tense is a modifier of the base
+word. How the sentence scale carries it (sentence_architecture.md:52, 58) and the pre-instantiated informational-zero
+dimensions (Definition 3.4, sentence_architecture.md:66) are idea-dump origin (F210) and are not a
 requirement.
 - Exists: the runtime composes the word and sentence scales by bundling (`GSE/api/encoder.py:565-578`, thesis 4.1b).
 - Missing: an inflection-as-modifier mechanism. The "sim 1.0" reading of `ran`/`run` as a cosine is not used.
@@ -143,7 +144,7 @@ the reviewed zero table he approved (F236, F237: "yes, agree with your read"). F
 automatically filled in with zeros."
 - Exists: `orthogonality.py` and `nsm.py` rule 8 write zeros.
 - Must change: NSM completeness zeros (`nsm.py` rule 8, `tests/test_lexicon_nsm_completeness.py`) set a bank an
-  explication does not mention to 0; F243.3 gives Null for GOOD of dog and F243.5 the only zero rule. Zeros carried
+  explication does not mention to 0; F243.3 (""Good" for "dog" is none, not 0", asked 0 or Null, read as Null) and F243.5 give the zero rule. Zeros carried
   along kind-of and similar_to have no source in the thesis.
 - Class C risk / unsupported, not read to rule level (audit E7, tasks 5.1): zeros from POS head laws (1,253,536 cells:
   substantive banks of verb and adjective heads, SOMETHING of adjectives) and the valency censor's 79,780 zeros.
@@ -156,7 +157,7 @@ F242.7: Null is "neither relevant or not relevant, any confident assertion of me
 do properly, or actively misleading, as ternary encoding does not encode intensity of information-theoretic
 significance of information, so encoding anything would assign it more information-theoretic warrant than could
 possibly be applicable". Absence of evidence alone leaves a cell unresolved; that is the thesis's reading (6.13)
-`[synthesis]`. GOOD for dog is Null (F243.3). Members that differ on a bank that is not load-bearing give Null (F243.10).
+`[synthesis]`. Asked whether GOOD for dog is 0 or Null, he answered: ""Good" for "dog" is none, not 0. Dog is not "good" as an inherent element of its encoding, but sentences *can* assign "good" to "dog" (see: "who's a good dog?")" (F243.3). The thesis reads "none" as Null `[synthesis]`. Members that differ on a bank that is not load-bearing give Null (F243.10).
 - Exists: the bit that holds it (`cells.py`, as SILENT).
 - Must change: the code and docstrings describe the value as proven silence and never a value (R2).
 - Missing: the criterion as a rule, the F243.3 and F243.10 cases, the admissible-censor route (F059).
@@ -200,8 +201,8 @@ evidence; the external hierarchy is a jump-start (F219).
 - Missing: the root table as a source with a status on each row (F235.1, F236, F237).
 
 ### R20. Cross-dataset stable relations are candidates (thesis 6.23; F101, F106, F108, F109, F112, F225)
-Admitted only after symbolic or common-sense validation. Thesis Principle 5.4: "Agreement alone does not assign a
-value; supported constraints eliminate alternatives."
+Admitted only after symbolic or common-sense validation. TrialLedger `THEORY_OF_THE_CASE.md`:92-96: "Agreement alone
+does not assign a value; supported constraints eliminate alternatives."
 - Exists: `coherence.py` (candidate relations with witness, counterexample and unknown sets).
 - Must change: agreement of independent sources settles a value in `coherence.py`.
 
@@ -259,7 +260,6 @@ and F204 do not say it, and it is not a requirement here.
 - The composition operation is part of the thesis (F243.8); the runtime bundles; which operation is correct is not
   his ruling.
 - The better tie-break than the usage prior is for after a working lexicon exists (F243.9, R8).
-- F183 is sarcasm (R17).
 
 ## Carried over from the retired plan
 

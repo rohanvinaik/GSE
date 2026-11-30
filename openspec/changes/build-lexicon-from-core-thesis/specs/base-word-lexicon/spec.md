@@ -12,7 +12,7 @@ The lexicon SHALL be a closed basis of 56 banks, the 72 primitive names with eac
 - **THEN** it is BIG with a larger scale position, not a change in count or in any other bank (F243.6)
 
 ### Requirement: A cell has four values and two statuses
-A cell SHALL hold +1, -1, 0 or Null, or SHALL be unresolved (more than one legal value) or in conflict (none). Null, 0 and unresolved SHALL NOT be conflated (F242.2, F242.7, F140). A bank with no opposite pole SHALL have no -1 (F040: "Use only 0/+1 for unpaired primes"; that this agrees with F242.7's definition of -1 is the thesis's reading [synthesis]).
+A cell SHALL hold +1, -1, 0 or Null, or SHALL be unresolved (more than one legal value) or in conflict (none). Null, 0 and unresolved SHALL NOT be conflated (F242.2, F242.7, F140). A bank with no opposite pole SHALL hold +1 or 0 (F040: "Use only 0/+1 for unpaired primes") and Null (F242.7, any bank), and SHALL have no -1 (that F040 and F242.7 agree on this is the thesis's reading [synthesis]).
 
 #### Scenario: Null is decided, not unresolved
 - **WHEN** a bank is decided to be neither relevant nor irrelevant to a word
@@ -20,14 +20,14 @@ A cell SHALL hold +1, -1, 0 or Null, or SHALL be unresolved (more than one legal
 
 #### Scenario: A unipolar bank has three values
 - **WHEN** a bank has no opposite pole, such as FEEL
-- **THEN** its legal values are +1, 0 and Null, and -1 is not legal (F040)
+- **THEN** its legal values are +1 or 0 (F040) and Null (F242.7), and -1 is not legal
 
 ### Requirement: Null is written by decision when asserting would overstate warrant
 A bank SHALL be Null when it is "neither relevant or not relevant" and any confident assertion would be "unhelpful, impossible to do properly, or actively misleading" (F242.7, F059, F140). Absence of evidence alone SHALL NOT write Null and SHALL leave the cell unresolved [synthesis: the thesis's reading, 6.13, not F242.7].
 
 #### Scenario: GOOD for dog is Null
 - **WHEN** the GOOD bank of "dog" is decided
-- **THEN** it is Null and not 0, because a sentence can assign "good" to a dog ("who's a good dog?") but it is not part of the definition (F243.3)
+- **THEN** it is Null and not 0 (F243.3, asked 0 or Null: ""Good" for "dog" is none, not 0"; the thesis reads "none" as Null [synthesis]), because a sentence can assign "good" to a dog ("who's a good dog?") but it is not part of the definition
 
 ### Requirement: A bank is 0 only when its sign carries no information
 A bank SHALL be 0 only when definitional orthogonality is derived: flipping the sign changes no information and gives no wrong information about the word. A 0 SHALL carry its recorded warrant. The one table of zeros allowed is the reviewed zero table he approved (F236, F237). No other mass-zero law and no template zero SHALL be written (F243.5, F194, F234).
@@ -60,7 +60,7 @@ The lexicon's unit SHALL be the base word, one unambiguous definition. A spellin
 
 #### Scenario: Ran and run are one word
 - **WHEN** "ran" and "run" are looked up
-- **THEN** they are one base word with a tense modifier (F238, F242.3; F247.1: "just the *base*, not every conjugated form"); that tense matters only at the sentence scale is origin text (sentence_architecture.md:52, 58; F210)
+- **THEN** they are one base word with a tense modifier (F238, F242.3; F247.1: "just the *base*, not every conjugated form")
 
 ### Requirement: A derivational modifier can write cells
 A derivational modifier SHALL be applied to a base word as a modifier, and it MAY write cells of its own (F242, F245.1).
@@ -95,7 +95,7 @@ At the sentence scale the part of speech and head type SHALL decide which banks 
 - **THEN** each arrives as a noun and an object, related by size, and the plural is separable from the base (F167)
 
 ### Requirement: Sentence-scale selection among base words is part of propagation
-The base word for a spelling SHALL be selected by the sentence's grammatical constraint as part of constraint propagation, not as a later stage. A usage prior MAY order the candidates to check and SHALL NOT admit one unchecked. The prior MAY stand in for a tie for now (F198, F242.4, F243.9).
+The base word for a spelling SHALL be selected by the sentence's grammatical constraint as part of constraint propagation, not as a later stage. A usage prior MAY order the candidates to check and SHALL NOT admit one unchecked. The prior can be allowed to stand in for now (F243.9: "usage prior can be allowed to stand in for now") (F198, F242.4).
 
 #### Scenario: A prior only orders
 - **WHEN** the usual sense of a word is most frequent
@@ -127,7 +127,7 @@ Interference SHALL produce each candidate definition's vector. Equality across t
 A bank SHALL count as load-bearing for a sense only when it is the same across the sense's evidenced members (F235.4, his answer "Yes"), with exceptions recorded against the rule. A bank that differs across members and is not load-bearing SHALL be Null (F243.10). A premise's effect SHALL be measured by marginal retraction, labelled withheld, no_consumer, narrowed, guarded, redundant or inactive (TrialLedger).
 
 #### Scenario: Members differ on a bank that is not load-bearing
-- **WHEN** a sense's evidenced members differ on a bank that no rule reads
+- **WHEN** a sense's evidenced members differ on a bank that is not load-bearing
 - **THEN** the bank is Null (F243.10)
 
 #### Scenario: Confirmed or single [synthesis]

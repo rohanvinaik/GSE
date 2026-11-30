@@ -2,26 +2,12 @@
 
 Rohan, 2026-11-29 (F246): "Record it properly, and we probably need to completely retire and rewrite the openspec
 plan. It probably has some good ideas, some work I was genuinely doing, but much of it is probably hallucinated
-nonsense". The thesis is recorded in `GSE_CORE_THESIS.md`
-(`~/Projects/rohan-vinaik.github.io/papers/Core Documents/GSE/`), written from the founder record F001-F242 and
-amended by F243-F245. This change is the plan to build the lexicon that thesis describes. It is written to the thesis
-and invents nothing; where the thesis leaves a point open, the design says so.
-
-The retired plan `rebuild-lexicon-symbolic-closure` was audited against the founder record and the thesis
-(`docs/verification/2026-11-30-openspec-plan-audit.md`). In brief:
-
-- It took the old lexicon's unit, a sense per spelling (lemma and part of speech). F239: "you took the old lexicon's
-  unit. The lexicon that I've repeatedly described as a worthless piece of crap that your ENTIRE job is to replace."
-- It had no four-value Null, no informational-zero rule (F243.5), no intensity, no modifiers or derivation, and no
-  mechanism for selecting a base word in a sentence.
-- It wrote the fourth value as SILENT and "never a value" (against F140, F242.7), and wrote 0 for "explicit absence"
-  and for NSM-complete explications (against F243.3, F243.5).
-- It let agreement settle a value, formed senses by interference alone, and rejected a rule on one counterexample
-  (against F225, F242.3 and F235.4, F148).
-- Of its elements the audit found about 63 grounded, 14 contradicting, about 12 unsupported, and 18 things missing.
-
-F241: "we're working on theory, not build instructions." This change is a plan only. It implements nothing and
-launches no model.
+nonsense". F239: "you took the old lexicon's unit. The lexicon that I've repeatedly described as a worthless piece of
+crap that your ENTIRE job is to replace." The thesis is `GSE_CORE_THESIS.md`
+(`~/Projects/rohan-vinaik.github.io/papers/Core Documents/GSE/`), written from the founder record F001-F249. This
+change is the plan to build the lexicon that thesis describes. It invents nothing. The retired plan's elements are
+classed in `docs/verification/2026-11-30-openspec-plan-audit.md`; F241: "we're working on theory, not build
+instructions", so this change is a plan only and implements nothing.
 
 ## What Changes
 
