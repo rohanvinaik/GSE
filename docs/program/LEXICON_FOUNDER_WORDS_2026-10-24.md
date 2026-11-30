@@ -1781,3 +1781,13 @@ Yes, with FrameNet
 > F057 says a noun carries no sentiment weight, and your ruling (c) gives feeling nouns their inherent valence. A law setting GOOD to 0 on noun readings that are not feeling denotata would cover about 155,000 nouns; on 2026-11-25 17:56 you called an earlier mass-zero rule slop. Should the rebuild carry this law?
 
 No law
+
+## F235 · 2026-11-29 19:17:29 UTC−05:00 · session 4f6c61ee
+
+*Context (the assistant's questions, 2026-11-29): 1. Restore the root table exactly as you approved it? And on person readings, should SOMEONE from `person.n.01` win over SOMETHING from `entity.n.01`, or should both be suspended? 2. Delete the model hub teaching (`teaching.py` and batch-001)? 3. Is the zero-table form right, starting with `artifact.n.01` → ALIVE 0? 4. For senses: should a bank count as load-bearing only when it's the same across a sense's evidenced members, so that one "escort" definition can't define "see"?*
+
+Okay, yeah, we need to fix all of this. Update all the build plan/records/documentation/etc. On your questions:
+1. Yes, but check properly for the second one. The whole reason for this lexicon rebuild was that the original lexicon laundered LLM slop into the banks, so don't do that again
+2. Dear God yes
+3. Yes, I believe so, but really check, properly. This thesis shouldn't be super ambiguous. Read the SSL thesis as needed, or anything else that's required to do this properly
+4. Yes, but you should read the "significance weighting" paper before you decide on this. You have a habit of being too messy (allow any bank to be folded in regardless of any other context that would make it obviously incorrect/overruled), causing mass hallucination, or too brittle (forcing overly brittle rules that require *perfect* presentation of the rules, meaning over 99% of the banks are rendered empty even if we have a STONG set of avaialble information to resolve them. "significance weighting" has the answer, as does TrialLedger, you haven't been following them properly
