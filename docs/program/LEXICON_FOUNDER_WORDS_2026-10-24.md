@@ -1946,3 +1946,15 @@ Correct
 *Context (the assistant's boundary question): in a runtime near-tie, where two senses have almost the same symbolic evidence ("He went to the bank"), should the resolver abstain (F253), or let the SUBTLEX usage prior (F243.9) pick the more common sense, recorded as resting on the prior?*
 
 Flag it REALLY big in the thesis, so we never forget and I can audit and remove it if I don't like it...but we can occasionally allow it to pick the most common sense. It is NOT the main decider, it comes AFTER we do the symbolic constraint propagation through grammar/syntax...but after that, we can pick the most common legal/possible sense
+
+## F255 · 2026-12-01 UTC−05:00 · session 4f6c61ee
+
+*Context (the assistant's four questions): what makes a word jargon rather than base vocabulary; how a noun is decided "not evaluative" (W14); whether abbreviations, initialisms, misspellings and contractions are the same base word; what orders nouns and verbs for intensity (NUMBER), and which bank a scale sits on.*
+
+I've defined Jargon in the GSE project/thesis/documentation, no? And in these prompts?
+
+Is it not clear how words are defined as evaluative or not?
+
+Yes, abbreviations are pointed back to the base
+
+Did we not discuss how we establish the hierarchy for intensity? Is it not in the NLP/NSM research we have locally?
