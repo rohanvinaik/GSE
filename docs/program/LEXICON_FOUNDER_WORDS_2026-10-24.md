@@ -1924,3 +1924,13 @@ Sounds good to me. Let's do it
 9. Don't have to context for this, should be clear from the underlying thesis of the project, but tell me the context and I can provide more context
 10. Same as 9
 11. Yes, that's a core part of this
+
+## F252 · 2026-12-01 15:02:31 UTC−05:00 · session 4f6c61ee
+
+*Context: answers to 9 (the runtime resolver's hand-set margin `_COHERENCE_MARGIN = 0.15` and the SemCor zero-attestation guard in GSE/symbolic/grounding.py), 10 (the Wiktionary-to-WordNet alignment `wiktionary_binding._align`, 46,559 definitions), and the readings b–f: b approved hub zeros carry to every kind under the hub; c each lemma of one WordNet synset is its own base word with an identical encoding; d two contradicting definitions are two homonyms, not noise; e evidence-free definitions join the word's core, and a part of speech with no evidence still gets one base word; f a bank is load-bearing when decided and the same across a word's evidenced definitions once a single coherence-breaking input is set aside.*
+
+9. There is room for nuance. When I say "no thresholds", I mean that the core decision logic is symbolic, deterministic, and reasoned from first principles, but if there is an irriducible ambiguity and some metric/threshold can *specifically*, JUST resolve that specific ambiguity, then it might be acceptable. You tend to REALLY go wild anytime I allow any kind of metric, I am NOT allowing it for any of the load-bearing logic of GSE...but it can be a *small* contributing factor when it is reasoned, appropriate, and it serves a specific, bounded purpose. It is NOT a license to get away with not following the thesis
+
+10. Check first, but I think that might be okau
+
+agree on b-f
