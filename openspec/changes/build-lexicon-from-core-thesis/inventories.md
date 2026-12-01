@@ -2,8 +2,10 @@
 
 Three lists the build needs and the thesis does not fix: where base words are enumerated from (§a), the inflectional
 modifier set (§b) and the derivational affixes with the cells each writes (§c). Each is drafted here from the data
-in the repository as a sourced table, and no row is decided. The one ruled row is -er as an agentive modifier that
-writes SOMEONE as the head (F245.1). A task that depends on a table waits for his ruling on it (design.md, W1).
+in the repository as a sourced table. A row is decided only where he has ruled it: the inflection tags and the
+treatment of archaic forms and of WordNet links (F251.2), and -er as a modifier that writes SOMEONE as the head, which
+is provisional (F245.1, F251.3). Every other row is for his ruling, and §c is ruled in batches, each drafted with its
+sources in a later unit. A task that depends on a table waits for his ruling on it (design.md, W1).
 
 Every count below is a count of records, spellings or word-and-part-of-speech keys that a source lists. It is not a
 count of base words: the number of base words is a result of the collapse (F167, thesis 5.6).
@@ -38,7 +40,11 @@ Counting rules.
 ## §a Where base words are enumerated from
 
 What is enumerated is the set of records the collapse (design R9) starts from. F247.1: "we encode each distinct word,
-just the *base*, not every conjugated form of it".
+just the *base*, not every conjugated form of it". F251.1 defines the term: ""Base words" are non-conjugated unique
+words ... Think half Ogden's Basic, half Newspeak, but preserving the proper scope of non-jargon diction, a proper
+vocabulary." Jargon, "specific words, nouns/etc, that are better fit to Sparse-Wiki than definition as a
+representation in the semantic banks", is outside the lexicon. His assumption, "Wordnet is filled with either Jargon",
+is measured below under "Jargon and archaic labelling in each source".
 
 ### Measured
 
@@ -56,9 +62,11 @@ S2 and S1 name some parts of speech differently.
 
 ### What a ruling on §a has to settle
 
-1. Which source or sources enumerate: A, B, C, E or another.
-2. Whether multiword and hyphenated entries (69,466 WordNet names; Wiktionary `phrase`, `prep_phrase`, `proverb`)
-   are base words.
+1. Which source or sources enumerate: A, B, C, E or another, and how jargon is told from general vocabulary: no
+   source states it as a field, and the measures below are what the sources give.
+2. Multiword and hyphenated entries (69,466 WordNet names; Wiktionary `phrase`, `prep_phrase`, `proverb`) are not
+   enumerated now; he has ruled them a later item, "a sort of nested object where two combined atomic words fit one
+   hole" (F251.1; design.md, L1).
 3. Whether a derived form that §c rules a base word plus modifier (`runner`) is enumerated as a base word first or
    not at all. The 216,108 above is the number of B's lowercase single-word content keys with an affix template.
 4. Proper names are outside the lexicon (F168.4); how each source marks them is a fact of the source (Wiktionary
@@ -126,27 +134,35 @@ countable 13,586; not-comparable 12,829; obsolete 11,556; misspelling 6,770; arc
 UK 2,770; pronunciation-spelling 2,736; acronym 2,322; clipping 1,840; contraction 945; morpheme 781. Whether an alt-of
 variant is the same base word with another spelling or its own base word is design.md W5.
 
-### What a ruling on §b has to settle
+### Ruled (F251.2)
 
-1. Which tag sets are inflectional modifiers. The atomic tags the rows combine are: plural 365,896; present 103,951;
-   participle 103,567; past 56,435; singular 53,378; indicative 53,114; third-person 50,473; gerund 50,419; superlative
-   3,426; comparative 3,198; second-person 2,660; and the usage labels archaic 5,838, rare 1,097, obsolete 930,
-   nonstandard 642, which the data attaches to the same rows.
-2. Whether an archaic or obsolete form (`goeth`) is the same modifier as the plain one with a usage label, or a
-   different modifier.
-3. Whether comparative and superlative are modifiers. The data has WordNet morphy suffix rules er and est for
-   adjectives, the Wiktionary form-of tags comparative (2,997 sets of that tag alone) and superlative (3,226), and the
-   Wiktionary affix category "English terms suffixed with -er (comparative)" with 89 entries (§c).
-4. Whether a WordNet exception entry or a morphy rule may establish a spelling-to-base-word relation where S1 has no
-   form-of statement (the 279, 193 and 175 forms above), given that no relation is mapped by a suffix rule written for
-   the case (F180).
-5. The forms S1 tags with `agent`, `diminutive`, `feminine` and `morpheme` as form-of: inflection or derivation.
+1. The inflection tags are plural, past, participle, gerund, third person, comparative and superlative ("those tags
+   seem good"). A form-of sense whose tag set includes one of them and no archaic tag is an inflectional modifier of
+   the base word it names.
+2. An archaic form (`goeth`) is not a modifier of a live base word: "a special type of "jargon" dictionary--it's not
+   part of a live English dictionary and grammar/conjugation". Its tag, archaic, is on 5,838 of the sets above.
+3. A WordNet exception entry or morphy rule, and `GSE/nlp/morphology.py`, may link a spelling to its base only behind
+   a guard: a second source corroborates it (a Wiktionary form-of, or the base's existing as a base word) and an audit
+   receipt lists it with both sources. "We have to REALLY be careful about this, make sure we're not letting wordnet
+   slop launder into the lexicon." The forms in question are the 279, 193 and 175 exception forms above that have no
+   Wiktionary form-of.
+
+### What remains for §b
+
+1. The usage labels obsolete (930), rare (1,097) and nonstandard (642) on a form-of row, which the data attaches to
+   the rows above, and the form-of rows that carry none of the seven ruled tags (singular alone 203, genitive,
+   possessive, infinitive, subjunctive, first-person and second-person without a ruled tag).
+2. The forms S1 tags with `agent`, `diminutive`, `feminine` and `morpheme` as form-of: inflection or derivation.
+3. Whether the guard's "the base's existing as a base word" corroborates a WordNet link on its own: a morphy rule
+   already requires its result to be a WordNet lemma.
 
 ## §c Derivational affixes
 
 Thesis 3.11: a derivational modifier can write cells; F245.1 rules one case. Each row below is a candidate affix and
-what the data says about it. The last column is what the data warrants for a cell write. No row other than the
-agentive -er has a cell ruled.
+what the data says about it. The last column is what the data warrants for a cell write. No row other than -er has a
+cell ruled, and that is provisional (F251.3). The other affixes are ruled in batches (F251.3: "rule on them in
+batches, you should be able to do much of that cleanly, but let's do it properly"); drafting each batch with its
+sources is a later unit.
 
 ### What the sources give, and what they do not
 
@@ -265,23 +281,25 @@ not affix rows and are not tabulated.
 
 ### The -er rows
 
-F245.1 rules that -er in `runner` (base `run` plus the agentive -er) writes SOMEONE as the head. The data splits -er:
+F245.1 rules that -er in `runner` (base `run` plus the agentive -er) writes SOMEONE as the head. F251.3 provisionally
+accepts the sources below. The data splits -er:
 
 | Row | Source and count | Cells and warrant |
 |---|---|---|
-| -er, agentive (the `runner` case) | S1 category "English terms suffixed with -er (agent noun)": 4,201 entries; S1 template `suffix` or `af` naming -er: 6,427 keys; WordNet verb-and-noun pairs ending -er: 892 (`crawl` and `crawler`, `adopt` and `adopter`) | SOMEONE +1 as the head, ruled (F245.1). The identifying source is the open point: the agent-noun category is a structured field of S1; a bare template or a WordNet pair does not say agentive |
-| -er, occupation | S1 category "(occupation)": 975 | no source warrant, needs his ruling (no F-number rules it) |
-| -er, inhabitant | S1 category "(inhabitant)": 412 | no source warrant, needs his ruling |
+| -er, agentive (the `runner` case) | S1 category "English terms suffixed with -er (agent noun)": 4,201 entries; the template `suffix` or `af` naming -er (6,427 keys) and the WordNet verb-and-noun pairs ending -er (892) do not say agentive and are not the source | SOMEONE +1 as the head (F245.1; source ruled provisionally, F251.3) |
+| -er, occupation | S1 category "(occupation)": 975 | SOMEONE +1 as the head (F251.3, provisional) |
+| -er, inhabitant | S1 category "(inhabitant)": 412 | SOMEONE +1 as the head (F251.3, provisional) |
+| -or (agent noun) | S1 category "-or (agent noun)": 117 of 695 "-or" entries | SOMEONE +1 as the head (F251.3, provisional) |
+| -er, instrument | WordNet pairs such as `grind` and `grinder`, `fend` and `fender`, `suspend` and `suspender` (these name things, not persons); S1 has no instrument subcategory | excluded (F251.3); writes no SOMEONE |
 | -er, other categories | relational 156, ideology 155, measurement 113, frequentative 49, entertainment 33, and the unsubcategorised "-er" 3,574 | no source warrant, needs his ruling |
-| -er, instrument | WordNet pairs such as `grind` and `grinder`, `fend` and `fender`, `suspend` and `suspender` (these name things, not persons); S1 has no instrument subcategory | not covered by F245.1; no source warrant, needs his ruling |
-| -er, comparative | S1 category "(comparative)": 89; WordNet morphy adjective rule | no source warrant, needs his ruling; the WordNet morphy rule and the form-of tags are §b's data |
-| -or (agent noun) | S1 category "-or (agent noun)": 117 of 695 "-or" entries | no source warrant, needs his ruling |
+| -er, comparative | S1 category "(comparative)": 89; WordNet morphy adjective rule | not a derivation: the comparative is an inflection (§b, ruled) |
 
 ### What a ruling on §c has to settle
 
-1. Which affixes are derivational modifiers at all, from the candidates above and the 4,422 in S1.
+1. Which affixes are derivational modifiers at all, from the candidates above and the 4,422 in S1, in batches.
 2. For each, the cells it writes, each with its warrant, or "writes nothing" (it then relates the form to its base
-   only). In the sources searched, no cell write is warranted for any affix other than agentive -er.
-3. The source that identifies the agentive -er words: the S1 agent-noun category, a template argument, or another.
-4. Whether the occupation and inhabitant -er and the -or agent nouns are agentive (SOMEONE) as well.
-5. Where an affix is also an inflection (-ed, -ing, -est, -eth), which side it falls on (§b).
+   only). In the sources searched, no cell write is warranted for any affix other than -er.
+3. Whether the occupation and inhabitant -er words are identified by their own categories, as the -er rows above say,
+   or by the agent-noun category alone.
+4. Where an affix is also an inflection (-ed, -ing, -est, -eth), which side it falls on (§b). The comparative and
+   superlative are ruled inflection.

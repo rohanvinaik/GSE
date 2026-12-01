@@ -27,11 +27,15 @@ A cell SHALL hold +1, -1, 0 or Null, or SHALL be unresolved (more than one legal
 - **THEN** the artifact names it Null, keeps it apart from an unresolved cell in the same row, and no consumer reads it as one (F242.2, F242.7)
 
 ### Requirement: Null is written by decision when asserting would overstate warrant
-A bank SHALL be Null when it is "neither relevant or not relevant" and any confident assertion would be "unhelpful, impossible to do properly, or actively misleading" (F242.7, F059, F140). Absence of evidence alone SHALL NOT write Null and SHALL leave the cell unresolved [synthesis: the thesis's reading, 6.13, not F242.7].
+A bank SHALL be Null when it is "neither relevant or not relevant" and any confident assertion would be "unhelpful, impossible to do properly, or actively misleading" (F242.7, F059, F140). Absence of evidence alone SHALL NOT write Null and SHALL leave the cell unresolved [synthesis: the thesis's reading, 6.13, not F242.7]. GOOD is an evaluative bank: on a noun whose definition is not evaluative it SHALL be Null (F251.5).
 
 #### Scenario: GOOD for dog is Null
 - **WHEN** the GOOD bank of "dog" is decided
-- **THEN** it is Null and not 0 (F243.3, asked 0 or Null: ""Good" for "dog" is none, not 0", that is, Null), because a sentence can assign "good" to a dog ("who's a good dog?") but it is not part of the definition
+- **THEN** it is Null and not 0 (F243.3, F251.5: "a dog is a dog ... "dog" in isolation isn't good"), because "good" is not part of the definition of a dog
+
+#### Scenario: The sentence scale may assign GOOD
+- **WHEN** a sentence says "you're a good dog"
+- **THEN** the sentence-scale grammatical constraint may assign GOOD to the dog, and the lexicon's Null for "dog" is not rewritten (F251.5)
 
 ### Requirement: A bank is 0 only when its sign carries no information
 A bank SHALL be 0 only when definitional orthogonality is derived: flipping the sign changes no information and gives no wrong information about the word. A 0 SHALL carry its recorded warrant. The one table of zeros allowed is the reviewed zero table he approved (F236, F237). No other mass-zero law and no template zero SHALL be written (F243.5, F194, F234).
@@ -45,11 +49,15 @@ A bank SHALL be 0 only when definitional orthogonality is derived: flipping the 
 - **THEN** it may write its zero, with that reason as its warrant (F236, F237)
 
 ### Requirement: A signed value needs a positive warrant
-A +1 or -1 SHALL be written only because a source assertion or a rule with satisfied guards states it of the word's own definition (F204, F184). F242.1 has two halves: "Exclusion ALONE does not encode meaning. But exclusion can and does encode a very significant amount of meaning."
+A +1 or -1 SHALL be written only because a source assertion, a rule with satisfied guards or a forced obligation states it of the word's own definition (F204, F184, F251.11). F242.1 has two halves: "Exclusion ALONE does not encode meaning. But exclusion can and does encode a very significant amount of meaning."
 
 #### Scenario: Exclusion alone does not define
 - **WHEN** every state of a bank but +1 has been removed and no positive source states it
 - **THEN** the cell is reported as missing a positive warrant and is not written as +1 (F204)
+
+#### Scenario: A forced obligation is a positive warrant
+- **WHEN** a group of obligations leaves one reading and forces a signed value on it
+- **THEN** the value is written with the obligation as its warrant and is not reported as missing one (F251.11, F073)
 
 #### Scenario: Exclusion encodes a significant amount
 - **WHEN** a bank is decided 0 by the rule of F243.5
@@ -73,8 +81,12 @@ A derivational modifier SHALL be applied to a base word as a modifier, and it MA
 - **WHEN** "runner" is built from the base word "run" and the agentive -er
 - **THEN** -er writes SOMEONE as the head, beyond relating "runner" to "run" (F245.1)
 
+#### Scenario: Agent nouns write SOMEONE and an instrument does not
+- **WHEN** an -er word is an agent noun, an occupation or an inhabitant, or an -or agent noun, and when it is an instrument such as "grinder"
+- **THEN** the first writes SOMEONE as the head and the instrument does not, the rule being provisional (F251.3)
+
 ### Requirement: Intensity is a relative position that changes no bank
-NUMBER SHALL hold a relative scale position only on banks where words are rankable by hierarchy. It SHALL NOT change which banks are filled or any sign, and SHALL NOT be an absolute number with a unit. NUMBER is a relative measure between otherwise-identical words (F098, F243.6).
+NUMBER SHALL hold a relative scale position only on banks where words are rankable by hierarchy. It SHALL NOT change which banks are filled or any sign, and SHALL NOT be an absolute number with a unit. NUMBER is a relative measure between otherwise-identical words (F098, F243.6). Ordering data MAY come from scalar-adj and SHALL NOT assign a bank value (F251.8).
 
 #### Scenario: Tired and exhausted
 - **WHEN** "tired" and "exhausted" are encoded
@@ -100,14 +112,14 @@ At the sentence scale the part of speech and head type SHALL decide which banks 
 
 #### Scenario: The florbles
 - **WHEN** "The florbles are bigger than the blobbles" is read with two unknown words
-- **THEN** each arrives as a noun and an object, related by size, and the plural is separable from the base (F167)
+- **THEN** grammar and constraint propagation type each as a noun and an object, related by size, with no definition read, and the plural is separable from the base (F167, F251.6)
 
 #### Scenario: An unknown word arrives typed
 - **WHEN** a word with no definition is read in a sentence
 - **THEN** the part of speech and head type the sentence gives it remove the banks that cannot apply to it, and no bank is filled (F167, F057)
 
 ### Requirement: Sentence-scale selection among base words is part of propagation
-The base word for a spelling SHALL be selected by the sentence's grammatical constraint as part of constraint propagation, not as a later stage. A usage prior MAY order the candidates to check and SHALL NOT admit one unchecked. The prior can be allowed to stand in for now (F243.9: "usage prior can be allowed to stand in for now") (F198, F242.4).
+The base word for a spelling SHALL be selected by the sentence's grammatical constraint as part of constraint propagation, not as a later stage. A usage prior, SUBTLEX counts (F251.7), MAY order the candidates to check and SHALL NOT admit one unchecked. The prior can be allowed to stand in for now (F243.9: "usage prior can be allowed to stand in for now") (F198, F242.4).
 
 #### Scenario: A prior only orders
 - **WHEN** the usual sense of a word is most frequent
@@ -250,6 +262,10 @@ A disagreement between sources, rules and hand definitions SHALL be recorded per
 ### Requirement: The lexicon holds definitions only
 The lexicon SHALL hold the definitional contribution only. World facts, referents, proper names, jargon and world-affect SHALL NOT be written in it (F057, F115, F168.4).
 
+#### Scenario: Jargon is not a base word
+- **WHEN** a word is jargon, a specific term better fit to sparse-wiki than to the semantic banks
+- **THEN** it is not written in the lexicon (F251.1)
+
 #### Scenario: Dog and cat
 - **WHEN** "dog" and "cat" are encoded
 - **THEN** they may be near-identical, correctly
@@ -295,7 +311,7 @@ A base word SHALL be one record holding its part of speech, a cell for each of t
 - **THEN** it has 56 cells, each holding a legal value of its bank or a status, and each decided cell carries its ledger entries (F242.7, F140)
 
 ### Requirement: A spelling is related to base words and modifiers by a source statement
-A spelling SHALL be related to the base words it can name and to the modifiers that make it a form of one. Each relation SHALL cite a source statement. A spelling SHALL NOT be mapped by stripping an affix without one (F238, F242.3, F180).
+A spelling SHALL be related to the base words it can name and to the modifiers that make it a form of one. Each relation SHALL cite a source statement. A spelling SHALL NOT be mapped by stripping an affix without one. A WordNet link SHALL be written only behind a second source and an audit receipt (F238, F242.3, F180, F251.2).
 
 #### Scenario: A spelling with several base words
 - **WHEN** "lock" is looked up
@@ -304,6 +320,18 @@ A spelling SHALL be related to the base words it can name and to the modifiers t
 #### Scenario: An inflected spelling maps by a source statement
 - **WHEN** "ran" is mapped
 - **THEN** the mapping cites a source statement of its inflection and its base, and not a suffix rule written for the case (F238, F180)
+
+#### Scenario: An alternative spelling is the same word
+- **WHEN** a spelling is an alternative spelling of another
+- **THEN** it relates to the base words of the other with no modifier, and is not a base word of its own (F251.4)
+
+#### Scenario: A WordNet-only link is not a warrant
+- **WHEN** only a WordNet exception entry, morphy rule or `GSE/nlp/morphology.py` relates a spelling to a base
+- **THEN** no relation is written, and it is listed for audit (F251.2)
+
+#### Scenario: An archaic form is outside the live lexicon
+- **WHEN** a form-of record is tagged archaic
+- **THEN** it is mapped to no base word of the live lexicon and is not an inflection of it (F251.2)
 
 ### Requirement: A modifier writes only the cells its record declares
 An inflectional modifier SHALL write no cell at the word scale. A derivational modifier SHALL write only the cells its record declares, each with a source warrant or his ruling, and an affix with neither writes nothing (F242.3, F245.1, F180).
