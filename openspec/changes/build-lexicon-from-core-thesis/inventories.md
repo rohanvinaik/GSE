@@ -176,6 +176,44 @@ domain. SUBTLEX attested counts spellings.
 | verb.stative | 147 | 82 | 2 | 1 |
 | verb.weather | 7 | 4 | 0 | 0 |
 
+### Candidate enumeration (undecided)
+
+One enumeration, computed so that its size is known; it is not a ruling and no option above is chosen by it. Rule:
+the union of option A's and option B's lowercase single-word content keys (option E), minus, in this order, (1) the
+keys Wiktionary has only as form-of or alt-of senses, (2) the keys whose every plain sense is tagged archaic or
+obsolete, and (3) the words of the jargon system's lists. Multiword, hyphenated and capitalised entries and proper
+names (`name`) are already outside both base sets. Each step counts the keys it removes from what the earlier steps
+left.
+
+| Step | Keys |
+|---|---|
+| Union (option E) | 456,670 |
+| Minus form-of or alt-of only (Wiktionary) | 4,124 |
+| Minus every plain sense archaic or obsolete (Wiktionary) | 19,201 |
+| Minus the jargon system's lists | 16 |
+| Remainder | 433,329 |
+
+The remainder by part of speech: noun 252,102, adj 130,091, verb 29,870, adv 21,266; it is
+405,870 distinct words, of which SUBTLEX attests 27,681 (the 39,954-spelling file
+of the rules above). Twenty remainder keys, the first by sha256 of `word|pos`: ubiquitination (noun), didicoy (noun), sedulousness (noun), sepsid (noun), swiftie (noun), autonormalization (noun), foist (verb), oddballery (noun), intergradational (adj), inglobate (verb), hierarchally (adv), milacainide (noun), untumultuous (adj), ahold (noun), sashaying (noun), semiacoustic (adj), munitioned (adj), incredulous (adj), machairodont (noun), uncaked (adj).
+
+How the jargon system marks jargon, and whether it can classify these words.
+
+- `GSE/nlp/spellcheck.py` `validity_vocab` is `data/wordlist_wiktionary.txt`, 944,452 spellings, a
+  membership list of valid words ("validity, not meaning"). It carries no jargon marking: 451,124 of the
+  union's 456,670 keys have their word in it, so it cannot separate jargon from general vocabulary.
+- `GSE/nlp/data/project_allowlist.txt` lists 149 project and tech terms the validity list lacks;
+  17 of them are words of the union, and step (3) removes them.
+- `GSE/curation/personal_dictionary.py` reads `GSE/nlp/data/personal_dictionary.json`; its state is
+  absent and it holds 0 surfaces, so it removes nothing.
+- `GSE/symbolic/narrative.py` (around line 591) admits an out-of-vocabulary noun that has no primitives and fills a
+  resolved event role. It decides at run time by absence from the lexicon, so it is not a list and cannot classify
+  the union beforehand.
+
+So the jargon system, as it stands, can classify only 17 of these words; the remainder still holds specialist terms
+(the sample shows ubiquitination, milacainide, machairodont beside incredulous and foist). Whether the jargon criterion needs a list
+or a test the system does not yet have is for him.
+
 ### What a ruling on §a has to settle
 
 1. Which source or sources enumerate: A, B, C, E or another. Jargon is outside the lexicon by the criterion above;
@@ -248,9 +286,9 @@ superlative 83,056; comparative 83,004; participle with past 59,783; past 59,289
 Their tags, most frequent first: alternative 93,592; abbreviation 44,058; uncountable 31,274; initialism 26,271;
 countable 13,586; not-comparable 12,829; obsolete 11,556; misspelling 6,770; archaic 4,167; ellipsis 2,917; US 2,773;
 UK 2,770; pronunciation-spelling 2,736; acronym 2,322; clipping 1,840; contraction 945; morpheme 781. An alternative spelling,
-an abbreviation and an initialism are the same base word (F251.4, F255); a misspelling is corrected by
-SymbolicSpellCheck; a contraction is closed-class grammar and stays as it is; the other tags keep their present
-handling.
+an abbreviation and an initialism are the same base word (F251.4, F255), and so are an acronym, a clipping, an ellipsis
+and a pronunciation-spelling [reading, not his words]; a misspelling is corrected by
+SymbolicSpellCheck; a contraction is closed-class grammar and stays as it is; the other tags keep their present handling.
 
 ### Ruled (F251.2)
 
@@ -269,10 +307,11 @@ handling.
 
 ### What remains for §b
 
-1. The usage labels rare (1,097) and nonstandard (642) on a form-of row, the forms tagged `morpheme`, and the form-of
-   rows that carry none of the seven ruled tags (singular alone 203, genitive, possessive, infinitive, subjunctive,
-   first-person and second-person without a ruled tag).
-2. The forms S1 tags `agent`, `diminutive` and `feminine` go to the §c batches as derivations [reading, not his words].
+1. The form-of rows that carry none of the seven ruled tags (singular alone 203, genitive, possessive, infinitive,
+   subjunctive, first-person and second-person without a ruled tag).
+
+A form-of row tagged rare (1,097) or nonstandard (642) stays a live inflection, labelled; the forms S1 tags `agent`,
+`diminutive`, `feminine` and `morpheme` go to the §c batches as derivations. Both are readings, not his words.
 
 ## §c Derivational affixes
 

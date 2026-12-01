@@ -73,7 +73,7 @@ def wiktionary(path: Path) -> dict:
     affix_keys: dict[str, set] = defaultdict(set)
     affix_rows: dict[str, list] = defaultdict(list)
     cats = Counter()
-    sense_stats: dict[tuple, list] = defaultdict(lambda: [0, 0, *([0] * len(LABELS)), 0])
+    sense_stats: dict[tuple, list] = defaultdict(lambda: [0, 0, *([0] * len(LABELS)), 0, 0])
     records = senses = no_base = read_templates = 0
     with path.open(encoding="utf-8") as src:
         for line in src:
@@ -113,7 +113,8 @@ def wiktionary(path: Path) -> dict:
                     raw = s.get("tags", [])
                     for i, label in enumerate(LABELS):
                         stat[2 + i] += label in raw
-                    stat[-1] += any(label in raw for label in LABELS)
+                    stat[2 + len(LABELS)] += any(label in raw for label in LABELS)
+                    stat[-1] += "archaic" in raw or "obsolete" in raw
             if has_plain:
                 plain.add(key)
             elif has_form:
@@ -299,7 +300,7 @@ def jargon_wiktionary(plain_single: set, stats: dict, counts: dict) -> dict:
         stat = stats[key]
         if stat[1] == stat[0]:
             topic.add(key)
-        if stat[-1] == stat[0]:
+        if stat[2 + len(LABELS)] == stat[0]:
             any_label.add(key)
         for i, label in enumerate(LABELS):
             if stat[2 + i] == stat[0]:
@@ -348,6 +349,62 @@ def jargon_wordnet(lowered: set, domains: dict, lexnames: dict, counts: dict) ->
         "remaining_by_pos": dict(sorted(Counter(p[1] for p in rest).items())),
         "pairs_with_senses_in_several_lexnames": len([p for p in lowered if len(lexnames[p]) > 1]),
         "by_lexname": by_lexname,
+    }
+
+
+def candidate_enumeration(
+    plain_single: set, lowered: set, form_only: set, plain: set, stats: dict, counts: dict
+) -> dict:
+    """§a, one candidate enumeration, decided by nobody: the union of the two sources' lowercase single-word content
+    keys, minus (in this order) the keys Wiktionary has only as form-of or alt-of, the keys whose every plain sense is
+    archaic or obsolete, and the words of the jargon system's own lists. Multiword, hyphenated and capitalised entries
+    and proper names (`name`) are already outside both base sets."""
+    import hashlib
+
+    union = plain_single | lowered
+    steps = [("union", len(union))]
+    inflected = {k for k in union if k in form_only and k not in plain}
+    rest = union - inflected
+    steps.append(("minus form-of or alt-of only (Wiktionary)", len(inflected)))
+    dead = {k for k in rest if k in stats and stats[k][0] and stats[k][-1] == stats[k][0]}
+    rest -= dead
+    steps.append(("minus every plain sense archaic or obsolete (Wiktionary)", len(dead)))
+    allow_path = ROOT / "GSE/nlp/data/project_allowlist.txt"
+    allowlist = {
+        w.strip().lower()
+        for w in allow_path.read_text(encoding="utf-8").splitlines()
+        if w.strip() and not w.startswith("#")
+    }
+    sys.path.insert(0, str(ROOT))
+    from GSE.curation import personal_dictionary
+
+    try:
+        personal = {x.casefold() for e in personal_dictionary.entries() for x in (e.surface, *e.aliases)}
+        personal_state = personal_dictionary.identity()["state"]
+    except Exception as exc:  # a malformed store is reported, not hidden
+        personal, personal_state = set(), f"unreadable: {exc}"
+    jargon = {k for k in rest if k[0] in allowlist or k[0].casefold() in personal}
+    rest -= jargon
+    steps.append(("minus the jargon system's lists (allowlist, personal dictionary)", len(jargon)))
+    validity = {w.strip() for w in (ROOT / "data/wordlist_wiktionary.txt").read_text(encoding="utf-8").splitlines()}
+    in_validity = len({k for k in union if k[0] in validity})
+    ordered = sorted(rest, key=lambda k: (hashlib.sha256("|".join(k).encode()).hexdigest(), k))
+    return {
+        "steps": steps,
+        "remainder": len(rest),
+        "remainder_by_pos": dict(sorted(Counter(k[1] for k in rest).items())),
+        "remainder_words": len({k[0] for k in rest}),
+        "remainder_subtlex_attested": attested(sorted({k[0] for k in rest}), counts),
+        "sample_rule": "the first 20 remainder keys ordered by sha256 of 'word|pos'",
+        "sample": [list(k) for k in ordered[:20]],
+        "jargon_system": {
+            "allowlist_entries": len(allowlist),
+            "allowlist_words_in_the_union": len({k for k in union if k[0] in allowlist}),
+            "personal_dictionary_state": personal_state,
+            "personal_dictionary_surfaces": len(personal),
+            "validity_list_words": len(validity),
+            "union_keys_whose_word_is_in_the_validity_list": in_validity,
+        },
     }
 
 
@@ -428,6 +485,7 @@ def main(argv=None) -> dict:
             "ogden_basic_english_lists_in_the_repository": ogden_lists(),
             "wiktionary": jargon_wiktionary(plain_single, stats, counts),
             "wordnet": jargon_wordnet(lowered, domains, lexnames, counts),
+            "candidate_enumeration": candidate_enumeration(plain_single, lowered, form_only, plain, stats, counts),
         },
     }
     text = json.dumps(result, indent=1, ensure_ascii=False, default=list, sort_keys=True)

@@ -107,9 +107,9 @@ These are checks, not thresholds. A checkpoint reads a round run with the method
     (the spelling, the base words of its target lemma and part of speech, the inflectional modifier, `via` the form-of
     record and its tags) and drop the sense from the readings; (2) a `form_of` sense tagged archaic is written to no
     `spellings` row and no reading, and is counted in the receipt (the archaic dictionary is design.md L2); a `form_of` sense tagged obsolete is routed
-    the same way; a sense tagged agent, diminutive or feminine is left to the §c batches; a sense tagged rare,
-    nonstandard or morpheme, or carrying none of the ruled tags, is left as it is and listed until he rules the rest of
-    §b; (3) for each `alt_of` sense that is an alternative spelling, an abbreviation or an initialism, a `spellings`
+    the same way; a sense tagged agent, diminutive or feminine is left to the §c batches; a sense tagged rare or nonstandard stays a live inflection with its label [reading, not his words]; a sense tagged morpheme is left to the §c
+    batches [reading, not his words]; a sense carrying none of the ruled tags is left as it is and listed until he rules the rest of §b; (3) for each `alt_of` sense that is an alternative spelling, an abbreviation, an initialism, an acronym, a clipping, an ellipsis
+    or a pronunciation-spelling [reading, not his words], a `spellings`
     row with an empty `modifiers`, `via` the alt-of record (F251.4, F255); a misspelling is written to no row (the
     correction is SymbolicSpellCheck's); a contraction is untouched; (4) a
     WordNet exception entry, a morphy rule or `GSE/nlp/morphology.py` writes a `spellings` row only behind the guard of
@@ -125,7 +125,7 @@ These are checks, not thresholds. A checkpoint reads a round run with the method
     `tests/test_lexicon_wiktionary_binding.py`, `tests/test_lexicon_identities.py`, `tests/test_lexicon_rebuild_round.py`
     (the binding tests at lines 230-280).
   - Check: `.venv/bin/python -m pytest -q -p no:randomly tests/test_lexicon_modifiers.py tests/test_lexicon_spellings.py tests/test_lexicon_wiktionary_binding.py tests/test_lexicon_identities.py tests/test_lexicon_rebuild_round.py`.
-  - Depends: 1.2; his ruling W1 on the rest of §b for the rows part (2) leaves (parts (1), (3) and (4) do not wait).
+  - Depends: 1.2; his ruling W1 on the rest of §b for the rows with none of the ruled tags (parts (1), (3) and (4) do not wait).
 - [ ] 1.4 Derivational modifiers that write cells (G3).
   - Touches: `modifiers.py` (derivational records, `apply`); `base_words.py`; the affix evidence the sources give
     (Wiktionary `etymology_templates` and `categories` in `kaikki-english.jsonl`, WordNet
@@ -207,10 +207,11 @@ These are checks, not thresholds. A checkpoint reads a round run with the method
   - Does: NUMBER is stored as G2's order position and never as a cell. The positions come from the sources G2 lists
     (F255): `modifier_hierarchy.py`'s scales (INTENSITY, QUANTITY, CERTAINTY, FREQUENCY), `sentence_architecture.md`'s
     hierarchy, F096 and F098, `LEXICON_BASIS_CONTRACT.md:39-47`, and the human-ordered scales of `scalar-adj`
-    (crowd, demelo, socal), read as order only. A scale sits on the bank its words share, read from their own cells
+    (crowd, demelo, socal), read as order only. `scripts/load_intensity_ground_truth.py` is the reader of the same
+    local sources (scalar-adj DeMelo, Crowd and Wilkinson, and SO-CAL) and not a source of its own [reading, not his words]. A scale sits on the bank its words share, read from their own cells
     (BIG for size words, GOOD for evaluative ones); no source assigns a bank value. The encoder reads a position;
-    two degree-ranked words have equal cells and different positions. The levels of `intensity_ground_truth.json`
-    (-3 to +3) are not among these sources and are not read for lexicon values.
+    two degree-ranked words have equal cells and different positions. The levels (-3 to +3) that loader writes to
+    `intensity_ground_truth.json` are read as order only, never as a magnitude.
   - Satisfies: "Tired and exhausted", "A level is an order, not a count", "Huge is a multiplier in size".
   - Tests: new `tests/test_lexicon_number.py`; changed `tests/test_lexicon_store.py`,
     `tests/test_GSE_lexicon_modifier_hierarchy.py`, `tests/test_GSE_api_encoder.py`.

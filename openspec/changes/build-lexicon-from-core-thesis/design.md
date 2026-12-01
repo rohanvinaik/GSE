@@ -101,10 +101,11 @@ base word plus modifiers (F238, R5, R6).
   no reading of its own is needed for inflection: the base word is selected at the sentence scale (R8).
   `identities.py` stays only as this spelling-to-base-word link, for form-of and alternative spellings (F252), and it keeps every candidate row: the sentence scale selects among them (F198, F254) and the artifact never picks. An `alt_of` sense that is an alternative spelling is the same base word with another spelling
   (F251.4), and an abbreviation or initialism is "pointed back to the base" (F255): each becomes a
-  spelling-to-base-word relation with no modifier (G5) and no reading of its own. A misspelling is corrected by
+  spelling-to-base-word relation with no modifier (G5) and no reading of its own. An acronym, a clipping, an ellipsis and a
+  pronunciation-spelling point back to the base word in the same way [reading, not his words]. A misspelling is corrected by
   SymbolicSpellCheck and is not mapped in the lexicon. A contraction is closed-class grammar and stays as it is. The
-  other `alt_of` tags (acronym, clipping, ellipsis, pronunciation-spelling, and the rest of `inventories.md` §b's
-  list), `synonyms` and `hypernyms` are not inflection and keep their present handling.
+  other `alt_of` tags (the rest of `inventories.md` §b's list), `synonyms` and `hypernyms` are not inflection and keep
+  their present handling.
 - Each lemma of one WordNet synset is its own base word, with an encoding identical to the others' (F252.c).
   `inheritance.SYNONYMY` and `_equalize`, which give the lemmas of one synset one meaning in the known layer, stand as
   identity of encoding between distinct base words and never as a fold (F247.1: synonyms are different words).
@@ -119,8 +120,8 @@ word. F251.2 rules the inflection tags: plural, past, participle, gerund, third 
 dictionary and grammar/conjugation": an archaic form is not a modifier of a base word and is kept out of the lexicon
 and out of `spellings` (L2). An obsolete form goes with the archaic ones to the archaic dictionary [reading, not his words].
 Agent, diminutive and feminine forms go to the derivation batches of `inventories.md` §c [reading, not his words].
-Not ruled, and so not written: the usage labels rare and nonstandard on a form-of row, the forms tagged morpheme, and
-the form-of rows that carry none of the ruled tags (`inventories.md` §b, W1). How the sentence scale carries it (sentence_architecture.md:52, 58) and the pre-instantiated informational-zero
+A rare or nonstandard form stays in the live lexicon, labelled [reading, not his words]. A form tagged morpheme goes to the §c batches [reading, not his words].
+Not ruled, and so not written: the form-of rows that carry none of the ruled tags (`inventories.md` §b, W1). How the sentence scale carries it (sentence_architecture.md:52, 58) and the pre-instantiated informational-zero
 dimensions (Definition 3.4, sentence_architecture.md:66) are idea-dump origin (F210) and are not a
 requirement.
 - Exists: the runtime composes the word and sentence scales by bundling (`GSE/api/encoder.py:565-578`, thesis 4.1b).
@@ -524,7 +525,7 @@ Rules for `spellings`. A base spelling maps to its base words with an empty `mod
 the base words of its source-stated base (its lemma and part of speech) with the inflectional modifier its source
 statement gives; `via` names that statement: a Wiktionary form-of record whose tags include one of the ruled tags (R5)
 and no archaic tag. An alternative spelling maps to the base words of its target with an empty `modifiers`, `via` its
-alt-of record (F251.4); an abbreviation or initialism is mapped the same way (F255); SymbolicSpellCheck is a candidate mechanism for relating alternative spellings ("made
+alt-of record (F251.4); an abbreviation or initialism is mapped the same way (F255), and so are an acronym, a clipping, an ellipsis and a pronunciation-spelling [reading, not his words]; SymbolicSpellCheck is a candidate mechanism for relating alternative spellings ("made
 for this, to some extent") and is not chosen. A form-of record tagged archaic or obsolete is not mapped (L2).
 
 The guard on WordNet. A WordNet exception entry, a WordNet morphy rule or `GSE/nlp/morphology.py` may relate a spelling
@@ -541,7 +542,7 @@ No task decides one of these. A task that depends on one says so.
 
 | Id | The question | Tasks that wait |
 |---|---|---|
-| W1 | His rulings on `inventories.md`: §a which source or sources enumerate base words, given F251.1's definition, the jargon criterion and the measures of §a (he has not ruled); §b the rest of the inflectional set (the usage labels rare and nonstandard on a form-of row; the forms tagged morpheme; the form-of rows that carry none of the ruled tags); §c the derivational affixes in batches, including the agent, diminutive and feminine forms (-er is provisionally ruled, R6) | 1.2 (§a), 1.3 (the rest of §b), 1.4 (§c), and every task whose Depends line names it |
+| W1 | His rulings on `inventories.md`: §a which source or sources enumerate base words, given F251.1's definition, the jargon criterion and the measures of §a (he has not ruled); §b the rest of the inflectional set (the form-of rows that carry none of the ruled tags); §c the derivational affixes in batches, including the agent, diminutive, feminine and morpheme forms (-er is provisionally ruled, R6) | 1.2 (§a), 1.3 (the rest of §b), 1.4 (§c), and every task whose Depends line names it |
 | W4 | How the base words of one spelling and one part of speech are ordered when the prior (SUBTLEX, F251.7) is a count per spelling; F254's pick of the most common legal sense needs this order, and until it is ruled ties are recorded as tied | 4.4, 4.6 |
 | W10 | Which zero sources stand after the F243.5 re-audit: the table task 2.2 produces for the authored role laws and for zeros carried along kind-of and similar_to | 2.2 |
 | W12 | Whether the Wiktionary editor-link unique-ancestor alignment (`wiktionary_binding._align`, `Taxonomy`, the `aligned` family; 46,559 edges in the 2026-11-26 binding receipt) is kept or removed; he said "Check first, but I think that might be okau" (F252.10), and the audit file `docs/verification/2026-12-01-wiktionary-alignment-audit.json` is for him to read first | 3.5 |
