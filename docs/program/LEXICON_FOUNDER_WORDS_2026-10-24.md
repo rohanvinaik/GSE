@@ -1940,3 +1940,9 @@ agree on b-f
 *Context (the assistant's reading of F252.9, asked to confirm): the resolver's choice comes from symbolic evidence (type-thread overlap); the 0.15 margin acts only when two senses have nearly the same evidence, and then it abstains, never assigning meaning; the SemCor zero-attestation guard, which vetoes a never-tagged sense outright, becomes an audit flag, not a veto (F245.2).*
 
 Correct
+
+## F254 · 2026-12-01 UTC−05:00 · session 4f6c61ee
+
+*Context (the assistant's boundary question): in a runtime near-tie, where two senses have almost the same symbolic evidence ("He went to the bank"), should the resolver abstain (F253), or let the SUBTLEX usage prior (F243.9) pick the more common sense, recorded as resting on the prior?*
+
+Flag it REALLY big in the thesis, so we never forget and I can audit and remove it if I don't like it...but we can occasionally allow it to pick the most common sense. It is NOT the main decider, it comes AFTER we do the symbolic constraint propagation through grammar/syntax...but after that, we can pick the most common legal/possible sense
