@@ -4,7 +4,8 @@
 Read-only. One streaming pass over the Wiktionary dump (`data/external/wiktionary/kaikki-english.jsonl`), WordNet 3.0
 through nltk, the rebuild cohort (`data/lexicon_builder/rebuild/cohort.jsonl`), and a search of the USAS lexicon, the
 VerbNet classes and the FrameNet files for affix statements. Nothing is decided here: the output is counts, and the
-counting rules are the ones stated in `inventories.md` under "Sources and counting rules".
+counting rules are the ones stated in `inventories.md` under "Sources and counting rules". The general-vocabulary
+section (§a) also reads the SUBTLEX counts through `measure.subtlex_counts`.
 
     .venv/bin/python scripts/lexicon_inventories.py --out /tmp/lexicon_inventories.json
 """
@@ -14,6 +15,7 @@ from __future__ import annotations
 import argparse
 import json
 import re
+import sys
 from collections import Counter, defaultdict
 from pathlib import Path
 
@@ -21,6 +23,7 @@ ROOT = Path(__file__).resolve().parents[1]
 DUMP = ROOT / "data/external/wiktionary/kaikki-english.jsonl"
 COHORT = ROOT / "data/lexicon_builder/rebuild/cohort.jsonl"
 USAS = ROOT / "data/external/usas/semantic_lexicon_en.tsv"
+CONCRETENESS = ROOT / "data/external/concreteness.csv"
 NLTK = Path.home() / "nltk_data/corpora"
 
 INFLECTION_TAGS = {
@@ -31,6 +34,7 @@ CONTENT = {"noun", "verb", "adj", "adv"}
 AFFIX_TEMPLATES = {"suffix", "suf", "prefix", "pre", "af", "affix", "surf", "confix", "con"}
 SUFFIX_T, PREFIX_T, AFFIX_T = {"suffix", "suf"}, {"prefix", "pre"}, {"af", "affix", "surf"}
 WN_POS = {"a": "adj", "s": "adj", "n": "noun", "v": "verb", "r": "adv"}
+LABELS = ("archaic", "obsolete", "rare", "dialectal")  # the usage tags §a counts, as S1 spells them in a sense's `tags`
 
 
 def ranked(counter: Counter, n: int) -> list:
@@ -69,6 +73,7 @@ def wiktionary(path: Path) -> dict:
     affix_keys: dict[str, set] = defaultdict(set)
     affix_rows: dict[str, list] = defaultdict(list)
     cats = Counter()
+    sense_stats: dict[tuple, list] = defaultdict(lambda: [0, 0, *([0] * len(LABELS)), 0])
     records = senses = no_base = read_templates = 0
     with path.open(encoding="utf-8") as src:
         for line in src:
@@ -102,6 +107,13 @@ def wiktionary(path: Path) -> dict:
                         alt_tags[t] += 1
                 else:
                     has_plain = True
+                    stat = sense_stats[key]
+                    stat[0] += 1
+                    stat[1] += bool(s.get("topics"))
+                    raw = s.get("tags", [])
+                    for i, label in enumerate(LABELS):
+                        stat[2 + i] += label in raw
+                    stat[-1] += any(label in raw for label in LABELS)
             if has_plain:
                 plain.add(key)
             elif has_form:
@@ -167,6 +179,7 @@ def wiktionary(path: Path) -> dict:
         "_form_only": form_only,
         "_form_map": form_map,
         "_carries": carries_affix,
+        "_sense_stats": sense_stats,
     }
 
 
@@ -175,12 +188,23 @@ def wordnet() -> dict:
     from nltk.corpus.reader.wordnet import WordNetCorpusReader
 
     names, pairs_pos, lowered = defaultdict(set), set(), set()
+    domains: dict[tuple, list] = defaultdict(lambda: [0, 0, 0, 0, 0])
+    lexnames: dict[tuple, set] = defaultdict(set)
     for syn in wn.all_synsets():
+        topic, usage, region = bool(syn.topic_domains()), bool(syn.usage_domains()), bool(syn.region_domains())
         for lem in syn.lemmas():
             names[syn.pos()].add(lem.name())
             pairs_pos.add((lem.name(), WN_POS[syn.pos()]))
             if lem.name().islower() and "_" not in lem.name() and "-" not in lem.name():
-                lowered.add((lem.name(), WN_POS[syn.pos()]))
+                pair = (lem.name(), WN_POS[syn.pos()])
+                lowered.add(pair)
+                stat = domains[pair]
+                stat[0] += 1
+                stat[1] += topic
+                stat[2] += usage
+                stat[3] += region
+                stat[4] += topic or usage or region
+                lexnames[pair].add(syn.lexname())
     every = set().union(*names.values())
     wn.ensure_loaded()
     exceptions = {p: len(m) for p, m in wn._exception_map.items() if p != "s"}
@@ -215,6 +239,8 @@ def wordnet() -> dict:
             ((k, sum(v.values()), dict(v)) for k, v in suffix.items()), key=lambda x: (-x[1], x[0])
         )[:60],
         "_lowercase_single": lowered,
+        "_domains": domains,
+        "_lexnames": lexnames,
         "_pairs": {(n.lower(), p) for n, p in pairs_pos},
     }
 
@@ -261,6 +287,81 @@ def cohort(plain: set, form_only: set, wn_pairs: set) -> dict:
     }
 
 
+def attested(words, counts: dict[str, int]) -> int:
+    """How many of `words` have a SUBTLEX count above zero; the spelling is `measure.spelling`'s."""
+    return sum(1 for w in words if counts.get(" ".join(w.lower().replace("_", " ").split()), 0) > 0)
+
+
+def jargon_wiktionary(plain_single: set, stats: dict, counts: dict) -> dict:
+    """§a, Wiktionary: the keys of `plain_single` whose every plain sense carries a topic label, or one of LABELS."""
+    topic, any_label, per_label = set(), set(), {label: set() for label in LABELS}
+    for key in plain_single:
+        stat = stats[key]
+        if stat[1] == stat[0]:
+            topic.add(key)
+        if stat[-1] == stat[0]:
+            any_label.add(key)
+        for i, label in enumerate(LABELS):
+            if stat[2 + i] == stat[0]:
+                per_label[label].add(key)
+    flagged = topic | any_label
+    rest = plain_single - flagged
+
+    def row(keys: set) -> dict:
+        return {"keys": len(keys), "subtlex_attested": attested(sorted({k[0] for k in keys}), counts),
+                "words": len({k[0] for k in keys})}  # fmt: skip
+
+    return {
+        "base_set": row(plain_single),
+        "every_sense_has_topic": row(topic),
+        "every_sense_has_a_usage_label": row(any_label),
+        "every_sense_has_label": {label: row(keys) for label, keys in per_label.items()},
+        "both_groups": row(topic & any_label),
+        "either_group": row(flagged),
+        "remaining": row(rest),
+        "remaining_by_pos": dict(sorted(Counter(k[1] for k in rest).items())),
+    }
+
+
+def jargon_wordnet(lowered: set, domains: dict, lexnames: dict, counts: dict) -> dict:
+    """§a, WordNet: the pairs of `lowered` whose every sense (synset) has a topic, usage or region domain."""
+    kinds = {"topic": 1, "usage": 2, "region": 3, "any_domain": 4}
+    groups = {name: {p for p in lowered if domains[p][i] == domains[p][0]} for name, i in kinds.items()}
+    rest = lowered - groups["any_domain"]
+
+    def row(pairs: set) -> dict:
+        return {"pairs": len(pairs), "subtlex_attested": attested(sorted({p[0] for p in pairs}), counts),
+                "words": len({p[0] for p in pairs})}  # fmt: skip
+
+    by_lexname = {}
+    for name in sorted({n for p in lowered for n in lexnames[p]}):
+        only = {p for p in lowered if lexnames[p] == {name}}
+        by_lexname[name] = {
+            "all_senses_in_this_lexname": row(only),
+            "of_which_every_sense_has_a_domain": row(only & groups["any_domain"]),
+        }
+    return {
+        "base_set": row(lowered),
+        **{f"every_sense_has_{name}_domain": row(g) for name, g in groups.items() if name != "any_domain"},
+        "every_sense_has_any_domain": row(groups["any_domain"]),
+        "remaining": row(rest),
+        "remaining_by_pos": dict(sorted(Counter(p[1] for p in rest).items())),
+        "pairs_with_senses_in_several_lexnames": len([p for p in lowered if len(lexnames[p]) > 1]),
+        "by_lexname": by_lexname,
+    }
+
+
+def ogden_lists() -> list[str]:
+    """Files under `data/` or the nltk corpora whose name says Ogden or Basic English; the repository holds none."""
+    found = []
+    for base in (ROOT / "data", NLTK):
+        for path in sorted(base.rglob("*")):
+            name = path.name.lower()
+            if "ogden" in name or "basic_english" in name or "basic-english" in name or "basicenglish" in name:
+                found.append(str(path))
+    return found
+
+
 def other_sources() -> dict:
     hyphenated = []
     for line in USAS.open(encoding="utf-8"):
@@ -301,7 +402,12 @@ def main(argv=None) -> dict:
     plain, form_only = wik.pop("_plain"), wik.pop("_form_only")
     form_map, carries = wik.pop("_form_map"), wik.pop("_carries")
     lowered, pairs = net.pop("_lowercase_single"), net.pop("_pairs")
+    domains, lexnames, stats = net.pop("_domains"), net.pop("_lexnames"), wik.pop("_sense_stats")
     plain_single = {k for k in plain if k[1] in CONTENT and k[0].islower() and " " not in k[0] and "-" not in k[0]}
+    sys.path.insert(0, str(ROOT))
+    from GSE.curation.lexicon_builder.measure import subtlex_counts
+
+    counts = subtlex_counts(CONCRETENESS)
     result = {
         "wiktionary": wik,
         "wordnet": net,
@@ -317,6 +423,12 @@ def main(argv=None) -> dict:
         "morphy_exception_coverage": morphy_coverage(form_map),
         "cohort": cohort(plain, form_only, pairs),
         "other_sources": other_sources(),
+        "general_vocabulary": {
+            "subtlex_spellings_in_the_repository": len(counts),
+            "ogden_basic_english_lists_in_the_repository": ogden_lists(),
+            "wiktionary": jargon_wiktionary(plain_single, stats, counts),
+            "wordnet": jargon_wordnet(lowered, domains, lexnames, counts),
+        },
     }
     text = json.dumps(result, indent=1, ensure_ascii=False, default=list, sort_keys=True)
     if args.out:

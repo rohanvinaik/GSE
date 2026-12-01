@@ -60,6 +60,121 @@ is measured below under "Jargon and archaic labelling in each source".
 Counts of A and B by key are not additive: S1 has records in both the plain and the form-only class for some keys, and
 S2 and S1 name some parts of speech differently.
 
+### Jargon and archaic labelling in each source
+
+His assumption (F251.1): "My assumption (check) is that Wordnet is filled with either Jargon". What each source states,
+for its lowercase single-word content keys, is counted here. Nothing is classified as jargon: a source's own labels are
+counted, the counts are not a ruling, and which of them (if any) mark a word as outside the lexicon is for him.
+
+Counting rules for this subsection.
+
+- The base set of each source is the one of §a's table: Wiktionary, the 449,696 lowercase single-word content keys with a
+  plain sense (option B); WordNet, the 70,883 lowercase single-word (lemma, part of speech) pairs (option A). A
+  Wiktionary key is a plain-sense key as above, and its senses are counted over all its S1 records. A WordNet pair is
+  a (lemma name, part of speech) with adjectives and satellites merged; its senses are the synsets that list the lemma
+  in that part of speech.
+- Wiktionary, "every sense has a topic": every plain sense of the key (a sense that is neither form-of nor alt-of)
+  has a non-empty `topics` field. "Every sense has a usage label": every plain sense has at least one of the tags
+  archaic, obsolete, rare, dialectal in its `tags` field. A key can be in both groups. `raw_tags` is not read. `topics` is S1's own field and holds subject areas and also
+  places (the first sense of `free` carries country, location and region).
+- WordNet, "every sense has a domain": every synset of the pair has a non-empty `topic_domains()`, `usage_domains()`
+  or `region_domains()` (the any-domain row), and each kind is also counted alone. A domain is a pointer of the
+  synset; no lemma-level pointer is read.
+- The WordNet lexname table lists, for each lexname, the pairs all of whose synsets are in that lexname; a pair
+  with senses in several lexnames (12,301 of the 70,883) is in no row. No source marks a lexname as specialist, so
+  every lexname is listed and none is chosen.
+- "SUBTLEX attested" is the number of distinct spellings in the group with a SUBTLEX count above zero, read by
+  `measure.subtlex_counts` from the SUBTLEX column of `data/external/concreteness.csv`. That file lists 39,954
+  spellings and is the only SUBTLEX data in the repository, so a spelling absent from it is unattested here, not
+  shown to be absent from SUBTLEX.
+- "Remaining general vocabulary" is the base set minus the keys in any flagged group of that source (Wiktionary: the
+  topic group or the usage-label group; WordNet: the any-domain group). It is arithmetic, not a judgment that what
+  remains is general vocabulary.
+- Ogden's Basic English 850: no Ogden or Basic English word list is in the repository (the script searches the file names
+  under `data/` and `~/nltk_data/corpora` and finds none; a text search of the repository's md, txt, json and py files
+  for "ogden" and "basic english" found only mentions of the name), and none was fetched. Coverage of the 850 by each source is therefore not measured.
+
+Wiktionary (option B).
+
+| Group | Keys | Words | SUBTLEX attested (words) |
+|---|---|---|---|
+| Base set | 449,696 | 420,528 | 27,628 |
+| Every plain sense has a topic | 100,777 | 98,835 | 1,637 |
+| Every plain sense has a usage label (archaic, obsolete, rare or dialectal) | 29,847 | 28,813 | 963 |
+|   of these, every sense is archaic | 6,928 | 6,734 | 211 |
+|   of these, every sense is obsolete | 12,114 | 11,720 | 490 |
+|   of these, every sense is rare | 10,414 | 10,256 | 213 |
+|   of these, every sense is dialectal | 1,879 | 1,719 | 80 |
+| In both groups | 3,635 | 3,566 | 24 |
+| In either group | 126,989 | 123,936 | 2,549 |
+| Remaining | 322,707 | 301,801 | 26,696 |
+
+The Wiktionary remainder by part of speech: noun 172,878, adj 104,444, verb 25,495, adv 19,890.
+
+WordNet (option A).
+
+| Group | Pairs | Words | SUBTLEX attested (words) |
+|---|---|---|---|
+| Base set | 70,883 | 63,878 | 25,473 |
+| Every sense has a topic domain | 2,271 | 2,252 | 585 |
+| Every sense has a usage domain | 604 | 603 | 271 |
+| Every sense has a region domain | 472 | 471 | 83 |
+| Every sense has any of the three | 3,281 | 3,258 | 930 |
+| Remaining | 67,602 | 61,162 | 24,919 |
+
+The WordNet remainder by part of speech: noun 39,764, adj 16,341, verb 7,967, adv 3,530.
+
+WordNet by lexname: the pairs all of whose senses are in the lexname, and of those the pairs whose every sense has a
+domain. SUBTLEX attested counts spellings.
+
+| Lexname | Pairs in the lexname | SUBTLEX attested | Every sense has a domain | SUBTLEX attested |
+|---|---|---|---|---|
+| adj.all | 13,748 | 6,554 | 743 | 173 |
+| adj.pert | 2,834 | 470 | 198 | 8 |
+| adj.ppl | 58 | 14 | 1 | 0 |
+| adv.all | 3,638 | 1,928 | 108 | 69 |
+| noun.Tops | 14 | 10 | 0 | 0 |
+| noun.act | 3,146 | 1,281 | 212 | 70 |
+| noun.animal | 2,354 | 345 | 21 | 5 |
+| noun.artifact | 5,366 | 1,963 | 294 | 85 |
+| noun.attribute | 2,373 | 621 | 70 | 14 |
+| noun.body | 907 | 197 | 39 | 5 |
+| noun.cognition | 1,210 | 378 | 110 | 30 |
+| noun.communication | 2,006 | 780 | 151 | 39 |
+| noun.event | 403 | 187 | 25 | 7 |
+| noun.feeling | 268 | 97 | 8 | 1 |
+| noun.food | 844 | 292 | 72 | 15 |
+| noun.group | 494 | 204 | 79 | 16 |
+| noun.location | 286 | 131 | 20 | 4 |
+| noun.motive | 28 | 9 | 4 | 0 |
+| noun.object | 399 | 138 | 32 | 9 |
+| noun.person | 5,176 | 2,224 | 371 | 99 |
+| noun.phenomenon | 193 | 71 | 8 | 2 |
+| noun.plant | 1,918 | 137 | 9 | 1 |
+| noun.possession | 228 | 89 | 21 | 7 |
+| noun.process | 451 | 77 | 34 | 7 |
+| noun.quantity | 685 | 131 | 22 | 5 |
+| noun.relation | 149 | 50 | 3 | 0 |
+| noun.shape | 119 | 28 | 7 | 0 |
+| noun.state | 2,072 | 369 | 67 | 14 |
+| noun.substance | 1,849 | 315 | 35 | 6 |
+| noun.time | 269 | 118 | 16 | 3 |
+| verb.body | 283 | 141 | 13 | 7 |
+| verb.change | 989 | 347 | 107 | 24 |
+| verb.cognition | 239 | 124 | 20 | 8 |
+| verb.communication | 764 | 395 | 25 | 20 |
+| verb.competition | 142 | 78 | 15 | 12 |
+| verb.consumption | 97 | 59 | 2 | 2 |
+| verb.contact | 757 | 437 | 42 | 21 |
+| verb.creation | 257 | 137 | 91 | 48 |
+| verb.emotion | 154 | 98 | 1 | 0 |
+| verb.motion | 422 | 275 | 51 | 32 |
+| verb.perception | 166 | 82 | 12 | 6 |
+| verb.possession | 276 | 149 | 38 | 24 |
+| verb.social | 397 | 226 | 10 | 7 |
+| verb.stative | 147 | 82 | 2 | 1 |
+| verb.weather | 7 | 4 | 0 | 0 |
+
 ### What a ruling on §a has to settle
 
 1. Which source or sources enumerate: A, B, C, E or another, and how jargon is told from general vocabulary: no
