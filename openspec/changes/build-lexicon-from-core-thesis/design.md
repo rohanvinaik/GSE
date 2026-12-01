@@ -2,7 +2,7 @@
 
 ## Authority
 
-1. Rohan's words, the founder record F001-F254 (`docs/program/LEXICON_FOUNDER_WORDS_2026-10-24.md`). The later
+1. Rohan's words, the founder record F001-F255 (`docs/program/LEXICON_FOUNDER_WORDS_2026-10-24.md`). The later
    F-number governs where two differ. Pasted "Heads up" notes are context, not his claims.
 2. `GSE_CORE_THESIS.md` (`~/Projects/rohan-vinaik.github.io/papers/Core Documents/GSE/`), written from that record.
    Part IX lists what a rebuild must satisfy (R1-R30); this design has one section for each. Its `[synthesis]`
@@ -83,10 +83,9 @@ and exists only where an opposite pole does; that F040 and F242.7 agree on this 
 ### R4. The base word is the unit (thesis 3.1, 3.2; F238, F239, F247.1, F251.1, F251.4)
 Each distinct word is its own base word, "just the *base*, not every conjugated form of it" (F247.1). A spelling is not
 an entry. F251.1 defines the term: ""Base words" are non-conjugated unique words ... Think half Ogden's Basic, half
-Newspeak, but preserving the proper scope of non-jargon diction, a proper vocabulary." Jargon, "specific words,
-nouns/etc, that are better fit to Sparse-Wiki than definition as a representation in the semantic banks", is outside the
-lexicon (R23). His assumption, "Wordnet is filled with either Jargon", is measured in `inventories.md` §a, which decides
-nothing. Multiword and hyphenated entries are recorded for later (Recorded for later, L1). Homonym collapse is only for one spelling's several definitions (R9). Synonyms are different base words, and
+Newspeak, but preserving the proper scope of non-jargon diction, a proper vocabulary." Jargon is outside the lexicon, and the criterion is his: jargon is what the jargon system handles, not the semantic banks: F168.4, "This is about resolving words as containing relational and grammatical meaning. Not specific jargon, which is handled with the jargon system. That's more handled on the sparse-wiki side of things, not here"; F251.1, "specific words, nouns/etc, that are better fit to Sparse-Wiki than definition as a representation in the semantic banks"; AGENTS.md, "World facts and world-affect belong to sparse-wiki". The jargon system exists in code: the validity lists of `GSE/nlp/spellcheck.py` (`validity_vocab`), `GSE/curation/personal_dictionary.py`, and the admit-by-exclusion path for an out-of-vocabulary jargon noun in `GSE/symbolic/narrative.py` (around line 591)
+(R23). His assumption, "Wordnet is filled with either Jargon", is measured in `inventories.md` §a from the sources'
+own labels, which are not the jargon system's lists and decide nothing. Multiword and hyphenated entries are recorded for later (Recorded for later, L1). Homonym collapse is only for one spelling's several definitions (R9). Synonyms are different base words, and
 their relation is similarity between their vectors: "We literally, in some of the "vision"/"proof" packets, compute the
 similarity of words mathematically. Synonyms are DIFFERENT words, not something to be collapsed." (F247.1). The
 measure is not specified; the AGENTS.md rule that no cosine is the resolver holds. Inflected and derived forms are a
@@ -101,9 +100,11 @@ base word plus modifiers (F238, R5, R6).
   inflected form is a reading of its own today; it becomes a spelling-to-base-word relation with a modifier (G5), so
   no reading of its own is needed for inflection: the base word is selected at the sentence scale (R8).
   `identities.py` stays only as this spelling-to-base-word link, for form-of and alternative spellings (F252). An `alt_of` sense that is an alternative spelling is the same base word with another spelling
-  (F251.4), so it becomes a spelling-to-base-word relation with no modifier (G5) and no reading of its own. The other
-  `alt_of` kinds (abbreviation, initialism, misspelling, contraction and the rest of `inventories.md` §b's list),
-  `synonyms` and `hypernyms` are not inflection and keep their present handling until he rules (W5).
+  (F251.4), and an abbreviation or initialism is "pointed back to the base" (F255): each becomes a
+  spelling-to-base-word relation with no modifier (G5) and no reading of its own. A misspelling is corrected by
+  SymbolicSpellCheck and is not mapped in the lexicon. A contraction is closed-class grammar and stays as it is. The
+  other `alt_of` tags (acronym, clipping, ellipsis, pronunciation-spelling, and the rest of `inventories.md` §b's
+  list), `synonyms` and `hypernyms` are not inflection and keep their present handling.
 - Each lemma of one WordNet synset is its own base word, with an encoding identical to the others' (F252.c).
   `inheritance.SYNONYMY` and `_equalize`, which give the lemmas of one synset one meaning in the known layer, stand as
   identity of encoding between distinct base words and never as a fold (F247.1: synonyms are different words).
@@ -116,8 +117,10 @@ F242.3: "Conjugation doesn't exist, it's just the base word plus a few modifiers
 word. F251.2 rules the inflection tags: plural, past, participle, gerund, third person, comparative and superlative
 ("those tags seem good"). Archaic verbiage is "a special type of "jargon" dictionary--it's not part of a live English
 dictionary and grammar/conjugation": an archaic form is not a modifier of a base word and is kept out of the lexicon
-and out of `spellings` (L2). Not ruled, and so not written: the usage labels obsolete, rare and nonstandard on a
-form-of row, and the forms tagged agent, diminutive, feminine or morpheme (`inventories.md` §b, W1). How the sentence scale carries it (sentence_architecture.md:52, 58) and the pre-instantiated informational-zero
+and out of `spellings` (L2). An obsolete form goes with the archaic ones to the archaic dictionary [reading, not his words].
+Agent, diminutive and feminine forms go to the derivation batches of `inventories.md` §c [reading, not his words].
+Not ruled, and so not written: the usage labels rare and nonstandard on a form-of row, the forms tagged morpheme, and
+the form-of rows that carry none of the ruled tags (`inventories.md` §b, W1). How the sentence scale carries it (sentence_architecture.md:52, 58) and the pre-instantiated informational-zero
 dimensions (Definition 3.4, sentence_architecture.md:66) are idea-dump origin (F210) and are not a
 requirement.
 - Exists: the runtime composes the word and sentence scales by bundling (`GSE/api/encoder.py:565-578`, thesis 4.1b).
@@ -134,14 +137,14 @@ requirement.
 - Missing: the inflectional modifier record (G3) and the spelling-to-base-word relation (G5); sentence-scale
   carriers for plural and singular number, the gerund (`VerbForm=Ger`), and the comparative and superlative degree
   (none is in `MORPH_TO_TAM` or `MORPH_MAPPING`). F251.2 lets WordNet morphology, and `GSE/nlp/morphology.py` with
-  it, link a spelling to its base only behind the guard of G5 ("we have to REALLY be careful about this, make sure
+  it, link a spelling to its base only behind the guard of G5 (a second, independent statement) ("we have to REALLY be careful about this, make sure
   we're not letting wordnet slop launder into the lexicon"); `resolve_degree` and `resolve_negation` are not behind it
   today.
 
 ### R6. Modifiers (thesis 3.5-3.7; F243.2, F245.1, F098; sentence_architecture.md:35-45)
 An inflected form is a base word plus modifiers (F242.3, F247.1). The hierarchy is a modifier (F243.2). A derivational
 modifier writes cells (F245.1: `runner`, -er writes SOMEONE as the head). F251.3 provisionally accepts -er as such a
-modifier, with these sources: the Wiktionary category "(agent noun)"; occupation and inhabitant nouns and -or agent
+modifier, with these sources: the Wiktionary category "(agent noun)"; occupation and inhabitant nouns (from the categories "(occupation)" and "(inhabitant)" [reading, not his words]) and -or agent
 nouns write SOMEONE as well; an instrument -er (`grinder`) is excluded. Other derivations are ruled in batches, each
 drafted with its sources in a later unit (`inventories.md` §c, W1). Intensity is a relative position that changes
 no bank's presence or sign (F098); numeric magnitudes (1.5, 10, 11-position scales) are not used (thesis S9). Left-to-right
@@ -201,8 +204,9 @@ specific ambiguity" and is never load-bearing logic.
   a veto and becomes an audit flag, so a never-tagged reading is allowed and audited (F245.2).
 - The source of the usage prior is SUBTLEX (F251.7: "Yup"), read by `measure.subtlex_counts` from the SUBTLEX column
   of `data/external/concreteness.csv`: one count per spelling, for 39,954 spellings, the only SUBTLEX data in the
-  repository. A count per spelling gives the base words of one spelling the same figure, so it orders spellings and
-  does not by itself order the base words of one spelling (W4). F254's pick of "the most common legal sense" needs
+  repository. Part of speech is decided by grammar first [reading, not his words], so the prior orders only the base words of
+  one spelling and one part of speech; a count per spelling gives those the same figure, so it orders spellings and
+  does not by itself order them: ties are recorded as tied (W4). F254's pick of "the most common legal sense" needs
   an order among the senses of one spelling, so it waits on W4 for its source.
 - Missing: the prior, the check order (thesis Definition 4.7, `[synthesis]`), the selection of a base word as part of
   `solve`.
@@ -288,7 +292,8 @@ core part of this"), so a signed value forced by one is not reported as missing 
   are re-audited in task 2.2.
 - Missing: the F243.5 rule as a check on every zero; a Null value in the root and zero tables (`RootRow.value` is
   -1, 0 or +1). Approved hub zeros carry to every kind under the hub, as defaults (F252.b), with the
-  member's own evidence as veto (R19). Whether a consequence of defaults has a positive warrant is not stated either (W13).
+  member's own evidence as veto (R19). A consequence of defaults is a positive warrant at interpolated standing, since a default carries an inherited
+  positive root (F219, F220) [reading, not his words].
 
 ### R14. Null is written by decision (thesis 6.13, 2.2; F059, F140, F242.7, F243.3, F243.10, F251.5)
 F242.7: Null is "neither relevant or not relevant, any confident assertion of meaning would be unhelpful, impossible to
@@ -296,12 +301,11 @@ do properly, or actively misleading, as ternary encoding does not encode intensi
 significance of information, so encoding anything would assign it more information-theoretic warrant than could
 possibly be applicable". Absence of evidence alone leaves a cell unresolved; that is the thesis's reading (6.13)
 `[synthesis]`. Asked whether GOOD for dog is 0 or Null, he answered: ""Good" for "dog" is none, not 0. Dog is not "good" as an inherent element of its encoding, but sentences *can* assign "good" to "dog" (see: "who's a good dog?")" (F243.3). That is, Null. Members that differ on a bank that is not load-bearing give Null (F243.10). F251.5 states the evaluative case as a rule:
-"Good" is a bank that speaks to evaluative meaning, a dog is a dog. A dog CAN be good, if the sentence grammatical constraint architecture assigns that meaning (e.g. "you're a good dog"), but "dog" in isolation isn't good." GOOD is an evaluative bank: on a noun whose definition is not evaluative it is Null, and the sentence scale may assign it. This is not the GOOD-0 law refused in F234, which wrote 0.
+"Good" is a bank that speaks to evaluative meaning, a dog is a dog. A dog CAN be good, if the sentence grammatical constraint architecture assigns that meaning (e.g. "you're a good dog"), but "dog" in isolation isn't good." GOOD is an evaluative bank: a noun is evaluative when its own definition states evaluation (F057: "'Satan' and 'Dog' do not have definitional value judgements. They might be *correlated* with 'bad' or 'good', but that is not an inherent part of their literal definition"; F173.1, option (c): feeling nouns carry their valence, "Be *very judicious about this"). GOOD on a noun needs a positive warrant from its own definition, and otherwise it is Null by this rule of his, not by absence of evidence; the sentence scale may assign it. This is not the GOOD-0 law refused in F234, which wrote 0.
 - Exists: the bit that holds it (`cells.py`, as SILENT); authored silences in `bank_laws.json` (`"empty"`) under
   `laws._boundaries`; 5,515 known SILENT cells in the 2026-11-27 round receipt.
 - Must change: the code and docstrings describe the value as proven silence and never a value (R2).
-- Missing: the criterion as a rule, the F243.3 and F243.10 cases, the F251.5 rule (task 2.6; how a noun's definition is
-  established as not evaluative is W14), the admissible-censor route (F059).
+- Missing: the criterion as a rule, the F243.3 and F243.10 cases, the F251.5 rule (task 2.6), the admissible-censor route (F059).
 
 ## Part E. Propagation and standing
 
@@ -365,7 +369,7 @@ does not assign a value; supported constraints eliminate alternatives."
 - Exists: conflict records in `coherence.py`, including the `i` and `you` record: SOMEONE +1 against the one-hot law (F088).
 
 ### R23. Definitional content only (thesis 1.2; F057, F115, F168.4, F251.1, F251.2; AGENTS.md)
-Jargon (F251.1) and archaic forms (F251.2) are outside the live lexicon; jargon belongs to sparse-wiki.
+Jargon and archaic forms are outside the live lexicon. JJargon is what the jargon system handles, not the semantic banks: F168.4, "This is about resolving words as containing relational and grammatical meaning. Not specific jargon, which is handled with the jargon system. That's more handled on the sparse-wiki side of things, not here"; F251.1, "specific words, nouns/etc, that are better fit to Sparse-Wiki than definition as a representation in the semantic banks"; AGENTS.md, "World facts and world-affect belong to sparse-wiki". The jargon system exists in code: the validity lists of `GSE/nlp/spellcheck.py` (`validity_vocab`), `GSE/curation/personal_dictionary.py`, and the admit-by-exclusion path for an out-of-vocabulary jargon noun in `GSE/symbolic/narrative.py` (around line 591). Archaic forms (F251.2) have their own dictionary (L2).
 - Exists: ratings write nothing (`projection.py`). Dog and cat may be near-identical.
 
 ### R24. One self-consistent baseline (thesis 1.7; F144)
@@ -451,11 +455,16 @@ conflict names every cause. No other writer sets a bit.
 | `usage_prior` | optional ordering key | orders the check and admits nothing (F242.4); its source is the SUBTLEX count of the base spelling (F251.7), which is per spelling (W4) |
 
 A position in `number` is **implementer's choice, constrained by**: it is a place in an order among words ranked on
-one bank (ties allowed), with no unit and no magnitude (F096, F098, thesis S9); it is not a count of HIER marks; it is
-warranted by ordering data from `data/external/scalar-adj`, including its learned scores (F251.8: ""no statistics" is
-for the core thesis ... It doesn't mean that no information that used a form of statistics at some point"), which
-supplies an order and never a bank value; the bank a scale sits on is not given by it (W8); it is stored beside the
-cells and never as a cell. Two degree-ranked words have
+one bank (ties allowed), with no unit and no magnitude (F096, F098, thesis S9); it is not a count of HIER marks; it
+is stored beside the cells and never as a cell. Its sources are the local research (F255): F096 ("many vs most vs
+all") and F098 (the tired scale); the hierarchy of `sentence_architecture.md`; the scales of
+`GSE/lexicon/modifier_hierarchy.py` (INTENSITY, QUANTITY, CERTAINTY and FREQUENCY, with their positions); NUMBER as
+relative position on a bound scale (`docs/program/LEXICON_BASIS_CONTRACT.md:39-47`); and the human-ordered scales of
+`data/external/scalar-adj/globalorder/data` (crowd, demelo, socal), with the learned scores of that dataset allowed
+(F251.8: ""no statistics" is for the core thesis ... It doesn't mean that no information that used a form of
+statistics at some point"). A source's numbers are read as order only, never as a magnitude. A scale sits on the bank
+its words share (BIG for size words, GOOD for evaluative ones, and so on), which is read from the words' own cells;
+no source assigns a bank value. Two degree-ranked words have
 equal `cells` and different `number` (F248.1).
 
 ### G3. Modifier (thesis 3.3, 3.11; F238, F242, F242.3, F245.1)
@@ -463,7 +472,7 @@ equal `cells` and different `number` (F248.1).
 | Field | Type | Meaning and invariant |
 |---|---|---|
 | `modifier_id` | str | **implementer's choice, constrained by**: stable and readable, e.g. `infl:past`, `deriv:-er:agentive` |
-| `kind` | inflectional, derivational | the hierarchy modifier of F243.2 (HIER_PLUS and HIER_MINUS, R6) is a modifier of the base word that writes no cell; a degree-ranked word is a base word with its own `number` (G2). How the hierarchy modifier is recorded beside `number` is not stated by F243.2 or F098, and task 2.3 waits on W8 |
+| `kind` | inflectional, derivational | the hierarchy modifier of F243.2 (HIER_PLUS and HIER_MINUS, R6) is a modifier of the base word that writes no cell; a degree-ranked word is a base word with its own `number` (G2). How the hierarchy modifier is recorded beside `number` is not stated by F243.2 or F098; task 2.3 records it as the position of G2 |
 | `tags` | frozenset of str | the source's own tags that establish it (Wiktionary form-of tags, or the WordNet rule or exception it comes from) |
 | `base_pos`, `result_pos` | sets of str | the parts of speech it attaches to and yields |
 | `writes` | tuple of (bank, value, warrant) | derivational only. Each write names the source statement or the F-number that warrants it. An inflectional modifier has `writes == ()` (thesis 3.3) |
@@ -515,12 +524,14 @@ Rules for `spellings`. A base spelling maps to its base words with an empty `mod
 the base words of its source-stated base (its lemma and part of speech) with the inflectional modifier its source
 statement gives; `via` names that statement: a Wiktionary form-of record whose tags include one of the ruled tags (R5)
 and no archaic tag. An alternative spelling maps to the base words of its target with an empty `modifiers`, `via` its
-alt-of record (F251.4); SymbolicSpellCheck is a candidate mechanism for relating alternative spellings ("made
-for this, to some extent") and is not chosen. A form-of record tagged archaic is not mapped (L2).
+alt-of record (F251.4); an abbreviation or initialism is mapped the same way (F255); SymbolicSpellCheck is a candidate mechanism for relating alternative spellings ("made
+for this, to some extent") and is not chosen. A form-of record tagged archaic or obsolete is not mapped (L2).
 
 The guard on WordNet. A WordNet exception entry, a WordNet morphy rule or `GSE/nlp/morphology.py` may relate a spelling
-to a base only when (1) a second source corroborates the relation, a Wiktionary form-of record or the base's existing
-as a base word, and (2) an audit receipt records that relation with both of its sources. It is never a sole warrant
+to a base only when (1) an independent statement corroborates the relation, a Wiktionary form-of record for instance (the
+base's existing as a WordNet lemma is not one: morphy already requires it) [reading, not his words], and (2) an audit
+receipt records that relation with both of its sources. An exception form with no Wiktionary form-of has no second
+source and is listed, not written. It is never a sole warrant
 (F251.2). No spelling is mapped by a suffix rule written for the case (F180). A spelling that can name several base
 words keeps every row; the sentence scale selects among them (R8) and the artifact never picks.
 
@@ -530,14 +541,10 @@ No task decides one of these. A task that depends on one says so.
 
 | Id | The question | Tasks that wait |
 |---|---|---|
-| W1 | His rulings on `inventories.md`: §a which source or sources enumerate base words, given F251.1's definition and the measures of §a (he has not ruled); §b the rest of the inflectional set (the usage labels obsolete, rare and nonstandard on a form-of row; the forms tagged agent, diminutive, feminine and morpheme; the form-of rows that carry none of the ruled tags); §c the derivational affixes in batches (-er is provisionally ruled, R6) | 1.2 (§a), 1.3 (the rest of §b), 1.4 (§c), and every task whose Depends line names it |
-| W4 | How the base words, or senses, of one spelling are ordered when the prior (SUBTLEX, F251.7) is a count per spelling; F254's pick of the most common legal sense needs this order | 4.4, 4.6 |
-| W5 | Which `alt_of` tags are an alternative spelling, and whether the other kinds (abbreviation, initialism, misspelling, contraction, and the rest) are the same base word with another spelling or their own base words | 1.3 |
-| W8 | The source that ranks the words that are not adjectives for NUMBER, and which bank a `scalar-adj` scale sits on (the dataset names none) | 2.3 |
+| W1 | His rulings on `inventories.md`: §a which source or sources enumerate base words, given F251.1's definition, the jargon criterion and the measures of §a (he has not ruled); §b the rest of the inflectional set (the usage labels rare and nonstandard on a form-of row; the forms tagged morpheme; the form-of rows that carry none of the ruled tags); §c the derivational affixes in batches, including the agent, diminutive and feminine forms (-er is provisionally ruled, R6) | 1.2 (§a), 1.3 (the rest of §b), 1.4 (§c), and every task whose Depends line names it |
+| W4 | How the base words of one spelling and one part of speech are ordered when the prior (SUBTLEX, F251.7) is a count per spelling; F254's pick of the most common legal sense needs this order, and until it is ruled ties are recorded as tied | 4.4, 4.6 |
 | W10 | Which zero sources stand after the F243.5 re-audit: the table task 2.2 produces for the authored role laws and for zeros carried along kind-of and similar_to | 2.2 |
 | W12 | Whether the Wiktionary editor-link unique-ancestor alignment (`wiktionary_binding._align`, `Taxonomy`, the `aligned` family; 46,559 edges in the 2026-11-26 binding receipt) is kept or removed; he said "Check first, but I think that might be okau" (F252.10), and the audit file `docs/verification/2026-12-01-wiktionary-alignment-audit.json` is for him to read first | 3.5 |
-| W13 | Whether a cell that is a consequence of defaults has a positive warrant | 2.4 |
-| W14 | How a noun's definition is established as not evaluative, for the rule that GOOD is Null on it (F251.5): no source statement of GOOD on its own definition, or another criterion | 2.6 |
 
 ## Recorded for later
 
@@ -546,7 +553,7 @@ He has ruled these to be figured out and wired into the logic later. No task bui
 | Id | Item | His words |
 |---|---|---|
 | L1 | Multiword and hyphenated entries, to be handled in the word and sentence-scale logic | "a sort of nested object where two combined atomic words fit one hole. Genuine edge case worth handling, record it as something to figure out and wire into the logic, but that's for later" (F251.1) |
-| L2 | The archaic dictionary: archaic forms, kept apart from the live lexicon (its shape and keying are not stated) | "a special type of "jargon" dictionary--it's not part of a live English dictionary and grammar/conjugation" (F251.2) |
+| L2 | The archaic dictionary: archaic and obsolete forms, kept apart from the live lexicon (its shape and keying are not stated) | "a special type of "jargon" dictionary--it's not part of a live English dictionary and grammar/conjugation" (F251.2) |
 
 ## Stated by the thesis, not a question
 
@@ -600,6 +607,11 @@ Rulings made after the retired plan's audit, each with its place in this design.
 | Evidence-free definitions join the word's core; a part of speech with no evidence still gets one base word | F252.e; F230, F167 | R9, task 4.2 |
 | A bank is load-bearing when decided by warrant and the same across the evidenced definitions once a single input is set aside | F252.f | R9, R25, tasks 4.1, 4.2 |
 | `identities.py` stays only as the spelling-to-base-word link | F252 | R4, task 3.5 |
+| Jargon is what the jargon system handles (spellcheck validity lists, `personal_dictionary.py`, the admit-by-exclusion path in `narrative.py`), outside the semantic banks | F168.4, F251.1, F255 | R4, R23, `inventories.md` §a |
+| A noun is evaluative when its own definition states evaluation; GOOD on a noun needs that positive warrant, else Null | F057, F173.1, F251.5, F255 | R14, task 2.6 |
+| Abbreviations and initialisms point back to the base word; misspellings go to SymbolicSpellCheck's correction; contractions are closed-class grammar | F255 | R4, task 1.3 |
+| The intensity hierarchy comes from the local research, and a scale sits on the bank its words share | F096, F098, F255 | G2, task 2.3 |
+| An obsolete form goes with the archaic ones; agent, diminutive and feminine forms go to the derivation batches; a consequence of defaults is a positive warrant at interpolated standing; the guard's second source is an independent statement; the occupation and inhabitant categories are sources for -er; part of speech is decided by grammar before the prior | readings, not his words | R5, R13, G5, R6, R8 |
 | The resolver's margin only abstains or defers to the prior; the zero-attestation guard is an audit flag; metrics are bounded | F252.9, F253, F254 | R8, task 4.6 |
 | The usage prior may pick the most common legal sense after propagation, flagged for audit | F254 | R8, tasks 4.4, 4.6 |
 

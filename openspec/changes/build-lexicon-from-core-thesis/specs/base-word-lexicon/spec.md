@@ -27,7 +27,7 @@ A cell SHALL hold +1, -1, 0 or Null, or SHALL be unresolved (more than one legal
 - **THEN** the artifact names it Null, keeps it apart from an unresolved cell in the same row, and no consumer reads it as one (F242.2, F242.7)
 
 ### Requirement: Null is written by decision when asserting would overstate warrant
-A bank SHALL be Null when it is "neither relevant or not relevant" and any confident assertion would be "unhelpful, impossible to do properly, or actively misleading" (F242.7, F059, F140). Absence of evidence alone SHALL NOT write Null and SHALL leave the cell unresolved [synthesis: the thesis's reading, 6.13, not F242.7]. GOOD is an evaluative bank: on a noun whose definition is not evaluative it SHALL be Null (F251.5).
+A bank SHALL be Null when it is "neither relevant or not relevant" and any confident assertion would be "unhelpful, impossible to do properly, or actively misleading" (F242.7, F059, F140). Absence of evidence alone SHALL NOT write Null and SHALL leave the cell unresolved [synthesis: the thesis's reading, 6.13, not F242.7]. GOOD is an evaluative bank: on a noun whose own definition states no evaluation it SHALL be Null (F251.5).
 
 #### Scenario: GOOD for dog is Null
 - **WHEN** the GOOD bank of "dog" is decided
@@ -58,6 +58,10 @@ A +1 or -1 SHALL be written only because a source assertion, a rule with satisfi
 #### Scenario: A forced obligation is a positive warrant
 - **WHEN** a group of obligations leaves one reading and forces a signed value on it
 - **THEN** the value is written with the obligation as its warrant and is not reported as missing one (F251.11, F073)
+
+#### Scenario: An inherited positive root is a positive warrant
+- **WHEN** a default carries a positive root to a member and no veto holds
+- **THEN** the value is written at interpolated standing with the root as its warrant (F219, F220) [reading, not his words]
 
 #### Scenario: Exclusion encodes a significant amount
 - **WHEN** a bank is decided 0 by the rule of F243.5
@@ -90,7 +94,11 @@ A derivational modifier SHALL be applied to a base word as a modifier, and it MA
 - **THEN** the first writes SOMEONE as the head and the instrument does not, the rule being provisional (F251.3)
 
 ### Requirement: Intensity is a relative position that changes no bank
-NUMBER SHALL hold a relative scale position only on banks where words are rankable by hierarchy. It SHALL NOT change which banks are filled or any sign, and SHALL NOT be an absolute number with a unit. NUMBER is a relative measure between otherwise-identical words (F098, F243.6). Ordering data MAY come from scalar-adj and SHALL NOT assign a bank value (F251.8).
+NUMBER SHALL hold a relative scale position only on banks where words are rankable by hierarchy. It SHALL NOT change which banks are filled or any sign, and SHALL NOT be an absolute number with a unit. NUMBER is a relative measure between otherwise-identical words (F098, F243.6). Positions SHALL come from the local scales and ordered data, as order only, on the bank the words share, and no source SHALL assign a bank value (F255, F251.8).
+
+#### Scenario: A scale sits on the bank its words share
+- **WHEN** two size words are ordered on a scale
+- **THEN** their positions are on BIG, read from their own cells, and the ordering source assigns no bank value (F255)
 
 #### Scenario: Tired and exhausted
 - **WHEN** "tired" and "exhausted" are encoded
@@ -291,8 +299,8 @@ A disagreement between sources, rules and hand definitions SHALL be recorded per
 The lexicon SHALL hold the definitional contribution only. World facts, referents, proper names, jargon and world-affect SHALL NOT be written in it (F057, F115, F168.4).
 
 #### Scenario: Jargon is not a base word
-- **WHEN** a word is jargon, a specific term better fit to sparse-wiki than to the semantic banks
-- **THEN** it is not written in the lexicon (F251.1)
+- **WHEN** a word is jargon, a specific term handled by the jargon system and better fit to sparse-wiki than to the semantic banks
+- **THEN** it is not written in the lexicon (F168.4, F251.1, F255)
 
 #### Scenario: Dog and cat
 - **WHEN** "dog" and "cat" are encoded
@@ -352,6 +360,10 @@ A spelling SHALL be related to the base words it can name and to the modifiers t
 #### Scenario: An alternative spelling is the same word
 - **WHEN** a spelling is an alternative spelling of another
 - **THEN** it relates to the base words of the other with no modifier, and is not a base word of its own (F251.4)
+
+#### Scenario: An abbreviation points back to its base word
+- **WHEN** a spelling is an abbreviation or initialism of a word
+- **THEN** it relates to that base word with no modifier, a misspelling goes to SymbolicSpellCheck's correction and a contraction stays closed-class grammar (F255)
 
 #### Scenario: A WordNet-only link is not a warrant
 - **WHEN** only a WordNet exception entry, morphy rule or `GSE/nlp/morphology.py` relates a spelling to a base

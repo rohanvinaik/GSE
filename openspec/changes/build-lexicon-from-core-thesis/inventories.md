@@ -63,8 +63,10 @@ S2 and S1 name some parts of speech differently.
 ### Jargon and archaic labelling in each source
 
 His assumption (F251.1): "My assumption (check) is that Wordnet is filled with either Jargon". What each source states,
-for its lowercase single-word content keys, is counted here. Nothing is classified as jargon: a source's own labels are
-counted, the counts are not a ruling, and which of them (if any) mark a word as outside the lexicon is for him.
+for its lowercase single-word content keys, is counted here. The criterion for jargon is his (F168.4, F251.1, F255): jargon is what the jargon system handles (the validity
+lists of `GSE/nlp/spellcheck.py`, `GSE/curation/personal_dictionary.py`, and the admit-by-exclusion path in
+`GSE/symbolic/narrative.py`), and belongs to sparse-wiki. The sources' own labels counted here are not that system's
+lists, so nothing is classified as jargon: a source's own labels are counted, and the counts are not a ruling.
 
 Counting rules for this subsection.
 
@@ -81,8 +83,7 @@ Counting rules for this subsection.
   or `region_domains()` (the any-domain row), and each kind is also counted alone. A domain is a pointer of the
   synset; no lemma-level pointer is read.
 - The WordNet lexname table lists, for each lexname, the pairs all of whose synsets are in that lexname; a pair
-  with senses in several lexnames (12,301 of the 70,883) is in no row. No source marks a lexname as specialist, so
-  every lexname is listed and none is chosen.
+  with senses in several lexnames (12,301 of the 70,883) is in no row. Every lexname is listed.
 - "SUBTLEX attested" is the number of distinct spellings in the group with a SUBTLEX count above zero, read by
   `measure.subtlex_counts` from the SUBTLEX column of `data/external/concreteness.csv`. That file lists 39,954
   spellings and is the only SUBTLEX data in the repository, so a spelling absent from it is unattested here, not
@@ -177,8 +178,8 @@ domain. SUBTLEX attested counts spellings.
 
 ### What a ruling on §a has to settle
 
-1. Which source or sources enumerate: A, B, C, E or another, and how jargon is told from general vocabulary: no
-   source states it as a field, and the measures below are what the sources give.
+1. Which source or sources enumerate: A, B, C, E or another. Jargon is outside the lexicon by the criterion above;
+   no source states it as a field, and the measures below are what the sources give.
 2. Multiword and hyphenated entries (69,466 WordNet names; Wiktionary `phrase`, `prep_phrase`, `proverb`) are not
    enumerated now; he has ruled them a later item, "a sort of nested object where two combined atomic words fit one
    hole" (F251.1; design.md, L1).
@@ -246,8 +247,10 @@ superlative 83,056; comparative 83,004; participle with past 59,783; past 59,289
 
 Their tags, most frequent first: alternative 93,592; abbreviation 44,058; uncountable 31,274; initialism 26,271;
 countable 13,586; not-comparable 12,829; obsolete 11,556; misspelling 6,770; archaic 4,167; ellipsis 2,917; US 2,773;
-UK 2,770; pronunciation-spelling 2,736; acronym 2,322; clipping 1,840; contraction 945; morpheme 781. Whether an alt-of
-variant is the same base word with another spelling or its own base word is design.md W5.
+UK 2,770; pronunciation-spelling 2,736; acronym 2,322; clipping 1,840; contraction 945; morpheme 781. An alternative spelling,
+an abbreviation and an initialism are the same base word (F251.4, F255); a misspelling is corrected by
+SymbolicSpellCheck; a contraction is closed-class grammar and stays as it is; the other tags keep their present
+handling.
 
 ### Ruled (F251.2)
 
@@ -255,21 +258,21 @@ variant is the same base word with another spelling or its own base word is desi
    seem good"). A form-of sense whose tag set includes one of them and no archaic tag is an inflectional modifier of
    the base word it names.
 2. An archaic form (`goeth`) is not a modifier of a live base word: "a special type of "jargon" dictionary--it's not
-   part of a live English dictionary and grammar/conjugation". Its tag, archaic, is on 5,838 of the sets above.
+   part of a live English dictionary and grammar/conjugation". Its tag, archaic, is on 5,838 of the sets above. An
+   obsolete form (930) goes with it [reading, not his words].
 3. A WordNet exception entry or morphy rule, and `GSE/nlp/morphology.py`, may link a spelling to its base only behind
-   a guard: a second source corroborates it (a Wiktionary form-of, or the base's existing as a base word) and an audit
-   receipt lists it with both sources. "We have to REALLY be careful about this, make sure we're not letting wordnet
+   a guard: an independent statement corroborates it (a Wiktionary form-of; the base's being a WordNet lemma is not
+   one, since a morphy rule already requires it) [reading, not his words] and an audit receipt lists it with both
+   sources. "We have to REALLY be careful about this, make sure we're not letting wordnet
    slop launder into the lexicon." The forms in question are the 279, 193 and 175 exception forms above that have no
-   Wiktionary form-of.
+   Wiktionary form-of; with no second source they are listed and not written.
 
 ### What remains for §b
 
-1. The usage labels obsolete (930), rare (1,097) and nonstandard (642) on a form-of row, which the data attaches to
-   the rows above, and the form-of rows that carry none of the seven ruled tags (singular alone 203, genitive,
-   possessive, infinitive, subjunctive, first-person and second-person without a ruled tag).
-2. The forms S1 tags with `agent`, `diminutive`, `feminine` and `morpheme` as form-of: inflection or derivation.
-3. Whether the guard's "the base's existing as a base word" corroborates a WordNet link on its own: a morphy rule
-   already requires its result to be a WordNet lemma.
+1. The usage labels rare (1,097) and nonstandard (642) on a form-of row, the forms tagged `morpheme`, and the form-of
+   rows that carry none of the seven ruled tags (singular alone 203, genitive, possessive, infinitive, subjunctive,
+   first-person and second-person without a ruled tag).
+2. The forms S1 tags `agent`, `diminutive` and `feminine` go to the §c batches as derivations [reading, not his words].
 
 ## §c Derivational affixes
 
@@ -414,7 +417,7 @@ accepts the sources below. The data splits -er:
 1. Which affixes are derivational modifiers at all, from the candidates above and the 4,422 in S1, in batches.
 2. For each, the cells it writes, each with its warrant, or "writes nothing" (it then relates the form to its base
    only). In the sources searched, no cell write is warranted for any affix other than -er.
-3. Whether the occupation and inhabitant -er words are identified by their own categories, as the -er rows above say,
-   or by the agent-noun category alone.
+3. The occupation and inhabitant -er words are identified by their own categories, as the -er rows above say
+   (provisional, F251.3) [reading, not his words].
 4. Where an affix is also an inflection (-ed, -ing, -est, -eth), which side it falls on (§b). The comparative and
    superlative are ruled inflection.
