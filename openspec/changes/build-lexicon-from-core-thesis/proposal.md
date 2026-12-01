@@ -4,7 +4,7 @@ Rohan, 2026-11-29 (F246): "Record it properly, and we probably need to completel
 plan. It probably has some good ideas, some work I was genuinely doing, but much of it is probably hallucinated
 nonsense". F239: "you took the old lexicon's unit. The lexicon that I've repeatedly described as a worthless piece of
 crap that your ENTIRE job is to replace." The thesis is `GSE_CORE_THESIS.md`
-(`~/Projects/rohan-vinaik.github.io/papers/Core Documents/GSE/`), written from the founder record F001-F251. This
+(`~/Projects/rohan-vinaik.github.io/papers/Core Documents/GSE/`), written from the founder record F001-F254. This
 change is the plan to build the lexicon that thesis describes. It invents nothing. The retired plan's elements are
 classed in `docs/verification/2026-11-30-openspec-plan-audit.md`. F250 approved making the plan concrete ("Sounds
 good to me. Let's do it"), so each task names the code it touches, the scenarios it satisfies, its test files and

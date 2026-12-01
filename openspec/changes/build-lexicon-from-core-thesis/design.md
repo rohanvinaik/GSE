@@ -2,7 +2,7 @@
 
 ## Authority
 
-1. Rohan's words, the founder record F001-F251 (`docs/program/LEXICON_FOUNDER_WORDS_2026-10-24.md`). The later
+1. Rohan's words, the founder record F001-F254 (`docs/program/LEXICON_FOUNDER_WORDS_2026-10-24.md`). The later
    F-number governs where two differ. Pasted "Heads up" notes are context, not his claims.
 2. `GSE_CORE_THESIS.md` (`~/Projects/rohan-vinaik.github.io/papers/Core Documents/GSE/`), written from that record.
    Part IX lists what a rebuild must satisfy (R1-R30); this design has one section for each. Its `[synthesis]`
@@ -15,6 +15,15 @@ concrete ("Sounds good to me. Let's do it"): each task names the code it touches
 check and its dependency. Nothing here launches a model at scale (F175, F177, F180). The rulings the plan still waits
 for are in the section Rulings the plan waits for; no task decides one. Things he has ruled to leave for later are in
 the section Recorded for later; no task builds them now.
+
+FLAGGED FOR AUDIT (F254). After symbolic constraint propagation through grammar and syntax, if more than one legal
+sense remains, the resolver may pick the most common legal sense by the SUBTLEX usage prior. His words: "Flag it REALLY
+big in the thesis, so we never forget and I can audit and remove it if I don't like it...but we can occasionally allow
+it to pick the most common sense. It is NOT the main decider, it comes AFTER we do the symbolic constraint propagation
+through grammar/syntax...but after that, we can pick the most common legal/possible sense". It never applies before
+propagation and never to an illegal sense. Each such pick is recorded with the warrant `usage_prior`, so it can be
+listed and removed. Where it lives: R8, task 4.4 and task 4.6. The bound (F252.9): a metric may "JUST resolve that
+specific ambiguity" and is never load-bearing logic.
 
 Module paths are under `GSE/curation/lexicon_builder/` unless a path is given in full. Each section gives the
 requirement and its sources, then the code: what exists and is consistent, what contradicts it and must change, and
@@ -90,14 +99,14 @@ base word plus modifiers (F238, R5, R6).
   one meaning, and `inheritance._equalize` intersects their known masks.
 - Must change: the lemma-and-part-of-speech key is the spelling-keyed unit F239 repudiates. A `form_of` sense of an
   inflected form is a reading of its own today; it becomes a spelling-to-base-word relation with a modifier (G5), so
-  no reading and no between-round identity resolution is needed for inflection: the base word is selected at the
-  sentence scale (R8). An `alt_of` sense that is an alternative spelling is the same base word with another spelling
+  no reading of its own is needed for inflection: the base word is selected at the sentence scale (R8).
+  `identities.py` stays only as this spelling-to-base-word link, for form-of and alternative spellings (F252). An `alt_of` sense that is an alternative spelling is the same base word with another spelling
   (F251.4), so it becomes a spelling-to-base-word relation with no modifier (G5) and no reading of its own. The other
   `alt_of` kinds (abbreviation, initialism, misspelling, contraction and the rest of `inventories.md` §b's list),
   `synonyms` and `hypernyms` are not inflection and keep their present handling until he rules (W5).
-- Open against F247.1: `inheritance.SYNONYMY` makes the lemmas of one synset share one meaning in the known layer.
-  F247.1 says synonyms are different words and F248.1 gives identical encodings only to degree-ranked words. The plan
-  does not change it (W6).
+- Each lemma of one WordNet synset is its own base word, with an encoding identical to the others' (F252.c).
+  `inheritance.SYNONYMY` and `_equalize`, which give the lemmas of one synset one meaning in the known layer, stand as
+  identity of encoding between distinct base words and never as a fold (F247.1: synonyms are different words).
 - Missing: the base-word record and its relation to spellings (G2, G5).
 - Not decided here: which source or sources enumerate base words, and whether a derived form such as `runner` is
   enumerated as a base word before a derivational modifier is ruled for it. That is `inventories.md` §a (W1).
@@ -170,25 +179,46 @@ a gloss to just let those fly in without being checked for correctness". F197 ba
 frequency-defined main sense. F243.9: "usage prior can be allowed to stand in for now. We can work on the better
 version when we have a working lexicon." F245.2: a zero-attested reading is allowed and audited; the SSL section 9.2
 frequency block is not applied as a gate.
+
+FLAGGED FOR AUDIT (F254). After symbolic constraint propagation through grammar and syntax, if more than one legal
+sense remains, the resolver may pick the most common legal sense by the SUBTLEX usage prior. His words: "Flag it REALLY
+big in the thesis, so we never forget and I can audit and remove it if I don't like it...but we can occasionally allow
+it to pick the most common sense. It is NOT the main decider, it comes AFTER we do the symbolic constraint propagation
+through grammar/syntax...but after that, we can pick the most common legal/possible sense". It never applies before
+propagation and never to an illegal sense. Each such pick is recorded with the warrant `usage_prior`, so it can be
+listed and removed. Where it lives: R8, task 4.4 and task 4.6. The bound (F252.9): a metric may "JUST resolve that
+specific ambiguity" and is never load-bearing logic.
 - Exists: `clause_selection.solve` removes values with no support and ranks none ("Elimination only: no definition
   is ranked"); it reads a sense's `_type` from SOMEONE. `GSE/symbolic/grounding.py` `_select_by_coherence` keeps the
   frequency-primary type thread unless a candidate beats it by `_COHERENCE_MARGIN`, and `_hdc_overrides` has a
-  "Zipfian attestation" guard (`_synset_attested`, grounding.py:438) that stops a zero-attested synset overriding an
-  attested primary: that is the SSL section 9.2 block F245.2 says is not applied as a gate. It serves the type-thread
-  resolver `AGENTS.md` names, and the plan does not edit it (W7).
+  "Zipfian attestation" guard (`_synset_attested`, grounding.py:237, applied at grounding.py:438) that stops a
+  zero-attested synset overriding an attested primary: that is the SSL section 9.2 block F245.2 says is not applied as
+  a gate. `lexical_grounding.py:804` abstains (`INSUFFICIENT_CONTEXTUAL_SUPPORT`) when no sense beats the next by
+  `_COHERENCE_MARGIN`.
+- F253 and F254 rule the resolver (task 4.6). Its choice comes from symbolic evidence, the type-thread overlap.
+  `_COHERENCE_MARGIN` stays as a bounded rule: it never assigns meaning, and where two senses have nearly the same
+  evidence the usage prior may pick the most common legal one, as flagged above (F254). `_synset_attested` stops being
+  a veto and becomes an audit flag, so a never-tagged reading is allowed and audited (F245.2).
 - The source of the usage prior is SUBTLEX (F251.7: "Yup"), read by `measure.subtlex_counts` from the SUBTLEX column
   of `data/external/concreteness.csv`: one count per spelling, for 39,954 spellings, the only SUBTLEX data in the
   repository. A count per spelling gives the base words of one spelling the same figure, so it orders spellings and
-  does not by itself order the base words of one spelling (W4).
+  does not by itself order the base words of one spelling (W4). F254's pick of "the most common legal sense" needs
+  an order among the senses of one spelling, so it waits on W4 for its source.
 - Missing: the prior, the check order (thesis Definition 4.7, `[synthesis]`), the selection of a base word as part of
   `solve`.
 
-### R9. Records collapse into base words by coherence (thesis 5.1-5.7; F167, F168.1, F173.2, F235.4, F242.3, F248.2)
+### R9. Records collapse into base words by coherence (thesis 5.1-5.7; F167, F168.1, F173.2, F230, F235.4, F242.3, F248.2, F252.d, F252.e, F252.f)
 Interference produces each candidate definition's vector; equality across the load-bearing banks decides which
-candidates are one base word (F168.1, F235.4, F242.3). At least one base word per part of speech present (F167). No
-count, threshold or vote. A definition that contradicts the core on a load-bearing bank is an out-of-variance
-exception (F173.2); F248.2, asked whether it becomes its own sense, stays attached as a flagged exception, or is set
-aside, answered "Set aside as noise". It is not a sense and does not shape the core.
+candidates are one base word (F168.1, F235.4, F242.3). No count, threshold or vote. F252 rules the cases:
+- A bank is load-bearing when it is decided by warrant and the same across the word's evidenced definitions, once a
+  single input that breaks coherence is set aside (F252.f; F235.4, F173.2, F248.2). The single input of a bank is the
+  one evidenced definition whose removal leaves the bank the same across the rest. It is not a count. If no one
+  definition is such, because two or more disagree with the rest on the bank, those definitions are two homonyms, not
+  noise (F252.d).
+- Two definitions that contradict on a load-bearing bank are two homonyms, each its own base word (F252.d).
+- An evidence-free definition joins the word's core. A part of speech with no evidenced definition still gets one base
+  word (F252.e; F230, F167).
+- Members of a base word that differ on a bank that is not load-bearing give Null there (F243.10).
 - Exists: `senses.collapse` calls `collapse_word` for each (lemma, pos); `_homonyms` and `_minimum_partition` find the
   fewest groups with no two members interfering (a load-bearing bank where their known states share no state), under
   `SEARCH_BUDGET = 200_000` nodes; `evidence_masks` gives each reading's evidence and load-bearing banks;
@@ -196,10 +226,11 @@ aside, answered "Set aside as noise". It is not a sense and does not shape the c
   members as an exception (`len(s.get("members", ())) >= 2`).
 - Must change: interference alone decides; equality over the load-bearing banks is not applied, and the module
   docstring calls equality brittle (senses.py:11-17). `collapse_word` sets an evidenced group of one aside as an
-  exception only when `len(cores) == 1` and a core has `>= 2` evidenced members; the thesis says a single input
-  (F173.2) and no count. The `SEARCH_BUDGET` guard is a node budget with no source. The runtime `reading` repeats the
+  exception only when `len(cores) == 1` and a core has `>= 2` evidenced members; the rule is the single input of a
+  bank, with no count. The `SEARCH_BUDGET` guard is a node budget with no source. The runtime `reading` repeats the
   member count.
-- Missing: the two stages together, and the set-aside of an out-of-variance definition as noise (F248.2).
+- Missing: the two stages together, the set-aside of a single input as noise (F248.2), and the join of an
+  evidence-free definition to the core.
 
 ### R10. The output is a concept vector (thesis 5.9, 5.10; F167)
 F167: "an encoded vector of the concept of what the word represents". That an incomplete vector keeps its unresolved
@@ -256,8 +287,8 @@ core part of this"), so a signed value forced by one is not reported as missing 
   Grounded only for adjectives (F057: "Can an adjective or adverb carry a "THING: +1" score? Of course not."). They
   are re-audited in task 2.2.
 - Missing: the F243.5 rule as a check on every zero; a Null value in the root and zero tables (`RootRow.value` is
-  -1, 0 or +1). Whether F235.3 and F237 approve carrying each hub zero to the hub's kinds is not stated in the
-  record (W3). Whether a consequence of defaults has a positive warrant is not stated either (W13).
+  -1, 0 or +1). Approved hub zeros carry to every kind under the hub, as defaults (F252.b), with the
+  member's own evidence as veto (R19). Whether a consequence of defaults has a positive warrant is not stated either (W13).
 
 ### R14. Null is written by decision (thesis 6.13, 2.2; F059, F140, F242.7, F243.3, F243.10, F251.5)
 F242.7: Null is "neither relevant or not relevant, any confident assertion of meaning would be unhelpful, impossible to
@@ -314,9 +345,11 @@ evidence; the external hierarchy is a jump-start (F219).
   `wiktionary_binding.py`; the root table as a source with a status on each row (R13).
 - Open: the Wiktionary editor-link unique-ancestor alignment (`wiktionary_binding._align`, the `aligned` family,
   46,559 edges in the 2026-11-26 binding receipt) has no quote asking for it (audit E8); whether it stays is W12.
+  He answered "Check first, but I think that might be okau" (F252.10), so W12 waits on the audit
+  `docs/verification/2026-12-01-wiktionary-alignment-audit.json` (task 3.5).
   The word-level obligation mechanism (`obligations.py`) cites F073's "semantic sudoku" passage, which is thesis
-  Principle 6.9, and F251.11 rules that a forced obligation is a positive warrant: it stays. `identities.py`, which
-  settles a proposed identity of meaning between rounds, has no quote asking for it (W2).
+  Principle 6.9, and F251.11 rules that a forced obligation is a positive warrant: it stays (W2 closed). `identities.py`
+  stays only as the spelling-to-base-word link for form-of and alternative spellings (F252).
 
 ### R20. Cross-dataset stable relations are candidates (thesis 6.23; F101, F106, F108, F109, F112, F225)
 Admitted only after symbolic or common-sense validation. TrialLedger `THEORY_OF_THE_CASE.md`:92-96: "Agreement alone
@@ -345,7 +378,10 @@ F235.4, asked whether a bank counts as load-bearing "only when it's the same acr
 "Yes, but you should read the "significance weighting" paper before you decide on this". He names two failures: too
 messy (a bank folded in despite overruling context) and too brittle (banks left empty although strong information
 resolves them). The test is sameness across a sense's evidenced members, with exceptions recorded against the rule
-(R17) and not all-or-nothing (that clause is the thesis's reading `[synthesis]`). Failing it gives Null (F243.10).
+(R17) and not all-or-nothing (that clause is the thesis's reading `[synthesis]`). F252.f settles the order of the test
+and closes its circularity: a bank is load-bearing when it is decided by warrant and the same across the word's
+evidenced definitions once a single input that breaks coherence is set aside, the single input being the one
+definition whose removal leaves the bank the same across the rest (R9). Failing it gives Null (F243.10).
 TrialLedger's marginal retraction, with the closed vocabulary withheld, no_consumer, narrowed, guarded, redundant,
 inactive, measures a premise's effect (thesis 5.6, 6.17). "Confirmed" / "single" is the thesis's `[synthesis]` (5.5);
 F245.3 is "IDK man, math answers it. "significance weighting" and the trialledger example", with no number of
@@ -495,20 +531,13 @@ No task decides one of these. A task that depends on one says so.
 | Id | The question | Tasks that wait |
 |---|---|---|
 | W1 | His rulings on `inventories.md`: §a which source or sources enumerate base words, given F251.1's definition and the measures of §a (he has not ruled); §b the rest of the inflectional set (the usage labels obsolete, rare and nonstandard on a form-of row; the forms tagged agent, diminutive, feminine and morpheme; the form-of rows that carry none of the ruled tags); §c the derivational affixes in batches (-er is provisionally ruled, R6) | 1.2 (§a), 1.3 (the rest of §b), 1.4 (§c), and every task whose Depends line names it |
-| W2 | Whether `identities.py` stands on F073 (thesis Principle 6.9) or is removed; `obligations.py` stays (F251.11) | 3.5 |
-| W3 | Whether F235.3 and F237 approve carrying each hub zero to the hub's kinds as an interpolated default | 3.6 |
-| W4 | How the base words of one spelling are ordered when the prior (SUBTLEX, F251.7) is a count per spelling | 4.4 |
+| W4 | How the base words, or senses, of one spelling are ordered when the prior (SUBTLEX, F251.7) is a count per spelling; F254's pick of the most common legal sense needs this order | 4.4, 4.6 |
 | W5 | Which `alt_of` tags are an alternative spelling, and whether the other kinds (abbreviation, initialism, misspelling, contraction, and the rest) are the same base word with another spelling or their own base words | 1.3 |
-| W6 | Whether `inheritance.SYNONYMY` (the lemmas of one WordNet synset share one meaning in the known layer) stands under F247.1 | 3.5 |
-| W7 | Whether the margin constants and the zero-attestation guard of `grounding.py` stay in the type-thread resolver | 4.4 |
 | W8 | The source that ranks the words that are not adjectives for NUMBER, and which bank a `scalar-adj` scale sits on (the dataset names none) | 2.3 |
 | W10 | Which zero sources stand after the F243.5 re-audit: the table task 2.2 produces for the authored role laws and for zeros carried along kind-of and similar_to | 2.2 |
-| W11 | With only two evidenced readings that interfere on a load-bearing bank, is either set aside as noise (F248.2), or are they two base words? The leave-one-out reading of "a single input" needs a remainder that is itself a coherent set | 4.2 |
-| W12 | Whether the Wiktionary editor-link unique-ancestor alignment (`wiktionary_binding._align`, `Taxonomy`, the `aligned` family; 46,559 edges in the 2026-11-26 binding receipt) is kept or removed | 3.5 |
+| W12 | Whether the Wiktionary editor-link unique-ancestor alignment (`wiktionary_binding._align`, `Taxonomy`, the `aligned` family; 46,559 edges in the 2026-11-26 binding receipt) is kept or removed; he said "Check first, but I think that might be okau" (F252.10), and the audit file `docs/verification/2026-12-01-wiktionary-alignment-audit.json` is for him to read first | 3.5 |
 | W13 | Whether a cell that is a consequence of defaults has a positive warrant | 2.4 |
 | W14 | How a noun's definition is established as not evaluative, for the rule that GOOD is Null on it (F251.5): no source statement of GOOD on its own definition, or another criterion | 2.6 |
-
-The ids are not renumbered: W9 (a noun-head rule from the florbles) was dropped (F251.6).
 
 ## Recorded for later
 
@@ -542,18 +571,37 @@ Only items the audit classed GROUNDED or BUILT-AND-CONSISTENT, each with the F-n
 | Feeling nouns carry their feeling's valence | F173.1 |
 | Sentence-side selection is the same constraint logic | F198 |
 | At least one sense for each part of speech present | F167 |
-| An out-of-variance definition is not a sense | F173.2, F248.2 |
+| A single input that breaks coherence is not a sense; it is set aside as noise | F173.2, F248.2 |
 | Disagreement is investigated, not voted | F112 |
 | Each round measured: H, census, reach | F222, F058 |
 | Whole-population rounds, not per-definition | F222 |
 | No model decides a hub value; hub teaching deleted | F175, F180, F235.2 |
 | The pointer follows the build, no publish cycle; at most three copies | F203; F219 (cited, unverified in the audit) |
 | The Wiktionary `form_of` as a relation of a conjugated form to its root | F238 |
-| The Wiktionary `alt_of` alternative spelling as the same base word | F251.4 |
-| Word-level obligations (a fact about a lemma that must hold on one of its readings) as a source of positive warrant | F073; F251.11 |
-| SUBTLEX as the usage prior's source, ordering only | F242.4; F251.7 |
-| `scalar-adj` orderings as the ordering data for NUMBER, never as a bank value | F251.8 |
-| GOOD is Null on a noun whose definition is not evaluative | F243.3; F251.5 |
+
+## Ruled after the audit
+
+Rulings made after the retired plan's audit, each with its place in this design.
+
+| Ruling | F-number | Place |
+|---|---|---|
+| A base word is a non-conjugated unique word; jargon is outside the lexicon | F251.1 | R4, R23 |
+| The inflection tags; archaic forms outside the lexicon; the WordNet guard | F251.2 | R5, G5 |
+| -er is provisionally a derivational modifier writing SOMEONE | F251.3 | R6, G3 |
+| An alternative spelling is the same base word | F251.4 | R4, G5 |
+| GOOD is Null on a noun whose definition is not evaluative | F243.3; F251.5 | R14, task 2.6 |
+| The florbles are sentence-scale typing of words that do not exist | F251.6 | R7, task 4.3 |
+| SUBTLEX is the usage prior's source, ordering only | F242.4; F251.7 | R8, G2 |
+| `scalar-adj` orderings, learned scores included, order NUMBER and never assign a bank value | F251.8 | G2, task 2.3 |
+| A forced obligation is a positive warrant; `obligations.py` stays | F073; F251.11 | R13, R19 |
+| Approved hub zeros carry to every kind under the hub, as defaults | F252.b | R13, task 3.6 |
+| Each lemma of one WordNet synset is its own base word, with an identical encoding | F252.c | R4, task 3.5 |
+| Two definitions that contradict on a load-bearing bank are two homonyms | F252.d | R9, task 4.2 |
+| Evidence-free definitions join the word's core; a part of speech with no evidence still gets one base word | F252.e; F230, F167 | R9, task 4.2 |
+| A bank is load-bearing when decided by warrant and the same across the evidenced definitions once a single input is set aside | F252.f | R9, R25, tasks 4.1, 4.2 |
+| `identities.py` stays only as the spelling-to-base-word link | F252 | R4, task 3.5 |
+| The resolver's margin only abstains or defers to the prior; the zero-attestation guard is an audit flag; metrics are bounded | F252.9, F253, F254 | R8, task 4.6 |
+| The usage prior may pick the most common legal sense after propagation, flagged for audit | F254 | R8, tasks 4.4, 4.6 |
 
 ## Appendix: dropped from the retired plan
 
@@ -573,7 +621,7 @@ Each is UNSUPPORTED or CONTRADICTS per the audit, and is not carried.
 | Confident zeros are censors carved from near-misses | F059 against F243.5; thesis Definition 6.4 |
 | Valency-censor and POS head-law zero blocks (verbs), zeros carried along kind-of / similar_to | Thesis 6.8; ungrounded beyond adjectives (F057) |
 | Wiktionary editor-link unique-ancestor alignment | No quote asks for it; the code stays until W12 |
-| "Evidence-free definition joins the unique core", its eligibility rule, "prime reading absorbs nothing", "one against a core of two or more" | No source; "two or more" is a count and F173.2 says a single input |
+| The eligibility rule for an evidence-free definition, "prime reading absorbs nothing", "one against a core of two or more" | No source; "two or more" is a count and F173.2 says a single input (that an evidence-free definition joins the core is ruled, F252.e) |
 | The seven verdict names (`admission.VERDICTS`, admission.py:65-72); dataset-family witness rules; the "node budget" guard | Not the thesis's vocabulary; no source |
 | The "went"/"go" acceptance mechanics | Agent-chosen |
 | "F235 four corrections" attribution (NSM completeness zeros, senses by interference) | F235's four items are the root table, deleting model hub teaching, the zero-table form, and the sense test |

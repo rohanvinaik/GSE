@@ -70,6 +70,10 @@ The lexicon's unit SHALL be the base word, one unambiguous definition. A spellin
 - **WHEN** two synonyms are encoded
 - **THEN** each is its own base word, and their relation is similarity between their vectors, not a fold (F247.1)
 
+#### Scenario: Lemmas of one synset are different words with one encoding
+- **WHEN** the lemmas of one WordNet synset are encoded
+- **THEN** each is its own base word, and their encodings are identical, which is identity of encoding and not a fold (F252.c)
+
 #### Scenario: Ran and run are one word
 - **WHEN** "ran" and "run" are looked up
 - **THEN** they are one base word with a tense modifier (F238, F242.3; F247.1: "just the *base*, not every conjugated form")
@@ -119,11 +123,19 @@ At the sentence scale the part of speech and head type SHALL decide which banks 
 - **THEN** the part of speech and head type the sentence gives it remove the banks that cannot apply to it, and no bank is filled (F167, F057)
 
 ### Requirement: Sentence-scale selection among base words is part of propagation
-The base word for a spelling SHALL be selected by the sentence's grammatical constraint as part of constraint propagation, not as a later stage. A usage prior, SUBTLEX counts (F251.7), MAY order the candidates to check and SHALL NOT admit one unchecked. The prior can be allowed to stand in for now (F243.9: "usage prior can be allowed to stand in for now") (F198, F242.4).
+The base word for a spelling SHALL be selected by the sentence's grammatical constraint as part of constraint propagation, not as a later stage. A usage prior, SUBTLEX counts (F251.7), MAY order the candidates to check and SHALL NOT admit one unchecked. After propagation, FLAGGED FOR AUDIT (F254), it MAY pick the most common legal sense, recorded as `usage_prior`. The prior can be allowed to stand in for now (F243.9: "usage prior can be allowed to stand in for now") (F198, F242.4).
 
 #### Scenario: A prior only orders
 - **WHEN** the usual sense of a word is most frequent
 - **THEN** it is checked first and is accepted only if no sentence constraint removes it (F242.4)
+
+#### Scenario: A prior picks only after propagation
+- **WHEN** grammar and syntax have removed the illegal senses and more than one legal sense remains
+- **THEN** the more common legal one may be picked and is recorded with the warrant `usage_prior`; the prior is never applied before propagation or to a removed sense (F254, F252.9)
+
+#### Scenario: He went to the bank
+- **WHEN** "He went to the bank" leaves both the riverside and the institution legal after propagation
+- **THEN** the more common one is picked and the pick is recorded as `usage_prior`, flagged for audit (F254)
 
 #### Scenario: A zero-attested reading is allowed and audited
 - **WHEN** a reading has no corpus attestation
@@ -137,18 +149,34 @@ A spelling's records SHALL be collapsed by coherence: two definitions are the sa
 - **THEN** a few base words remain, and the number is a result, not an input (F167)
 
 ### Requirement: Senses are decided in two stages
-Interference SHALL produce each candidate definition's vector. Equality across the load-bearing banks SHALL then decide which candidates are one base word (F242.3). A single input that destroys coherence is an out-of-variance exception (F173.2) and SHALL be set aside as noise (F248.2): it is not a sense and does not shape the core.
+Interference SHALL produce each candidate definition's vector. Equality across the load-bearing banks SHALL then decide which candidates are one base word (F242.3). A single input that breaks coherence on a bank SHALL be set aside as noise (F173.2, F248.2). Definitions that contradict on a load-bearing bank with no single input SHALL be homonyms (F252.d).
 
 #### Scenario: Both stages
 - **WHEN** two records have the same encodings on every load-bearing bank
 - **THEN** they are one base word, and a lone record that breaks the coherence is an out-of-variance exception (F173.2)
 
-#### Scenario: An out-of-variance exception is noise
-- **WHEN** one definition of a word contradicts the core of the rest on a load-bearing bank
-- **THEN** it is set aside as noise, is not a sense, and does not change the core (F248.2)
+#### Scenario: A single input is noise
+- **WHEN** one definition's removal leaves a bank the same across the rest
+- **THEN** it is set aside as noise, is not a sense, and does not change the core (F248.2, F252.f)
+
+#### Scenario: The single input is not a count
+- **WHEN** two or more definitions disagree with the rest on one bank
+- **THEN** none is set aside as noise for it, and they are homonyms (F252.d, F252.f)
+
+#### Scenario: Two contradicting definitions are two homonyms
+- **WHEN** two definitions contradict on a load-bearing bank
+- **THEN** each is its own base word (F252.d)
+
+#### Scenario: An evidence-free definition joins the core
+- **WHEN** a definition has no evidence of its own and its part of speech has one core
+- **THEN** it joins that core (F252.e)
+
+#### Scenario: A part of speech with no evidence still gets a base word
+- **WHEN** no definition of a part of speech has evidence
+- **THEN** that part of speech still has one base word (F252.e, F167)
 
 ### Requirement: A bank is load-bearing only when it is the same across a sense's evidenced members
-A bank SHALL count as load-bearing for a sense only when it is the same across the sense's evidenced members (F235.4, his answer "Yes"), with exceptions recorded against the rule. A bank that differs across members and is not load-bearing SHALL be Null (F243.10). A premise's effect SHALL be measured by marginal retraction, labelled withheld, no_consumer, narrowed, guarded, redundant or inactive (TrialLedger).
+A bank SHALL count as load-bearing for a sense only when it is decided by warrant and the same across the sense's evidenced members, once a single input is set aside (F235.4, F252.f), with exceptions recorded against the rule. A bank that differs across members and is not load-bearing SHALL be Null (F243.10). A premise's effect SHALL be measured by marginal retraction, labelled withheld, no_consumer, narrowed, guarded, redundant or inactive (TrialLedger).
 
 #### Scenario: Members differ on a bank that is not load-bearing
 - **WHEN** a sense's evidenced members differ on a bank that is not load-bearing

@@ -1,3 +1,12 @@
+FLAGGED FOR AUDIT (F254). After symbolic constraint propagation through grammar and syntax, if more than one legal
+sense remains, the resolver may pick the most common legal sense by the SUBTLEX usage prior. His words: "Flag it REALLY
+big in the thesis, so we never forget and I can audit and remove it if I don't like it...but we can occasionally allow
+it to pick the most common sense. It is NOT the main decider, it comes AFTER we do the symbolic constraint propagation
+through grammar/syntax...but after that, we can pick the most common legal/possible sense". It never applies before
+propagation and never to an illegal sense. Each such pick is recorded with the warrant `usage_prior`, so it can be
+listed and removed. Where it lives: R8, task 4.4 and task 4.6. The bound (F252.9): a metric may "JUST resolve that
+specific ambiguity" and is never load-bearing logic.
+
 Plan only. Nothing here is implemented by this change, and no task launches a model at scale (F175, F177, F180); a
 tail follows F243.1. Modules are under `GSE/curation/lexicon_builder/` unless a path is given in full. Disposition:
 kept, changed, new or removed. R-numbers are the thesis's Part IX; G-numbers and W-numbers are in `design.md` (Part G,
@@ -32,11 +41,11 @@ These are checks, not thresholds. A checkpoint reads a round run with the method
 ## 0. The record and the baseline
 
 - [ ] 0.1 The rulings the tasks rest on are in the record in his words: F243.1, F243.9, F245.1, F245.2, F247, F248,
-  F250, F251.
+  F250, F251, F252, F253, F254.
   - Touches: none (read-only).
   - Satisfies: none; a record check.
-  - Check: `grep -n "^## F24[3-9]\|^## F25[01]" docs/program/LEXICON_FOUNDER_WORDS_2026-10-24.md` lists the headings
-    F243 to F251.
+  - Check: `grep -n "^## F24[3-9]\|^## F25[0-4]" docs/program/LEXICON_FOUNDER_WORDS_2026-10-24.md` lists the headings
+    F243 to F254.
   - Depends: none.
 - [ ] 0.2 Checkpoint M0: one round at the current HEAD, with the method above, as the baseline every later checkpoint
   is read against.
@@ -104,8 +113,9 @@ These are checks, not thresholds. A checkpoint reads a round run with the method
     WordNet exception entry, a morphy rule or `GSE/nlp/morphology.py` writes a `spellings` row only behind the guard of
     G5: a second source corroborates it (a Wiktionary form-of, or the base existing as a base word) and an audit
     receipt lists it with both sources; a relation with one source is listed in the receipt and written nowhere.
-    `form_of` identity edges and obligations are no longer built for inflection; the `alt_of` kinds W5 leaves
-    unruled, `synonyms` and `hypernyms` keep their handling.
+    the `form_of` and `alt_of` identity edges and `IdentityObligation`s are this spelling-to-base-word link and stay in
+    `identities.py`, which has no other use (F252); the `alt_of` kinds W5 leaves unruled, `synonyms` and `hypernyms`
+    keep their handling.
   - Satisfies: "Ran and run are one word", "An inflected spelling maps by a source statement", "An inflection
     writes no cell", "A spelling with several base words", "An alternative spelling is the same word", "A WordNet-only
     link is not a warrant", "An archaic form is outside the live lexicon".
@@ -113,7 +123,8 @@ These are checks, not thresholds. A checkpoint reads a round run with the method
     `tests/test_lexicon_wiktionary_binding.py`, `tests/test_lexicon_identities.py`, `tests/test_lexicon_rebuild_round.py`
     (the binding tests at lines 230-280).
   - Check: `.venv/bin/python -m pytest -q -p no:randomly tests/test_lexicon_modifiers.py tests/test_lexicon_spellings.py tests/test_lexicon_wiktionary_binding.py tests/test_lexicon_identities.py tests/test_lexicon_rebuild_round.py`.
-  - Depends: 1.2; his rulings W5 and W1 on the rest of §b (parts (1) to (4) above do not wait for it).
+  - Depends: 1.2; his ruling W5 for part (3) and for the `alt_of` kinds it leaves; his ruling W1 on the rest of §b
+    for the rows part (2) lists (parts (1) and (4) do not wait).
 - [ ] 1.4 Derivational modifiers that write cells (G3).
   - Touches: `modifiers.py` (derivational records, `apply`); `base_words.py`; the affix evidence the sources give
     (Wiktionary `etymology_templates` and `categories` in `kaikki-english.jsonl`, WordNet
@@ -233,7 +244,8 @@ These are checks, not thresholds. A checkpoint reads a round run with the method
     (the Null value, task 2.1); `orthogonality.py` (kept: the rule is not a zero); `scripts/rebuild_lexicon.py`
     (`warrant_classes`, the decision entry).
   - Exists: no rule writes GOOD Null on a noun. F234 refused the noun GOOD-0 law, which wrote 0; `bank_laws.json`
-    holds no evaluative law; feeling nouns carry their feeling's valence by their own definition (F173.1).
+    holds laws that exclude evaluation from size descriptors (`EVALUATOR_EXCLUDES_SIZE`,
+    `SIZE_DESCRIPTOR_EXCLUDES_EVALUATION`) and none that writes GOOD Null on a noun; feeling nouns carry their feeling's valence by their own definition (F173.1).
   - Does: a default relation (rule kind default, result standing interpolated) whose guard is a noun base word whose
     definition is not evaluative, closing GOOD to Null with the rule as its decision entry (G1). A noun whose
     definition states GOOD (`hatred`, F173.1) is a veto of the rule and keeps its own value. The rule names the one
@@ -305,21 +317,27 @@ These are checks, not thresholds. A checkpoint reads a round run with the method
   - Check: `.venv/bin/python -m pytest -q -p no:randomly tests/test_lexicon_population_coherence.py`.
   - Depends: 3.9; his ruling W1 on §a (through 3.9).
 - [ ] 3.5 Inheritance: carry what a hub's own definition states, as a default, vetoed by a member's own evidence.
-  - Touches: `inheritance.py` (kept: `FAMILIES`, `Graph`, `carry`, `settle`; `SYNONYMY`, `_equalize` per W6);
-    `wiktionary_binding.py` (`_align`, `Taxonomy`, the `aligned` family: kept or removed per W12); `identities.py`,
-    `obligations.py` (kept, F251.11); `extensions.py` (`from_binding`, `resolve_identities`, `join_classes`).
+  - Touches: `inheritance.py` (kept: `FAMILIES`, `Graph`, `carry`, `settle`, `SYNONYMY`, `_equalize`);
+    `wiktionary_binding.py` (`_align`, `Taxonomy`, the `aligned` family: kept or removed per W12); `identities.py`
+    (kept as the spelling-to-base-word link only); `obligations.py` (kept, F251.11); `extensions.py` (`from_binding`,
+    `resolve_identities`, `join_classes`); `scripts/wiktionary_alignment_audit.py` (new, written by the audit unit).
   - Exists: hub carry as a default with a veto is built and tested (`tests/test_lexicon_inheritance.py`); the
     editor-link unique-ancestor alignment writes 46,559 `aligned` edges (the 2026-11-26 binding receipt) and no quote
-    asks for it; the obligation mechanism cites F073's "semantic sudoku"
-    passage, thesis Principle 6.9, and F251.11 rules a forced obligation a positive warrant.
-  - Does: keep or remove `_align`, `Taxonomy` and the `aligned` family as he rules W12; keep `obligations.py`
-    (F251.11) and keep or remove `identities.py` as he rules W2; state in `inheritance.py` that the within-synset equality
-    (`SYNONYMY`) stands or is lifted as he rules W6. No module is removed before its ruling.
-  - Satisfies: "A rule struck for putting a prime on every person", "A member's own evidence vetoes the carry".
+    asks for it; the obligation mechanism cites F073's "semantic sudoku" passage, thesis Principle 6.9, and F251.11
+    rules a forced obligation a positive warrant; `inheritance.SYNONYMY` gives the lemmas of one WordNet synset one
+    meaning in the known layer.
+  - Does: (1) keep or remove `_align`, `Taxonomy` and the `aligned` family as he rules W12, after he reads the audit
+    `docs/verification/2026-12-01-wiktionary-alignment-audit.json`, which changes no code; (2) keep `obligations.py`
+    (F251.11); (3) restrict `identities.py` and `extensions.resolve_identities` to the form-of and
+    alternative-spelling link of task 1.3 (F252); (4) state in `inheritance.py` that `SYNONYMY` stands as identity of
+    encoding between distinct base words, each lemma of a synset its own base word, and is never a fold (F252.c). No
+    module is removed before its ruling.
+  - Satisfies: "A rule struck for putting a prime on every person", "A member's own evidence vetoes the carry",
+    "Lemmas of one synset are different words with one encoding".
   - Tests: changed `tests/test_lexicon_inheritance.py`, `tests/test_lexicon_wiktionary_binding.py`,
-    `tests/test_lexicon_obligations.py` (kept) and `tests/test_lexicon_identities.py` (removed if W2 removes the module).
+    `tests/test_lexicon_obligations.py` (kept) and `tests/test_lexicon_identities.py` (changed to the link only).
   - Check: `.venv/bin/python -m pytest -q -p no:randomly tests/test_lexicon_inheritance.py tests/test_lexicon_wiktionary_binding.py tests/test_lexicon_obligations.py tests/test_lexicon_identities.py`.
-  - Depends: 1.3; his rulings W1 (§b), W2, W6 and W12.
+  - Depends: 1.3; his rulings W1 on the rest of §b and W12.
 - [ ] 3.6 The root table and the reviewed zero table as sources: what remains.
   - Touches: `GSE/curation/external_sources/wordnet_hierarchy.py` (`ROOT_ROWS`: 109 rows, 95 writing, 12 WITHDRAWN,
     2 STRUCK; `writing_rows`, `RootRow`, `chart_prime_links`); `scripts/rebuild_lexicon.py`
@@ -330,12 +348,12 @@ These are checks, not thresholds. A checkpoint reads a round run with the method
     `tests/test_lexicon_rebuild_round.py::test_only_the_writing_root_rows_become_stated_observations_on_their_own_readings`
     pin it.
   - Does: (1) key each row's observation to the base words that collapse the root synset's readings, as a ledger
-    observation (family `wordnet`, root `wordnet_root:<synset>:<bank>`); (2) the carry of the 38 APPROVED_ZERO rows to
-    kinds stands or is lifted as he rules W3; (3) no row is added, struck or changed.
+    observation (family `wordnet`, root `wordnet_root:<synset>:<bank>`); (2) the 38 APPROVED_ZERO rows carry to every kind
+    under their hub, as defaults with a member's own evidence as veto (F252.b); (3) no row is added, struck or changed.
   - Satisfies: "The reviewed zero table", "A rule struck for putting a prime on every person".
   - Tests: changed `tests/test_GSE_curation_external_sources_wordnet_hierarchy.py`, `tests/test_lexicon_rebuild_round.py`.
   - Check: `.venv/bin/python -m pytest -q -p no:randomly tests/test_GSE_curation_external_sources_wordnet_hierarchy.py tests/test_lexicon_rebuild_round.py`.
-  - Depends: 3.9; his rulings W1 on §a (through 3.9) for item 1 and W3 for item 2.
+  - Depends: 3.9; his ruling W1 on §a (through 3.9) for item 1.
 - [ ] 3.7 Source lenses with declared competence; USAS with FrameNet corroboration (F233).
   - Touches: `projection.py` (`load_sources`, `project`, `LensOutput`), `guards.py` (kept).
   - Exists: the lenses write restrictions keyed by reading id; ratings write nothing; the USAS contracts with
@@ -376,8 +394,8 @@ These are checks, not thresholds. A checkpoint reads a round run with the method
   - Check: the replay of task 3.1 is true; every decided cell has a ledger chain ending in observations (the count
     of cells with none is 0, and the cells removed for having none are listed); `decided_by_warrant` is reported by
     class as before; `rounds[-1].discovery.admitted` may rise (a counterexample no longer blocks a default) and each
-    admitted relation is a proposal with its vetoes listed; if W2 removes the obligation mechanism, `inputs.obligations`
-    falls to 0; `conflict` is 0 or named.
+    admitted relation is a proposal with its vetoes listed; `inputs.obligations` is reported
+    (the mechanism stays, F251.11); `conflict` is 0 or named.
   - Depends: 3.1 to 3.9; his ruling W1 on §a (through 3.9).
 
 ## 4. Senses and selection
@@ -388,13 +406,24 @@ These are checks, not thresholds. A checkpoint reads a round run with the method
   - Exists: a bank is load-bearing for a reading when its known cell is narrowed by a stated warrant, a law beyond
     the part-of-speech laws or an admitted rule; `Sense.standing` is "confirmed" or "single"; `rule_reach` measures
     a rule's leave-one-out reach.
-  - Does: a bank is load-bearing for a base word when it is the same across its evidenced members (F235.4), with
-    exceptions recorded against the rule; `effect(premise, ledger)` retracts one premise, recomputes the closure of
-    the base word's members and returns one of withheld, no_consumer, narrowed, guarded, redundant, inactive (the
-    TrialLedger vocabulary and no other); confirmed or single follows thesis 5.6b, with no number of members.
+  - Does, in order (F252.f). (1) A bank is decided by warrant in a definition when its known cell is narrowed by a
+    stated warrant (the existing `evidence_masks` test). (2) For each bank decided by warrant in at least two of a
+    word's evidenced definitions, if they are not all the same on it, find the single input: the one evidenced
+    definition whose removal leaves the bank the same across the rest. The test is a removal and a comparison and
+    uses no count or threshold. (3) If exactly one definition is such, it is the single input of the bank and is
+    handed to task 4.2 to be set aside; if none is, because two or more definitions disagree with the rest on the
+    bank, no definition is set aside for it and the disagreeing definitions are homonyms (task 4.2). (4) A bank is
+    load-bearing for a base word when it is decided by warrant and the same across its evidenced members, once the
+    single inputs are set aside; taking the single input first and the load-bearing banks after it is what closes
+    the circle of defining the one by the other. `effect(premise, ledger)` retracts one premise, recomputes the
+    closure of the base word's members and returns one of withheld, no_consumer, narrowed, guarded, redundant,
+    inactive (the TrialLedger vocabulary and no other); confirmed or single follows thesis 5.6b, with no number of
+    members.
   - Satisfies: "Members differ on a bank that is not load-bearing", "Confirmed or single [synthesis]", "Retraction
-    measures the effect".
-  - Tests: new `tests/test_lexicon_load_bearing.py`; changed `tests/test_lexicon_sense_collapse.py`.
+    measures the effect", "The single input is not a count".
+  - Tests: new `tests/test_lexicon_load_bearing.py` (a definition that alone breaks a bank is the single input; two
+    that disagree with the rest give none; two definitions only give none); changed
+    `tests/test_lexicon_sense_collapse.py`.
   - Check: `.venv/bin/python -m pytest -q -p no:randomly tests/test_lexicon_load_bearing.py tests/test_lexicon_sense_collapse.py`.
   - Depends: 3.9, 1.2; his ruling W1 on §a (through 1.2).
 - [ ] 4.2 The two-stage collapse, procedure.
@@ -406,23 +435,24 @@ These are checks, not thresholds. A checkpoint reads a round run with the method
     one other group has two or more evidenced members; the runtime `reading` treats a sense of fewer than two members
     as an exception; at M0: 4 exceptions, 81 words with several senses, 96,099 evidence-free senses.
   - Does, in order. (1) Stage one, interference: each candidate definition's vector is its reading's known masks
-    (`evidence_masks`). (2) Stage two, equality: within a (lemma, part of speech), the evidenced readings are grouped
-    by their masks on the load-bearing banks (task 4.1); a group is one base word. This is a grouping by key, so the
-    node budget and `_minimum_partition` are removed. (3) A single input that breaks the coherence of the others on a
-    load-bearing bank is an out-of-variance exception (F173.2); it is set aside as noise (F248.2): kept as a record
-    with the interfering banks named, not a base word, not shaping the core. How a single input is told from one of
-    two interfering readings waits on W11. (4) A reading with no evidence of its own joins
-    the base word when its (lemma, part of speech) has one, and otherwise stays a named residual. (5) Every part of speech present
-    keeps at least one base word (the grouping is by part of speech). (6) A bank on which the evidenced members of a
-    base word differ and which is not load-bearing is Null by the rule of F243.10, with that rule as its decision
-    entry. (7) The runtime reads `set_aside` from the artifact in place of the member count, and reads Null from the
-    `null` list (task 4.5).
-  - Satisfies: "Lock", "Both stages", "An out-of-variance exception is noise", "Members differ on a bank that is not
-    load-bearing".
+    (`evidence_masks`). (2) The single input of task 4.1, for each bank that has one, is an out-of-variance exception
+    (F173.2): it is set aside as noise (F248.2), kept as a record with the interfering banks named, not a base word,
+    not shaping the core. (3) Two evidenced definitions of one (lemma, part of speech) that contradict on a
+    load-bearing bank are two homonyms, each its own base word (F252.d); this includes two definitions alone. The
+    grouping is by key, so the node budget and `_minimum_partition` are removed. (4) Stage two, equality: the evidenced
+    definitions that do not contradict are one base word. (5) An evidence-free definition joins the core of its (lemma,
+    part of speech) when that has one base word (F252.e); where it has several, the ruling does not say which core
+    it joins, so it stays a named residual. (6) A part of speech with no evidenced definition still gets one base word
+    (F252.e; F230, F167). (7) A bank on which the evidenced members of a base word differ and which is not
+    load-bearing is Null by the rule of F243.10, with that rule as its decision entry. (8) The runtime reads
+    `set_aside` from the artifact in place of the member count, and reads Null from the `null` list (task 4.5).
+  - Satisfies: "Lock", "Both stages", "A single input is noise", "Two contradicting definitions are two homonyms",
+    "An evidence-free definition joins the core", "A part of speech with no evidence still gets a base word", "Members
+    differ on a bank that is not load-bearing".
   - Tests: changed `tests/test_lexicon_sense_collapse.py`, `tests/test_lexicon_senses_reader.py`,
     `tests/test_lexicon_word_sense_acceptance.py`.
   - Check: `.venv/bin/python -m pytest -q -p no:randomly tests/test_lexicon_sense_collapse.py tests/test_lexicon_senses_reader.py tests/test_lexicon_word_sense_acceptance.py`.
-  - Depends: 4.1, 1.2, 3.9; his rulings W1 on §a (through 1.2) and W11 for step (3).
+  - Depends: 4.1, 1.2, 3.9; his ruling W1 on §a (through 1.2).
 - [ ] 4.3 Grammar types the token, and the banks of a verb or an adjective, procedure.
   - Touches: new `GSE/lexicon/typed_constraints.py` (`typed_constraints(pos, role)`); composes with
     `GSE/symbolic/clause_selection.py` (`solve`, `_type`, `_np_head`), `GSE/symbolic/frame_selection.py`
@@ -454,21 +484,24 @@ These are checks, not thresholds. A checkpoint reads a round run with the method
     (`lexical_lookup(allowed=)`); `base_words.py` (`usage_prior`).
   - Exists: `solve` makes each content word a variable over its senses, removes values with no frame or bearer
     support to a fixpoint, ranks none, and never empties a domain; `tests/test_clause_selection.py` pins it.
-    `GSE/symbolic/grounding.py:438` blocks a zero-attested synset in the HDC re-rank of type threads (W7).
+    `GSE/symbolic/grounding.py:438` blocks a zero-attested synset in the HDC re-rank of type threads (task 4.6).
   - Does, in order. (1) For each content token, the candidates are the base words of its (lemma, pos); for an
     inflected spelling, the `spellings` rows give the base spelling first (task 1.3). (2) Order the candidates by the
     usage prior, the SUBTLEX count of their spelling (F251.7); the order decides only which candidate is checked
     first, and candidates that share a spelling share a count, so they have no order from it (W4). (3) Apply the
     frame, bearer and typed constraints (task 4.3) and remove values with no support, to a fixpoint (the existing
-    loop). (4) One candidate left: selected. Several left: where the prior orders them, the first is accepted as standing in for now
-    (F243.9), and the result records `by_prior` so it is auditable; where it gives them no order, all stay and the
-    result records them as tied. None left: the word stays unrestricted and is
+    loop). (4) One candidate left: selected. Several left: FLAGGED FOR AUDIT (F254). After the
+    propagation of step (3), where the prior orders the legal candidates the most common is picked, and the result
+    records the pick with the warrant `usage_prior`; the pick never applies before propagation and never to a candidate
+    that step (3) removed. Where the prior gives them no order (W4), all stay and the result records them as tied. None left: the word stays unrestricted and is
     reported as abstained. (5) A candidate with no corpus attestation is not removed (F245.2); the receipt lists every
     selection that rests on a zero-attested base word for audit.
-  - Satisfies: "A prior only orders", "A zero-attested reading is allowed and audited".
-  - Tests: changed `tests/test_clause_selection.py`; new `tests/test_lexicon_selection_prior.py`.
+  - Satisfies: "A prior only orders", "A zero-attested reading is allowed and audited", "A prior picks only after
+    propagation".
+  - Tests: changed `tests/test_clause_selection.py`; new `tests/test_lexicon_selection_prior.py` (a pick carries the
+    warrant `usage_prior` and can be listed; none is made before propagation or to a removed candidate).
   - Check: `.venv/bin/python -m pytest -q -p no:randomly tests/test_clause_selection.py tests/test_lexicon_selection_prior.py`.
-  - Depends: 1.3, 4.2, 4.3; his rulings W1 (§a, §b), W4 and W7.
+  - Depends: 1.3, 4.2, 4.3; his rulings W1 (§a, the rest of §b) and W4.
 - [ ] 4.5 The runtime artifact in base-word form (G5).
   - Touches: `store.py` (`TABLES`, `create`, `write_entries`, `write_senses`, `sense_rows`, `from_round`,
     `write_artifact`, `acceptance`, `WITNESSES`); `native_records.py` (`records`, `validate`);
@@ -489,16 +522,43 @@ These are checks, not thresholds. A checkpoint reads a round run with the method
   - Tests: changed `tests/test_lexicon_store.py`, `tests/test_lexicon_senses_reader.py`,
     `tests/test_GSE_api_encoder.py`, `tests/test_clause_selection.py`, `tests/test_lexicon_word_sense_acceptance.py`.
   - Check: `.venv/bin/python -m pytest -q -p no:randomly tests/test_lexicon_store.py tests/test_lexicon_senses_reader.py tests/test_GSE_api_encoder.py tests/test_clause_selection.py tests/test_lexicon_word_sense_acceptance.py`.
-  - Depends: 1.2, 1.3, 2.1, 2.3, 3.9, 4.2; his rulings W1 (§a, §b), W8 and W11.
-- [ ] 4.6 Checkpoint M4, after 4.1 to 4.5.
+  - Depends: 1.2, 1.3, 2.1, 2.3, 3.9, 4.2; his rulings W1 (§a, the rest of §b) and W8.
+- [ ] 4.6 The type-thread resolver: symbolic evidence decides, the margin is bounded, the attestation guard is an audit
+  flag (F252.9, F253, F254).
+  - FLAGGED FOR AUDIT (F254): the usage-prior pick below.
+  - Touches: `GSE/symbolic/lexical_grounding.py` (the margin test at line 804 and the `INSUFFICIENT_CONTEXTUAL_SUPPORT`
+    return); `GSE/symbolic/grounding.py` (`_COHERENCE_MARGIN` at line 179, `_synset_attested` at line 237,
+    `_select_by_coherence`, `_hdc_overrides` and its guard at line 438).
+  - Exists: the choice comes from type-thread overlap (`_jaccard`); a sense must beat the next by `_COHERENCE_MARGIN`
+    (0.15) or `lexical_grounding` abstains and `_select_by_coherence` keeps the frequency-primary thread;
+    `_hdc_overrides` skips a candidate whose synset has no SemCor count while the primary has one.
+  - Does, in order. (1) The choice among senses stays the symbolic evidence, the type-thread overlap; nothing else
+    assigns meaning. (2) `_COHERENCE_MARGIN` stays as a bounded rule that only separates a clear winner from a near-tie;
+    it never assigns meaning, and it is not read for any load-bearing decision (F252.9). (3) In a near-tie, after
+    propagation through grammar and syntax (task 4.4), the most common legal sense by the usage prior is picked and
+    recorded with the warrant `usage_prior` (F254, flagged above); where the prior gives no order (W4) the result
+    abstains as it does now. (4) `_synset_attested` stops vetoing: a candidate with no SemCor count is kept and the
+    result carries an audit flag `zero_attested` (F245.2, F253); the flagged results are listed in the receipt.
+    (5) Every `usage_prior` pick and every `zero_attested` flag is listed in the receipt, so he can audit and remove them.
+  - Satisfies: "A prior picks only after propagation", "He went to the bank", "A zero-attested reading is allowed and
+    audited".
+  - Tests: changed or new tests of `lexical_grounding` and `grounding` (the existing
+    `tests/test_lexical_grounding_constructions.py` and the grounding tests it sits with) and
+    `tests/test_lexicon_selection_prior.py`: a zero-attested reading is kept and flagged; a near-tie is picked with
+    `usage_prior` and not before propagation; a clear winner is not touched.
+  - Check: `.venv/bin/python -m pytest -q -p no:randomly tests/test_lexical_grounding_constructions.py tests/test_lexicon_selection_prior.py`.
+  - Depends: 4.4; his ruling W4 for the pick (the flag and the margin do not wait).
+- [ ] 4.7 Checkpoint M4, after 4.1 to 4.6.
   - Run: the method with `<cp>` = `m4`, then `store.acceptance` over the written artifact (the six WITNESSES through
     `GSEEncoder`, never the active pointer).
   - Check: base words per (lemma, part of speech) are reported for `lock`, `go` and `went`, and the number of base
     words is a result with no constant in the code that fixes it (`grep -n "SEARCH_BUDGET" GSE/curation/lexicon_builder/senses.py`
-    finds nothing); `exceptions` is the count of set-aside readings and each names its interfering banks;
+    finds nothing); `exceptions` is the count of set-aside single inputs and each names its interfering banks; two contradicting
+    definitions are reported as two base words;
     `readings_in_a_sense` still equals `inputs.readings`; in the witnesses, `lock` still has several candidates; the
     `florbles` witness is still without a definition and its tokens carry the type grammar gives them (task 4.3).
-  - Depends: 4.1 to 4.5; his rulings W1, W8 and W11.
+  - Also: the list of `usage_prior` picks and of `zero_attested` flags (task 4.6) is in the receipt.
+  - Depends: 4.1 to 4.6; his rulings W1, W8 and W4.
 
 ## 5. Measurement and discipline
 
@@ -520,7 +580,7 @@ These are checks, not thresholds. A checkpoint reads a round run with the method
   - Satisfies: "Three outcomes reported apart".
   - Tests: changed `tests/test_lexicon_measure.py`, `tests/test_lexicon_rebuild_round.py`.
   - Check: `.venv/bin/python -m pytest -q -p no:randomly tests/test_lexicon_measure.py tests/test_lexicon_rebuild_round.py`.
-  - Depends: 4.4; his rulings W1, W4 and W7 (through 4.4).
+  - Depends: 4.4; his rulings W1 and W4 (through 4.4).
 - [ ] 5.3 Disagreements recorded per word, per bank and per source or rule (the `i` and `you` finding is one).
   - Touches: `coherence.py` (`Conflict`, `closure_conflicts`).
   - Exists: a conflict names its reading, bank, roots, rules and restrictions.
