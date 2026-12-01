@@ -46,7 +46,7 @@ Full: `~/Genesis/docs/CASSETTE_ARCHITECTURE.md` + `CASSETTE_ARCHITECTURE_DESIGN_
 ## The thesis and the active plan.
 
 `~/Projects/rohan-vinaik.github.io/papers/Core Documents/GSE/GSE_CORE_THESIS.md` is the authoritative statement of
-GSE's thesis, written from the founder record (`docs/program/LEXICON_FOUNDER_WORDS_2026-10-24.md`, F001–F250). Its
+GSE's thesis, written from the founder record (`docs/program/LEXICON_FOUNDER_WORDS_2026-10-24.md`, F001–F255). Its
 `[synthesis]` passages are the writer's, not Rohan's words; his words outrank it. The active plan is the OpenSpec
 change `openspec/changes/build-lexicon-from-core-thesis/`. The change `rebuild-lexicon-symbolic-closure` was retired
 2026-11-30 (F246) and archived without its specs; its audit is
