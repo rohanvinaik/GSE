@@ -1934,3 +1934,9 @@ Sounds good to me. Let's do it
 10. Check first, but I think that might be okau
 
 agree on b-f
+
+## F253 · 2026-12-01 UTC−05:00 · session 4f6c61ee
+
+*Context (the assistant's reading of F252.9, asked to confirm): the resolver's choice comes from symbolic evidence (type-thread overlap); the 0.15 margin acts only when two senses have nearly the same evidence, and then it abstains, never assigning meaning; the SemCor zero-attestation guard, which vetoes a never-tagged sense outright, becomes an audit flag, not a veto (F245.2).*
+
+Correct
