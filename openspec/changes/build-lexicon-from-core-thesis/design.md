@@ -99,7 +99,7 @@ base word plus modifiers (F238, R5, R6).
 - Must change: the lemma-and-part-of-speech key is the spelling-keyed unit F239 repudiates. A `form_of` sense of an
   inflected form is a reading of its own today; it becomes a spelling-to-base-word relation with a modifier (G5), so
   no reading of its own is needed for inflection: the base word is selected at the sentence scale (R8).
-  `identities.py` stays only as this spelling-to-base-word link, for form-of and alternative spellings (F252). An `alt_of` sense that is an alternative spelling is the same base word with another spelling
+  `identities.py` stays only as this spelling-to-base-word link, for form-of and alternative spellings (F252), and it keeps every candidate row: the sentence scale selects among them (F198, F254) and the artifact never picks. An `alt_of` sense that is an alternative spelling is the same base word with another spelling
   (F251.4), and an abbreviation or initialism is "pointed back to the base" (F255): each becomes a
   spelling-to-base-word relation with no modifier (G5) and no reading of its own. A misspelling is corrected by
   SymbolicSpellCheck and is not mapped in the lexicon. A contraction is closed-class grammar and stays as it is. The
@@ -221,7 +221,7 @@ candidates are one base word (F168.1, F235.4, F242.3). No count, threshold or vo
   noise (F252.d).
 - Two definitions that contradict on a load-bearing bank are two homonyms, each its own base word (F252.d).
 - An evidence-free definition joins the word's core. A part of speech with no evidenced definition still gets one base
-  word (F252.e; F230, F167).
+  word (F252.e; F230, F167). Where its part of speech has several homonyms the ruling does not say which core it joins, and it stays a named residual.
 - Members of a base word that differ on a bank that is not load-bearing give Null there (F243.10).
 - Exists: `senses.collapse` calls `collapse_word` for each (lemma, pos); `_homonyms` and `_minimum_partition` find the
   fewest groups with no two members interfering (a load-bearing bank where their known states share no state), under

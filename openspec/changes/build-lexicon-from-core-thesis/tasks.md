@@ -116,7 +116,7 @@ These are checks, not thresholds. A checkpoint reads a round run with the method
     G5: an independent statement corroborates it (a Wiktionary form-of; the base being a WordNet lemma is not one) and an
     audit receipt lists it with both sources; a relation with one source is listed in the receipt and written nowhere.
     the `form_of` and `alt_of` identity edges and `IdentityObligation`s are this spelling-to-base-word link and stay in
-    `identities.py`, which has no other use (F252); the other `alt_of` tags, `synonyms` and `hypernyms` keep their
+    `identities.py`, which has no other use (F252) and keeps every candidate row for the sentence scale to select (F198, F254), never picking one; the other `alt_of` tags, `synonyms` and `hypernyms` keep their
     handling.
   - Satisfies: "Ran and run are one word", "An inflected spelling maps by a source statement", "An inflection
     writes no cell", "A spelling with several base words", "An alternative spelling is the same word", "An abbreviation points back to its base word", "A WordNet-only
