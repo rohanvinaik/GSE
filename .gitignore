@@ -92,3 +92,8 @@ docs/readings/**/*.sample
 docs/readings/2026-11-13-ssl-explicit-genera/ssl-api-runtime-candidate-operation-probe-v3.json
 docs/readings/2026-11-24-test-suite-census/census.json
 docs/readings/2026-11-24-proof-packet-rerun/runs/
+
+# LintGate per-session state and local agent settings: written per machine, never shared
+.claude/rules/lg_focus.md
+.claude/rules/lg_session.md
+.claude/settings.local.json
