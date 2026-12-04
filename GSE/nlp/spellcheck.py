@@ -55,7 +55,7 @@ from __future__ import annotations
 import math
 import os
 import sqlite3
-from contextlib import closing
+from contextlib import closing, contextmanager
 from dataclasses import dataclass, field
 from functools import lru_cache
 from pathlib import Path
@@ -237,10 +237,48 @@ class _Lexicon:
         self._conn: Optional[sqlite3.Connection] = None
         self._database_version: Optional[int] = None
         self._database_file_identity: Optional[tuple[int, int]] = None
+        self._in_scope = False
+        self._scope_path: Optional[str] = None
+        self._scope_member_keys: Optional[FrozenSet[str]] = None
+
+    @contextmanager
+    def settled(self):
+        """Check activation and the personal dictionary once for a batch of ``grounds`` calls.
+
+        Within the scope the first ``db_path`` read does the full check and later reads return
+        its answer; the protected-dictionary spellings are casefolded once. Same results as the
+        unscoped path, without re-resolving the lexicon path and dictionary file per candidate.
+        """
+        if self._in_scope:
+            yield self
+            return
+        self._in_scope, self._scope_path, self._scope_member_keys = True, None, None
+        try:
+            yield self
+        finally:
+            self._in_scope, self._scope_path, self._scope_member_keys = False, None, None
+
+    def _protected_member(self, word: str) -> bool:
+        if not self._in_scope:
+            from GSE.curation.personal_dictionary import membership
+
+            return membership(word)["state"] == "member"
+        if self._scope_member_keys is None:
+            from GSE.curation.personal_dictionary import DictionaryError, entries
+
+            try:
+                self._scope_member_keys = frozenset(
+                    value.casefold() for entry in entries() for value in (entry.surface, *entry.aliases)
+                )
+            except (DictionaryError, OSError):
+                self._scope_member_keys = frozenset()  # unread is not member
+        return word.casefold() in self._scope_member_keys
 
     @property
     def db_path(self) -> str:
         """Follow activation and committed writes, invalidating lexical caches."""
+        if self._in_scope and self._scope_path is not None:
+            return self._scope_path
         selected = resolve_lexicon_path(self._explicit_db_path)
         changed = selected != self._selected_db_path
         if self._conn is not None and not changed:
@@ -258,6 +296,8 @@ class _Lexicon:
             self._freq = None
             self._primitives.cache_clear()
             self._selected_db_path = selected
+        if self._in_scope:
+            self._scope_path = str(selected)
         return str(selected)
 
     @property
@@ -332,15 +372,13 @@ class _Lexicon:
         return self._allowlist
 
     def grounds(self, word: str) -> bool:
-        from GSE.curation.personal_dictionary import membership
-
         w = word.lower()
         # cheap in-memory sets first; the big validity filter is consulted last
         return (
             w in self.lex_vocab
             or w in self.wn_vocab
             or w in self.allowlist
-            or membership(word)["state"] == "member"
+            or self._protected_member(word)
             or w in self.validity_vocab
         )
 
@@ -547,15 +585,16 @@ def propose(surface: str, lexicon: _Lexicon = _DEFAULT_LEXICON) -> List[Candidat
     grounding + scoring running. Its only effects are (a) widening the grounded
     candidate set and (b) a bonus term inside the score below."""
     word = surface.lower()
-    cost = {c: ec for c, ec in _edits1(word).items() if lexicon.grounds(c)}
-    if not cost:
-        cost = {c: ec for c, ec in _edits2(word).items() if lexicon.grounds(c)}
-    # empirical overlay: observed corrections, grounding-gated, injected INTO the set
-    conf_pos: Dict[str, int] = {}
-    for pos, c in enumerate(lexicon.corrections(word)):
-        if lexicon.grounds(c):
-            conf_pos[c] = pos
-            cost.setdefault(c, _damerau(word, c))  # inject only if the gen missed it
+    with lexicon.settled():
+        cost = {c: ec for c, ec in _edits1(word).items() if lexicon.grounds(c)}
+        if not cost:
+            cost = {c: ec for c, ec in _edits2(word).items() if lexicon.grounds(c)}
+        # empirical overlay: observed corrections, grounding-gated, injected INTO the set
+        conf_pos: Dict[str, int] = {}
+        for pos, c in enumerate(lexicon.corrections(word)):
+            if lexicon.grounds(c):
+                conf_pos[c] = pos
+                cost.setdefault(c, _damerau(word, c))  # inject only if the gen missed it
     out = [Candidate(c, ec, lexicon.prior(c), confusion_pos=conf_pos.get(c, -1)) for c, ec in cost.items()]
     out.sort(key=lambda c: (c.score, c.word))
     return out
