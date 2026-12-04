@@ -8,6 +8,7 @@ curation-to-prime conversions.
 
 from __future__ import annotations
 
+import copy
 import csv
 import hashlib
 import json
@@ -34,6 +35,7 @@ _tls = threading.local()
 
 def close_lexical_connections() -> None:
     """Close and clear all thread-local cached SQLite connections."""
+    _LOOKUP_MEMO.clear()
     cache = getattr(_tls, "connections", None)
     if cache is not None:
         for _, conn in list(cache.values()):
@@ -216,7 +218,7 @@ def _definition_evidence(
     return out
 
 
-def lookup_lexeme(
+def _lookup_lexeme_uncached(
     word: str,
     db_path: str | Path | None = None,
     *,
@@ -333,7 +335,9 @@ def lookup_lexeme(
             or stat_after.st_ino != stat_before.st_ino
         ):
             if _retries > 0:
-                return lookup_lexeme(word, db_path, pos=pos, entry_id=entry_id, allowed=allowed, _retries=_retries - 1)
+                return _lookup_lexeme_uncached(
+                    word, db_path, pos=pos, entry_id=entry_id, allowed=allowed, _retries=_retries - 1
+                )
             out.update(state="unread", reason="LEXICON_CHANGED_DURING_READ", primitives={}, selected_record=None)
 
     except (OSError, sqlite3.Error, ValueError) as exc:
@@ -344,6 +348,48 @@ def lookup_lexeme(
             except Exception:
                 pass
             cache.pop(resolved_path, None)
+    return out
+
+
+_LOOKUP_MEMO: dict[tuple, dict[str, Any]] = {}
+_LOOKUP_MEMO_MAX = 8192
+
+
+def lookup_lexeme(
+    word: str,
+    db_path: str | Path | None = None,
+    *,
+    pos: str | None = None,
+    entry_id: str | None = None,
+    allowed: frozenset | None = None,
+    _retries: int = 1,
+) -> dict[str, Any]:
+    """The lookup of ``_lookup_lexeme_uncached``, memoized per (lexicon signature, word, pos,
+    entry_id, allowed) within the process.
+
+    The signature is the resolved path with its mtime_ns, size and inode, read fresh on every
+    call, so a replaced lexicon misses. Only a completed read is kept (never ``unread``), and
+    the file must be unchanged after it. Every caller gets its own copy.
+    """
+    try:
+        path = resolve_lexicon_path(db_path)
+        stat = path.stat()
+        key = (str(path.resolve()), stat.st_mtime_ns, stat.st_size, stat.st_ino, word, pos, entry_id, allowed)
+        kept = _LOOKUP_MEMO.get(key)
+    except (OSError, ValueError, TypeError):
+        return _lookup_lexeme_uncached(word, db_path, pos=pos, entry_id=entry_id, allowed=allowed, _retries=_retries)
+    if kept is not None:
+        return copy.deepcopy(kept)
+    out = _lookup_lexeme_uncached(word, db_path, pos=pos, entry_id=entry_id, allowed=allowed, _retries=_retries)
+    if out.get("state") != "unread" and out.get("provenance", {}).get("state") == "read":
+        try:
+            after = path.stat()
+        except OSError:
+            return out
+        if (after.st_mtime_ns, after.st_size, after.st_ino) == key[1:4]:
+            if len(_LOOKUP_MEMO) >= _LOOKUP_MEMO_MAX:
+                _LOOKUP_MEMO.clear()
+            _LOOKUP_MEMO[key] = copy.deepcopy(out)
     return out
 
 
