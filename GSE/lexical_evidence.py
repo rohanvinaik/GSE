@@ -44,10 +44,56 @@ def close_lexical_connections() -> None:
         cache.clear()
 
 
+# A file this large costs seconds to minutes to hash; smaller ones are rehashed every process.
+SIDECAR_MIN_BYTES = 64 * 1024 * 1024
+
+
+def _sidecar_path() -> Path:
+    named = os.environ.get("GSE_DIGEST_SIDECAR", "").strip()
+    return Path(named).expanduser() if named else Path.home() / ".cache" / "gse" / "resource_digests.json"
+
+
+def _sidecar_read() -> dict[str, str]:
+    try:
+        table = json.loads(_sidecar_path().read_text(encoding="utf-8"))
+    except (OSError, UnicodeError, ValueError):
+        return {}
+    if not isinstance(table, dict):
+        return {}
+    return {k: v for k, v in table.items() if isinstance(k, str) and isinstance(v, str)}
+
+
+def _sidecar_store(key: str, digest: str) -> None:
+    """Best effort: a sidecar that cannot be written only means the next process rehashes."""
+    target = _sidecar_path()
+    table = _sidecar_read()
+    table[key] = digest
+    temporary = target.with_name(f"{target.name}.{os.getpid()}.tmp")
+    try:
+        target.parent.mkdir(parents=True, exist_ok=True)
+        temporary.write_text(json.dumps(table, sort_keys=True), encoding="utf-8")
+        os.replace(temporary, target)
+    except OSError:
+        try:
+            temporary.unlink()
+        except OSError:
+            pass
+
+
 @lru_cache(maxsize=32)
 def _digest(path: str, mtime_ns: int, size: int, inode: int) -> str:
+    """SHA-256 of a file. A large file's digest persists across processes in a sidecar keyed
+    (path, mtime_ns, size, inode); it is rehashed only when that key changes."""
+    key = f"{path}|{mtime_ns}|{size}|{inode}"
+    if size >= SIDECAR_MIN_BYTES:
+        known = _sidecar_read().get(key)
+        if known is not None:
+            return known
     with Path(path).open("rb") as stream:
-        return hashlib.file_digest(stream, "sha256").hexdigest()
+        digest = hashlib.file_digest(stream, "sha256").hexdigest()
+    if size >= SIDECAR_MIN_BYTES:
+        _sidecar_store(key, digest)
+    return digest
 
 
 def resource_identity(path: str | Path, *, stat: os.stat_result | None = None) -> dict[str, Any]:
