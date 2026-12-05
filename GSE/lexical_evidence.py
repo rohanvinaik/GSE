@@ -151,11 +151,13 @@ def _definition_evidence(
     reading is what the senses for this part of speech share, or, when context has identified
     one definition, that definition's sense. Every definition stays listed as a candidate.
     """
-    from GSE.lexicon.definitions import read_entries, runtime_lookup
+    from GSE.lexicon.definitions import read_entries, selection_from_entries
     from GSE.lexicon.senses import read_senses
 
-    selection = runtime_lookup(conn, word, entry_id)
     records = read_entries(conn, word, entry_id)
+    selection = selection_from_entries(records)
+    if selection["selected"] is not None:
+        selection["selected"] = dict(selection["selected"])  # its own top-level dict, as when it was read separately
     out.update(
         selection_status=selection["code"],
         candidate_entry_ids=selection["candidates"],
